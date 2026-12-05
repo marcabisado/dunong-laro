@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="tl">
+<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -63,6 +64,11 @@
   .lb .x{border:none;background:none;cursor:pointer;color:#a33;font-weight:bold;font-size:15px}
   #epi .card{max-width:620px}
   #epiIcon{font-size:44px;margin:2px 0}
+  html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
+  .modes span span{display:inline;border:0;padding:0;min-width:0;background:none;font:inherit;color:inherit}
+  .langsw{display:inline-flex;border:2px solid #c9b48c;border-radius:999px;overflow:hidden;margin:8px 5px 0;vertical-align:middle}
+  .langsw button{font:inherit;font-weight:bold;font-size:14px;border:0;background:#fff;color:var(--ink);padding:6px 14px;min-height:38px;cursor:pointer}
+  .langsw button[aria-pressed=true]{background:var(--brown);color:#fff}
 </style>
 </head>
 <body>
@@ -79,18 +85,19 @@
   <div class="overlay show" id="map"><div class="card">
     <div class="tag">The Shepherd Squad</div>
     <h1>Road to Zion</h1>
-    <p>Run with the Squad from <b>Egypt</b> all the way to <b>Spiritual Zion</b>, our Highest Home!</p>
+    <p><span class="l-en">Run with the Squad from <b>Egypt</b> all the way to <b>Spiritual Zion</b>, our Highest Home!</span><span class="l-tl">Tumakbo kasama ang Squad mula <b>Egypt</b> hanggang <b>Spiritual Zion</b>, ang ating Highest Home!</span></p>
     <div class="route" id="route"></div>
     <div class="modes">
-      <label><input type="radio" name="mode" value="easy"><span>🐑 Little Lambs<small>Easy • 5 hearts • slower • score ×1</small></span></label>
-      <label><input type="radio" name="mode" value="normal"><span>🐏 Sheep<small>Normal • 3 hearts • score ×1.5</small></span></label>
-      <label><input type="radio" name="mode" value="hard"><span>🧑‍🌾 Shepherds<small>Hard • fast • tricky planks • score ×2</small></span></label>
+      <label><input type="radio" name="mode" value="easy"><span>🐑 Little Lambs<small><span class="l-en">Easy • 5 hearts • slower • score ×1</span><span class="l-tl">Madali • 5 hearts • mas mabagal • score ×1</span></small></span></label>
+      <label><input type="radio" name="mode" value="normal"><span>🐏 Sheep<small><span class="l-en">Normal • 3 hearts • score ×1.5</span><span class="l-tl">Katamtaman • 3 hearts • score ×1.5</span></small></span></label>
+      <label><input type="radio" name="mode" value="hard"><span>🧑‍🌾 Shepherds<small><span class="l-en">Hard • fast • tricky planks • score ×2</span><span class="l-tl">Mahirap • mabilis • tricky planks • score ×2</span></small></span></label>
     </div>
-    <div class="howto">Tap the screen or press <b>Space</b> / <b>↑</b> to jump. Tap again in the air to <b>double jump</b>. Hold to jump higher. Hop across <b>hanging planks</b> over wide gaps! Look for <b>⇈ signs</b>: double jump for golden treasures. <b>Glowing, fast animals</b> are worth double points!</div>
+    <div class="howto"><span class="l-en">Tap the screen or press <b>Space</b> / <b>↑</b> to jump. Tap again in the air to <b>double jump</b>. Hold to jump higher. Hop across <b>hanging planks</b> over wide gaps! Look for <b>⇈ signs</b>: double jump for golden treasures. <b>Glowing, fast animals</b> are worth double points!</span><span class="l-tl">I-tap ang screen o pindutin ang <b>Space</b> / <b>↑</b> para tumalon. Tap ulit habang nasa ere para sa <b>double jump</b>. Hawakan para mas mataas ang talon. Tumalon sa <b>hanging planks</b> sa malalawak na bangin! Hanapin ang <b>⇈ signs</b>: mag-double jump para sa golden treasures. Doble ang points ng <b>kumikinang at mabibilis na hayop</b>!</span></div>
     <button class="btn alt" id="mapBoard" style="margin-top:8px">🏆 Leaderboard</button>
     <button class="btn alt" id="mapFs" style="margin-top:8px">⛶ Full screen</button>
-    <div class="note" style="margin-top:6px"><a href="https://laro.dunong.org/" target="_top" style="color:#7a4e1d;font-weight:bold">🎮 Dunong Laro</a> • Free Bible games</div>
-    <div class="note" id="rotateHint" style="display:none;margin-top:4px;font-weight:bold">📱↻ Turn your device sideways for a bigger game.</div>
+    <div class="langsw" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
+    <div class="note" style="margin-top:6px"><a href="https://laro.dunong.org/" target="_top" style="color:#7a4e1d;font-weight:bold">🎮 Dunong Laro</a> • <span class="l-en">Free Bible games</span><span class="l-tl">Libreng Bible games</span></div>
+    <div class="note" id="rotateHint" style="display:none;margin-top:4px;font-weight:bold">📱↻ <span class="l-en">Turn your device sideways for a bigger game.</span><span class="l-tl">I-ikot nang pahiga ang phone para mas malaki ang laro.</span></div>
   </div></div>
 
   <div class="overlay" id="clear"><div class="card">
@@ -100,29 +107,29 @@
     <div class="verse"><span id="clVerse"></span><b id="clRef"></b></div>
     <div class="score" id="clScore"></div>
     <div class="savebox" id="saveBox">
-      <div><b>Save your score to the leaderboard</b></div>
+      <div><b><span class="l-en">Save your score to the leaderboard</span><span class="l-tl">I-save ang score mo sa leaderboard</span></b></div>
       <input id="nameIn" maxlength="16" placeholder="First name or nickname" autocomplete="off">
       <select id="groupIn">
         <option value="Primary">Primary (4–6)</option><option value="Middlers">Middlers (7–9)</option>
         <option value="Juniors">Juniors (10–12)</option><option value="Teens">Teens (13–16)</option>
         <option value="Leader">Leader</option>
       </select>
-      <button class="btn" id="saveBtn">Save 🏆</button>
-      <div class="note">Everyone can see the leaderboard, so use only your first name or a nickname.</div>
+      <button class="btn" id="saveBtn"><span class="l-en">Save</span><span class="l-tl">I-save</span> 🏆</button>
+      <div class="note"><span class="l-en">Everyone can see the leaderboard, so use only your first name or a nickname.</span><span class="l-tl">Nakikita ng lahat ang leaderboard, kaya first name o nickname lang ang gamitin.</span></div>
       <div class="note" id="saveMsg"></div>
     </div>
-    <button class="btn alt" id="clMap">Map</button>
+    <button class="btn alt" id="clMap"><span class="l-en">Map</span><span class="l-tl">Mapa</span></button>
     <button class="btn alt" id="clBoard">🏆 Leaderboard</button>
     <button class="btn" id="clNext">Next ▶</button>
   </div></div>
 
   <div class="overlay" id="over"><div class="card">
-    <h2>Don't give up!</h2>
+    <h2><span class="l-en">Don't give up!</span><span class="l-tl">Huwag sumuko!</span></h2>
     <div class="verse">“Whenever I am afraid, I will trust in You.”<b>Psalm 56:3 (NKJV)</b></div>
-    <p>Every shepherd had to try again. Let's go one more time!</p>
-    <button class="btn alt" id="ovMap">Map</button>
-    <button class="btn alt" id="ovRetry">Restart round ↻</button>
-    <button class="btn" id="ovCheck">From the rest stop ⛺</button>
+    <p><span class="l-en">Every shepherd had to try again. Let's go one more time!</span><span class="l-tl">Lahat ng shepherd ay kinailangang sumubok ulit. Tara, isa pa!</span></p>
+    <button class="btn alt" id="ovMap"><span class="l-en">Map</span><span class="l-tl">Mapa</span></button>
+    <button class="btn alt" id="ovRetry"><span class="l-en">Restart round</span><span class="l-tl">Ulitin ang round</span> ↻</button>
+    <button class="btn" id="ovCheck"><span class="l-en">From the rest stop</span><span class="l-tl">Mula sa rest stop</span> ⛺</button>
   </div></div>
 
   <div class="overlay" id="epi"><div class="card">
@@ -140,14 +147,14 @@
     <div class="tabs" id="perTabs"></div>
     <div class="tabs" id="rndTabs"></div>
     <div class="note" id="boardNote"></div>
-    <table class="lb"><thead><tr><th>#</th><th>Name</th><th>Group</th><th>Round</th><th>Level</th><th style="text-align:right">Score</th><th></th></tr></thead><tbody id="lbBody"></tbody></table>
-    <button class="btn" id="boardClose" style="margin-top:10px">Close</button>
+    <table class="lb"><thead><tr><th>#</th><th><span class="l-en">Name</span><span class="l-tl">Pangalan</span></th><th>Group</th><th>Round</th><th>Level</th><th style="text-align:right">Score</th><th></th></tr></thead><tbody id="lbBody"></tbody></table>
+    <button class="btn" id="boardClose" style="margin-top:10px"><span class="l-en">Close</span><span class="l-tl">Isara</span></button>
   </div></div>
 
   <div class="overlay" id="paused"><div class="card">
-    <h2>Paused</h2>
-    <button class="btn alt" id="paMap">Map</button>
-    <button class="btn" id="paResume">Resume ▶</button>
+    <h2><span class="l-en">Paused</span><span class="l-tl">Naka-pause</span></h2>
+    <button class="btn alt" id="paMap"><span class="l-en">Map</span><span class="l-tl">Mapa</span></button>
+    <button class="btn" id="paResume"><span class="l-en">Resume</span><span class="l-tl">Ituloy</span> ▶</button>
   </div></div>
 </div></div>
 
@@ -158,6 +165,16 @@ const W = 960, H = 540, GY = 440;
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
+let lang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'tl';
+const TX = (en, tl) => lang === 'tl' ? tl : en;
+function setLang(l){
+  lang = l === 'en' ? 'en' : 'tl'; document.documentElement.setAttribute('data-lang', lang);
+  try { localStorage.setItem('dunongLaroLang', lang); } catch(e){}
+  document.querySelectorAll('.langsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('nameIn').placeholder = TX('First name or nickname', 'First name o nickname');
+  if ($('board').classList.contains('show')) renderBoard();
+}
+addEventListener('storage', e => { if (e.key === 'dunongLaroLang' && (e.newValue === 'en' || e.newValue === 'tl')) setLang(e.newValue); });
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const lerp = (a,b,k) => a + (b-a)*k;
 function mix(c1, c2, k){ const p = c => [1,3,5].map(i => parseInt(c.slice(i,i+2),16)); const a = p(c1), b = p(c2); return '#' + a.map((v,i) => Math.round(lerp(v,b[i],k)).toString(16).padStart(2,'0')).join(''); }
@@ -709,13 +726,13 @@ function update(dt){
     }
   }
   if (gy !== null) refY = gy;
-  if (P.onPlat && P.onPlat.kind === 'secret' && !P.onPlat.revealed){ P.onPlat.revealed = true; snd('check'); floaters.push({x:P.x-60, y:P.y-60, txt:'Double jump now!', life:1.4, c:'#f2b632'}); }
+  if (P.onPlat && P.onPlat.kind === 'secret' && !P.onPlat.revealed){ P.onPlat.revealed = true; snd('check'); floaters.push({x:P.x-60, y:P.y-60, txt:TX('Double jump now!','Double jump na!'), life:1.4, c:'#f2b632'}); }
   if (P.ground) P.jumps = 0;
   if (wasGround && !P.ground && P.vy >= 0) P.coyote = 0.1; else P.coyote = Math.max(0, P.coyote - dt);
   if (P.invuln > 0) P.invuln -= dt;
 
   // rest stops
-  while (P.checkIdx + 1 < L.checks.length && P.x > L.checks[P.checkIdx+1].x){ P.checkIdx++; snd('check'); const c = L.checks[P.checkIdx]; floaters.push({x:c.x-20, y:c.y-150, txt:'Rest stop!', life:1.6, c:'#2e6fb5'}); }
+  while (P.checkIdx + 1 < L.checks.length && P.x > L.checks[P.checkIdx+1].x){ P.checkIdx++; snd('check'); const c = L.checks[P.checkIdx]; floaters.push({x:c.x-20, y:c.y-150, txt:TX('Rest stop!','Rest stop!'), life:1.6, c:'#2e6fb5'}); }
 
   if (P.y - camY > H + 80){
     P.invuln = 0; hurt();
@@ -1566,7 +1583,7 @@ function drawHUD(){
   ctx.fillStyle='#7a4e1d'; ctx.font='bold 11px Trebuchet MS, sans-serif';
   ctx.fillText(S.from.replace('the ',''), bx, by+24); ctx.textAlign='right'; ctx.fillText(S.to.replace('the ',''), bx+bw, by+24); ctx.textAlign='left';
   circle(bx + bw*pr, by+5, 8, '#b5651d');
-  if (warnT > 0 && Math.floor(t*6)%2 === 0){ outlined('⚠ Chariots coming!', 140, 260, 26, '#fff', '#c0392b'); }
+  if (warnT > 0 && Math.floor(t*6)%2 === 0){ outlined(TX('⚠ Chariots coming!','⚠ Parating ang chariots!'), 140, 260, 26, '#fff', '#c0392b'); }
   if (bannerT > 0){ ctx.save(); ctx.globalAlpha = clamp(bannerT, 0, 1); outlined(bannerTxt, W/2, 120, 36, '#fff', '#7a4e1d'); ctx.restore(); }
 }
 
@@ -1621,17 +1638,17 @@ function draw(){
     ctx.fillStyle='rgba(43,29,14,.75)'; rr(W/2-180, H-42, 360, 30, 15); ctx.fill();
     ctx.fillStyle='#fff'; ctx.font='bold 14px Trebuchet MS, sans-serif'; ctx.textAlign='center';
     const lastLine = cs.idx === cs.lines.length-1 && cs.shown >= line[1].length;
-    ctx.fillText(lastLine ? (start ? 'Tap or press Space to START!' : 'Tap or press Space to continue') : `Tap or press Space  (${cs.idx+1}/${cs.lines.length})`, W/2, H-22);
+    ctx.fillText(lastLine ? (start ? TX('Tap or press Space to START!','I-tap o pindutin ang Space para MAGSIMULA!') : TX('Tap or press Space to continue','I-tap o pindutin ang Space para ituloy')) : `${TX('Tap or press Space','I-tap o pindutin ang Space')}  (${cs.idx+1}/${cs.lines.length})`, W/2, H-22);
     ctx.textAlign='left';
     return;
   }
   drawHUD();
   if (state === 'ready'){
     ctx.fillStyle='rgba(30,18,6,.25)'; ctx.fillRect(0,0,W,H);
-    outlined('Get ready!', W/2, 190, 34, '#fff', '#7a4e1d');
+    outlined(TX('Get ready!','Humanda!'), W/2, 190, 34, '#fff', '#7a4e1d');
     const n = Math.ceil(readyT), f = readyT - Math.floor(readyT);
     ctx.save(); ctx.translate(W/2, 280); const sc = 1 + f*0.4; ctx.scale(sc, sc); outlined(String(n), 0, 0, 88, '#f2b632', '#7a4e1d'); ctx.restore();
-    outlined('Tap to jump when we start', W/2, 340, 18, '#fff', '#7a4e1d');
+    outlined(TX('Tap to jump when we start','I-tap para tumalon pagsimula'), W/2, 340, 18, '#fff', '#7a4e1d');
   }
   if (goT > 0){ ctx.save(); ctx.globalAlpha = clamp(goT*1.5,0,1); ctx.translate(W/2, 230); const s = 1 + (1.1-goT)*0.5; ctx.scale(s,s); outlined('GO!', 0, 0, 72, '#f2b632', '#7a4e1d'); ctx.restore(); }
 }
@@ -1695,19 +1712,19 @@ function finishStage(){
   $('clVerse').textContent = S.verse; $('clRef').textContent = S.ref;
   const sc = $('clScore'); sc.innerHTML = '';
   parts2.forEach(([lbl, v]) => { const a = document.createElement('span'); a.textContent = lbl; const b = document.createElement('b'); b.textContent = v; sc.append(a, b); });
-  const a = document.createElement('span'); a.className = 'tot'; a.textContent = `Round score (${M.name} ×${M.mult})`;
+  const a = document.createElement('span'); a.className = 'tot'; a.textContent = `${TX('Round score','Score sa round')} (${M.name} ×${M.mult})`;
   const b = document.createElement('b'); b.className = 'tot'; b.textContent = total; sc.append(a, b);
   $('nameIn').value = save.name || ''; $('groupIn').value = save.group || 'Middlers';
   $('saveBtn').disabled = false; $('saveMsg').textContent = ''; $('saveMsg').style.color = ''; $('saveMsg').style.fontWeight = ''; $('saveBox').style.borderColor = '';
   $('saveBox').style.display = '';
-  $('clNext').textContent = stageIdx === STAGES.length-1 ? 'Epilogue ✨' : 'Next round ▶';
+  $('clNext').textContent = stageIdx === STAGES.length-1 ? 'Epilogue ✨' : TX('Next round ▶','Susunod na round ▶');
   state = 'cleared';
   showOnly('clear');
 }
 function unsavedGuard(){
   if (!lastResult || lastResult.saved || lastResult.warned) return false;
   lastResult.warned = true;
-  const m = $('saveMsg'); m.textContent = 'Your score isn’t saved yet! Type your name and tap Save, or tap the button again to skip.'; m.style.color = '#c0392b'; m.style.fontWeight = 'bold';
+  const m = $('saveMsg'); m.textContent = TX('Your score isn’t saved yet! Type your name and tap Save, or tap the button again to skip.','Hindi pa naka-save ang score mo! I-type ang pangalan mo at i-tap ang I-save, o i-tap ulit ang button para laktawan.'); m.style.color = '#c0392b'; m.style.fontWeight = 'bold';
   $('saveBox').style.borderColor = '#c0392b'; $('nameIn').focus();
   return true;
 }
@@ -1731,12 +1748,12 @@ function openEpilogue(i){
   if (pg.verse){ $('epiVerseT').textContent = pg.verse[0]; $('epiVerseR').textContent = pg.verse[1]; }
   const btns = $('epiBtns'); btns.innerHTML = '';
   const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = txt; b.onclick = fn; btns.appendChild(b); };
-  if (i > 0) mk('◀ Back', 'alt', () => openEpilogue(i-1));
-  if (i < EPILOGUE.length - 1) mk('Next ▶', '', () => openEpilogue(i+1));
+  if (i > 0) mk(TX('◀ Back','◀ Bumalik'), 'alt', () => openEpilogue(i-1));
+  if (i < EPILOGUE.length - 1) mk(TX('Next ▶','Susunod ▶'), '', () => openEpilogue(i+1));
   else {
     const sum = save.best.reduce((a,b)=>a+(b||0),0);
-    const p = document.createElement('p'); p.style.fontWeight = 'bold'; p.textContent = `Your best scores across the whole journey add up to ★ ${sum}.`; btns.appendChild(p);
-    mk('🏆 Leaderboard', 'alt', () => openBoard('epi')); mk('Back to the map', '', renderMap);
+    const p = document.createElement('p'); p.style.fontWeight = 'bold'; p.textContent = TX(`Your best scores across the whole journey add up to ★ ${sum}.`, `Ang kabuuan ng best scores mo sa buong journey ay ★ ${sum}.`); btns.appendChild(p);
+    mk('🏆 Leaderboard', 'alt', () => openBoard('epi')); mk(TX('Back to the map','Bumalik sa mapa'), '', renderMap);
   }
   showOnly('epi');
 }
@@ -1773,14 +1790,14 @@ async function api(path, opts){
 }
 async function loadBoard(){
   const seq = ++loadSeq;
-  remoteRows = null; remoteErr = 'Loading the shared leaderboard…'; renderBoard();
+  remoteRows = null; remoteErr = TX('Loading the shared leaderboard…','Nilo-load ang shared leaderboard…'); renderBoard();
   try {
     const j = await api(`/scores?game=${GAME}&since=${periodStart(boardPer)}&stage=${boardRnd}`);
     if (seq !== loadSeq) return;
     remoteRows = j.scores; remoteErr = '';
   } catch(e){
     if (seq !== loadSeq) return;
-    remoteRows = null; remoteErr = 'The shared leaderboard can’t be reached right now (no internet?). Showing scores saved on this device.';
+    remoteRows = null; remoteErr = 'offline';
   }
   renderBoard();
 }
@@ -1793,21 +1810,23 @@ function periodStart(per){
   return d.getTime();
 }
 function cleanName(s){ return String(s || '').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16); }
-const PERIODS = [['day','Today'],['week','This Week'],['month','This Month'],['all','All-Time']];
+const PERIODS_EN = [['day','Today'],['week','This Week'],['month','This Month'],['all','All-Time']], PERIODS_TL = [['day','Ngayong Araw'],['week','Ngayong Linggo'],['month','Ngayong Buwan'],['all','All-Time']];
+let PERIODS = PERIODS_EN;
 function renderBoard(){
   if (!$('board').classList.contains('show')) return;
+  PERIODS = lang === 'tl' ? PERIODS_TL : PERIODS_EN;
   const pt = $('perTabs'), rt = $('rndTabs'); pt.innerHTML = ''; rt.innerHTML = '';
   PERIODS.forEach(([k, lbl]) => { const b = document.createElement('button'); b.textContent = lbl; b.className = boardPer === k ? 'on' : ''; b.onclick = () => { boardPer = k; loadBoard(); }; pt.appendChild(b); });
-  [['all','All rounds'], ...STAGES.map((S,i) => [String(i), `${S.day}: ${S.leader}`])].forEach(([k, lbl]) => { const b = document.createElement('button'); b.textContent = lbl; b.className = boardRnd === k ? 'on' : ''; b.onclick = () => { boardRnd = k; loadBoard(); }; rt.appendChild(b); });
+  [['all',TX('All rounds','Lahat ng round')], ...STAGES.map((S,i) => [String(i), `${S.day}: ${S.leader}`])].forEach(([k, lbl]) => { const b = document.createElement('button'); b.textContent = lbl; b.className = boardRnd === k ? 'on' : ''; b.onclick = () => { boardRnd = k; loadBoard(); }; rt.appendChild(b); });
   const shared = !!remoteRows;
   const rows = (shared ? remoteRows : localRows()).filter(r => typeof r.score === 'number' && r.ts >= periodStart(boardPer) && (boardRnd === 'all' || String(r.stage) === boardRnd));
   // one line per player (best score) so prizes go to different people
   const best = new Map();
   rows.forEach(r => { const key = cleanName(r.name).toLowerCase() + '|' + r.group; if (!best.has(key) || best.get(key).score < r.score) best.set(key, r); });
   const top = [...best.values()].sort((a,b) => b.score - a.score).slice(0, 10);
-  $('boardNote').textContent = remoteErr || `Shared leaderboard • ${PERIODS.find(p=>p[0]===boardPer)[1]} champions win the prize!`;
+  $('boardNote').textContent = remoteErr === 'offline' ? TX('The shared leaderboard can’t be reached right now (no internet?). Showing scores saved on this device.','Hindi maabot ang shared leaderboard ngayon (walang internet?). Ipinapakita ang scores na naka-save sa device na ito.') : remoteErr || TX(`Shared leaderboard • ${PERIODS.find(p=>p[0]===boardPer)[1]} champions win the prize!`, `Shared leaderboard • May prize ang champions ng ${PERIODS.find(p=>p[0]===boardPer)[1]}!`);
   const body = $('lbBody'); body.innerHTML = '';
-  if (!top.length){ const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.style.textAlign = 'center'; td.textContent = 'No scores yet. Finish a round and save your score!'; tr.appendChild(td); body.appendChild(tr); }
+  if (!top.length){ const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.style.textAlign = 'center'; td.textContent = TX('No scores yet. Finish a round and save your score!','Wala pang score. Tapusin ang isang round at i-save ang score mo!'); tr.appendChild(td); body.appendChild(tr); }
   top.forEach((r, i) => {
     const tr = document.createElement('tr');
     if (lastResult && lastResult.savedId && r.id === lastResult.savedId) tr.className = 'me';
@@ -1815,7 +1834,7 @@ function renderBoard(){
     const S = STAGES[r.stage] || {day:'', leader:''};
     [medal, cleanName(r.name) || 'Shepherd', r.group || '', S.leader ? `${S.day} ${S.leader}` : '', (MODES[r.mode]||{}).name || '', r.score].forEach((v, k) => { const td = document.createElement('td'); td.textContent = v; if (k === 5) td.className = 'n'; tr.appendChild(td); });
     const td = document.createElement('td');
-    if (shared && canMod && r.id){ const x = document.createElement('button'); x.className = 'x'; x.title = 'Remove this entry'; x.textContent = '✕'; x.onclick = async () => {
+    if (shared && canMod && r.id){ const x = document.createElement('button'); x.className = 'x'; x.title = TX('Remove this entry','Alisin ito'); x.textContent = '✕'; x.onclick = async () => {
       if (!confirm(`Remove ${cleanName(r.name)}'s score of ${r.score}?`)) return;
       try { await api('/delete', {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + adminKey}, body:JSON.stringify({id:r.id})}); loadBoard(); }
       catch(e){ toast(e.status === 401 ? 'The admin key was not accepted. Open the game with #admin to type it again.' : 'Could not remove it. Please try again.'); }
@@ -1831,17 +1850,17 @@ $('clBoard').onclick = () => openBoard('clear');
 $('saveBtn').onclick = async () => {
   if (!lastResult || lastResult.saved) return;
   const name = cleanName($('nameIn').value), group = $('groupIn').value;
-  if (!name){ $('saveMsg').textContent = 'Please type your name first.'; $('nameIn').focus(); return; }
+  if (!name){ $('saveMsg').textContent = TX('Please type your name first.','I-type muna ang pangalan mo.'); $('nameIn').focus(); return; }
   save.name = name; save.group = group; persist();
   const row = {name, group, stage:lastResult.stage, mode:lastResult.mode, score:lastResult.score, ts:Date.now()};
-  $('saveBtn').disabled = true; $('saveMsg').textContent = 'Saving…';
+  $('saveBtn').disabled = true; $('saveMsg').textContent = TX('Saving…','Sine-save…');
   let shared = false, why = '';
   try { const j = await api('/scores', {method:'POST', body:JSON.stringify(Object.assign({game:GAME}, row))}); lastResult.savedId = j.id; row.id = j.id; shared = true; }
-  catch(e){ why = e.status === 429 ? ' (Too many scores were saved from here. Please wait a while.)' : ' (No internet right now, so it isn’t on the shared leaderboard.)'; }
+  catch(e){ why = e.status === 429 ? TX(' (Too many scores were saved from here. Please wait a while.)',' (Masyadong maraming score ang na-save mula rito. Maghintay muna.)') : TX(' (No internet right now, so it isn’t on the shared leaderboard.)',' (Walang internet ngayon, kaya wala ito sa shared leaderboard.)'); }
   addLocal(row);
   lastResult.saved = true;
   $('saveBox').style.borderColor = ''; $('saveMsg').style.color = ''; $('saveMsg').style.fontWeight = '';
-  $('saveMsg').textContent = shared ? 'Saved to the shared leaderboard! 🎉' : 'Saved on this device.' + why;
+  $('saveMsg').textContent = shared ? TX('Saved to the shared leaderboard! 🎉','Naka-save na sa shared leaderboard! 🎉') : TX('Saved on this device.','Naka-save sa device na ito.') + why;
 };
 
 function fit(){
@@ -1855,7 +1874,7 @@ addEventListener('resize', fit); addEventListener('orientationchange', () => set
 let toastTimer = null;
 function toast(msg){ const el = $('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.style.display = 'none', 5000); }
 const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
-function updateFsBtn(){ const on = !!fsEl(); $('fsBtn').textContent = on ? '🗗' : '⛶'; $('mapFs').textContent = on ? '🗗 Exit full screen' : '⛶ Full screen'; setTimeout(fit, 100); }
+function updateFsBtn(){ const on = !!fsEl(); $('fsBtn').textContent = on ? '🗗' : '⛶'; $('mapFs').textContent = on ? TX('🗗 Exit full screen','🗗 Lumabas sa full screen') : '⛶ Full screen'; setTimeout(fit, 100); }
 async function toggleFullscreen(){
   try {
     if (fsEl()){ await (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
@@ -1864,7 +1883,7 @@ async function toggleFullscreen(){
     await req.call(root);
     try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch(e){}
   } catch(e){
-    toast('Full screen isn’t available here. Turn your device sideways, or use the “Play full screen” link below the game.');
+    toast(TX('Full screen isn’t available here. Turn your device sideways, or use the “Play full screen” link below the game.','Hindi puwede ang full screen dito. I-ikot nang pahiga ang phone, o gamitin ang “Maglaro nang full screen” na link sa ilalim ng laro.'));
   }
 }
 document.addEventListener('fullscreenchange', updateFsBtn); document.addEventListener('webkitfullscreenchange', updateFsBtn);
@@ -1878,6 +1897,8 @@ function loop(now){
   draw();
   requestAnimationFrame(loop);
 }
+document.querySelectorAll('.langsw button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
 renderMap();
 requestAnimationFrame(loop);
 window.__game = {get state(){return state}, P, get level(){return level}, startStage, press, release, beginPlay, groundY, get speed(){return speed}, finishStage};

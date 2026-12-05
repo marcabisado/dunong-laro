@@ -2,6 +2,8 @@
 """Builds the Dunong Laro pages (everything except the games themselves).
 
 Run from the repo folder:  python3 tools/build.py
+Every page has English and Tagalog text side by side (T() inline, B() blocks);
+the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
 It rewrites index.html, shepherd-squad/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
@@ -54,6 +56,11 @@ td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 .crumb a{color:#1f2a14}
 footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
+.lang button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.top{flex-wrap:wrap}.top nav{gap:12px}}
 """
 
 FAMILY = ('<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul>'
@@ -63,23 +70,50 @@ FAMILY = ('<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><st
           '<li style="--dfc:#8fcf6a"><div aria-current="page"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span><em>Nandito ka</em></div></li>'
           '</ul></div></nav><!-- /dunong-family -->')
 
+
+
+def T(en, tl):
+    """Inline text in both languages."""
+    return f'<span class="l-en" lang="en">{en}</span><span class="l-tl" lang="tl">{tl}</span>'
+
+
+def B(en, tl, tag='div'):
+    """A block in both languages."""
+    return f'<{tag} class="l-en" lang="en">{en}</{tag}><{tag} class="l-tl" lang="tl">{tl}</{tag}>'
+
+
+LANG_HEAD = ("<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}"
+             "if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>")
+LANG_JS = """<script>(function(){var r=document.documentElement;function set(l){r.setAttribute('data-lang',l);
+try{localStorage.setItem('dunongLaroLang',l)}catch(e){}document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)})}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.lang)}});set(r.getAttribute('data-lang')||'tl');
+window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.newValue==='en'||e.newValue==='tl'))set(e.newValue)})})()</script>"""
+
+# (slug, English title, Tagalog title, English blurb, Tagalog blurb)
 GUIDES = [
-    ('paano-laruin-ang-shepherd-squad', 'Paano Laruin ang The Shepherd Squad: Road to Zion',
+    ('paano-laruin-ang-shepherd-squad',
+     'How to Play The Shepherd Squad: Road to Zion', 'Paano Laruin ang The Shepherd Squad: Road to Zion',
+     'Controls, tips and how to get a high score in the free Bible running game The Shepherd Squad.',
      'Controls, tips at paano kumuha ng mataas na score sa libreng Bible running game na The Shepherd Squad.'),
-    ('bible-game-sa-vbs-at-sunday-school', 'Paano Gamitin ang Bible Game sa VBS at Sunday School',
+    ('bible-game-sa-vbs-at-sunday-school',
+     'How to Use a Bible Game in VBS and Sunday School', 'Paano Gamitin ang Bible Game sa VBS at Sunday School',
+     'A simple plan for using The Shepherd Squad in VBS or Sunday School, with daily, weekly and monthly prizes.',
      'Isang simpleng plano para gamitin ang The Shepherd Squad sa VBS o Sunday School, kasama ang daily, weekly at monthly prizes.'),
-    ('ligtas-na-online-games-para-sa-bata', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
-     'Mga praktikal na paalala tungkol sa screen time, pangalan sa leaderboard at paglalaro nang ligtas.'),
+    ('ligtas-na-online-games-para-sa-bata',
+     'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
+     'Practical reminders about screen time, names on the leaderboard and playing safely.',
+     'Praktikal na paalala tungkol sa screen time, pangalan sa leaderboard at paglalaro nang ligtas.'),
 ]
 
 
-def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.png', lang='fil'):
+def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.png'):
     url = SITE + path
     head = f'''<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="fil" data-lang="tl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+{LANG_HEAD}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#8fcf6a">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
@@ -94,13 +128,12 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/guides/">Guides</a></nav></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
-    hero_html = ''
-    if hero:
-        hero_html = f'<section class="hero">{hero}</section>\n'
-    foot = f'''<footer>Dunong Laro • Libreng Bible games, walang sign-up. <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • Part of <a href="https://dunong.org/">Dunong</a>.</footer>
+    hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
+    foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
 {FAMILY}
+{LANG_JS}
 </body>
 </html>
 '''
@@ -110,27 +143,34 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
         f.write(head + hero_html + '<main><div class="wrap">\n' + body + '\n</div></main>\n' + foot)
 
 
-def guide_cards():
+def guide_cards(skip=None):
     return '<div class="grid">' + ''.join(
-        f'<a class="card" href="/guides/{s}/"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p><span class="go">Basahin →</span></a>'
-        for s, t, d in GUIDES) + '</div>'
+        f'<a class="card" href="/guides/{s}/"><h3>{T(html.escape(te), html.escape(tt))}</h3><p>{T(html.escape(de), html.escape(dt))}</p><span class="go">{T("Read →", "Basahin →")}</span></a>'
+        for s, te, tt, de, dt in GUIDES if s != skip) + '</div>'
 
 
 def crumb(*parts):
-    return '<p class="crumb">' + ' › '.join(f'<a href="{h}">{html.escape(n)}</a>' for n, h in parts) + '</p>'
+    return '<p class="crumb">' + ' › '.join(f'<a href="{h}">{n}</a>' for n, h in parts) + '</p>'
+
+
+def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong Laro'):
+    return f'<small>{T(tag_en, tag_tl)}</small>{B(en_h, tl_h, "h1")}{B(en_p, tl_p, "p")}'
 
 
 # ---------- home ----------
-page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata at Kabataan',
-     'Dunong Laro: libreng Bible games na puwedeng laruin sa phone, tablet o computer. Walang sign-up. Simulan sa The Shepherd Squad: Road to Zion.',
+page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games for Kids',
+     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids and youth on phone, tablet or computer, no sign-up. Start with The Shepherd Squad: Road to Zion.',
      f'''<div class="grid">
-<a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/og.png" alt="The Shepherd Squad: Road to Zion game screen" loading="lazy"><h2>The Shepherd Squad: Road to Zion</h2><p>Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.</p><span class="go">Maglaro →</span></a>
-<div class="card soon"><h2>Mas maraming laro, soon</h2><p>Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!</p></div>
+<a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/og.png" alt="The Shepherd Squad: Road to Zion game screen" loading="lazy"><h2>The Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
-<section class="sec"><h2>Guides para sa magulang at teacher</h2>{guide_cards()}</section>''',
-     hero='<small>🎮 Dunong Laro</small><h1>Libreng Bible games para sa mga bata at kabataan</h1><p>Laro na may aral mula sa Biblia. Gumagana sa phone, tablet at computer. Walang sign-up, walang account, walang password na kailangang tandaan.</p>',
-     ld={"@context": "https://schema.org", "@type": "WebSite", "name": "Dunong Laro", "url": SITE + "/", "inLanguage": "fil",
-         "description": "Libreng Bible games para sa mga bata at kabataan.", "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
+<section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
+     hero=hero('Free Bible games for children and youth', 'Libreng Bible games para sa mga bata at kabataan',
+               'Games that teach lessons from the Bible. Works on phone, tablet and computer. No sign-up, no account, no password to remember.',
+               'Laro na may aral mula sa Biblia. Gumagana sa phone, tablet at computer. Walang sign-up, walang account, walang password na kailangang tandaan.'),
+     ld={"@context": "https://schema.org", "@type": "WebSite", "name": "Dunong Laro", "url": SITE + "/", "inLanguage": ["en", "fil"],
+         "description": "Free Bible games for children and youth. Libreng Bible games para sa mga bata at kabataan.",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 # ---------- Shepherd Squad ----------
 ROUNDS = [
@@ -140,44 +180,93 @@ ROUNDS = [
     ('Day 4', 'Jesus: The Glory', 'Night Pasture → Cross Bridge → Spiritual Mount Zion', 'John 10:14'),
 ]
 rows = ''.join(f'<tr><td>{a}</td><td><b>{b}</b></td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in ROUNDS)
-page('/shepherd-squad/', 'The Shepherd Squad: Road to Zion | Libreng Bible Running Game',
-     'Laruin nang libre ang The Shepherd Squad: Road to Zion, isang Bible running game. Tumakbo mula Egypt hanggang Spiritual Zion kasama sina Moses, Joshua, David at Jesus.',
-     f'''{crumb(('Dunong Laro', '/'), ('Shepherd Squad', '/shepherd-squad/'))}
-<div class="game"><iframe src="/shepherd-squad/play/" title="The Shepherd Squad: Road to Zion" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
-<p><a class="btn" href="/shepherd-squad/play/">▶ Play full screen</a><a class="btn alt" href="/guides/paano-laruin-ang-shepherd-squad/">Paano laruin</a></p>
-<article>
-<h2>Tungkol sa laro</h2>
+SS_EN = f'''<h2>About the game</h2>
+<p><b>The Shepherd Squad: Road to Zion</b> is a free Bible running game for children and youth. With the Squad and their sheep, you run from Egypt, through the wilderness and the Promised Land, up Mount Zion, all the way to Spiritual Zion, our Highest Home. Every round ends with a lesson and a Bible verse.</p>
+<table><thead><tr><th>Round</th><th>Leader</th><th>Route</th><th>Verse</th></tr></thead><tbody>{rows}</tbody></table>
+<h2>How to play</h2>
+<ul><li>Tap the screen, or press <b>Space</b> or <b>↑</b>, to jump. Tap again in the air to <b>double jump</b>.</li>
+<li>Hold longer to jump higher.</li>
+<li>Collect the goal items (manna, Stones of Remembrance, praise notes, lost sheep) and the golden treasures above the <b>⇈ signs</b>.</li>
+<li>Land on wild animals to chase them away. Glowing, fast ones are worth double points.</li></ul>
+<p>Three levels: <b>Little Lambs</b> (easy, 5 hearts), <b>Sheep</b> (normal, score ×1.5) and <b>Shepherds</b> (hard, score ×2).</p>
+<h2>Shared leaderboard and prizes</h2>
+<p>After each round you can save your score to the shared leaderboard. It has Today, This Week, This Month and All-Time lists, so a church or teacher can give daily, weekly and monthly prizes. Each player appears once (with their best score), so different children can win.</p>
+<div class="box">Reminder: everyone can see the leaderboard. Use only a first name or nickname. Read the <a href="/privacy/">privacy notice</a>.</div>
+<h2>For VBS and Sunday School</h2>
+<p>This game was made for the VBS <b>The Shepherd Squad</b>, but any church or Sunday School class can use it. Read the <a href="/guides/bible-game-sa-vbs-at-sunday-school/">guide for teachers</a>.</p>'''
+SS_TL = f'''<h2>Tungkol sa laro</h2>
 <p>Ang <b>The Shepherd Squad: Road to Zion</b> ay libreng Bible running game para sa mga bata at kabataan. Kasama ang Squad at ang kanilang mga tupa, tatakbo ka mula Egypt, dadaan sa wilderness at Promised Land, aakyat sa Mount Zion, hanggang makarating sa Spiritual Zion, ang ating Highest Home. Bawat round ay may aral at Bible verse sa dulo.</p>
 <table><thead><tr><th>Round</th><th>Leader</th><th>Daan</th><th>Verse</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>Paano maglaro</h2>
 <ul><li>I-tap ang screen, o pindutin ang <b>Space</b> o <b>↑</b>, para tumalon. Tap ulit habang nasa ere para sa <b>double jump</b>.</li>
 <li>Hawakan nang matagal para mas mataas ang talon.</li>
 <li>Kunin ang goal items (manna, Stones of Remembrance, praise notes, lost sheep) at ang golden treasures sa itaas ng <b>⇈ signs</b>.</li>
-<li>Tapakan ang wild animals para paalisin sila. Ang mga kumikinang at mabibilis ay doble ang points.</li></ul>
+<li>Tapakan ang wild animals para paalisin sila. Ang kumikinang at mabibilis ay doble ang points.</li></ul>
 <p>Tatlong level: <b>Little Lambs</b> (easy, 5 hearts), <b>Sheep</b> (normal, score ×1.5) at <b>Shepherds</b> (hard, score ×2).</p>
 <h2>Shared leaderboard at prizes</h2>
 <p>Pagkatapos ng bawat round, puwedeng i-save ang score sa shared leaderboard. May Today, This Week, This Month at All-Time na listahan, kaya puwedeng magbigay ang church o teacher ng daily, weekly at monthly prizes. Isang linya lang bawat player (ang pinakamataas niyang score), para iba-iba ang mananalo.</p>
 <div class="box">Paalala: nakikita ng lahat ang leaderboard. Gamitin lang ang first name o nickname. Basahin ang <a href="/privacy/">privacy notice</a>.</div>
 <h2>Para sa VBS at Sunday School</h2>
-<p>Ginawa ang larong ito para sa VBS na <b>The Shepherd Squad</b>, pero puwede itong gamitin ng kahit anong church o Sunday School class. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>
-</article>
+<p>Ginawa ang larong ito para sa VBS na <b>The Shepherd Squad</b>, pero puwede itong gamitin ng kahit anong church o Sunday School class. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>'''
+page('/shepherd-squad/', 'The Shepherd Squad: Road to Zion | Free Bible Running Game',
+     'Play The Shepherd Squad: Road to Zion, a free Bible running game. Laruin nang libre: tumakbo mula Egypt hanggang Spiritual Zion kasama sina Moses, Joshua, David at Jesus.',
+     f'''{crumb(('Dunong Laro', '/'), ('Shepherd Squad', '/shepherd-squad/'))}
+<div class="game"><iframe src="/shepherd-squad/play/" title="The Shepherd Squad: Road to Zion" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
+<p><a class="btn" href="/shepherd-squad/play/">▶ {T('Play full screen', 'Maglaro nang full screen')}</a><a class="btn alt" href="/guides/paano-laruin-ang-shepherd-squad/">{T('How to play', 'Paano laruin')}</a></p>
+{B(SS_EN, SS_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>''',
-     hero='<small>🎮 Dunong Laro</small><h1>The Shepherd Squad: Road to Zion</h1><p>Libreng Bible running game. Tumakbo, tumalon at sundan ang Good Shepherd hanggang Spiritual Zion.</p>',
+     hero=hero('The Shepherd Squad: Road to Zion', 'The Shepherd Squad: Road to Zion',
+               'A free Bible running game. Run, jump and follow the Good Shepherd all the way to Spiritual Zion.',
+               'Libreng Bible running game. Tumakbo, tumalon at sundan ang Good Shepherd hanggang Spiritual Zion.'),
      ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "The Shepherd Squad: Road to Zion", "url": SITE + "/shepherd-squad/",
          "image": SITE + "/shepherd-squad/og.png", "genre": ["Running game", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"],
-         "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": "en",
+         "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
          "description": "A free Bible running game: run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion.",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 # ---------- guides ----------
-page('/guides/', 'Guides: Bible Games para sa Bata | Dunong Laro',
-     'Mga gabay para sa magulang, teacher at VBS worker: paano laruin ang The Shepherd Squad, paano gamitin ito sa VBS at Sunday School, at ligtas na paglalaro.',
+page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
+     'Guides for parents, teachers and VBS workers: how to play The Shepherd Squad, using it in VBS and Sunday School, and safe play. Mga gabay sa English at Tagalog.',
      crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + guide_cards(),
-     hero='<small>🎮 Dunong Laro</small><h1>Guides</h1><p>Para sa magulang, teacher at VBS worker na gustong gamitin nang maayos ang aming Bible games.</p>')
+     hero=hero('Guides', 'Guides',
+               'For parents, teachers and VBS workers who want to make the most of our Bible games.',
+               'Para sa magulang, teacher at VBS worker na gustong gamitin nang maayos ang aming Bible games.'))
 
 G = {}
-G['paano-laruin-ang-shepherd-squad'] = '''
+G['paano-laruin-ang-shepherd-squad'] = ('''
+<p>The Shepherd Squad: Road to Zion is a running game: the player runs by itself, so your job is to jump at the right time. The controls are simple, but there are many ways to raise your score.</p>
+<h2>Controls</h2>
+<table><tbody>
+<tr><td><b>Jump</b></td><td>Tap the screen, or Space / ↑ / W on a keyboard</td></tr>
+<tr><td><b>Double jump</b></td><td>Tap again while in the air</td></tr>
+<tr><td><b>Higher jump</b></td><td>Hold the tap or key longer</td></tr>
+<tr><td><b>Pause</b></td><td>⏸ button, or P / Esc</td></tr>
+<tr><td><b>Sound</b></td><td>🔊 button, or M</td></tr>
+<tr><td><b>Full screen</b></td><td>⛶ button, or F. On a phone, turn it sideways for a bigger game.</td></tr>
+<tr><td><b>Language</b></td><td>English / Tagalog button on the game's title screen</td></tr>
+</tbody></table>
+<h2>The four rounds</h2>
+<ol>
+<li><b>Moses: The Rescue.</b> Escape Egypt while Pharaoh's chariots chase you, cross the Red Sea, and pass through the Desert of Shur. Collect manna.</li>
+<li><b>Joshua: The Strategy.</b> Cross the wild hills and the Jordan River. Pick up the 12 Stones of Remembrance, then march around Jericho until the walls fall.</li>
+<li><b>David: The Heart.</b> Chase away the lions and bears in the wilderness, then join the joyful procession of the Ark up to Mount Zion. Collect praise notes.</li>
+<li><b>Jesus: The Glory.</b> Find every lost sheep in the Night Pasture, cross the Cross Bridge, and climb Spiritual Mount Zion.</li>
+</ol>
+<p>The next round opens when you finish the one before it. Your progress is saved on your device, so you don't need to sign up.</p>
+<h2>How to raise your score</h2>
+<ul>
+<li><b>Reach the goal.</b> You get +200 for reaching the round's goal (shown at the top, e.g. 🍞 12/20).</li>
+<li><b>Look for the ⇈ signs.</b> Double jump there to get golden treasures (+50 each).</li>
+<li><b>Land on animals.</b> Jump and come down on top of them. Glowing, fast ones are worth double.</li>
+<li><b>Keep your hearts.</b> Each heart left at the end gives +40.</li>
+<li><b>Try a harder level.</b> Scores are ×1.5 on Sheep and ×2 on Shepherds.</li>
+<li><b>Secret crowns.</b> In the last round, when you see a shining golden plank, double jump from it (+100 when you get them all).</li>
+</ul>
+<h2>When you run out of hearts</h2>
+<p>You can restart the whole round, or go back to the last <b>rest stop ⛺</b> you passed with full hearts again. Don't give up! As the verse in the game says: <span class="verse">“Whenever I am afraid, I will trust in You.” (Psalm 56:3, NKJV)</span></p>
+<p><a class="btn" href="/shepherd-squad/play/">▶ Play now</a></p>
+''', '''
 <p>Ang The Shepherd Squad: Road to Zion ay running game: kusa nang tumatakbo ang player, kaya ang trabaho mo ay tumalon sa tamang oras. Simple ang controls, pero maraming paraan para tumaas ang score.</p>
 <h2>Controls</h2>
 <table><tbody>
@@ -187,6 +276,7 @@ G['paano-laruin-ang-shepherd-squad'] = '''
 <tr><td><b>Pause</b></td><td>⏸ button, o P / Esc</td></tr>
 <tr><td><b>Sound</b></td><td>🔊 button, o M</td></tr>
 <tr><td><b>Full screen</b></td><td>⛶ button, o F. Sa phone, i-ikot nang pahiga para mas malaki.</td></tr>
+<tr><td><b>Wika</b></td><td>English / Tagalog button sa title screen ng laro</td></tr>
 </tbody></table>
 <h2>Ang apat na round</h2>
 <ol>
@@ -208,8 +298,38 @@ G['paano-laruin-ang-shepherd-squad'] = '''
 <h2>Kapag naubos ang hearts</h2>
 <p>Puwedeng ulitin ang buong round, o bumalik sa huling <b>rest stop ⛺</b> na nadaanan mo nang puno ulit ang hearts. Huwag sumuko! Gaya ng verse sa laro: <span class="verse">“Whenever I am afraid, I will trust in You.” (Psalm 56:3, NKJV)</span></p>
 <p><a class="btn" href="/shepherd-squad/play/">▶ Maglaro na</a></p>
-'''
-G['bible-game-sa-vbs-at-sunday-school'] = '''
+''')
+G['bible-game-sa-vbs-at-sunday-school'] = ('''
+<p>Children love to play. When a game has a story and a verse from the Bible, it becomes a way for them to remember the lesson even after class. Here is how you can use The Shepherd Squad in VBS or Sunday School.</p>
+<h2>1. Match the round to the lesson</h2>
+<table><thead><tr><th>Lesson</th><th>Round</th><th>Lesson point</th></tr></thead><tbody>
+<tr><td>Day 1</td><td>Moses: The Rescue</td><td>God calls us and equips us. He rescues us and guides us.</td></tr>
+<tr><td>Day 2</td><td>Joshua: The Strategy</td><td>God leads us to victory through courage and obedience.</td></tr>
+<tr><td>Day 3</td><td>David: The Heart</td><td>God looks at the heart. He invites us into His presence through praise and worship.</td></tr>
+<tr><td>Day 4</td><td>Jesus: The Glory</td><td>Jesus is the Good Shepherd who leads us to our Highest Home.</td></tr>
+</tbody></table>
+<p>After the lesson, let the children play that round. Each round ends with the lesson and the memory verse, so it's a good moment to talk about it again as a class.</p>
+<h2>2. Show it on a TV or projector</h2>
+<p>Open the <a href="/shepherd-squad/play/">game</a> on a laptop connected to the TV, then press F for full screen. Children can take turns, one round each, while the others cheer. No account is needed.</p>
+<h2>3. Use the leaderboard for prizes</h2>
+<ul>
+<li><b>Daily prize:</b> check the <b>Today</b> tab at the end of the day.</li>
+<li><b>Weekly prize:</b> check the <b>This Week</b> tab every Sunday (the week starts on Monday).</li>
+<li><b>Monthly prize:</b> check the <b>This Month</b> tab at the end of the month.</li>
+<li>Each round has its own tab, so you can also give a prize for “Best in Day 3: David”.</li>
+</ul>
+<p>Each player appears only once on the leaderboard (with their best score), so one child can't fill the whole list. Have them choose the right group (Primary, Middlers, Juniors, Teens) so it's easy to see the winner for each age.</p>
+<div class="box"><b>Tip for fairness:</b> give a prize per age group, or for the top score on the Little Lambs level, so younger children have a chance too.</div>
+<h2>4. A word about names</h2>
+<p>Teach the children to type only a first name or nickname, and they may add an initial (e.g. “Joy C.”). If an unsuitable name appears on the leaderboard, the Dunong admin can remove it.</p>
+<h2>5. Talk about it afterward</h2>
+<ul>
+<li>“What did Moses do when the chariots chased them?”</li>
+<li>“Why did they need to pick up 12 stones from the Jordan River?”</li>
+<li>“Who is Jesus looking for in the Night Pasture? How does He look for you?”</li>
+</ul>
+<p><a class="btn" href="/shepherd-squad/">Open The Shepherd Squad</a></p>
+''', '''
 <p>Mahilig maglaro ang mga bata. Kapag ang laro ay may kuwento at verse mula sa Biblia, nagiging paraan ito para maalala nila ang aral kahit tapos na ang klase. Ganito puwedeng gamitin ang The Shepherd Squad sa VBS o Sunday School.</p>
 <h2>1. Itugma ang round sa lesson</h2>
 <table><thead><tr><th>Lesson</th><th>Round</th><th>Aral</th></tr></thead><tbody>
@@ -239,8 +359,31 @@ G['bible-game-sa-vbs-at-sunday-school'] = '''
 <li>“Sino ang hinahanap ni Jesus sa Night Pasture? Paano ka Niya hinahanap?”</li>
 </ul>
 <p><a class="btn" href="/shepherd-squad/">Buksan ang Shepherd Squad</a></p>
-'''
-G['ligtas-na-online-games-para-sa-bata'] = '''
+''')
+G['ligtas-na-online-games-para-sa-bata'] = ('''
+<p>Online games can be a good companion for learning, as long as adults guide them. Here are some simple reminders for parents and teachers.</p>
+<h2>Screen time</h2>
+<ul>
+<li>Set a limit, e.g. one round or 15 minutes, then a break.</li>
+<li>Play together with your child now and then. It's more fun, and you see what they're playing.</li>
+<li>Avoid playing right before bedtime.</li>
+</ul>
+<h2>Names and personal information</h2>
+<ul>
+<li>On the leaderboard, use only a first name or nickname. Never type a full name, address, school or phone number.</li>
+<li>Dunong Laro has no sign-up, email or password. Game progress is saved only on the device.</li>
+<li>Read our <a href="/privacy/">privacy notice</a> to see what the leaderboard keeps.</li>
+</ul>
+<h2>Choose the right game</h2>
+<ul>
+<li>Choose games without unsuitable ads and without chat with strangers.</li>
+<li>Games with a clear lesson, like stories from the Bible, are better.</li>
+<li>Check whether it needs payment or in-app purchases. Every game on Dunong Laro is free.</li>
+</ul>
+<h2>Make it a chance to talk</h2>
+<p>After playing, ask your child: “What did you learn in that round?” The memory verse at the end of each round is a good start for a talk at home.</p>
+<div class="verse">“My sheep hear My voice, and I know them, and they follow Me.” (John 10:27, NKJV)</div>
+''', '''
 <p>Puwedeng maging mabuting kasama sa pag-aaral ang online games, basta may gabay ang matatanda. Narito ang ilang simpleng paalala para sa magulang at teacher.</p>
 <h2>Screen time</h2>
 <ul>
@@ -256,45 +399,54 @@ G['ligtas-na-online-games-para-sa-bata'] = '''
 </ul>
 <h2>Piliin ang tamang laro</h2>
 <ul>
-<li>Pumili ng laro na walang ads na hindi angkop sa bata at walang chat sa mga estranghero.</li>
-<li>Mas mabuti ang laro na may malinaw na aral, gaya ng mga kuwento mula sa Biblia.</li>
+<li>Pumili ng laro na walang ads na hindi angkop sa bata at walang chat sa estranghero.</li>
+<li>Mas mabuti ang laro na may malinaw na aral, gaya ng kuwento mula sa Biblia.</li>
 <li>Tingnan kung kailangan ng bayad o in-app purchases. Libre ang lahat ng laro sa Dunong Laro.</li>
 </ul>
 <h2>Gawing pagkakataon para mag-usap</h2>
 <p>Pagkatapos maglaro, tanungin ang bata: “Ano ang natutunan mo sa round na iyon?” Ang memory verse sa dulo ng bawat round ay magandang simula ng usapan sa bahay.</p>
 <div class="verse">“My sheep hear My voice, and I know them, and they follow Me.” (John 10:27, NKJV)</div>
-'''
-for slug, title, desc in GUIDES:
-    page(f'/guides/{slug}/', f'{title} | Dunong Laro', desc,
-         crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + '<article>' + G[slug] + '</article>'
-         + '<section class="sec"><h2>Iba pang guides</h2>' + guide_cards() + '</section>',
-         hero=f'<small>🎮 Dunong Laro • Guide</small><h1>{html.escape(title)}</h1><p>{html.escape(desc)}</p>',
-         ld={"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": "fil",
+''')
+for slug, te, tt, de, dt in GUIDES:
+    en, tl = G[slug]
+    page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
+         crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + B(en, tl, 'article')
+         + '<section class="sec">' + B('More guides', 'Iba pang guides', 'h2') + guide_cards(slug) + '</section>',
+         hero=hero(html.escape(te), html.escape(tt), html.escape(de), html.escape(dt), '🎮 Dunong Laro • Guide', '🎮 Dunong Laro • Gabay'),
+         ld={"@context": "https://schema.org", "@type": "Article", "headline": tt, "alternativeHeadline": te, "description": dt, "inLanguage": ["fil", "en"],
              "url": f'{SITE}/guides/{slug}/', "dateModified": TODAY, "author": {"@type": "Organization", "name": "Dunong"},
              "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 # ---------- privacy ----------
 page('/privacy/', 'Privacy Notice | Dunong Laro',
-     'Ano ang naka-save kapag naglaro ka sa Dunong Laro at nag-save ng score sa leaderboard.',
-     crumb(('Dunong Laro', '/'), ('Privacy', '/privacy/')) + '''<article>
+     'What is saved when you play on Dunong Laro and save a score to the leaderboard. Ano ang naka-save kapag nag-save ka ng score.',
+     crumb(('Dunong Laro', '/'), ('Privacy', '/privacy/')) + B('''
+<h2>No account</h2>
+<p>Dunong Laro has no sign-up, email or password. Your game progress (rounds unlocked, best scores, level, language) is saved only on your device.</p>
+<h2>When you save a score</h2>
+<p>When you press <b>Save</b>, the game sends to the Dunong server (api.dunong.org): the name you typed, your group (e.g. Middlers), the round, level, score and time. Everyone can see the name and score on the leaderboard. We also keep a short code made from your internet address to stop spam; it does not show who you are.</p>
+<p>So use only a first name or nickname. Never type a full name or any personal information.</p>
+<h2>Removing a score</h2>
+<p>If you want a name or score removed from the leaderboard, tell your church or teacher, or contact Dunong at <a href="https://dunong.org/">dunong.org</a>. The Dunong admin can remove it.</p>
+<h2>No ads or tracking in the game</h2>
+<p>There are no ads and no tracking cookies inside the game.</p>''', '''
 <h2>Walang account</h2>
-<p>Walang sign-up, email o password sa Dunong Laro. Ang progress mo sa laro (mga round na bukas na, best scores, level) ay naka-save lang sa iyong device.</p>
+<p>Walang sign-up, email o password sa Dunong Laro. Ang progress mo sa laro (bukas na rounds, best scores, level, wika) ay naka-save lang sa iyong device.</p>
 <h2>Kapag nag-save ka ng score</h2>
 <p>Kapag pinindot mo ang <b>Save</b>, ipinapadala sa Dunong server (api.dunong.org) ang: pangalang itinype mo, group (hal. Middlers), round, level, score at oras. Nakikita ng lahat ang pangalan at score sa leaderboard. Nagse-save din kami ng maikling code mula sa internet address para mapigilan ang spam; hindi nito ipinapakita kung sino ka.</p>
 <p>Kaya first name o nickname lang ang gamitin. Huwag ilagay ang buong pangalan o anumang personal na impormasyon.</p>
 <h2>Pag-alis ng score</h2>
 <p>Kung gusto mong ipaalis ang isang pangalan o score sa leaderboard, sabihin sa church o teacher mo, o makipag-ugnayan sa Dunong sa <a href="https://dunong.org/">dunong.org</a>. Puwede itong alisin ng Dunong admin.</p>
 <h2>Walang ads o tracking sa laro</h2>
-<p>Walang ads at walang tracking cookies sa loob ng laro.</p>
-</article>''',
-     hero='<small>🎮 Dunong Laro</small><h1>Privacy Notice</h1><p>Simple at malinaw: ano ang naka-save at bakit.</p>')
+<p>Walang ads at walang tracking cookies sa loob ng laro.</p>''', 'article'),
+     hero=hero('Privacy Notice', 'Privacy Notice', 'Simple and clear: what is saved and why.', 'Simple at malinaw: ano ang naka-save at bakit.'))
 
-page('/404.html', 'Hindi nahanap ang page | Dunong Laro', 'Hindi nahanap ang page na ito.',
-     '<p style="margin-top:56px"><a class="btn" href="/">Bumalik sa Dunong Laro</a><a class="btn alt" href="/shepherd-squad/">Laruin ang Shepherd Squad</a></p>',
-     hero='<small>🎮 Dunong Laro</small><h1>Naligaw ang tupa!</h1><p>Hindi namin nahanap ang page na ito.</p>')
+page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
+     f'<p style="margin-top:56px"><a class="btn" href="/">{T("Back to Dunong Laro", "Bumalik sa Dunong Laro")}</a><a class="btn alt" href="/shepherd-squad/">{T("Play The Shepherd Squad", "Laruin ang Shepherd Squad")}</a></p>',
+     hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/guides/'] + [f'/guides/{s}/' for s, _, _ in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')

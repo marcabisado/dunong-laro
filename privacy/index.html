@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="fil">
+<html lang="fil" data-lang="tl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#8fcf6a">
 <title>Privacy Notice | Dunong Laro</title>
-<meta name="description" content="Ano ang naka-save kapag naglaro ka sa Dunong Laro at nag-save ng score sa leaderboard.">
+<meta name="description" content="What is saved when you play on Dunong Laro and save a score to the leaderboard. Ano ang naka-save kapag nag-save ka ng score.">
 <link rel="canonical" href="https://laro.dunong.org/privacy/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Laro">
-<meta property="og:title" content="Privacy Notice | Dunong Laro"><meta property="og:description" content="Ano ang naka-save kapag naglaro ka sa Dunong Laro at nag-save ng score sa leaderboard.">
+<meta property="og:title" content="Privacy Notice | Dunong Laro"><meta property="og:description" content="What is saved when you play on Dunong Laro and save a score to the leaderboard. Ano ang naka-save kapag nag-save ka ng score.">
 <meta property="og:url" content="https://laro.dunong.org/privacy/"><meta property="og:image" content="https://laro.dunong.org/shepherd-squad/og.png">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -57,25 +58,42 @@ td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 .crumb a{color:#1f2a14}
 footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
+.lang button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.top{flex-wrap:wrap}.top nav{gap:12px}}
 </style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/guides/">Guides</a></nav></header>
-<section class="hero"><small>🎮 Dunong Laro</small><h1>Privacy Notice</h1><p>Simple at malinaw: ano ang naka-save at bakit.</p></section>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<section class="hero"><small><span class="l-en" lang="en">🎮 Dunong Laro</span><span class="l-tl" lang="tl">🎮 Dunong Laro</span></small><h1 class="l-en" lang="en">Privacy Notice</h1><h1 class="l-tl" lang="tl">Privacy Notice</h1><p class="l-en" lang="en">Simple and clear: what is saved and why.</p><p class="l-tl" lang="tl">Simple at malinaw: ano ang naka-save at bakit.</p></section>
 <main><div class="wrap">
-<p class="crumb"><a href="/">Dunong Laro</a> › <a href="/privacy/">Privacy</a></p><article>
+<p class="crumb"><a href="/">Dunong Laro</a> › <a href="/privacy/">Privacy</a></p><article class="l-en" lang="en">
+<h2>No account</h2>
+<p>Dunong Laro has no sign-up, email or password. Your game progress (rounds unlocked, best scores, level, language) is saved only on your device.</p>
+<h2>When you save a score</h2>
+<p>When you press <b>Save</b>, the game sends to the Dunong server (api.dunong.org): the name you typed, your group (e.g. Middlers), the round, level, score and time. Everyone can see the name and score on the leaderboard. We also keep a short code made from your internet address to stop spam; it does not show who you are.</p>
+<p>So use only a first name or nickname. Never type a full name or any personal information.</p>
+<h2>Removing a score</h2>
+<p>If you want a name or score removed from the leaderboard, tell your church or teacher, or contact Dunong at <a href="https://dunong.org/">dunong.org</a>. The Dunong admin can remove it.</p>
+<h2>No ads or tracking in the game</h2>
+<p>There are no ads and no tracking cookies inside the game.</p></article><article class="l-tl" lang="tl">
 <h2>Walang account</h2>
-<p>Walang sign-up, email o password sa Dunong Laro. Ang progress mo sa laro (mga round na bukas na, best scores, level) ay naka-save lang sa iyong device.</p>
+<p>Walang sign-up, email o password sa Dunong Laro. Ang progress mo sa laro (bukas na rounds, best scores, level, wika) ay naka-save lang sa iyong device.</p>
 <h2>Kapag nag-save ka ng score</h2>
 <p>Kapag pinindot mo ang <b>Save</b>, ipinapadala sa Dunong server (api.dunong.org) ang: pangalang itinype mo, group (hal. Middlers), round, level, score at oras. Nakikita ng lahat ang pangalan at score sa leaderboard. Nagse-save din kami ng maikling code mula sa internet address para mapigilan ang spam; hindi nito ipinapakita kung sino ka.</p>
 <p>Kaya first name o nickname lang ang gamitin. Huwag ilagay ang buong pangalan o anumang personal na impormasyon.</p>
 <h2>Pag-alis ng score</h2>
 <p>Kung gusto mong ipaalis ang isang pangalan o score sa leaderboard, sabihin sa church o teacher mo, o makipag-ugnayan sa Dunong sa <a href="https://dunong.org/">dunong.org</a>. Puwede itong alisin ng Dunong admin.</p>
 <h2>Walang ads o tracking sa laro</h2>
-<p>Walang ads at walang tracking cookies sa loob ng laro.</p>
-</article>
+<p>Walang ads at walang tracking cookies sa loob ng laro.</p></article>
 </div></main>
-<footer>Dunong Laro • Libreng Bible games, walang sign-up. <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • Part of <a href="https://dunong.org/">Dunong</a>.</footer>
+<footer><span class="l-en" lang="en">Dunong Laro • Free Bible games, no sign-up.</span><span class="l-tl" lang="tl">Dunong Laro • Libreng Bible games, walang sign-up.</span> <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • <span class="l-en" lang="en">Part of</span><span class="l-tl" lang="tl">Bahagi ng</span> <a href="https://dunong.org/">Dunong</a>.</footer>
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span></a></li><li style="--dfc:#8fcf6a"><div aria-current="page"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
+<script>(function(){var r=document.documentElement;function set(l){r.setAttribute('data-lang',l);
+try{localStorage.setItem('dunongLaroLang',l)}catch(e){}document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)})}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.lang)}});set(r.getAttribute('data-lang')||'tl');
+window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.newValue==='en'||e.newValue==='tl'))set(e.newValue)})})()</script>
 </body>
 </html>
