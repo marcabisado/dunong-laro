@@ -95,6 +95,10 @@ GUIDES = [
      'How to Play Shepherd Squad: Road to Zion', 'Paano Laruin ang Shepherd Squad: Road to Zion',
      'Controls, tips and how to get a high score in the free Bible running game Shepherd Squad.',
      'Controls, tips at paano kumuha ng mataas na score sa libreng Bible running game na Shepherd Squad.'),
+    ('paano-laruin-ang-shepherd-squad-tactics',
+     'How to Play Shepherd Squad: Tactics', 'Paano Laruin ang Shepherd Squad: Tactics',
+     'Controls, unit stats and battle tips for the free turn-based Bible strategy game: the Red Sea crossing and the battle with Amalek.',
+     'Controls, stats ng bawat unit at battle tips para sa libreng turn-based Bible strategy game: ang pagtawid sa Dagat na Pula at ang labanan sa Amalek.'),
     ('bible-game-sa-vbs-at-sunday-school',
      'How to Use a Bible Game in VBS and Sunday School', 'Paano Gamitin ang Bible Game sa VBS at Sunday School',
      'A simple plan for using Shepherd Squad in VBS or Sunday School, with daily, weekly and monthly prizes.',
@@ -307,7 +311,7 @@ page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
      'Play Shepherd Squad: Tactics, a free turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.',
      f"""{crumb(('Dunong Laro', '/'), ('Tactics', '/tactics/'))}
 <a href="/tactics/play/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" style="width:100%;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
-<p><a class="btn" href="/tactics/play/">▶ {T('Play Tactics', 'Laruin ang Tactics')}</a><a class="btn alt" href="/shepherd-squad/">{T('Play Road to Zion', 'Laruin ang Road to Zion')}</a></p>
+<p><a class="btn" href="/tactics/play/">▶ {T('Play Tactics', 'Laruin ang Tactics')}</a><a class="btn alt" href="/guides/paano-laruin-ang-shepherd-squad-tactics/">{T('How to play', 'Paano laruin')}</a></p>
 {B(TAC_EN, TAC_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
      hero=hero('Shepherd Squad: Tactics', 'Shepherd Squad: Tactics',
@@ -323,7 +327,7 @@ page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
 
 # ---------- guides ----------
 page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
-     'Guides for parents, teachers and VBS workers: how to play Shepherd Squad, using it in VBS and Sunday School, and safe play. Mga gabay sa English at Tagalog.',
+     'Guides for parents, teachers and VBS workers: how to play Shepherd Squad: Road to Zion and Tactics, using it in VBS and Sunday School, and safe play. Mga gabay sa English at Tagalog.',
      crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + guide_cards(),
      hero=hero('Guides', 'Guides',
                'For parents, teachers and VBS workers who want to make the most of our Bible games.',
@@ -394,6 +398,133 @@ G['paano-laruin-ang-shepherd-squad'] = ('''
 <h2>Kapag naubos ang hearts</h2>
 <p>Puwedeng ulitin ang buong round, o bumalik sa huling <b>rest stop ⛺</b> na nadaanan mo nang puno ulit ang hearts. Huwag sumuko! Gaya ng verse sa laro: <span class="verse">“Whenever I am afraid, I will trust in You.” (Psalm 56:3, NKJV)</span></p>
 <p><a class="btn" href="/shepherd-squad/play/">▶ Maglaro na</a></p>
+''')
+G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
+<p>Shepherd Squad: Tactics is a turn-based strategy game. Nothing moves until you decide. You move each of your people once, then the enemy moves. Because you can see the whole map, every win comes from a good plan, not fast fingers.</p>
+<h2>Controls</h2>
+<div style="overflow-x:auto"><table><tbody>
+<tr><td><b>Select and move</b></td><td>Tap one of your people (blue circle), then tap a blue tile</td></tr>
+<tr><td><b>Exact placement</b></td><td>Arrow buttons move the cursor one tile; <b>Select</b> picks, <b>Cancel</b> goes back. On a keyboard: arrow keys, Z, X</td></tr>
+<tr><td><b>End Turn</b></td><td>✓ button, or Enter. The turn also ends when everyone has acted</td></tr>
+<tr><td><b>See enemy reach</b></td><td>Tap an enemy. Red striped tiles (⚠ <b>Danger</b>) show every tile the enemy can reach next turn</td></tr>
+<tr><td><b>Full screen</b></td><td>⛶ button. On a phone, turn it sideways for a bigger map</td></tr>
+<tr><td><b>Story</b></td><td>Tap to show the next line, or <b>Skip</b></td></tr>
+<tr><td><b>Chapters</b></td><td>☰ button. Parts and battles open one at a time</td></tr>
+</tbody></table></div>
+<h2>Chapter 1: Crossing the Red Sea</h2>
+<p><b>Goal:</b> bring <b>everyone</b>, even the sheep, to the green arrows on the right. If an Egyptian stops next to one of your people, that person is caught and you must try again.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Unit</th><th>Moves per turn</th><th>Special</th></tr></thead><tbody>
+<tr><td>Moses</td><td>3</td><td><b>Carry:</b> after moving, he can lift a friend next to him to his other side</td></tr>
+<tr><td>Joshua</td><td>3</td><td>Can't be caught, and enemies can't walk past him</td></tr>
+<tr><td>Israelite</td><td>3</td><td></td></tr>
+<tr><td>Sheep</td><td>2</td><td>Slow, so let Moses carry them</td></tr>
+<tr><td>Egyptian soldier</td><td>3</td><td></td></tr>
+<tr><td>Chariot</td><td>4</td><td>Very slow in sand and mud</td></tr>
+<tr><td>Pharaoh</td><td>5</td><td>The fastest of all</td></tr>
+</tbody></table></div>
+<ul>
+<li>Sand and mud cost 2 movement (3 for chariots). Rocks, trees and houses block the way.</li>
+<li>The Egyptians wait a few turns before they chase. Use that head start.</li>
+<li><b>Pillar of Cloud:</b> once per part, the Egyptians can't move on their next turn. Save it for the moment someone is in danger.</li>
+<li>In <b>By the Sea</b>, bring Moses to the ★ rock first. The sea opens only then.</li>
+</ul>
+<h2>Chapter 2: The Battle with Amalek</h2>
+<p>Now your people fight. Every fighter has <b>HP</b> (life), <b>Attack</b>, <b>Defense</b> and <b>Move</b>. Damage is Attack minus Defense (at least 1). A fighter who is hit strikes back if he can reach the attacker.</p>
+<h3>Sword, axe and bow</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Fighter</th><th>Strong against</th><th>Weak against</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Swordsman</td><td>Axeman</td><td>Archer</td><td>Good defense</td></tr>
+<tr><td>Axeman</td><td>Archer</td><td>Swordsman</td><td>Hits hardest, low defense</td></tr>
+<tr><td>Archer</td><td>Swordsman</td><td>Axeman</td><td>Shoots from 2 tiles away and can't be hit back by fighters up close; can't attack someone right next to him</td></tr>
+</tbody></table></div>
+<p>When you are strong against the enemy you deal 3 extra damage; when you are weak you deal 2 less. Before you attack, the red number on each enemy shows the damage you will do ("KO" means it falls).</p>
+<h3>The heroes</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Hero</th><th>HP</th><th>Attack</th><th>Defense</th><th>Move</th><th>Ability</th></tr></thead><tbody>
+<tr><td>Joshua (sword)</td><td>26</td><td>9</td><td>4</td><td>4</td><td><b>Double Strike:</b> attacks twice in one turn</td></tr>
+<tr><td>Caleb (axe)</td><td>28</td><td>8</td><td>5</td><td>3</td><td><b>Courage:</b> friends next to him get +2 Attack and +2 Defense</td></tr>
+</tbody></table></div>
+<p>Joshua and Caleb must survive every battle. If either falls, the battle is lost.</p>
+<h3>The four battles</h3>
+<ol>
+<li><b>Ambush at Rephidim.</b> The Amalekites attack the families at the back. Hold them off with Joshua and Caleb while the families run to the green exit. <b>Every family you save becomes a fighter</b> in the next three battles (at least 2, up to 6), so this battle matters a lot.</li>
+<li><b>The Valley of Rephidim.</b> Defeat every Amalekite. Hills give +2 Defense but cost 2 movement to climb.</li>
+<li><b>The Narrow Pass.</b> Guards (yellow mark) hold their posts behind a rock wall. Send swordsmen at the axemen in the gaps, and axemen at the archers on the hills.</li>
+<li><b>The Hands of Moses.</b> Your fighters start tired: −2 Attack and −2 Defense. Bring <b>Aaron and Hur</b> next to Moses on the hill. When both are beside him, every fighter heals and gets +2 Attack and +2 Defense. Then defeat the Amalekite Chief. Aaron and Hur must survive too.</li>
+</ol>
+<h2>Tips for a better score</h2>
+<ul>
+<li>Fewer turns earn more stars. In Battle 1, stars come from how many families you save.</li>
+<li>Turn on ⚠ <b>Danger</b> before every move. Ending a turn outside the red tiles keeps your people safe.</li>
+<li>Let enemies come to you. A fighter who waits on a hill and strikes back is stronger than one who charges.</li>
+<li>Finish an enemy off instead of hitting many a little. A defeated enemy can't strike back next turn.</li>
+<li>Keep Caleb in the middle of your line, so more friends get his Courage bonus.</li>
+<li>In Battle 4, don't attack until Aaron and Hur reach Moses. Protect them first; fight after.</li>
+</ul>
+<h2>For VBS and Sunday School</h2>
+<p>Every part opens with the Bible story, and Battle 4 ends with Moses building the altar <b>Yahweh Nissi</b>, "The LORD is my Banner" (Exodus 17:15). After playing, ask: "Who really won the battle: Joshua's sword, or the LORD?" The game is in English; progress is saved on the device, so no account is needed.</p>
+<div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>
+''', '''
+<p>Ang Shepherd Squad: Tactics ay turn-based strategy game. Walang gumagalaw hangga't hindi ka nagpapasya. Isa-isa mong ginagalaw ang iyong mga tao, tapos kalaban naman ang gagalaw. Dahil kita mo ang buong mapa, nanggagaling ang bawat panalo sa magandang plano, hindi sa bilis ng daliri.</p>
+<h2>Controls</h2>
+<div style="overflow-x:auto"><table><tbody>
+<tr><td><b>Pumili at gumalaw</b></td><td>I-tap ang isa sa iyong mga tao (asul na bilog), tapos i-tap ang asul na tile</td></tr>
+<tr><td><b>Eksaktong puwesto</b></td><td>Inililipat ng arrow buttons ang cursor nang isang tile; <b>Select</b> para pumili, <b>Cancel</b> para umatras. Sa keyboard: arrow keys, Z, X</td></tr>
+<tr><td><b>End Turn</b></td><td>✓ button, o Enter. Natatapos din ang turn kapag nakakilos na ang lahat</td></tr>
+<tr><td><b>Abot ng kalaban</b></td><td>I-tap ang kalaban. Ipinapakita ng pulang guhit na tiles (⚠ <b>Danger</b>) kung saan makakaabot ang kalaban sa susunod na turn</td></tr>
+<tr><td><b>Full screen</b></td><td>⛶ button. Sa phone, i-rotate ito para mas malaki ang mapa</td></tr>
+<tr><td><b>Kuwento</b></td><td>Tap para sa susunod na linya, o <b>Skip</b></td></tr>
+<tr><td><b>Chapters</b></td><td>☰ button. Isa-isang nabubuksan ang parts at battles</td></tr>
+</tbody></table></div>
+<h2>Chapter 1: Pagtawid sa Dagat na Pula</h2>
+<p><b>Layunin:</b> dalhin ang <b>lahat</b>, pati ang mga tupa, sa berdeng arrows sa kanan. Kapag tumigil ang Ehipsiyo sa tabi ng isa sa iyong mga tao, nahuli siya at uulitin mo ang part.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Unit</th><th>Galaw bawat turn</th><th>Espesyal</th></tr></thead><tbody>
+<tr><td>Moises</td><td>3</td><td><b>Buhat:</b> pagkatapos gumalaw, kaya niyang ilipat ang katabing kasama sa kabilang side niya</td></tr>
+<tr><td>Joshua</td><td>3</td><td>Hindi nahuhuli, at hindi siya nalalampasan ng kalaban</td></tr>
+<tr><td>Israelita</td><td>3</td><td></td></tr>
+<tr><td>Tupa</td><td>2</td><td>Mabagal, kaya ipabuhat kay Moises</td></tr>
+<tr><td>Kawal ng Ehipto</td><td>3</td><td></td></tr>
+<tr><td>Chariot</td><td>4</td><td>Napakabagal sa buhangin at putik</td></tr>
+<tr><td>Faraon</td><td>5</td><td>Pinakamabilis sa lahat</td></tr>
+</tbody></table></div>
+<ul>
+<li>2 ang bawas sa galaw ng buhangin at putik (3 para sa chariots). Hindi madadaanan ang bato, puno at bahay.</li>
+<li>Ilang turn munang naghihintay ang mga Ehipsiyo bago humabol. Samantalahin ang head start.</li>
+<li><b>Haligi ng Ulap:</b> isang beses bawat part, hindi makagagalaw ang mga Ehipsiyo sa susunod nilang turn. Gamitin ito kapag may nasa panganib.</li>
+<li>Sa <b>By the Sea</b>, dalhin muna si Moises sa ★ na bato. Saka lang mahahati ang dagat.</li>
+</ul>
+<h2>Chapter 2: Ang Labanan sa Amalek</h2>
+<p>Ngayon, lalaban na ang iyong mga tao. May <b>HP</b> (buhay), <b>Attack</b>, <b>Defense</b> at <b>Move</b> ang bawat mandirigma. Ang damage ay Attack bawas Defense (hindi bababa sa 1). Gumaganti ang tinamaan kung naaabot niya ang umatake.</p>
+<h3>Sword, axe at bow</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Mandirigma</th><th>Malakas laban sa</th><th>Mahina laban sa</th><th>Tandaan</th></tr></thead><tbody>
+<tr><td>Swordsman</td><td>Axeman</td><td>Archer</td><td>Mataas ang defense</td></tr>
+<tr><td>Axeman</td><td>Archer</td><td>Swordsman</td><td>Pinakamalakas tumama, mababa ang defense</td></tr>
+<tr><td>Archer</td><td>Swordsman</td><td>Axeman</td><td>Pumapana mula 2 tiles ang layo at hindi magantihan ng malapit na kalaban; hindi niya maatake ang katabi niya</td></tr>
+</tbody></table></div>
+<p>Kapag malakas ka laban sa kalaban, may dagdag na 3 damage; kapag mahina, bawas na 2. Bago umatake, ipinapakita ng pulang numero sa bawat kalaban ang damage na magagawa mo ("KO" kung babagsak siya).</p>
+<h3>Ang mga bayani</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Bayani</th><th>HP</th><th>Attack</th><th>Defense</th><th>Move</th><th>Ability</th></tr></thead><tbody>
+<tr><td>Joshua (sword)</td><td>26</td><td>9</td><td>4</td><td>4</td><td><b>Double Strike:</b> dalawang beses umaatake sa isang turn</td></tr>
+<tr><td>Caleb (axe)</td><td>28</td><td>8</td><td>5</td><td>3</td><td><b>Courage:</b> +2 Attack at +2 Defense ang mga katabi niya</td></tr>
+</tbody></table></div>
+<p>Dapat mabuhay sina Joshua at Caleb sa bawat battle. Kapag may bumagsak sa kanila, talo ang battle.</p>
+<h3>Ang apat na battle</h3>
+<ol>
+<li><b>Ambush at Rephidim.</b> Inaatake ng mga Amalekita ang mga pamilya sa hulihan. Harangin sila nina Joshua at Caleb habang tumatakbo ang mga pamilya papunta sa berdeng labasan. <b>Bawat pamilyang maililigtas ay magiging mandirigma</b> sa susunod na tatlong battle (hindi bababa sa 2, hanggang 6), kaya napakahalaga ng battle na ito.</li>
+<li><b>The Valley of Rephidim.</b> Talunin ang lahat ng Amalekita. +2 Defense sa burol, pero 2 ang bawas sa galaw para umakyat.</li>
+<li><b>The Narrow Pass.</b> Hindi umaalis sa puwesto ang mga bantay (may dilaw na marka) sa likod ng pader na bato. Ipadala ang swordsmen sa axemen sa makikitid na daan, at ang axemen sa archers sa burol.</li>
+<li><b>The Hands of Moses.</b> Pagod ang iyong mga mandirigma sa simula: −2 Attack at −2 Defense. Dalhin sina <b>Aaron at Hur</b> sa tabi ni Moises sa burol. Kapag pareho na silang nasa tabi niya, gagaling ang bawat mandirigma at magkakaroon ng +2 Attack at +2 Defense. Saka talunin ang Amalekite Chief. Dapat ding mabuhay sina Aaron at Hur.</li>
+</ol>
+<h2>Tips para sa mas mataas na score</h2>
+<ul>
+<li>Mas kaunting turns, mas maraming stars. Sa Battle 1, nakadepende ang stars sa dami ng pamilyang nailigtas.</li>
+<li>Buksan ang ⚠ <b>Danger</b> bago gumalaw. Ligtas ang iyong mga tao kapag natapos ang turn sa labas ng pulang tiles.</li>
+<li>Hayaang lumapit ang kalaban. Mas malakas ang mandirigmang naghihintay sa burol at gumaganti kaysa sa sumusugod.</li>
+<li>Tapusin ang isang kalaban sa halip na tamaan nang kaunti ang marami. Hindi na makagaganti ang natalong kalaban.</li>
+<li>Ilagay si Caleb sa gitna ng linya, para mas maraming kasama ang makakuha ng Courage bonus.</li>
+<li>Sa Battle 4, huwag munang umatake hangga't hindi nakakarating sina Aaron at Hur kay Moises. Protektahan muna sila; saka lumaban.</li>
+</ul>
+<h2>Para sa VBS at Sunday School</h2>
+<p>Nagsisimula ang bawat bahagi sa kuwento mula sa Biblia, at nagtatapos ang Battle 4 sa pagtatayo ni Moises ng altar na <b>Yahweh Nissi</b>, "Ang PANGINOON ang aking Bandila" (Exodo 17:15). Pagkatapos maglaro, itanong: "Sino ba talaga ang nagpanalo sa labanan: ang espada ni Joshua, o ang PANGINOON?" English ang laro; naka-save ang progress sa device, kaya walang kailangang account.</p>
+<div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>
 ''')
 G['bible-game-sa-vbs-at-sunday-school'] = ('''
 <p>Children love to play. When a game has a story and a verse from the Bible, it becomes a way for them to remember the lesson even after class. Here is how you can use Shepherd Squad in VBS or Sunday School.</p>
