@@ -24,6 +24,15 @@ To remove entries, open https://laro.dunong.org/shepherd-squad/play/#admin once 
 
 If the API can't be reached, scores are saved on the device and the board shows that device's scores.
 
+## The Shepherd Squad: Training Camp
+
+`training-camp/play/index.html` is one hand-written page (no build step) with eight activities based on *The Shepherd Squad Field Manual* (v2026.11.27): Verse Builder, Squad Quiz, Wilderness Maze, Coloring Pages, Memory Match, Spot the Difference, Word Search and Crossword. Each has four levels (Primary 4–6, Middlers 7–9, Juniors 10–12, Teens 13–16) and four mission days (Moses, Joshua, David, Jesus). The landing page `training-camp/index.html` is written by `build.py`.
+
+- Content (verses, vocabulary with clues, quiz questions per day and group) is in the `DAYS` array near the top of the script. Edit it there to change words or questions.
+- Coloring pages and spot-the-difference pictures are drawn in code (`COLORING` and `SCENES`), so they need no image files.
+- Deep links: `#/<activity>/<day 1-4>/<P|M|J|T>`, e.g. `/training-camp/play/#/crossword/2/J`.
+- Stars stay on the device (`localStorage` key `dunongLaroCamp`). The English | Tagalog choice is shared with the rest of the site.
+
 ## Dunong sites strip
 
 The "Bahagi ng Dunong" block before `</body>` links Balitang Panalo, Dunong Basa, Dunong Agapay and Dunong Laro. The same block is on all four sites; change it in all four repos together.

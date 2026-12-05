@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -128,7 +128,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -162,6 +162,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
      'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids and youth on phone, tablet or computer, no sign-up. Start with The Shepherd Squad: Road to Zion.',
      f'''<div class="grid">
 <a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/og.png" alt="The Shepherd Squad: Road to Zion game screen" loading="lazy"><h2>The Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>The Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
@@ -223,6 +224,53 @@ page('/shepherd-squad/', 'The Shepherd Squad: Road to Zion | Free Bible Running 
          "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
          "description": "A free Bible running game: run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion.",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
+
+# ---------- Training Camp ----------
+CAMP = [  # (icon, name, best for, en: what changes, tl)
+    ('📜', 'Verse Builder', 'All ages', 'Primary: big phrase pieces read aloud. Teens: every word, with decoy words.', 'Primary: malalaking piraso na may read aloud. Teens: bawat word, may decoy words pa.'),
+    ('❓', 'Squad Quiz', 'All ages', 'Each group gets its own follow-up questions from the Field Manual.', 'May sariling follow-up questions mula sa Field Manual ang bawat group.'),
+    ('🌀', 'Wilderness Maze', 'All ages', 'From a small maze for Primary to a huge dark maze with a lantern for Teens.', 'Mula maliit na maze para sa Primary hanggang napakalaking madilim na maze na may lantern para sa Teens.'),
+    ('🖍️', 'Coloring Pages', 'Primary–Middlers', 'Big simple shapes for little ones, fine details and a verse banner for Teens.', 'Malalaking hugis para sa maliliit, pinong detalye at verse banner para sa Teens.'),
+    ('🃏', 'Memory Match', 'Primary–Juniors', 'Picture pairs for younger kids, word ↔ meaning pairs for older ones.', 'Picture pairs para sa mas bata, word ↔ kahulugan para sa mas nakatatanda.'),
+    ('🔍', 'Spot the Difference', 'Primary–Juniors', '3 easy differences up to 9 tricky ones.', 'Mula 3 madaling pagkakaiba hanggang 9 na mahirap.'),
+    ('🔤', 'Word Search', 'Middlers–Teens', 'Left to right only for Primary, every direction (even backward) for Teens.', 'Kaliwa pakanan lang para sa Primary, lahat ng direksyon (pati pabaligtad) para sa Teens.'),
+    ('✏️', 'Crossword', 'Middlers–Teens', 'Picture clues with first letters for Primary, the deeper vocabulary for Teens.', 'Picture clues na may unang letra para sa Primary, mas malalim na vocabulary para sa Teens.'),
+]
+crow_en = ''.join(f'<tr><td>{a} <b>{b}</b></td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d, e in CAMP)
+crow_tl = ''.join(f'<tr><td>{a} <b>{b}</b></td><td>{c.replace("All ages", "Lahat ng edad")}</td><td>{e}</td></tr>' for a, b, c, d, e in CAMP)
+CAMP_EN = f"""<h2>Eight activities, four levels each</h2>
+<p><b>The Shepherd Squad: Training Camp</b> turns the Field Manual lessons into Bible activities. Pick an age group and a mission day (Moses, Joshua, David or Jesus), and every activity uses that day's vocabulary, follow-up questions and memory verse for that age group.</p>
+<table><thead><tr><th>Activity</th><th>Best for</th><th>What changes by level</th></tr></thead><tbody>{crow_en}</tbody></table>
+<h2>Age groups</h2>
+<ul><li><b>Primary</b> (4–6): pictures, big buttons and read-aloud help.</li><li><b>Middlers</b> (7–9): short words and a word bank.</li><li><b>Juniors</b> (10–12): fuller vocabulary and deeper questions.</li><li><b>Teens</b> (13–16): leadership vocabulary, harder puzzles and timers.</li></ul>
+<p>Every activity shows which ages it fits best, but anyone can try any level.</p>
+<h2>For VBS and Sunday School</h2>
+<ul><li>Use the same mission day as the day's lesson, so the activities review the story.</li><li>The crossword, word search and coloring pages can be printed for class (there is a Print button in each).</li><li>Stars stay on the device, so nobody needs an account.</li></ul>
+<div class="verse">“My sheep hear My voice, and I know them, and they follow Me.” (John 10:27, NKJV)</div>"""
+CAMP_TL = f"""<h2>Walong activity, apat na level bawat isa</h2>
+<p>Ginagawang Bible activities ng <b>The Shepherd Squad: Training Camp</b> ang lessons ng Field Manual. Pumili ng age group at mission day (Moses, Joshua, David o Jesus), at gagamitin ng bawat activity ang vocabulary, follow-up questions at memory verse ng araw na iyon para sa age group na iyon.</p>
+<table><thead><tr><th>Activity</th><th>Para sa</th><th>Ano ang nagbabago bawat level</th></tr></thead><tbody>{crow_tl}</tbody></table>
+<h2>Age groups</h2>
+<ul><li><b>Primary</b> (4–6): may larawan, malalaking button at read aloud.</li><li><b>Middlers</b> (7–9): maiikling words at word bank.</li><li><b>Juniors</b> (10–12): mas buong vocabulary at mas malalim na tanong.</li><li><b>Teens</b> (13–16): leadership vocabulary, mas mahirap na puzzles at timers.</li></ul>
+<p>Makikita sa bawat activity kung anong edad ang pinakaswak, pero puwedeng subukan ng kahit sino ang kahit anong level.</p>
+<h2>Para sa VBS at Sunday School</h2>
+<ul><li>Gamitin ang parehong mission day ng lesson sa araw na iyon, para ma-review ang kuwento.</li><li>Puwedeng i-print ang crossword, word search at coloring pages para sa klase (may Print button sa bawat isa).</li><li>Naka-save sa device ang stars, kaya walang kailangang account.</li></ul>
+<div class="verse">“My sheep hear My voice, and I know them, and they follow Me.” (John 10:27, NKJV)</div>"""
+page('/training-camp/', 'The Shepherd Squad: Training Camp | Free Bible Activities for Kids',
+     'Free Bible activities from The Shepherd Squad VBS: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz, with levels for Primary, Middlers, Juniors and Teens.',
+     f"""{crumb(('Dunong Laro', '/'), ('Training Camp', '/training-camp/'))}
+<p><a class="btn" href="/training-camp/play/">▶ {T('Open Training Camp', 'Buksan ang Training Camp')}</a><a class="btn alt" href="/shepherd-squad/">{T('Play Road to Zion', 'Laruin ang Road to Zion')}</a></p>
+{B(CAMP_EN, CAMP_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+     hero=hero('The Shepherd Squad: Training Camp', 'The Shepherd Squad: Training Camp',
+               'Bible puzzles, mazes and coloring pages from the Shepherd Squad VBS, with a level for every age from 4 to 16.',
+               'Bible puzzles, mazes at coloring pages mula sa Shepherd Squad VBS, may level para sa bawat edad mula 4 hanggang 16.'),
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "The Shepherd Squad: Training Camp", "url": SITE + "/training-camp/",
+         "genre": ["Puzzle", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"], "applicationCategory": "Game",
+         "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "typicalAgeRange": "4-16",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "Free Bible activities with levels for ages 4 to 16: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz.",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 # ---------- guides ----------
@@ -446,7 +494,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
