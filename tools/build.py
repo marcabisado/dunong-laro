@@ -283,13 +283,17 @@ TAC_EN = """<h2>About the game</h2>
 <p><b>Shepherd Squad: Tactics</b> is a free turn-based Bible strategy game for children and youth. You move your people one at a time on a map, then the enemy moves. Think before every step: one careless move and someone gets caught.</p>
 <table><thead><tr><th>Chapter</th><th>Story</th><th>Parts</th></tr></thead><tbody>
 <tr><td><b>Chapter 1</b></td><td>Crossing the Red Sea (Exodus 12–14)</td><td>Leaving Egypt · Into the Wilderness · By the Sea · Through the Sea</td></tr>
-<tr><td><b>Chapter 2</b></td><td>The Battle with Amalek (Exodus 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr></tbody></table>
+<tr><td><b>Chapter 2</b></td><td>The Battle with Amalek (Exodus 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr>
+<tr><td><b>Chapter 3</b></td><td>Sihon and the Amorites (Numbers 21)</td><td>Coming soon</td></tr>
+<tr><td><b>Chapter 4</b></td><td>Og, the Giant King of Bashan (Deuteronomy 3)</td><td>Coming soon</td></tr></tbody></table>
+<h2>Easy and Hard</h2>
+<p>Choose <b>Easy</b> or <b>Hard</b> on the first screen. Easy gives more time before the chase, two Pillars of Cloud and weaker enemies. Hard gives less time, stronger enemies and extra surprise attacks. Every level has three stars: win, finish within the turn limit, and complete a bonus objective.</p>
 <h2>How to play</h2>
 <ul><li>Tap one of your people, then tap a blue tile to move there. No diagonal moves. You can also use the arrow buttons and <b>Select</b> for exact placement.</li>
 <li>When everyone has moved, the enemy takes its turn. Red striped tiles show where the enemy can reach next.</li>
 <li><b>Chapter 1:</b> bring everyone, even the sheep, to the far side of the map. Moses can carry a friend next to him, and the Pillar of Cloud stops the Egyptians for one turn.</li>
 <li><b>Chapter 2:</b> fighters have HP, Attack and Defense. Sword beats axe, axe beats archer, archer beats sword. Joshua can strike twice in one turn, and Caleb makes the friends beside him stronger.</li></ul>
-<p>Fewer turns earn more stars. Rotate your phone sideways, or press ⛶, for a bigger map. The game is in English.</p>
+<p>Rotate your phone sideways, or press ⛶, for a bigger map. The game is in English.</p>
 <h2>For VBS and Sunday School</h2>
 <p>Each part opens with the Bible story, so children can play after the lesson about the Red Sea or about Joshua, Aaron and Hur. Read the <a href="/guides/bible-game-sa-vbs-at-sunday-school/">guide for teachers</a>.</p>
 <div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>"""
@@ -297,13 +301,17 @@ TAC_TL = """<h2>Tungkol sa laro</h2>
 <p>Ang <b>Shepherd Squad: Tactics</b> ay libreng turn-based Bible strategy game para sa mga bata at kabataan. Isa-isa mong ginagalaw ang iyong mga tao sa mapa, tapos kalaban naman ang gagalaw. Mag-isip bago humakbang: isang maling galaw at may mahuhuli.</p>
 <table><thead><tr><th>Chapter</th><th>Kuwento</th><th>Bahagi</th></tr></thead><tbody>
 <tr><td><b>Chapter 1</b></td><td>Pagtawid sa Dagat na Pula (Exodo 12–14)</td><td>Leaving Egypt · Into the Wilderness · By the Sea · Through the Sea</td></tr>
-<tr><td><b>Chapter 2</b></td><td>Ang Labanan sa Amalek (Exodo 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr></tbody></table>
+<tr><td><b>Chapter 2</b></td><td>Ang Labanan sa Amalek (Exodo 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr>
+<tr><td><b>Chapter 3</b></td><td>Si Sihon at ang mga Amoreo (Bilang 21)</td><td>Coming soon</td></tr>
+<tr><td><b>Chapter 4</b></td><td>Si Og, ang higanteng hari ng Bashan (Deuteronomio 3)</td><td>Coming soon</td></tr></tbody></table>
+<h2>Easy at Hard</h2>
+<p>Pumili ng <b>Easy</b> o <b>Hard</b> sa unang screen. Sa Easy, mas mahaba ang oras bago humabol ang kalaban, dalawa ang Haligi ng Ulap at mas mahina ang kalaban. Sa Hard, mas maikli ang oras, mas malakas ang kalaban at may dagdag na surprise attacks. May tatlong stars ang bawat level: manalo, matapos sa loob ng turn limit, at magawa ang bonus objective.</p>
 <h2>Paano maglaro</h2>
 <ul><li>I-tap ang isa sa iyong mga tao, tapos i-tap ang asul na tile para pumunta roon. Bawal ang pahilis. Puwede ring gamitin ang arrow buttons at <b>Select</b> para eksakto ang puwesto.</li>
 <li>Kapag nakagalaw na ang lahat, kalaban naman ang gagalaw. Ipinapakita ng pulang guhit na tiles kung saan makakaabot ang kalaban.</li>
 <li><b>Chapter 1:</b> dalhin ang lahat, pati ang mga tupa, sa kabilang dulo ng mapa. Kayang buhatin ni Moises ang katabi niya, at pinipigilan ng Haligi ng Ulap ang mga Ehipsiyo nang isang turn.</li>
 <li><b>Chapter 2:</b> may HP, Attack at Defense ang mga mandirigma. Panalo ang sword sa axe, ang axe sa archer, at ang archer sa sword. Dalawang beses umaatake si Joshua sa isang turn, at pinalalakas ni Caleb ang mga katabi niya.</li></ul>
-<p>Mas kaunting turns, mas maraming stars. I-rotate ang phone, o pindutin ang ⛶, para mas malaki ang mapa. English ang laro.</p>
+<p>I-rotate ang phone, o pindutin ang ⛶, para mas malaki ang mapa. English ang laro.</p>
 <h2>Para sa VBS at Sunday School</h2>
 <p>Nagsisimula ang bawat bahagi sa kuwento mula sa Biblia, kaya puwedeng laruin ito pagkatapos ng lesson tungkol sa Dagat na Pula o kina Joshua, Aaron at Hur. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>
 <div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>"""
@@ -406,11 +414,19 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <tr><td><b>Select and move</b></td><td>Tap one of your people (blue circle), then tap a blue tile</td></tr>
 <tr><td><b>Exact placement</b></td><td>Arrow buttons move the cursor one tile; <b>Select</b> picks, <b>Cancel</b> goes back. On a keyboard: arrow keys, Z, X</td></tr>
 <tr><td><b>End Turn</b></td><td>✓ button, or Enter. The turn also ends when everyone has acted</td></tr>
+<tr><td><b>Other keys</b></td><td>C = Cloud, D = Danger tiles, H = Help, M = Chapters, F = Full screen, S = Sound. On a computer, each button shows its key</td></tr>
 <tr><td><b>See enemy reach</b></td><td>Tap an enemy. Red striped tiles (⚠ <b>Danger</b>) show every tile the enemy can reach next turn</td></tr>
 <tr><td><b>Full screen</b></td><td>⛶ button. On a phone, turn it sideways for a bigger map</td></tr>
 <tr><td><b>Story</b></td><td>Tap to show the next line, or <b>Skip</b></td></tr>
 <tr><td><b>Chapters</b></td><td>☰ button. Parts and battles open one at a time</td></tr>
 </tbody></table></div>
+<h2>Easy, Hard and stars</h2>
+<ul>
+<li><b>Easy:</b> the chase starts one turn later, you get 2 Clouds, Amalekites are weaker, and Joshua and Caleb have more HP. Start here.</li>
+<li><b>Hard:</b> less time, 1 Cloud, full-strength Amalekites and extra surprise enemies. Stars are kept separately for each difficulty.</li>
+<li><b>Three stars per level:</b> win the level, finish within the turn limit, and complete the bonus objective. The mission card before each level shows all three, with a Bible verse.</li>
+<li><b>Surprises:</b> new enemies can appear in the middle of a level, and characters speak during the battle. In <i>Through the Sea</i> the chariot wheels come off (Exodus 14:25), and in <i>The Hands of Moses</i> the Chief charges once Moses' hands are raised.</li>
+</ul>
 <h2>Chapter 1: Crossing the Red Sea</h2>
 <p><b>Goal:</b> bring <b>everyone</b>, even the sheep, to the green arrows on the right. If an Egyptian stops next to one of your people, that person is caught and you must try again.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Unit</th><th>Moves per turn</th><th>Special</th></tr></thead><tbody>
@@ -425,7 +441,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <ul>
 <li>Sand and mud cost 2 movement (3 for chariots). Rocks, trees and houses block the way.</li>
 <li>The Egyptians wait a few turns before they chase. Use that head start.</li>
-<li><b>Pillar of Cloud:</b> once per part, the Egyptians can't move on their next turn. Save it for the moment someone is in danger.</li>
+<li><b>Pillar of Cloud:</b> the Egyptians can't move on their next turn (2 uses per part on Easy, 1 on Hard). Save it for the moment someone is in danger.</li>
 <li>In <b>By the Sea</b>, bring Moses to the ★ rock first. The sea opens only then.</li>
 </ul>
 <h2>Chapter 2: The Battle with Amalek</h2>
@@ -452,7 +468,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </ol>
 <h2>Tips for a better score</h2>
 <ul>
-<li>Fewer turns earn more stars. In Battle 1, stars come from how many families you save.</li>
+<li>The hero stats above are for Hard; on Easy, Joshua and Caleb have 6 more HP. In Battle 1, the second and third stars come from saving at least 4 families, then all 6.</li>
 <li>Turn on ⚠ <b>Danger</b> before every move. Ending a turn outside the red tiles keeps your people safe.</li>
 <li>Let enemies come to you. A fighter who waits on a hill and strikes back is stronger than one who charges.</li>
 <li>Finish an enemy off instead of hitting many a little. A defeated enemy can't strike back next turn.</li>
@@ -469,11 +485,19 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <tr><td><b>Pumili at gumalaw</b></td><td>I-tap ang isa sa iyong mga tao (asul na bilog), tapos i-tap ang asul na tile</td></tr>
 <tr><td><b>Eksaktong puwesto</b></td><td>Inililipat ng arrow buttons ang cursor nang isang tile; <b>Select</b> para pumili, <b>Cancel</b> para umatras. Sa keyboard: arrow keys, Z, X</td></tr>
 <tr><td><b>End Turn</b></td><td>✓ button, o Enter. Natatapos din ang turn kapag nakakilos na ang lahat</td></tr>
+<tr><td><b>Iba pang keys</b></td><td>C = Cloud, D = Danger tiles, H = Help, M = Chapters, F = Full screen, S = Sound. Sa computer, nakasulat sa bawat button ang key nito</td></tr>
 <tr><td><b>Abot ng kalaban</b></td><td>I-tap ang kalaban. Ipinapakita ng pulang guhit na tiles (⚠ <b>Danger</b>) kung saan makakaabot ang kalaban sa susunod na turn</td></tr>
 <tr><td><b>Full screen</b></td><td>⛶ button. Sa phone, i-rotate ito para mas malaki ang mapa</td></tr>
 <tr><td><b>Kuwento</b></td><td>Tap para sa susunod na linya, o <b>Skip</b></td></tr>
 <tr><td><b>Chapters</b></td><td>☰ button. Isa-isang nabubuksan ang parts at battles</td></tr>
 </tbody></table></div>
+<h2>Easy, Hard at stars</h2>
+<ul>
+<li><b>Easy:</b> isang turn na mas huli ang habulan, 2 ang Cloud, mas mahina ang mga Amalekita, at mas mataas ang HP nina Joshua at Caleb. Dito magsimula.</li>
+<li><b>Hard:</b> mas maikli ang oras, 1 Cloud, buong lakas ang mga Amalekita at may dagdag na surprise enemies. Hiwalay ang stars ng bawat difficulty.</li>
+<li><b>Tatlong stars bawat level:</b> manalo, matapos sa loob ng turn limit, at magawa ang bonus objective. Makikita ang tatlo sa mission card bago ang bawat level, kasama ang isang Bible verse.</li>
+<li><b>Surprises:</b> puwedeng may lumitaw na bagong kalaban sa gitna ng level, at nagsasalita ang characters habang naglalaban. Sa <i>Through the Sea</i>, natatanggal ang gulong ng chariots (Exodo 14:25), at sa <i>The Hands of Moses</i>, susugod ang Chief kapag nakataas na ang mga kamay ni Moises.</li>
+</ul>
 <h2>Chapter 1: Pagtawid sa Dagat na Pula</h2>
 <p><b>Layunin:</b> dalhin ang <b>lahat</b>, pati ang mga tupa, sa berdeng arrows sa kanan. Kapag tumigil ang Ehipsiyo sa tabi ng isa sa iyong mga tao, nahuli siya at uulitin mo ang part.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Unit</th><th>Galaw bawat turn</th><th>Espesyal</th></tr></thead><tbody>
@@ -488,7 +512,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <ul>
 <li>2 ang bawas sa galaw ng buhangin at putik (3 para sa chariots). Hindi madadaanan ang bato, puno at bahay.</li>
 <li>Ilang turn munang naghihintay ang mga Ehipsiyo bago humabol. Samantalahin ang head start.</li>
-<li><b>Haligi ng Ulap:</b> isang beses bawat part, hindi makagagalaw ang mga Ehipsiyo sa susunod nilang turn. Gamitin ito kapag may nasa panganib.</li>
+<li><b>Haligi ng Ulap:</b> hindi makagagalaw ang mga Ehipsiyo sa susunod nilang turn (2 beses bawat part sa Easy, 1 sa Hard). Gamitin ito kapag may nasa panganib.</li>
 <li>Sa <b>By the Sea</b>, dalhin muna si Moises sa ★ na bato. Saka lang mahahati ang dagat.</li>
 </ul>
 <h2>Chapter 2: Ang Labanan sa Amalek</h2>
@@ -515,7 +539,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </ol>
 <h2>Tips para sa mas mataas na score</h2>
 <ul>
-<li>Mas kaunting turns, mas maraming stars. Sa Battle 1, nakadepende ang stars sa dami ng pamilyang nailigtas.</li>
+<li>Para sa Hard ang hero stats sa itaas; sa Easy, dagdag na 6 HP sina Joshua at Caleb. Sa Battle 1, ang ikalawa at ikatlong star ay galing sa pagligtas ng hindi bababa sa 4 na pamilya, tapos lahat ng 6.</li>
 <li>Buksan ang ⚠ <b>Danger</b> bago gumalaw. Ligtas ang iyong mga tao kapag natapos ang turn sa labas ng pulang tiles.</li>
 <li>Hayaang lumapit ang kalaban. Mas malakas ang mandirigmang naghihintay sa burol at gumaganti kaysa sa sumusugod.</li>
 <li>Tapusin ang isang kalaban sa halip na tamaan nang kaunti ang marami. Hindi na makagaganti ang natalong kalaban.</li>

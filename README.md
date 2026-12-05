@@ -35,7 +35,7 @@ If the API can't be reached, scores are saved on the device and the board shows 
 
 ## Shepherd Squad: Tactics
 
-`tactics/play/index.html` is one hand-written page (no build step): a turn-based Bible strategy game, English only. Chapter 1 (Crossing the Red Sea) has four parts; Chapter 2 (The Battle with Amalek) has four battles and the Yahweh Nissi epilogue. Maps and units are in the `LEVELS` array, unit stats in `KINDS`, story text in `S`. Characters are drawn in code (`CH`), so there are no image files. Progress stays on the device (`localStorage` key `ssq_prog2`). The landing page `tactics/index.html` is written by `build.py`; `tactics/og.png` is a screenshot of the game.
+`tactics/play/index.html` is one hand-written page (no build step): a turn-based Bible strategy game, English only. Chapter 1 (Crossing the Red Sea) has four parts; Chapter 2 (The Battle with Amalek) has four battles and the Yahweh Nissi epilogue. Maps and units are in the `LEVELS` array, unit stats in `KINDS`, story text in `S`. Characters are drawn in code (`CH`), so there are no image files. Easy/Hard difficulty is chosen on the title card (`hard()`; Easy adds a turn before the chase, a second Cloud, weaker Amalekites and +6 HP for Joshua and Caleb). Mid-level surprises and character lines are in `EV` (per level: turn or condition, lines, spawns); goals, bonus objectives and verses are in `MIS`. Stars: win, turn limit (`par`), bonus. Chapters 3 (Sihon) and 4 (Og) are teased as coming soon. Progress stays on the device (`localStorage` key `ssq_prog3`, stars per difficulty). The landing page `tactics/index.html` is written by `build.py`; `tactics/og.png` is a screenshot of the game.
 
 ## Dunong sites strip
 
