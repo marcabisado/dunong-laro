@@ -4,13 +4,13 @@ Free Bible games for children and youth, live at https://laro.dunong.org. Served
 
 ## Pages
 
-`tools/build.py` writes the home page, `shepherd-squad/index.html` (game landing page with the game in a frame), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.
+`tools/build.py` writes the home page, `shepherd-squad/index.html`, `tactics/index.html` (game landing page with the game in a frame), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.
 
 ## English and Tagalog
 
 Every page and the game have an English | Tagalog switch. Pages hold both texts (`class="l-en"` / `class="l-tl"`; in `build.py`, `T()` for inline text and `B()` for blocks) and CSS shows one. The choice is kept in `localStorage` as `dunongLaroLang` (default Tagalog) and shared between the pages and the game, even inside the frame. In the game, `TX(en, tl)` picks the text for instructions, buttons and messages; the story, lessons and Bible verses stay in English.
 
-## The Shepherd Squad: Road to Zion
+## Shepherd Squad: Road to Zion
 
 `shepherd-squad/play/index.html` is the whole game, one hand-written page (canvas game, no build step). Progress and best scores stay on the device (`localStorage`). Its title page links back to Dunong Laro.
 
@@ -24,14 +24,18 @@ To remove entries, open https://laro.dunong.org/shepherd-squad/play/#admin once 
 
 If the API can't be reached, scores are saved on the device and the board shows that device's scores.
 
-## The Shepherd Squad: Training Camp
+## Shepherd Squad: Training Camp
 
-`training-camp/play/index.html` is one hand-written page (no build step) with eight activities based on *The Shepherd Squad Field Manual* (v2026.11.27): Verse Builder, Squad Quiz, Wilderness Maze, Coloring Pages, Memory Match, Spot the Difference, Word Search and Crossword. Each has four levels (Primary 4–6, Middlers 7–9, Juniors 10–12, Teens 13–16) and four mission days (Moses, Joshua, David, Jesus). The landing page `training-camp/index.html` is written by `build.py`.
+`training-camp/play/index.html` is one hand-written page (no build step) with eight activities based on *Shepherd Squad Field Manual* (v2026.11.27): Verse Builder, Squad Quiz, Wilderness Maze, Coloring Pages, Memory Match, Spot the Difference, Word Search and Crossword. Each has four levels (Primary 4–6, Middlers 7–9, Juniors 10–12, Teens 13–16) and four mission days (Moses, Joshua, David, Jesus). The landing page `training-camp/index.html` is written by `build.py`.
 
 - Content (verses, vocabulary with clues, quiz questions per day and group) is in the `DAYS` array near the top of the script. Edit it there to change words or questions.
 - Coloring pages and spot-the-difference pictures are drawn in code (`COLORING` and `SCENES`), so they need no image files.
 - Deep links: `#/<activity>/<day 1-4>/<P|M|J|T>`, e.g. `/training-camp/play/#/crossword/2/J`.
 - Stars stay on the device (`localStorage` key `dunongLaroCamp`). The English | Tagalog choice is shared with the rest of the site.
+
+## Shepherd Squad: Tactics
+
+`tactics/play/index.html` is one hand-written page (no build step): a turn-based Bible strategy game, English only. Chapter 1 (Crossing the Red Sea) has four parts; Chapter 2 (The Battle with Amalek) has four battles and the Yahweh Nissi epilogue. Maps and units are in the `LEVELS` array, unit stats in `KINDS`, story text in `S`. Characters are drawn in code (`CH`), so there are no image files. Progress stays on the device (`localStorage` key `ssq_prog2`). The landing page `tactics/index.html` is written by `build.py`; `tactics/og.png` is a screenshot of the game.
 
 ## Dunong sites strip
 

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Shepherd Squad: Tactics | Dunong Laro</title>
+<meta name="description" content="Shepherd Squad: Tactics, a free turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.">
+<link rel="canonical" href="https://laro.dunong.org/tactics/play/">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#f6ead0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* VOICE: bright, friendly Sunday-school adventure. IDEA: a tactics board in the Exodus desert.
+   PICTURE: the pixel-art battle map itself, landscape. COLOUR: sand gold ground, squad blue vs Egypt red, sea blue.
+   TYPE: Baloo 2 headings + Nunito body. LAYOUT: map first; status, dialogue and actions beside it (landscape) or below (portrait). */
+:root{color-scheme:light dark;--bg:light-dark(#f6ead0,#1b1712);--card:light-dark(#fffaf0,#29231b);--ink:light-dark(#2a1f14,#f5ead7);--mute:light-dark(#7a6a55,#bfae94);
+--line:light-dark(#e6d4ad,#43392b);--blue:#2f6fd6;--red:#d0402f;--gold:#e8a923;--green:#3f9b4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:900px;margin:0 auto;padding:10px 10px 24px;display:grid;gap:8px}
+header{display:flex;align-items:center;gap:6px}
+header h1{font:800 20px/1.05 'Baloo 2',sans-serif;margin:0;flex:1}
+header h1 small{display:block;font:700 13px Nunito;color:var(--mute)}
+.ic{height:40px;min-width:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 13px Nunito;padding:0 8px;cursor:pointer}
+.ic:disabled{opacity:.4}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:800 13px Nunito;padding:4px 10px;border-radius:99px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
+.chip.ph{color:#fff;border-color:transparent;background:var(--blue)}.chip.ph.e{background:var(--red)}.chip.ph.n{background:var(--mute)}
+.chip.warn{color:var(--red)}.chip:empty{display:none}
+.board{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 5px 0 var(--line),0 10px 26px #0002;background:#f1dca7}
+canvas{display:block;width:100%;cursor:pointer}
+.ban{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scaleY(0);padding:10px;text-align:center;font:800 clamp(18px,4vw,28px) 'Baloo 2';color:#fff;letter-spacing:1px;transition:transform .2s,opacity .2s;pointer-events:none;opacity:0}
+.ban.on{transform:translateY(-50%) scaleY(1);opacity:1}.ban.p{background:#2f6fd6e8}.ban.e{background:#d0402fe8}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#1b120aa8;padding:12px;z-index:8;overflow:auto}
+.ov.on{display:flex}
+.card{background:var(--card);border-radius:18px;padding:16px;text-align:center;max-width:420px;width:100%;box-shadow:0 10px 30px #0005;margin:auto}
+.card h2{font:800 26px/1.05 'Baloo 2';margin:0 0 4px}.card p{margin:6px 0;color:var(--mute);font-weight:700;font-size:15px}
+.card .stars{font-size:32px;color:var(--gold);letter-spacing:4px}
+.home{display:inline-block;margin-top:12px;font:800 13px Nunito;color:var(--mute)}
+.chh{font:800 13px Nunito;color:var(--blue);text-align:left;margin:12px 0 0;text-transform:none}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.lv button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px/1.2 Nunito;padding:6px;cursor:pointer}
+.lv button b{display:block;font:800 12px Nunito;color:var(--blue)}.lv button span{color:var(--gold);letter-spacing:2px}
+.lv button:disabled{opacity:.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 8px;border-radius:14px;border:none;font:800 14px Nunito;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #1d4c99;white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4c99}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.cl{background:#7c8aa5;box-shadow:0 4px 0 #56617a}
+.btn.dg{background:var(--card);color:var(--red);border:2px solid var(--red);box-shadow:0 4px 0 #8f2a1e}.btn.dg.off{color:var(--mute);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.card .btn{margin-top:10px;width:100%}
+.talk{display:flex;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;min-height:92px;cursor:pointer;position:relative}
+.av{flex:none;width:52px;height:52px;border-radius:12px;background:#f1dca7;display:none}
+.av.on{display:block}
+.who{font:800 15px 'Baloo 2';color:var(--blue);min-height:2px}.who.e{color:var(--red)}
+#txt{font-weight:700;font-size:15px;line-height:1.3;white-space:pre-line}
+.more{position:absolute;right:12px;bottom:4px;color:var(--mute);font-size:13px;animation:bl .8s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font:700 13px Nunito;color:var(--mute)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.help{position:fixed;inset:0;background:#1b120a99;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.help.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 18px 24px}
+.sheet h2{font:800 22px 'Baloo 2';margin:0 0 6px}.sheet h3{font:800 16px 'Baloo 2';margin:12px 0 2px;color:var(--blue)}
+.sheet ul{margin:0;padding-left:18px}.sheet li{margin:4px 0}
+.sheet .x{float:right}
+.rot{display:none}
+@media (orientation:portrait) and (max-width:600px){.rot{display:block;font:700 13px Nunito;color:var(--mute)}.acts{grid-template-columns:1fr 1fr}}
+
+.pad{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dp{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);flex:none}
+.dp button{border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;border-radius:10px;cursor:pointer;padding:0}
+.dp button:active{background:var(--blue);color:#fff}
+.dp [data-k=up]{grid-area:1/2}.dp [data-k=left]{grid-area:2/1}.dp [data-k=right]{grid-area:2/3}.dp [data-k=down]{grid-area:3/2}
+.ab{display:grid;gap:8px;flex:1;max-width:220px}
+.cine{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:9vh 22px;text-align:center;color:#f7ecd2;cursor:pointer;overflow:auto;
+ background:radial-gradient(120% 80% at 50% 110%,#b0641c 0%,#4a2313 38%,#130b12 75%,#07060c 100%)}
+.cine.sea{background:radial-gradient(120% 80% at 50% 110%,#2f7fc1 0%,#173a66 40%,#0a1226 78%,#05070f 100%)}
+.cine.on{display:flex}
+.cine::before,.cine::after{content:"";position:fixed;left:0;right:0;height:7vh;background:#000;z-index:1}
+.cine::before{top:0}.cine::after{bottom:0}
+.cine .ch{font:800 13px Nunito;letter-spacing:3px;color:#e8b923;text-transform:uppercase;animation:cin 1.2s both}
+.cine h2{font:800 clamp(28px,7vw,48px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance;text-shadow:0 3px 18px #000a;animation:cin 1.6s .3s both}
+.cine canvas{height:auto;cursor:default;animation:cin 1.6s .6s both}
+.cine .ln{font:700 clamp(16px,3.6vw,21px)/1.4 Nunito,sans-serif;max-width:34em;margin:0;opacity:0;transform:translateY(10px);transition:opacity 1.1s,transform 1.1s;text-shadow:0 2px 10px #000c}
+.cine .ln.on{opacity:1;transform:none}.cine .ln.old{opacity:.5}
+.cine .go{font:800 14px Nunito;color:#e8b923;min-height:20px;animation:bl 1.2s steps(2) infinite}
+.cine .sk{position:fixed;right:14px;top:calc(7vh + 10px);z-index:2;background:#0008;color:#f7ecd2;border:1px solid #f7ecd266;border-radius:99px;font:800 13px Nunito;padding:8px 14px;cursor:pointer}
+@keyframes cin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+body.big .leg,body.big .rot,body.big header h1 small{display:none}
+@media (orientation:landscape) and (max-height:600px){
+ .wrap{grid-template-columns:minmax(0,1fr) 284px;gap:6px 10px;max-width:none;padding:6px 8px;align-content:start}
+ .wrap>*{grid-column:2}
+ .board{grid-column:1;grid-row:1/span 7;width:min(100%,calc((100vh - 18px)*16/9));justify-self:center;align-self:start}
+ header h1{font-size:14px}header h1 small{font-size:11px}.ic{height:34px;min-width:32px;padding:0 4px}
+ .talk{min-height:70px;padding:6px 8px}.av{width:38px;height:38px}#txt{font-size:13px}.who{font-size:13px}
+ .acts{grid-template-columns:repeat(4,1fr)}.acts .lb{display:none}.btn{min-height:38px;font-size:13px}.leg,.rot{display:none}
+ .dp{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px)}.chip{font-size:12px;padding:2px 8px}
+}
+@media (orientation:landscape){
+ body.big .wrap{grid-template-columns:minmax(0,1fr) 284px;gap:6px 10px;max-width:none;padding:6px 8px;align-content:start}
+ body.big .wrap>*{grid-column:2}
+ body.big .board{grid-column:1;grid-row:1/span 7;width:min(100%,calc((100vh - 18px)*16/9));justify-self:center;align-self:start}
+ body.big header h1{font-size:14px}body.big header h1 small{font-size:11px}body.big .ic{height:34px;min-width:32px;padding:0 4px}
+ body.big .talk{min-height:70px;padding:6px 8px}body.big .av{width:38px;height:38px}body.big #txt{font-size:13px}body.big .who{font-size:13px}
+ body.big .acts{grid-template-columns:repeat(4,1fr)}body.big .acts .lb{display:none}body.big .btn{min-height:38px;font-size:13px}.leg,.rot{display:none}
+ body.big .dp{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px)}body.big .chip{font-size:12px;padding:2px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Shepherd Squad: Tactics<small id="sub"></small></h1>
+    <button class="ic" id="bMenu" aria-label="Levels">☰</button>
+    <button class="ic" id="bFs" aria-label="Full screen">⛶</button>
+    <button class="ic" id="bMute" aria-label="Sound">🔊</button>
+  </header>
+  <div class="chips"><span class="chip" id="stL"></span><span class="chip ph n" id="stM">—</span><span class="chip warn" id="stW"></span><span class="chip" id="stR"></span></div>
+  <div class="board" id="board"><canvas id="cv"></canvas><div class="ban" id="ban"></div></div>
+  <div class="talk" id="box"><canvas class="av" id="av" width="96" height="96"></canvas><div style="flex:1"><div class="who" id="who"></div><div id="txt"></div></div><div class="more" id="more" hidden>▼</div></div>
+  <div class="acts"><button class="btn" id="bEnd"></button><button class="btn cl" id="bPillar"></button><button class="btn dg" id="bDanger"></button><button class="btn alt" id="bHelp"></button></div>
+  <div class="pad"><div class="dp"><button data-k="up" aria-label="Up">▲</button><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button><button data-k="down" aria-label="Down">▼</button></div>
+    <div class="ab"><button class="btn" data-k="a" id="pA"></button><button class="btn alt" data-k="b" id="pB"></button></div></div>
+  <div class="leg" id="leg"></div>
+  <div class="rot" id="rot"></div>
+</div>
+<div class="ov" id="ov"><div class="card" id="ovc"></div></div>
+<div class="cine" id="cine"></div>
+<div class="help" id="help"><div class="sheet" id="sheet"></div></div>
+<script>
+'use strict';
+{
+const TS=16,W=16,H=9,INF=1e9;
+const SC=4,cv=document.getElementById('cv');cv.width=W*TS*SC;cv.height=H*TS*SC;
+const ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const key=(x,y)=>x+','+y;
+const unkey=k=>k.split(',').map(Number);
+const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+let muted=store('ssq_mute')==='1';
+/* ================= TEXT ================= */
+const S={
+ turn:'Turn',you:'Your turn',foe:'Enemy',out:'Crossed',savedC:'Saved',foesC:'Enemies',
+ youPhase:'YOUR TURN',foePhase:'ENEMY TURN',
+ end:'End Turn',cloud:'Cloud',danger:'Danger',help:'Help',sel:'Select',cancel:'Cancel',
+ skip:'Skip ▸▸',tapNext:'Tap to continue',begin:'▶ Tap to begin',chapter:'Chapter',part:'Part',battle:'Battle',epilogue:'Epilogue',
+ chName:{1:'Crossing the Red Sea',2:'The Battle with Amalek'},
+ chase:n=>'⏳ Chase starts turn '+n,
+ pitch:'Lead God\'s people out of Egypt, then stand with Joshua against the Amalekites.',
+ locked:'🔒',again:'Retry',next:'Next',menu:'Chapters',
+ clear:'Everyone escaped!',victory:'Victory!',lose:'Defeat',caughtT:'Caught!',
+ loseMsg:(a,b)=>a+' was caught by '+b+'. No one can be left behind — try again!',
+ fallen:n=>n+' has fallen. Your leaders must survive — try again!',
+ noneSaved:'None of the families reached the camp. Try again!',
+ savedMsg:(n,t,a)=>'Saved '+n+' of '+t+' families. '+a+' fighters will join Joshua in the next battles.',
+ turns:n=>n+' turns',par:n=>'3 stars: '+n+' turns or fewer',
+ fin:{sea:['Chapter 1 complete!','You brought the whole squad across the Red Sea.'],altar:['Chapter 2 complete!','Joshua defeated Amalek. More battles are coming in Chapter 3!']},
+ move:'Move',done:'Already acted.',
+ hint:'Tap a squad member (blue) to see where they can go.',
+ hintB:'Tap a fighter, choose where to move, then tap an enemy marked in red to attack.',
+ safeMsg:n=>n+' made it!',
+ carryAsk:'Who should Moses carry? Tap a friend with the yellow mark, or tap anywhere else to skip.',
+ atkAsk:'Tap an enemy marked in red to attack (the number shows the damage), or tap anywhere else to wait.',
+ atkAgain:'Double Strike! Joshua can attack once more.',
+ preparing:'The Egyptians are still getting ready...',
+ parted:'Moses stretched out his hand over the sea... and the Lord pushed back the waters! There\'s a dry path!',
+ pillarUse:'The Pillar of Cloud moved between you and the Egyptians! They can\'t move on their next turn.',
+ pillarBlock:'The cloud is dark to the Egyptians — they can\'t come near!',
+ win1:'The whole squad crossed on dry ground!',
+ win2:'Moses stretched out his hand again... and the sea came back over the Egyptians!',
+ verse:'"The LORD shall fight for you, and ye shall hold your peace." — Exodus 14:14',
+ weary:'Moses\' arms are heavy. Israel\'s fighters are weak (−2 Attack, −2 Defense) until Aaron and Hur reach him!',
+ hands:[['aaron','Hur, take that side! We will hold up his hands.'],['moses','The LORD is our strength!'],['N','Moses\' hands are steady! Every Israelite fighter is healed and grows stronger: +2 Attack and +2 Defense!']],
+ won4:'Amalek is running away! The LORD has given us the victory!',
+ epi:['Aaron and Hur held up Moses\' hands, one on each side, until the sun went down.','And Joshua defeated the army of Amalek.','Then Moses built an altar and named it Yahweh Nissi — "The LORD is my Banner."','The LORD said, "Write this down, and make sure Joshua hears it."','For the journey is not over. Ahead wait Sihon, king of the Amorites... and Og, the giant king of Bashan.','But the LORD who fought for Israel today will fight for them again.'],
+ rot:'Tip: rotate your phone (landscape) for a bigger map.',
+ legSquad:'Israel',legFoe:'Enemies',legSlow:'Sand/mud (slow)',legExit:'Exit',legDanger:'Danger',legHill:'Hill (+2 Defense)',
+ names:{moses:'Moses',joshua:'Joshua',caleb:'Caleb',aaron:'Aaron',hur:'Hur',israelite:'Israelite',sheep:'Sheep',pharaoh:'Pharaoh',chariot:'Chariot',soldier:'Soldier',
+  isword:'Swordsman',iarcher:'Archer',iaxe:'Axeman',asword:'Amalekite Swordsman',aarcher:'Amalekite Archer',aaxe:'Amalekite Axeman',chief:'Amalekite Chief'},
+ desc:{
+  moses:'After moving, he can carry a friend next to him over to his other side.',
+  joshua:'He can\'t be caught and enemies can\'t get past him. Use him as a wall.',
+  israelite:'A fast runner.',sheep:'Sheep are slow — let Moses carry them!',
+  pharaoh:'Pharaoh\'s chariot — the fastest of all!',chariot:'Fast, but struggles badly in sand and mud.',soldier:'A soldier on foot.'},
+ descB:{
+  joshua:'Swordsman. DOUBLE STRIKE: Joshua can attack twice in one turn.',
+  caleb:'Axeman. COURAGE: friends standing next to Caleb get +2 Attack and +2 Defense.',
+  moses:'Holding up the staff of God on the hilltop.',
+  aaron:'Not a fighter. Bring him next to Moses!',hur:'Not a fighter. Bring him next to Moses!',
+  israelite:'Not a fighter. Help this family reach the camp!',
+  isword:'Strong against axemen, weak against archers.',asword:'Strong against axemen, weak against archers.',
+  iarcher:'Shoots from 2 tiles away and can\'t be hit back. Strong against swordsmen, weak against axemen. Can\'t fight up close.',
+  aarcher:'Shoots from 2 tiles away. Strong against swordsmen, weak against axemen. Can\'t fight up close.',
+  iaxe:'Hits hard. Strong against archers, weak against swordsmen.',aaxe:'Hits hard. Strong against archers, weak against swordsmen.',
+  chief:'The leader of the Amalekites. Defeat him to win the battle!'},
+ terr:{'.':'Flat ground.','s':'Sand or mud — slow (costs 2 movement; 3 for chariots).','r':'Rock — blocked.','p':'Palm Tree — blocked.','P':'Pyramid — blocked.','h':'House — blocked.','t':'Tent — blocked.','^':'Hill — costs 2 movement, but gives +2 Defense to whoever stands on it.','w':'Sea water.','o':'The Red Sea.','op':'A dry path through the sea!','M':'★ Moses\' Rock. Moses must stand here to part the sea.','E':'Exit!'},
+ lv:[
+  {name:'Leaving Egypt',cine:['Long, long ago, God\'s people were slaves in the land of Egypt.','For hundreds of years they worked under the hot sun, and they cried out for help.','And God heard them.','He sent Moses to stand before Pharaoh, the great king, and say: "Let my people go!"','Ten mighty plagues shook Egypt, until at last Pharaoh said, "Go!"','Tonight, Israel walks out free. Lead them, Shepherd Squad!'],
+   tips:[['moses','Squad, let\'s go! Everyone head for the right edge of the map (the green arrows).'],['moses','Sheep are slow. If I stand next to one, I can carry it over to my other side!'],['N','If an Egyptian stops next to one of your squad — caught! EVERYONE must cross. Stay off the red tiles.']],taunt:'Where are the slaves? Find them!'},
+  {name:'Into the Wilderness',cine:['The city is far behind. Ahead lies the wide, empty wilderness.','By day, God leads His people in a pillar of cloud. By night, in a pillar of fire.','But back in Egypt, Pharaoh\'s heart grows hard again.','"Why did we let them go?" he shouts. "Ready my chariots!"','The ground begins to shake. Run, Squad, run!'],
+   tips:[['joshua','Chariots now! They\'re fast on flat ground but struggle in sand. Choose your path well!']],taunt:'Ready the chariots! After them!'},
+  {name:'By the Sea',cine:['The people reach the shore of the Red Sea.','In front of them: deep water. Behind them: Pharaoh\'s whole army.','The people are afraid. There is nowhere left to run.','But Moses says, "Do not be afraid. Stand still, and see how the LORD will save you today!"','Bring Moses to the rock by the sea, and watch what God will do.'],
+   tips:[['moses','Bring me to the ★ Rock by the sea. There I will stretch out my staff.'],['joshua','Pharaoh is here — he\'s the fastest. I\'ll hold them back!']],taunt:'What have we done? We let Israel go! After them!'},
+  {name:'Through the Sea',cine:['Moses stretches out his hand. All night long, a strong east wind blows.','And the sea splits in two!','The water stands like a wall on the right and on the left, and the ground between is dry.','Israel walks into the middle of the sea... and Pharaoh\'s army follows them in.','This is the last stretch. Get everyone across!'],
+   tips:[['moses','Almost there! Let\'s all cross to the far shore. No one left behind!']],taunt:'Follow them into the sea!'},
+  {name:'Ambush at Rephidim',cine:['Israel has crossed the sea. Now they walk through the dry and dusty wilderness.','At a place called Rephidim, the people are tired and thirsty.','Suddenly, from behind the rocks, the Amalekites attack!','They strike the weak and the weary at the back of the line.','Joshua! Caleb! Hold them off until the families reach the camp!'],
+   tips:[['joshua','Caleb, with me! We stand between Amalek and the families.'],['caleb','I\'m right beside you. Stay close to me and you fight stronger!'],['N','GOAL: Get the families (no weapons) to the green exit. Every family you save becomes a fighter for the next battle. Joshua and Caleb must survive!'],['N','To fight: tap a hero, tap where to move, then tap an enemy marked in red. Joshua can attack TWICE each turn.']]},
+  {name:'The Valley of Rephidim',cine:['Moses says to Joshua, "Choose men for us, and go out to fight Amalek."','Joshua gathers everyone who was saved from the ambush.','Swordsmen. Archers. Axemen. Each is strong against one, and weak against another.','Tomorrow Moses will stand on the hilltop with the staff of God in his hand.','Choose every fight wisely. Lead them, Joshua!'],
+   tips:[['joshua','Remember: sword beats axe, axe beats archer, archer beats sword!'],['caleb','And stand on the hills when you can — it\'s harder to hurt us up there.'],['N','GOAL: Defeat every Amalekite. Joshua and Caleb must survive. Tap an enemy to see how far it can reach.']]},
+  {name:'The Narrow Pass',cine:['The Amalekites pull back behind a wall of rock.','Their archers wait on the high ground. Their axemen guard the narrow gaps.','A wild charge will fail. A wise plan will win.','But Caleb is not afraid. "The LORD is with us," he says. "Stay close to me!"'],
+   tips:[['caleb','The guards won\'t move until we come close. Send the right fighter at each one!'],['N','GOAL: Defeat every Amalekite. Swordsmen break the axemen at the gaps; axemen crush the archers on the hills.']]},
+  {name:'The Hands of Moses',cine:['The battle rages all day long. The Amalekites keep coming.','On the hilltop, Moses holds up the staff of God. While his hands are up, Israel is winning!','But Moses\' arms grow tired. When his hands come down, Amalek starts to win.','Aaron! Hur! Run to Moses\' side and hold up his hands!','Hold on, Joshua. Help is coming.'],
+   tips:[['joshua','There are so many of them... and our arms feel so heavy!'],['aaron','Hur, come! We must reach Moses on the hill.'],['N','GOAL: Bring Aaron AND Hur next to Moses. Then every fighter grows stronger. Defeat the Amalekite Chief to win! Joshua, Caleb, Aaron and Hur must survive.']]}
+ ],
+ helpHTML:`<h2>How to Play</h2>
+ <ul><li>Tap one of your people, then tap a blue tile to move. No diagonal moves.</li>
+ <li>Or use the arrow buttons to move the cursor one tile at a time, then <b>Select</b>. <b>Cancel</b> goes back.</li>
+ <li>When everyone has acted (or you press <b>End Turn</b>), the enemy moves. Red striped tiles (<b>Danger</b>) show where the enemy can reach next turn.</li></ul>
+ <h3>Chapter 1 · Crossing the Red Sea</h3>
+ <ul><li><b>Goal:</b> bring the <b>whole squad</b> to the green exit. If an Egyptian stops next to one of them, you lose.</li>
+ <li><b>Moves:</b> Moses 3 · Joshua 3 · Israelite 3 · Sheep 2 · Soldier 3 · Chariot 4 · Pharaoh 5. Sand/mud costs 2 (3 for chariots).</li>
+ <li><b>Moses — Carry:</b> after moving, he can lift a friend next to him to his other side. <b>Joshua</b> can't be caught. <b>Cloud:</b> once per level, the enemy skips a turn.</li></ul>
+ <h3>Chapter 2 · The Battle with Amalek</h3>
+ <ul><li>Every fighter has <b>HP</b> (life), <b>Attack</b>, <b>Defense</b> and <b>Move</b>. Damage = Attack − Defense. A fighter who is hit strikes back if he can reach.</li>
+ <li><b>Sword beats Axe · Axe beats Archer · Archer beats Sword</b> (+3 damage when strong, −2 when weak).</li>
+ <li><b>Archers</b> shoot from exactly 2 tiles away and can't fight up close. <b>Hills</b> give +2 Defense.</li>
+ <li><b>Joshua — Double Strike:</b> attacks twice in one turn. <b>Caleb — Courage:</b> friends next to him get +2 Attack and +2 Defense.</li>
+ <li><b>Battle 1:</b> every family saved becomes a fighter in Battles 2–4. <b>Battle 4:</b> bring Aaron and Hur next to Moses to make all fighters stronger.</li>
+ <li>Joshua and Caleb (and Aaron and Hur) must survive.</li></ul>
+ <h3>Other</h3><ul><li>⛶ = full screen. Keyboard: arrow keys, Z = select, X = cancel, Enter = End Turn.</li></ul>`
+};
+const L=()=>S;
+/* ================= CHARACTERS (smooth vector art, pre-rendered at 96px) ================= */
+const OUT='#2a1a12',GOLD='#e8b923',SKA='#e9b384',SKB='#cf9560',SKC='#b9793f',STEEL='#dfe5ea',WOOD='#7a4f27';
+const CH={
+ moses:{robe:'#9a4030',trim:'#e2c48c',skin:SKA,head:'hood',hc:'#7a2f22',beard:'#f4f1e8',item:'staff'},
+ aaron:{robe:'#f6f3ea',trim:'#2f6fd6',skin:SKA,head:'turban',hc:'#f6f3ea',beard:'#b9b4aa',item:'rod',chest:GOLD},
+ hur:{robe:'#7a5ba8',trim:'#e2c48c',skin:SKA,head:'band',hc:'#e2c48c',hair:'#4a2f1a',beard:'#4a2f1a'},
+ joshua:{robe:'#2f6fd6',trim:GOLD,skin:SKA,head:'helmet',hc:GOLD,item:'sword',shield:GOLD,crest:'#d0402f'},
+ caleb:{robe:'#2e8b57',trim:'#e2c48c',skin:SKA,head:'helmet',hc:'#c98b55',beard:'#5a3a1a',item:'axe',crest:'#2e8b57'},
+ israelite:{robe:'#efe4c8',trim:'#2f6fd6',skin:SKA,head:'hood',hc:'#2f6fd6'},
+ isword:{robe:'#5b8fe0',trim:'#efe4c8',skin:SKA,head:'band',hc:'#efe4c8',hair:'#4a2f1a',item:'sword',shield:'#b97a45'},
+ iarcher:{robe:'#5b8fe0',trim:'#efe4c8',skin:SKA,head:'hood',hc:'#efe4c8',item:'bow'},
+ iaxe:{robe:'#5b8fe0',trim:'#efe4c8',skin:SKA,head:'band',hc:'#efe4c8',hair:'#2a1a12',beard:'#2a1a12',item:'axe'},
+ soldier:{robe:'#f6f3ea',trim:GOLD,skin:SKB,head:'nemes',hc:GOLD,item:'spear',shield:'#d0402f',angry:1},
+ asword:{robe:'#8d2836',trim:'#2a1a12',skin:SKC,head:'hood',hc:'#33222a',item:'sword',shield:'#5a3a1a',angry:1},
+ aarcher:{robe:'#8d2836',trim:'#2a1a12',skin:SKC,head:'hood',hc:'#33222a',item:'bow',angry:1},
+ aaxe:{robe:'#8d2836',trim:'#2a1a12',skin:SKC,head:'band',hc:'#33222a',hair:'#1a1010',beard:'#1a1010',item:'axe',angry:1},
+ chief:{robe:'#3a1420',trim:GOLD,skin:SKC,head:'crown',hc:'#33222a',beard:'#1a1010',item:'axe',cape:'#b3222f',angry:1,big:1}
+};
+function mkPen(c){c.lineJoin='round';c.lineCap='round';c.strokeStyle=OUT;c.lineWidth=1.5;
+ return(f,fill,stroke)=>{c.beginPath();f();if(fill){c.fillStyle=fill;c.fill();}if(stroke!==false)c.stroke();};}
+function hoodPath(c,r){c.moveTo(24-r,23);c.lineTo(24-r,15);c.arc(24,15,r,Math.PI,0);c.lineTo(24+r,23);c.lineTo(31.6,21);c.lineTo(31.6,15);c.arc(24,15,7.6,0,Math.PI,true);c.lineTo(16.4,21);c.closePath();}
+function drawItem(c,P,it){
+ const line=(x1,y1,x2,y2,col,w)=>{c.save();c.strokeStyle=OUT;c.lineWidth=w+1.6;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();};
+ if(it==='staff'){line(37,7,37,45,WOOD,2);P(()=>{c.arc(34.5,7,2.5,Math.PI,0);},null);}
+ if(it==='rod'){line(37,13,37,45,WOOD,2);P(()=>c.arc(37,11.5,2.4,0,7),GOLD);}
+ if(it==='spear'){line(37,11,37,45,WOOD,1.8);P(()=>{c.moveTo(37,3);c.lineTo(40,11);c.lineTo(34,11);c.closePath();},STEEL);}
+ if(it==='sword'){P(()=>{c.moveTo(35.4,28);c.lineTo(37.4,8);c.lineTo(40.2,5.5);c.lineTo(40,28.5);c.closePath();},STEEL);P(()=>c.rect(33,27.5,9.5,2.4),GOLD);line(37.6,30,37.4,33.5,WOOD,2);}
+ if(it==='axe'){line(36.5,43,38,8,WOOD,2);P(()=>{c.moveTo(38,9);c.quadraticCurveTo(47,6,46,18);c.quadraticCurveTo(42,15,37.6,17);c.closePath();},STEEL);}
+ if(it==='bow'){c.save();c.lineWidth=1;c.strokeStyle='#f6f3ea';c.beginPath();c.moveTo(35.2,14.5);c.lineTo(35.2,41.5);c.stroke();c.restore();
+  c.save();c.strokeStyle=OUT;c.lineWidth=3.8;c.beginPath();c.arc(31,28,14,-1.25,1.25);c.stroke();c.strokeStyle=WOOD;c.lineWidth=2.2;c.beginPath();c.arc(31,28,14,-1.25,1.25);c.stroke();c.restore();}
+}
+function human(c,o){
+ const P=mkPen(c);
+ if(o.big){c.translate(24,46);c.scale(1.1,1.1);c.translate(-24,-46);}
+ if(o.cape)P(()=>{c.moveTo(14,23);c.lineTo(8,43);c.lineTo(40,43);c.lineTo(34,23);c.closePath();},o.cape);
+ P(()=>c.ellipse(19.5,44.2,4,2.3,0,0,7),'#5a3a1a');P(()=>c.ellipse(28.5,44.2,4,2.3,0,0,7),'#5a3a1a');
+ P(()=>{c.moveTo(16.5,24);c.quadraticCurveTo(24,20.5,31.5,24);c.lineTo(35,41.5);c.quadraticCurveTo(24,45.5,13,41.5);c.closePath();},o.robe);
+ P(()=>{c.moveTo(15.2,32);c.lineTo(32.8,32);c.lineTo(33.2,34.6);c.lineTo(14.8,34.6);c.closePath();},o.trim,false);
+ if(o.chest)P(()=>c.rect(20.5,25.5,7,5.5),o.chest);
+ drawItem(c,P,o.item);
+ P(()=>c.arc(34.6,31,3,0,7),o.skin);
+ if(o.shield){P(()=>c.arc(12.5,33,6.4,0,7),o.shield);P(()=>c.arc(12.5,33,2,0,7),'#f6f3ea');}
+ else P(()=>c.arc(13.6,31,3,0,7),o.skin);
+ P(()=>c.arc(24,15,8.6,0,7),o.skin);
+ if(o.hair)P(()=>{c.arc(24,14.4,8.9,Math.PI*1.02,Math.PI*1.98);c.quadraticCurveTo(24,9.5,15.2,13.8);},o.hair);
+ if(o.beard)P(()=>{c.moveTo(16,17.5);c.quadraticCurveTo(24,32,32,17.5);c.quadraticCurveTo(24,21.5,16,17.5);},o.beard);
+ const h=o.head;
+ if(h==='hood'||h==='crown')P(()=>hoodPath(c,10.4),o.hc);
+ if(h==='nemes'){P(()=>hoodPath(c,10.8),o.hc);c.save();c.strokeStyle='#1f4fa8';c.lineWidth=1.3;for(const a of[-.9,-.45,0,.45,.9]){c.beginPath();c.moveTo(24+Math.sin(a)*7.8,15-Math.cos(a)*7.8);c.lineTo(24+Math.sin(a)*10.4,15-Math.cos(a)*10.4);c.stroke();}c.restore();}
+ if(h==='helmet'){if(o.crest)P(()=>{c.moveTo(20,6);c.quadraticCurveTo(24,-1,28,6);c.closePath();},o.crest);
+  P(()=>{c.arc(24,14,9.4,Math.PI,0);c.closePath();},o.hc);P(()=>c.rect(13.6,12.8,20.8,2.4),o.hc);P(()=>c.rect(23,14.5,2,4.2),o.hc);}
+ if(h==='turban'){P(()=>c.ellipse(24,8.8,10.2,5.2,0,0,7),o.hc);P(()=>c.arc(24,8.6,1.7,0,7),GOLD);}
+ if(h==='band')P(()=>c.rect(15,9.6,18,2.6),o.hc);
+ if(h==='crown')P(()=>{c.moveTo(15,10);c.lineTo(15,5);c.lineTo(19.5,8);c.lineTo(24,3.5);c.lineTo(28.5,8);c.lineTo(33,5);c.lineTo(33,10);c.closePath();},GOLD);
+ c.fillStyle=OUT;c.beginPath();c.arc(20.8,15.8,1.3,0,7);c.arc(27.2,15.8,1.3,0,7);c.fill();
+ if(o.angry){c.save();c.lineWidth=1.3;c.beginPath();c.moveTo(18.6,12.6);c.lineTo(22.4,13.8);c.moveTo(29.4,12.6);c.lineTo(25.6,13.8);c.stroke();c.restore();}
+}
+function sheepArt(c){const P=mkPen(c);
+ for(const x of[16,22,29,34])P(()=>c.rect(x,35,2.4,8),'#4a4a4a');
+ P(()=>{for(const[x,y,r]of[[14,30,7],[20,25,7.5],[28,24,8],[34,28,7],[32,34,6.5],[23,35,7],[15,35,6]]){c.moveTo(x+r,y);c.arc(x,y,r,0,7);}},'#fbfaf5');
+ c.fillStyle='#fbfaf5';c.beginPath();c.ellipse(24,30,13,7.5,0,0,7);c.fill();
+ P(()=>c.ellipse(39.5,27,5,5.8,0,0,7),'#4a4a4a');P(()=>c.ellipse(36,22.5,2.6,1.6,-.6,0,7),'#4a4a4a');
+ c.fillStyle='#fff';c.beginPath();c.arc(40.6,25.8,1.3,0,7);c.fill();c.fillStyle=OUT;c.beginPath();c.arc(40.9,25.8,.7,0,7);c.fill();
+ P(()=>c.arc(27,21,4.2,0,7),'#fbfaf5');
+}
+function chariotArt(c,royal){const P=mkPen(c),horse=royal?'#f6f3ea':'#8a5a2b',cart=royal?GOLD:'#c0392b';
+ c.save();c.lineWidth=2.2;for(const x of[29,33,39,43]){c.beginPath();c.moveTo(x,33);c.lineTo(x+(x%2?1:-1),44);c.stroke();}c.restore();
+ P(()=>c.ellipse(36,29.5,9.5,5.6,0,0,7),horse);
+ P(()=>{c.moveTo(41,27);c.lineTo(44,15);c.lineTo(47.4,17.5);c.lineTo(46.4,23);c.lineTo(45,30);c.closePath();},horse);
+ P(()=>{c.moveTo(43.6,14.6);c.lineTo(45,10.8);c.lineTo(46.6,14.8);},horse);
+ c.fillStyle=OUT;c.beginPath();c.arc(45.6,18.2,.9,0,7);c.fill();
+ P(()=>{c.moveTo(27,27);c.quadraticCurveTo(23,29,24.5,35);},null);
+ c.save();c.lineWidth=1.2;c.beginPath();c.moveTo(22,28.5);c.lineTo(30,28.5);c.stroke();c.restore();
+ P(()=>{c.moveTo(3,20);c.lineTo(22,20);c.lineTo(22,34);c.lineTo(7,34);c.quadraticCurveTo(3,30,3,20);},cart);
+ P(()=>c.rect(3,20,19,2.6),royal?'#1f4fa8':GOLD);
+ P(()=>{c.moveTo(8.5,21);c.lineTo(8,12);c.quadraticCurveTo(12.5,9.5,17,12);c.lineTo(16.5,21);c.closePath();},'#f6f3ea');
+ P(()=>c.arc(12.5,8.6,5.4,0,7),SKB);
+ P(()=>{c.moveTo(6.4,13);c.lineTo(6.4,8.6);c.arc(12.5,8.6,6.1,Math.PI,0);c.lineTo(18.6,13);c.lineTo(17,11.6);c.lineTo(17,8.6);c.arc(12.5,8.6,4.4,0,Math.PI,true);c.lineTo(8,11.6);c.closePath();},royal?'#1f4fa8':GOLD);
+ if(royal)P(()=>{c.moveTo(8,3.6);c.lineTo(8,.6);c.lineTo(10.6,2.4);c.lineTo(12.5,0);c.lineTo(14.4,2.4);c.lineTo(17,.6);c.lineTo(17,3.6);c.closePath();},GOLD);
+ c.fillStyle=OUT;c.beginPath();c.arc(11,9,.9,0,7);c.arc(14.6,9,.9,0,7);c.fill();
+ P(()=>c.arc(12.5,37,7.4,0,7),'#7a4f27');c.save();c.lineWidth=1.1;for(let i=0;i<4;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(12.5-Math.cos(a)*7,37-Math.sin(a)*7);c.lineTo(12.5+Math.cos(a)*7,37+Math.sin(a)*7);c.stroke();}c.restore();
+ P(()=>c.arc(12.5,37,2,0,7),GOLD);
+}
+const SPRC={};
+function mkSprite(k){const cvs=document.createElement('canvas');cvs.width=cvs.height=96;const c=cvs.getContext('2d');c.scale(2,2);
+ if(k==='sheep')sheepArt(c);else if(k==='chariot')chariotArt(c,false);else if(k==='pharaoh')chariotArt(c,true);else human(c,CH[k]);return cvs;}
+for(const k of[...Object.keys(CH),'sheep','chariot','pharaoh'])SPRC[k]=mkSprite(k);
+
+/* ================= LEVELS ================= */
+const LEVELS=[
+ {ch:1,n:1,theme:'city',delay:3,par:7,ai:'chase',boss:'soldier',cast:['moses','joshua','israelite','sheep'],map:[
+  "PP....p....r...E",
+  "P..h......ss...E",
+  "....h..r..s....E",
+  "..........p....E",
+  ".....s.........E",
+  "..h....ss..r...E",
+  "....p..s.......E",
+  "P.h.......p....E",
+  "PP...r.........E"],
+  units:[['moses',4,4],['joshua',3,4],['israelite',5,2],['israelite',5,6],['sheep',3,3],['sheep',3,5],
+   ['soldier',0,3],['soldier',0,4],['soldier',0,5]]},
+ {ch:1,n:2,theme:'wild',delay:2,par:7,ai:'chase',boss:'chariot',cast:['israelite','sheep','moses','chariot'],map:[
+  "....r....s...r.E",
+  "...sr..s.....r.E",
+  "....r..ss......E",
+  ".......rr..s.r.E",
+  "...s...rr..s.r.E",
+  "....r......s...E",
+  "....r.ss.r...r.E",
+  "..s.r..s.r...r.E",
+  "....r........r.E"],
+  units:[['moses',5,4],['joshua',4,4],['israelite',5,2],['israelite',5,6],['sheep',4,3],['sheep',5,5],
+   ['chariot',0,2],['chariot',0,6],['soldier',0,3],['soldier',0,4],['soldier',0,5]]},
+ {ch:1,n:3,theme:'shore',delay:2,par:7,ai:'hunt',boss:'pharaoh',part:true,sea:1,cast:['moses','sheep','israelite','pharaoh'],map:[
+  "..rs...s...p.www",
+  "...s.r.s.....www",
+  "..rs......r..www",
+  "...s..rr..s..ooo",
+  "...s...r....Mooo",
+  "...s......s..ooo",
+  "..rs.s..r....www",
+  "...ss........www",
+  "..ps....r..p.www"],
+  units:[['moses',6,4],['joshua',5,4],['israelite',6,2],['israelite',6,6],['sheep',7,2],['sheep',7,6],['sheep',5,5],
+   ['pharaoh',0,4],['chariot',0,2],['chariot',0,6],['soldier',1,3],['soldier',1,5],['soldier',0,7]]},
+ {ch:1,n:4,theme:'sea',delay:2,par:6,ai:'hunt',boss:'pharaoh',finale:'sea',sea:1,cast:['moses','israelite','sheep','pharaoh','chariot'],map:[
+  "wwwwwwwwwwwwwwww",
+  "...s....r...s..E",
+  "..rs...s..r....E",
+  "...s.r..s....r.E",
+  "..ss....r..s...E",
+  "...sr.s....r...E",
+  "..rs...s..r..s.E",
+  "...s.s......r..E",
+  "wwwwwwwwwwwwwwww"],
+  units:[['moses',6,4],['joshua',5,4],['israelite',6,2],['israelite',6,6],['sheep',7,3],['sheep',7,5],['sheep',5,5],
+   ['pharaoh',0,4],['chariot',0,2],['chariot',0,6],['soldier',1,3],['soldier',1,5],['soldier',0,1],['soldier',0,7]]},
+ /* ---------- Chapter 2: battles ---------- */
+ {ch:2,n:1,mode:'battle',goal:'escape',theme:'wild',delay:0,par:9,cast:['joshua','caleb','israelite','asword','aaxe'],map:[
+  "..r....s.....t.E",
+  ".......s..r....E",
+  "...s.........r.E",
+  "....r...p......E",
+  "...............E",
+  "..s....r...s...E",
+  "....p.....r....E",
+  ".......s.....t.E",
+  "..r............E"],
+  units:[['joshua',10,3],['caleb',10,5],['israelite',4,2],['israelite',5,4],['israelite',3,6],['israelite',6,3],['israelite',6,5],['israelite',7,4],
+   ['asword',0,3],['asword',0,5],['aaxe',1,1],['aaxe',1,7],['aarcher',0,4],['aarcher',3,0],['asword',5,8]]},
+ {ch:2,n:2,mode:'battle',goal:'rout',theme:'wild',delay:0,par:7,cast:['joshua','caleb','isword','iarcher','iaxe'],map:[
+  "....r.....^^....",
+  "..........^.....",
+  "...s..rr......r.",
+  "......r....s....",
+  "....^......p....",
+  "...........s..r.",
+  "..r...rr........",
+  "....s.....^.....",
+  "........r.^^...."],
+  units:[['joshua',2,3],['caleb',2,5],['army',1,3],['army',1,5],['army',2,2],['army',3,6],['army',1,4],['army',0,4],
+   ['asword',13,3],['asword',13,5],['asword',12,4],['aaxe',14,3],['aaxe',14,6],['aarcher',10,1],['aarcher',10,7],['asword',15,4],['aarcher',14,1]]},
+ {ch:2,n:3,mode:'battle',goal:'rout',theme:'wild',delay:0,par:8,cast:['caleb','joshua','iaxe','aarcher','aaxe'],map:[
+  "......r....^....",
+  "......r...^^....",
+  "...s..r.........",
+  "..........s.....",
+  "......r..^......",
+  "......r.........",
+  "...p..rr...s....",
+  "..............^.",
+  "......r....^^..."],
+  units:[['joshua',2,3],['caleb',2,5],['army',1,2],['army',1,4],['army',1,6],['army',0,3],['army',0,5],['army',3,4],
+   ['aaxe',7,3,'hold'],['aaxe',7,7,'hold'],['aarcher',9,4,'hold'],['aarcher',10,1,'hold'],['aarcher',11,8,'hold'],['asword',12,3],['asword',12,5],['asword',13,6],['aaxe',11,5,'hold']]},
+ {ch:2,n:4,mode:'battle',goal:'chief',weary:true,finale:'altar',theme:'wild',delay:0,par:9,cast:['moses','aaron','hur','joshua','chief'],map:[
+  "...r.^^^^r......",
+  ".....^^^^r...s..",
+  "...rrr.rrr......",
+  "................",
+  "..r.......r.....",
+  "......s.........",
+  "....r.....r..s..",
+  ".........p......",
+  "..s...r........."],
+  units:[['joshua',6,4],['caleb',6,5],['moses',5,0],['aaron',1,4],['hur',1,5],['army',5,3],['army',5,6],['army',5,4],['army',5,5],['army',4,4],['army',4,5],
+   ['chief',14,5,'hold'],['asword',11,4],['asword',12,6],['asword',13,3],['aaxe',11,7],['aaxe',13,7],['aaxe',14,3,'hold'],['aarcher',12,2],['aarcher',13,5],['aarcher',15,6,'hold']]}
+];
+const KINDS={
+ moses:{mv:3,team:'p',b:{hp:99,atk:0,def:9,mv:0,rng:0,still:true}},
+ joshua:{mv:3,team:'p',b:{hp:26,atk:9,def:4,mv:4,rng:1,cls:'sword',major:true}},
+ caleb:{mv:3,team:'p',b:{hp:28,atk:8,def:5,mv:3,rng:1,cls:'axe',major:true}},
+ aaron:{mv:3,team:'p',b:{hp:14,atk:0,def:1,mv:3,rng:0,major:true}},
+ hur:{mv:3,team:'p',b:{hp:14,atk:0,def:1,mv:3,rng:0,major:true}},
+ israelite:{mv:3,team:'p',b:{hp:8,atk:0,def:0,mv:3,rng:0}},
+ sheep:{mv:2,team:'p'},
+ isword:{mv:3,team:'p',b:{hp:16,atk:6,def:3,mv:3,rng:1,cls:'sword'}},
+ iarcher:{mv:3,team:'p',b:{hp:12,atk:6,def:1,mv:3,rng:2,cls:'bow'}},
+ iaxe:{mv:3,team:'p',b:{hp:18,atk:8,def:1,mv:3,rng:1,cls:'axe'}},
+ pharaoh:{mv:5,team:'e',wheel:true},chariot:{mv:4,team:'e',wheel:true},soldier:{mv:3,team:'e'},
+ asword:{mv:3,team:'e',b:{hp:14,atk:7,def:3,mv:3,rng:1,cls:'sword'}},
+ aarcher:{mv:3,team:'e',b:{hp:10,atk:7,def:1,mv:3,rng:2,cls:'bow'}},
+ aaxe:{mv:3,team:'e',b:{hp:16,atk:9,def:1,mv:3,rng:1,cls:'axe'}},
+ chief:{mv:3,team:'e',b:{hp:30,atk:9,def:4,mv:3,rng:1,cls:'axe',boss:true}}
+};
+const ARMY=['isword','iarcher','iaxe','isword','iarcher','iaxe'];
+const BEATS={sword:'axe',axe:'bow',bow:'sword'};
+
+/* ================= STATE ================= */
+let G,units,F=0,LV=LEVELS[0],lvIdx=0;
+let prog={s:[0,0,0,0,0,0,0,0],army:3};
+try{const p=JSON.parse(store('ssq_prog2'));if(p&&Array.isArray(p.s)&&p.s.length===LEVELS.length)prog=p;}catch(e){}
+const battle=()=>LV.mode==='battle';
+const unlocked=i=>LEVELS[i].n===1||prog.s[i-1]>0;
+function setup(i){
+ lvIdx=i;LV=LEVELS[i];const cnt={},B=battle();let slot=0;const army=Math.max(2,Math.min(6,prog.army||3));
+ units=[];
+ for(let[k,x,y,flag]of LV.units){
+  if(k==='army'){if(slot>=army)continue;k=ARMY[slot++];}
+  cnt[k]=(cnt[k]||0)+1;const K=KINDS[k],u={id:units.length,kind:k,n:cnt[k],x,y,team:K.team,alive:true,safe:false,done:false,flash:false,lift:false,bx:0,by:0,mv:K.mv,rng:0,hold:flag==='hold'};
+  if(B){const b=K.b;Object.assign(u,{hp:b.hp,max:b.hp,atk:b.atk,def:b.def,mv:b.mv,rng:b.rng,cls:b.cls||null,major:!!b.major,boss:!!b.boss,still:!!b.still,acts:1});}
+  units.push(u);
+ }
+ units.forEach(u=>{u.multi=cnt[u.kind]>1;});
+ const m=units[0];
+ G={phase:'title',turn:1,parted:false,flood:0,pillar:B?0:1,pillarActive:false,hands:false,sel:null,range:null,eRange:null,carry:null,atk:null,pops:[],danger:new Set(),cur:{x:m.x,y:m.y},busy:false,kb:false,showDanger:G?G.showDanger:true};
+}
+const uname=u=>L().names[u.kind]+(u.multi?' '+u.n:'');
+const ch=(x,y)=>LV.map[y][x];
+const inB=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
+const active=u=>u.alive&&!u.safe;
+const unitAt=(x,y)=>units.find(u=>active(u)&&u.x===x&&u.y===y);
+const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+const adj=(a,b)=>dist(a,b)===1;
+const moses=()=>units.find(u=>u.kind==='moses');
+const players=()=>units.filter(u=>u.team==='p');
+const enemies=()=>units.filter(u=>u.team==='e'&&u.alive);
+const catchable=u=>u.team==='p'&&active(u)&&u.kind!=='joshua';
+const isExit=(x,y)=>{const c=ch(x,y);return c==='E'||(c==='o'&&G.parted&&x===W-1);};
+const enemyMoves=()=>G.turn>LV.delay&&!G.pillarActive;
+
+function enterCost(u,x,y){
+ const c=ch(x,y),K=KINDS[u.kind];
+ if('rpPhwt'.includes(c))return INF;
+ if(c==='o'){if(!G.parted)return INF;if(x===W-1)return u.team==='p'?1:INF;return 1;}
+ if(c==='E')return u.team==='p'&&!(battle()&&u.rng)?1:INF;
+ if(c==='s')return K.wheel?3:2;
+ if(c==='^')return 2;
+ return 1;
+}
+function reach(u){
+ const mv=u.mv,dist=new Map(),prev=new Map(),pass=u.kind==='joshua'&&!battle();
+ dist.set(key(u.x,u.y),0);const pq=[[0,u.x,u.y]];
+ while(pq.length){
+  pq.sort((a,b)=>a[0]-b[0]);const[d,x,y]=pq.shift();
+  if(d>dist.get(key(x,y)))continue;
+  for(const[dx,dy]of DIRS){
+   const nx=x+dx,ny=y+dy;if(!inB(nx,ny))continue;
+   const c=enterCost(u,nx,ny);if(c>=INF)continue;
+   const o=unitAt(nx,ny);if(o&&o.team!==u.team&&!pass)continue;
+   const nd=d+c;if(nd>mv)continue;const nk=key(nx,ny);
+   if(!dist.has(nk)||nd<dist.get(nk)){dist.set(nk,nd);prev.set(nk,key(x,y));pq.push([nd,nx,ny]);}
+  }
+ }
+ const dest=new Set();
+ for(const k of dist.keys()){const[x,y]=unkey(k);const o=unitAt(x,y);if(!o||o===u)dest.add(k);}
+ return{dist,prev,dest};
+}
+function pathTo(r,k){const p=[];let c=k;while(c!==undefined){p.unshift(c);c=r.prev.get(c);}return p;}
+function distField(u,sources,blocked){
+ const dist=new Map(),pq=[];blocked=blocked||(()=>false);
+ for(const[x,y,v0]of sources){const k=key(x,y),v=v0||0;if(!dist.has(k)||v<dist.get(k)){dist.set(k,v);pq.push([v,x,y]);}}
+ while(pq.length){
+  pq.sort((a,b)=>a[0]-b[0]);const[d,x,y]=pq.shift();if(d>dist.get(key(x,y)))continue;
+  const cHere=enterCost(u,x,y);if(cHere>=INF)continue;
+  for(const[dx,dy]of DIRS){const nx=x+dx,ny=y+dy;if(!inB(nx,ny)||enterCost(u,nx,ny)>=INF||blocked(nx,ny))continue;
+   const nd=d+cHere,nk=key(nx,ny);if(!dist.has(nk)||nd<dist.get(nk)){dist.set(nk,nd);pq.push([nd,nx,ny]);}}
+ }
+ return dist;
+}
+/* tiles at exactly attack distance from (x,y) */
+function ring(x,y,rng){const o=[];if(rng===2){for(const[dx,dy]of[[2,0],[-2,0],[0,2],[0,-2],[1,1],[1,-1],[-1,1],[-1,-1]])if(inB(x+dx,y+dy))o.push([x+dx,y+dy]);}
+ else for(const[dx,dy]of DIRS)if(inB(x+dx,y+dy))o.push([x+dx,y+dy]);return o;}
+function calcDanger(){
+ const D=new Set();G.danger=D;
+ if(G.phase!=='player'||!enemyMoves())return;
+ for(const e of enemies()){if(battle()&&!e.rng)continue;const r=reach(e);
+  for(const k of r.dest){const[x,y]=unkey(k);for(const[a,b]of ring(x,y,battle()?e.rng:1))D.add(key(a,b));}}
+}
+
+/* ================= BATTLE RULES ================= */
+function stat(u,k){
+ let v=u[k];
+ if(u.team==='p'&&u.rng){const c=units.find(z=>z.kind==='caleb'&&active(z));if(c&&c!==u&&adj(c,u))v+=2;if(LV.weary)v+=G.hands?2:-2;}
+ return Math.max(0,v);
+}
+const inRng=(a,t)=>a.rng>0&&dist(a,t)===(a.rng===2?2:1);
+function dmg(a,t){const tri=BEATS[a.cls]===t.cls?3:BEATS[t.cls]===a.cls?-2:0;
+ return Math.max(1,stat(a,'atk')+tri-stat(t,'def')-(ch(t.x,t.y)==='^'?2:0));}
+function targetsOf(u){
+ const m=new Map();if(!u.rng||u.acts<1)return m;
+ for(const t of units){if(!active(t)||t.team===u.team||t.still||!inRng(u,t))continue;
+  const d=dmg(u,t),c=d<t.hp&&inRng(t,u)?dmg(t,u):0;m.set(key(t.x,t.y),{t,d,c});}
+ return m;
+}
+function pop(u,s,col){G.pops.push({x:u.x,y:u.y,s,col:col||'#fff',t:performance.now()});}
+async function strike(a,t){
+ const d=dmg(a,t);a.bx=(t.x-a.x)*3;a.by=(t.y-a.y)*3;SFX.hit();await sleep(110);a.bx=a.by=0;
+ t.hp=Math.max(0,t.hp-d);pop(t,'-'+d,'#ffd9d0');t.flash=true;await sleep(170);t.flash=false;
+ if(t.hp<=0){t.alive=false;SFX.caught();await sleep(160);}
+}
+async function fight(a,t){
+ a.acts--;await strike(a,t);
+ if(active(t)&&active(a)&&inRng(t,a))await strike(t,a);
+ await sleep(120);
+ return checkBattle();
+}
+async function checkBattle(){
+ const P=L(),dead=units.find(u=>!u.alive&&u.major);
+ if(dead){await loseLevel(P.fallen(uname(dead)),dead.kind);return true;}
+ const foes=enemies();
+ if(LV.goal==='escape'){const civ=players().filter(p=>!p.rng),left=civ.filter(active);
+  if(!left.length||!foes.length){const saved=civ.filter(c=>c.alive).length;
+   if(!saved){await loseLevel(P.noneSaved,'aaxe');return true;}
+   civ.forEach(c=>{if(c.alive)c.safe=true;});await winLevel({saved,total:civ.length});return true;}}
+ if(LV.goal==='rout'&&!foes.length){await winLevel();return true;}
+ if(LV.goal==='chief'&&!foes.some(e=>e.boss)){await winLevel();return true;}
+ return false;
+}
+async function checkHands(){
+ if(!LV.weary||G.hands)return;const m=moses(),a=units.filter(u=>(u.kind==='aaron'||u.kind==='hur')&&active(u)&&adj(u,m));
+ if(a.length<2)return;
+ G.hands=true;SFX.cloud();players().forEach(p=>{if(active(p)&&p.rng){p.hp=Math.min(p.max,p.hp+10);pop(p,'+2','#bff7c9');}});
+ await sleep(500);await say(L().hands);calcDanger();
+}
+
+/* ================= SOUND ================= */
+let AC=null;
+function beep(f=440,d=.06,type='square',vol=.035,slide=0){
+ if(muted)return;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ if(slide)o.frequency.linearRampToValueAtTime(Math.max(40,f+slide),t+d);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}
+}
+const jingle=(fs,st=110,d=.1)=>fs.forEach((f,i)=>setTimeout(()=>beep(f,d,'triangle',.06),i*st));
+const SFX={
+ sel:()=>beep(988,.05,'triangle',.05),cur:()=>beep(1320,.02,'triangle',.03),step:()=>beep(392,.03,'triangle',.04),
+ cancel:()=>beep(262,.07,'triangle',.05),hop:()=>beep(660,.12,'triangle',.05,300),hit:()=>beep(180,.09,'sawtooth',.06,-90),
+ caught:()=>beep(520,.25,'sawtooth',.05,-400),
+ safe:()=>jingle([784,988,1319],80,.08),
+ part:()=>{for(let i=0;i<10;i++)setTimeout(()=>beep(120+i*40,.18,'triangle',.07,200),i*90);},
+ phase:()=>jingle([523,784],120),epase:()=>jingle([392,262],120),
+ win:()=>jingle([523,659,784,1047,784,1047],140,.13),lose:()=>jingle([392,370,349,330,262],180,.16),
+ cloud:()=>jingle([330,440,554,659],120,.15)
+};
+
+/* ================= DIALOG / INFO PANEL ================= */
+const elWho=$('who'),elTxt=$('txt'),elMore=$('more'),elAv=$('av'),avx=elAv.getContext('2d');
+let dlg=null;
+function setSpeaker(w){
+ const isUnit=w&&SPRC[w];
+ elWho.textContent=!w||w==='N'?'':(L().names[w]||w);
+ elWho.className='who'+(isUnit&&KINDS[w].team==='e'?' e':'');
+ elAv.classList.toggle('on',!!isUnit);
+ if(isUnit){avx.clearRect(0,0,96,96);avx.drawImage(SPRC[w],0,0);}
+}
+function say(lines){return new Promise(res=>{dlg={q:lines.slice(),res};updateUI();nextLine();});}
+function nextLine(){
+ if(!dlg)return;
+ if(!dlg.q.length){const r=dlg.res;dlg=null;elMore.hidden=true;updateUI();r();return;}
+ const[w,s]=dlg.q.shift();setSpeaker(w);typeText(s);
+}
+function typeText(s){
+ dlg.full=s;dlg.i=0;dlg.typing=true;elTxt.textContent='';elMore.hidden=true;clearInterval(dlg.tm);
+ dlg.tm=setInterval(()=>{dlg.i++;elTxt.textContent=s.slice(0,dlg.i);if(dlg.i%3===0)beep(660,.012,'square',.012);
+  if(dlg.i>=s.length){clearInterval(dlg.tm);dlg.typing=false;elMore.hidden=false;}},18);
+}
+function advance(){
+ if(!dlg)return false;
+ if(dlg.typing){clearInterval(dlg.tm);elTxt.textContent=dlg.full;dlg.typing=false;elMore.hidden=false;}
+ else nextLine();
+ return true;
+}
+function setInfo(w,s){if(dlg)return;setSpeaker(w);elTxt.textContent=s;elMore.hidden=true;}
+
+/* ================= DRAWING ================= */
+const T={sand:'#f1dca7',sandDot:'#dcc085',slow:'#dcb873',slowLine:'#b8914c',bed:'#e3d3b0',bedDot:'#c4b089',mud:'#b79668',mudLine:'#8a6c42',
+ rock:'#8a8f99',rockD:'#4b4f58',rockL:'#b8bcc4',trunk:'#8a5a2b',leaf:'#3f9b4b',leafD:'#2c7337',pyrL:'#efcf86',pyrD:'#c99f52',pyrO:'#8a6a35',
+ brick:'#d4a373',brickD:'#8f6239',sea:'#2f7fc1',seaD:'#2569a3',wave:'#7cc0ef',foam:'#e9f6ff',grass:'#9bd56f',grassD:'#3f9b4b',door:'#5a3a1a',
+ hill:'#cfae6c',hillL:'#e4c98c',hillD:'#a88545',tent:'#f6f3ea',tentD:'#b9b4aa'};
+function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+function ground(X,Y,s){const sea=LV.theme==='sea',a=sea?T.bed:T.sand,b=sea?T.bedDot:T.sandDot;
+ R(X,Y,16,16,a);const o=s%5;R(X+2+o,Y+3,1,1,b);R(X+11-o,Y+8,1,1,b);R(X+5+o,Y+12,1,1,b);R(X+13,Y+14-o,1,1,b);}
+function water(X,Y,x,y){R(X,Y,16,16,T.sea);const o=(F+x+y)%4;R(X+(o*3)%12,Y+4,4,1,T.wave);R(X+(o*3+7)%12,Y+9,4,1,T.wave);R(X+(o*3+3)%12,Y+13,3,1,T.wave);}
+function exitTile(X,Y,s){ground(X,Y,s);ctx.fillStyle='rgba(63,155,75,.35)';ctx.fillRect(X,Y,16,16);
+ const o=F%3;for(const yy of[3,9]){const x0=X+3+o*2;R(x0,Y+yy,2,1,T.grassD);R(x0+1,Y+yy+1,2,1,T.grassD);R(x0+2,Y+yy+2,2,1,T.grassD);R(x0+1,Y+yy+3,2,1,T.grassD);R(x0,Y+yy+4,2,1,T.grassD);}}
+function drawTile(x,y){
+ const X=x*TS,Y=y*TS,c=ch(x,y),s=x*3+y*7;
+ if(G.flood&&(y<G.flood||y>=H-G.flood)){water(X,Y,x,y);return;}
+ switch(c){
+ case '.':ground(X,Y,s);break;
+ case 's':if(LV.theme==='sea'){R(X,Y,16,16,T.mud);R(X+2,Y+4,5,1,T.mudLine);R(X+9,Y+7,4,2,T.mudLine);R(X+4,Y+11,6,1,T.mudLine);R(X+12,Y+13,2,1,T.mudLine);}
+  else{R(X,Y,16,16,T.slow);R(X+2,Y+4,6,1,T.slowLine);R(X+3,Y+3,3,1,T.slowLine);R(X+9,Y+9,5,1,T.slowLine);R(X+10,Y+8,3,1,T.slowLine);R(X+3,Y+13,5,1,T.slowLine);}break;
+ case '^':R(X,Y,16,16,T.hill);R(X,Y,16,1,T.hillL);R(X,Y,1,16,T.hillL);R(X,Y+15,16,1,T.hillD);R(X+15,Y,1,16,T.hillD);
+  R(X+3,Y+5,4,1,T.hillD);R(X+2,Y+6,2,1,T.hillD);R(X+9,Y+10,4,1,T.hillD);R(X+8,Y+11,2,1,T.hillD);R(X+11,Y+4,2,1,T.hillL);R(X+4,Y+12,2,1,T.hillL);break;
+ case 't':ground(X,Y,s);for(let r=0;r<=10;r++){const h=Math.round(r*.6)+1;R(X+8-h,Y+3+r,h*2,1,r%4===3?T.tentD:T.tent);R(X+8-h,Y+3+r,1,1,T.door);R(X+7+h,Y+3+r,1,1,T.door);}
+  R(X+1,Y+14,14,1,T.door);R(X+7,Y+8,2,6,T.door);R(X+7,Y+1,1,3,T.door);R(X+8,Y+1,3,2,'#d0402f');break;
+ case 'r':ground(X,Y,s);R(X+3,Y+5,10,9,T.rock);R(X+4,Y+4,8,1,T.rockD);R(X+2,Y+6,1,7,T.rockD);R(X+13,Y+6,1,7,T.rockD);R(X+3,Y+14,10,1,T.rockD);
+  R(X+3,Y+5,1,1,T.rockD);R(X+12,Y+5,1,1,T.rockD);R(X+5,Y+6,3,2,T.rockL);R(X+9,Y+10,2,2,T.rockD);break;
+ case 'p':ground(X,Y,s);R(X+5,Y+14,7,1,T.sandDot);R(X+7,Y+6,2,9,T.trunk);R(X+7,Y+9,2,1,T.door);R(X+7,Y+12,2,1,T.door);
+  R(X+5,Y+1,6,2,T.leaf);R(X+3,Y+3,10,2,T.leaf);R(X+1,Y+5,4,2,T.leafD);R(X+11,Y+5,4,2,T.leafD);R(X+1,Y+7,2,1,T.leafD);R(X+13,Y+7,2,1,T.leafD);
+  R(X+6,Y+2,4,1,T.grass);R(X+6,Y+5,1,2,T.trunk);R(X+9,Y+5,1,2,T.trunk);break;
+ case 'P':ground(X,Y,s);for(let r=0;r<=12;r++){const h=Math.round(r*.55)+1;R(X+8-h,Y+2+r,h,1,T.pyrL);R(X+8,Y+2+r,h,1,T.pyrD);R(X+8-h,Y+2+r,1,1,T.pyrO);R(X+7+h,Y+2+r,1,1,T.pyrO);}
+  R(X+1,Y+15,15,1,T.pyrO);break;
+ case 'h':ground(X,Y,s);R(X+2,Y+5,12,10,T.brick);R(X+2,Y+5,1,10,T.brickD);R(X+13,Y+5,1,10,T.brickD);R(X+2,Y+14,12,1,T.brickD);
+  R(X+1,Y+3,14,2,T.brickD);R(X+7,Y+9,3,5,T.door);R(X+4,Y+7,2,2,T.door);R(X+10,Y+7,2,2,T.door);break;
+ case 'w':water(X,Y,x,y);
+  if(LV.theme==='sea'){if(y<H/2){R(X,Y+12,16,4,T.seaD);R(X,Y+11,16,1,T.foam);}else{R(X,Y,16,4,T.seaD);R(X,Y+4,16,1,T.foam);}}
+  else{if(inB(x,y+1)&&ch(x,y+1)==='o'&&G.parted){R(X,Y+11,16,5,T.wave);R(X,Y+11,16,1,T.foam);}
+   if(inB(x,y-1)&&ch(x,y-1)==='o'&&G.parted){R(X,Y,16,5,T.wave);R(X,Y+4,16,1,T.foam);}}
+  break;
+ case 'o':if(!G.parted)water(X,Y,x,y);else if(x===W-1)exitTile(X,Y,s);
+  else{R(X,Y,16,16,T.bed);R(X+3,Y+4,2,1,T.bedDot);R(X+10,Y+7,3,1,T.bedDot);R(X+6,Y+12,2,1,T.bedDot);}break;
+ case 'M':ground(X,Y,s);R(X+2,Y+9,12,5,T.rock);R(X+3,Y+8,10,1,T.rockD);R(X+2,Y+9,1,5,T.rockD);R(X+13,Y+9,1,5,T.rockD);R(X+2,Y+14,12,1,T.rockD);R(X+4,Y+10,4,1,T.rockL);
+  if(!G.parted){const b=F%2;R(X+7,Y+0+b,2,6,GOLD);R(X+5,Y+2+b,6,2,GOLD);R(X+6,Y+4+b,1,2,GOLD);R(X+9,Y+4+b,1,2,GOLD);}break;
+ case 'E':exitTile(X,Y,s);break;
+ }
+}
+function overlay(k,fill,border){
+ const[x,y]=unkey(k),X=x*TS,Y=y*TS;
+ ctx.fillStyle=fill;ctx.fillRect(X,Y,16,16);
+ if(border){ctx.fillStyle=border;ctx.fillRect(X,Y,16,.7);ctx.fillRect(X,Y+15.3,16,.7);ctx.fillRect(X,Y,.7,16);ctx.fillRect(X+15.3,Y,.7,16);}
+}
+function label(s,x,y,col,size){ctx.font='800 '+(size||5.5)+'px Nunito,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.lineWidth=1.6;ctx.strokeStyle='#2a1a12';ctx.strokeText(s,x,y);ctx.fillStyle=col;ctx.fillText(s,x,y);}
+function drawUnit(u){
+ if(!active(u))return;
+ const X=u.x*TS+u.bx,base=u.y*TS+u.by;let Y=base;
+ if(G.sel===u&&F%2===0)Y-=1;
+ if(u.lift)Y-=7;
+ const B=battle();
+ ctx.fillStyle=u.team==='p'?'rgba(47,111,214,.85)':'rgba(208,64,47,.85)';
+ ctx.beginPath();ctx.ellipse(X+8,base+(B?12.6:14.4),6.5,2,0,0,Math.PI*2);ctx.fill();
+ const dim=u.team==='p'&&u.done&&G.phase==='player'&&!u.still&&!(G.carry&&G.carry.has(key(u.x,u.y)))&&!(G.atk&&G.atk.u===u);
+ if(!(u.flash&&Math.floor(performance.now()/60)%2)){ctx.globalAlpha=dim?.5:1;ctx.drawImage(SPRC[u.kind],X,Y-(B?2:0),16,16);ctx.globalAlpha=1;}
+ if(u.kind==='moses'&&B&&G.hands&&F%2){R(X+3,Y-3,1,3,GOLD);R(X+12,Y-3,1,3,GOLD);}
+ if(B&&!u.still){R(X+2,base+13.6,12,2.2,'#2a1a12');R(X+2.5,base+14.1,11*u.hp/u.max,1.2,u.team==='p'?'#4fd06a':'#ff7a5c');
+  if(u.hold&&u.team==='e'){R(X+12,base,3,3,'#2a1a12');R(X+12.7,base+.7,1.6,1.6,'#ffd166');}}
+ if(u.team==='e'&&(G.pillarActive||(G.turn<=LV.delay&&G.phase!=='title'))){ctx.fillStyle=G.pillarActive?'rgba(255,255,255,.6)':'rgba(40,30,20,.28)';for(let i=0;i<16;i+=2)for(let j=(i/2)%2;j<16;j+=2)ctx.fillRect(X+i,base+j,1,1);}
+}
+function render(){
+ ctx.setTransform(SC,0,0,SC,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)drawTile(x,y);
+ if(G.showDanger!==false&&G.phase==='player'&&!G.eRange&&!G.atk)for(const k of G.danger){const[x,y]=unkey(k);const c=ch(x,y);
+  if('rpPhwt'.includes(c)||(c==='o'&&!G.parted)||isExit(x,y))continue;
+  const X=x*TS,Y=y*TS;ctx.fillStyle='rgba(208,64,47,.2)';ctx.fillRect(X,Y,16,16);ctx.fillStyle='rgba(208,64,47,.45)';for(let i=-16;i<16;i+=5)for(let j=0;j<16;j++){const px=i+j;if(px>=0&&px<16)ctx.fillRect(X+px,Y+j,1,1);}}
+ if(G.eRange)for(const k of G.eRange)overlay(k,'rgba(208,64,47,.38)','rgba(208,64,47,.85)');
+ if(G.range)for(const k of G.range.dest)overlay(k,'rgba(47,111,214,.38)','rgba(47,111,214,.85)');
+ if(G.carry)for(const[k,c]of G.carry){overlay(k,F%2?'rgba(232,185,35,.55)':'rgba(232,185,35,.3)','#e8a923');
+  const X=c.tx*TS,Y=c.ty*TS;ctx.fillStyle='rgba(232,185,35,.35)';ctx.fillRect(X,Y,16,16);R(X+7,Y+3,2,7,'#b97f0e');R(X+5,Y+8,6,2,'#b97f0e');R(X+6,Y+10,4,1,'#b97f0e');R(X+7,Y+11,2,1,'#b97f0e');}
+ if(G.atk)for(const k of G.atk.m.keys())overlay(k,F%2?'rgba(208,64,47,.6)':'rgba(208,64,47,.35)','#d0402f');
+ units.filter(active).sort((a,b)=>a.y-b.y||(a.lift?1:-1)).forEach(drawUnit);
+ if(G.atk)for(const[k,v]of G.atk.m){const[x,y]=unkey(k);label(v.d>=v.t.hp?'KO':'-'+v.d,x*TS+8,y*TS+1,'#fff',6.5);}
+ const now=performance.now();G.pops=G.pops.filter(p=>now-p.t<900);
+ for(const p of G.pops){const a=(now-p.t)/900;ctx.globalAlpha=1-a*a;label(p.s,p.x*TS+8,p.y*TS+2-a*9,p.col,7);ctx.globalAlpha=1;}
+ if(G.phase==='player'&&!G.busy&&(G.kb||G.sel)){
+  const c=G.sel&&!G.kb?G.sel:G.cur,X=c.x*TS,Y=c.y*TS,o=F%2;
+  for(const[col,q] of[[OUT,0],['#fff',1]]){
+   R(X-o+q,Y-o+q,4,1,col);R(X-o+q,Y-o+q,1,4,col);R(X+12+o-q,Y-o+q,4,1,col);R(X+15+o-q,Y-o+q,1,4,col);
+   R(X-o+q,Y+15+o-q,4,1,col);R(X-o+q,Y+12+o-q,1,4,col);R(X+12+o-q,Y+15+o-q,4,1,col);R(X+15+o-q,Y+12+o-q,1,4,col);}
+ }
+}
+function loop(ts){F=Math.floor(ts/300);render();requestAnimationFrame(loop);}
+
+/* ================= OVERLAYS / BANNERS / CINEMATICS ================= */
+const ov=$('ov'),ovc=$('ovc'),ban=$('ban'),elCine=$('cine');
+async function banner(kind){
+ ban.className='ban '+(kind==='enemy'?'e':'p');ban.textContent=kind==='enemy'?L().foePhase:L().youPhase;
+ (kind==='enemy'?SFX.epase:SFX.phase)();
+ requestAnimationFrame(()=>ban.classList.add('on'));await sleep(900);ban.classList.remove('on');await sleep(200);
+}
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const lvTag=l=>(l.ch===1?L().part:L().battle)+' '+l.n;
+function showTitle(){
+ const P=L();G.phase='title';ov.classList.add('on');
+ ovc.innerHTML='<h2>Shepherd Squad: Tactics</h2><p>'+P.pitch+'</p>'+[1,2].map(c=>'<div class="chh">'+P.chapter+' '+c+' · '+P.chName[c]+'</div><div class="lv">'+
+  LEVELS.map((l,i)=>l.ch!==c?'':'<button data-l="'+i+'"'+(unlocked(i)?'':' disabled')+'><b>'+lvTag(l)+'</b>'+P.lv[i].name+'<br><span>'+(unlocked(i)?starStr(prog.s[i]||0):P.locked)+'</span></button>').join('')+'</div>').join('')+'<a class="home" href="/" target="_top">← Dunong Laro</a>';
+ ovc.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SFX.sel();startLevel(+b.dataset.l);});
+ updateUI();
+}
+function showEnd(html,btns){
+ ov.classList.add('on');ovc.innerHTML=html+btns.map((b,i)=>'<button class="btn'+(i?' alt':'')+'" id="eb'+i+'">'+b[0]+'</button>').join('');
+ btns.forEach((b,i)=>$('eb'+i).onclick=()=>{SFX.sel();b[1]();});
+}
+function cine(kick,title,lines,cast,sea){return new Promise(res=>{
+ const P=L();
+ elCine.className='cine on'+(sea?' sea':'');
+ elCine.innerHTML='<button class="sk" id="cSkip">'+P.skip+'</button><div class="ch">'+kick+'</div><h2>'+title+'</h2><canvas id="cCast" width="'+(cast.length*104)+'" height="100" style="width:min('+(cast.length*72)+'px,82vw)"></canvas>'+lines.map(()=>'<p class="ln"></p>').join('')+'<div class="go" id="cGo"></div>';
+ const cc=$('cCast').getContext('2d');cast.forEach((k,n)=>cc.drawImage(SPRC[k],4+n*104,2));
+ const els=[...elCine.querySelectorAll('.ln')];els.forEach((e,n)=>e.textContent=lines[n]);
+ let n=0,tm=null,fin=false;
+ const finish=()=>{if(fin)return;fin=true;clearTimeout(tm);elCine.className='cine';elCine.onpointerdown=null;res();};
+ const show=()=>{clearTimeout(tm);
+  if(n<els.length){if(n>0)els[n-1].classList.add('old');els[n].classList.add('on');beep([196,220,247,262,294,330][n%6],.5,'triangle',.05);n++;
+   $('cGo').textContent=n<els.length?P.tapNext:P.begin;tm=setTimeout(()=>{if(n<els.length)show();},3600);}
+  else finish();};
+ elCine.onpointerdown=e=>{if(e.target.id==='cSkip'){finish();return;}show();};
+ tm=setTimeout(show,1400);
+});}
+
+/* ================= UI ================= */
+function updateUI(){
+ const P=L(),B=battle();
+ $('sub').textContent=P.chapter+' '+LV.ch+' · '+lvTag(LV)+' · '+P.lv[lvIdx].name;
+ $('stL').textContent=P.turn+' '+G.turn;
+ const m=$('stM');m.className='chip ph '+(G.phase==='enemy'?'e':G.phase==='player'?'':'n');
+ m.textContent=G.phase==='enemy'?P.foe:(G.phase==='player'?P.you:'—');
+ $('stW').textContent=G.phase==='title'?'':G.turn<=LV.delay?P.chase(LV.delay+1):(LV.weary&&!G.hands?'🙌 −2 / −2':LV.weary?'🙌 +2 / +2':'');
+ if(LV.goal==='escape'){const c=players().filter(p=>!p.rng);$('stR').textContent='🏁 '+P.savedC+' '+c.filter(u=>u.safe).length+'/'+c.length;}
+ else if(B)$('stR').textContent='⚔ '+P.foesC+' '+enemies().length;
+ else{const tot=players().length,sv=players().filter(u=>u.safe).length;$('stR').textContent='🏁 '+P.out+' '+sv+'/'+tot;}
+ const lb=s=>'<span class="lb">&nbsp;'+s+'</span>';
+ $('bEnd').innerHTML='✓'+lb(P.end);$('bPillar').innerHTML='☁'+lb(P.cloud)+' ×'+G.pillar;$('bHelp').innerHTML='?'+lb(P.help);
+ $('bDanger').innerHTML='⚠'+lb(P.danger);$('pA').textContent='● '+P.sel;$('pB').textContent='✕ '+P.cancel;
+ $('bDanger').classList.toggle('off',G.showDanger===false);
+ const can=G.phase==='player'&&!G.busy&&!dlg;
+ $('bEnd').disabled=!can;$('bPillar').disabled=!can||G.pillar<1||!!G.carry;$('bMenu').disabled=!can;
+ $('bMute').textContent=muted?'🔇':'🔊';
+ $('sheet').innerHTML='<button class="btn alt x" id="hx">✕</button>'+P.helpHTML;$('hx').onclick=closeHelp;
+ $('rot').textContent=P.rot;
+ $('leg').innerHTML='<span><i style="background:var(--blue)"></i>'+P.legSquad+'</span><span><i style="background:var(--red)"></i>'+P.legFoe+'</span><span><i style="background:'+T.slow+'"></i>'+P.legSlow+'</span>'+(B?'<span><i style="background:'+T.hill+'"></i>'+P.legHill+'</span>':'')+'<span><i style="background:'+T.grass+'"></i>'+P.legExit+'</span><span><i style="background:#f0b3a8"></i>'+P.legDanger+'</span>';
+}
+$('bEnd').onclick=()=>endTurn();$('bPillar').onclick=()=>usePillar();$('bHelp').onclick=openHelp;
+$('bDanger').onclick=()=>{G.showDanger=G.showDanger===false;SFX.sel();updateUI();};
+$('bMenu').onclick=()=>{if(G.phase==='player'&&!G.busy&&!dlg){SFX.sel();clearSel();G.carry=null;G.atk=null;showTitle();}};
+function openHelp(){SFX.sel();$('help').classList.add('on');}
+function closeHelp(){SFX.cancel();$('help').classList.remove('on');}
+$('help').addEventListener('pointerdown',e=>{if(e.target.id==='help')closeHelp();});
+$('bMute').onclick=()=>{muted=!muted;store('ssq_mute',muted?'1':'0');updateUI();};
+
+/* ================= PLAYER INPUT ================= */
+function clearSel(){G.sel=null;G.range=null;}
+function showUnitInfo(u){
+ const P=L();let s;
+ if(battle()){s=u.still?P.descB[u.kind]:'HP '+u.hp+'/'+u.max+(u.rng?' · Attack '+stat(u,'atk'):'')+' · Defense '+(stat(u,'def')+(ch(u.x,u.y)==='^'?2:0))+' · Move '+u.mv+'\n'+P.descB[u.kind];}
+ else s=P.move+': '+u.mv+' · '+P.desc[u.kind];
+ if(u.team==='p'&&u.done&&!u.still)s=P.done+' '+s;
+ setInfo(u.kind,s);elWho.textContent=uname(u);
+}
+function showTileInfo(x,y){let c=ch(x,y);if(c==='o'&&G.parted)c=x===W-1?'E':'op';setInfo('',L().terr[c]||'');}
+async function tapTile(x,y){
+ if($('help').classList.contains('on'))return;
+ if(dlg){advance();return;}
+ if(G.phase!=='player'||G.busy)return;
+ G.cur={x,y};
+ if(G.carry){const c=G.carry.get(key(x,y));if(c)await doCarry(c);else{SFX.cancel();G.carry=null;setInfo('','');await afterAction();}return;}
+ if(G.atk){const a=G.atk,v=a.m.get(key(x,y));G.atk=null;
+  if(!v){SFX.cancel();setInfo('','');await afterAction();return;}
+  G.busy=true;updateUI();if(await fight(a.u,v.t))return;
+  if(active(a.u)&&a.u.acts>0&&targetsOf(a.u).size){await offerAttack(a.u,true);return;}
+  await afterAction();return;}
+ const u=unitAt(x,y);
+ if(G.sel){
+  const k=key(x,y);
+  if(u===G.sel){await moveUnit(G.sel,k);return;}
+  if(G.range.dest.has(k)&&!u){await moveUnit(G.sel,k);return;}
+ }
+ G.eRange=null;
+ if(u&&u.team==='p'){
+  if(!u.done&&!u.still){G.sel=u;G.range=reach(u);SFX.sel();}else{clearSel();SFX.cancel();}
+  showUnitInfo(u);
+ } else if(u&&u.team==='e'){
+  clearSel();SFX.sel();const r=reach(u);
+  if(battle()){const s=new Set(r.dest);if(u.rng)for(const k of r.dest){const[a,b]=unkey(k);for(const[c,d]of ring(a,b,u.rng))if(enterCost(u,c,d)<INF||isExit(c,d))s.add(key(c,d));}G.eRange=s;}
+  else G.eRange=new Set(r.dest);
+  showUnitInfo(u);
+ } else {
+  if(G.sel)SFX.cancel();clearSel();showTileInfo(x,y);
+ }
+}
+cv.addEventListener('pointerdown',e=>{
+ G.kb=false;const r=cv.getBoundingClientRect();
+ const x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);
+ if(inB(x,y))tapTile(x,y);
+});
+$('box').addEventListener('pointerdown',()=>{if(dlg)advance();});
+
+async function walk(u,path,ms){for(let i=1;i<path.length;i++){const[x,y]=unkey(path[i]);u.x=x;u.y=y;SFX.step();await sleep(ms||100);}}
+function carryOpts(m){
+ const o=new Map();
+ for(const[dx,dy]of DIRS){const a=unitAt(m.x+dx,m.y+dy),tx=m.x-dx,ty=m.y-dy;
+  if(a&&a.team==='p'&&inB(tx,ty)&&!unitAt(tx,ty)&&enterCost(a,tx,ty)<INF)o.set(key(a.x,a.y),{a,tx,ty});}
+ return o;
+}
+async function arrive(u){
+ if(!isExit(u.x,u.y))return false;
+ SFX.safe();setInfo(u.kind,L().safeMsg(uname(u)));elWho.textContent=uname(u);await sleep(220);u.safe=true;updateUI();await sleep(200);
+ if(battle())return checkBattle();
+ if(players().every(p=>p.safe)){await winLevel();return true;}
+ return false;
+}
+const turnDone=()=>players().every(p=>!active(p)||p.done||p.still);
+async function afterAction(){
+ G.busy=false;calcDanger();updateUI();
+ if(turnDone()){G.busy=true;await sleep(250);await enemyPhase();}
+}
+async function offerAttack(u,again){
+ const m=targetsOf(u);
+ if(m.size){G.atk={u,m};G.busy=false;updateUI();setInfo(u.kind,again?L().atkAgain:L().atkAsk);return;}
+ await afterAction();
+}
+async function moveUnit(u,k){
+ G.busy=true;updateUI();
+ const r=G.range;clearSel();G.eRange=null;
+ await walk(u,pathTo(r,k));
+ u.done=true;
+ if(await arrive(u))return;
+ if(battle()){await checkHands();await offerAttack(u);return;}
+ if(u.kind==='moses'&&active(u)){
+  if(LV.part&&!G.parted&&ch(u.x,u.y)==='M')await partSea();
+  const o=carryOpts(u);
+  if(o.size){G.carry=o;G.busy=false;calcDanger();updateUI();setInfo('moses',L().carryAsk);return;}
+ }
+ await afterAction();
+}
+async function doCarry(c){
+ G.busy=true;G.carry=null;updateUI();const m=moses();
+ c.a.lift=true;SFX.hop();await sleep(90);c.a.x=m.x;c.a.y=m.y;await sleep(150);c.a.x=c.tx;c.a.y=c.ty;await sleep(90);c.a.lift=false;SFX.step();
+ setInfo('','');
+ if(await arrive(c.a))return;
+ await afterAction();
+}
+async function partSea(){
+ SFX.part();await sleep(300);G.parted=true;await sleep(500);
+ await say([['moses',L().parted]]);
+}
+async function usePillar(){
+ if(G.phase!=='player'||G.busy||dlg||G.carry)return;
+ if(G.pillar<1)return;
+ G.pillar=0;G.pillarActive=true;SFX.cloud();calcDanger();updateUI();
+ await say([['N',L().pillarUse]]);updateUI();
+}
+async function endTurn(){
+ if(G.phase!=='player'||G.busy||dlg)return;
+ clearSel();G.eRange=null;G.carry=null;G.atk=null;G.busy=true;await enemyPhase();
+}
+
+/* ================= ENEMY AI: CHAPTER 1 (chase and catch) ================= */
+function adjCatch(e){
+ const c=players().filter(p=>catchable(p)&&adj(p,e));
+ const pri={moses:0,sheep:1,israelite:2};
+ c.sort((a,b)=>pri[a.kind]-pri[b.kind]);
+ return c[0]||null;
+}
+async function doCatch(e,t){
+ for(let i=0;i<3;i++){t.flash=true;await sleep(110);t.flash=false;await sleep(110);}
+ SFX.caught();await loseLevel(L().loseMsg(uname(t),L().names[e.kind]),e.kind,true);return true;
+}
+async function enemyAct(e){
+ let t=adjCatch(e);if(t)return doCatch(e,t);
+ const targets=players().filter(catchable);
+ if(!targets.length)return false;
+ const src=[];
+ for(const p of targets)for(const[dx,dy]of DIRS){const x=p.x+dx,y=p.y+dy;
+  if(inB(x,y)&&enterCost(e,x,y)<INF&&!(unitAt(x,y)&&unitAt(x,y).team==='p'))src.push([x,y,0]);}
+ const pblock=(x,y)=>{const o=unitAt(x,y);return !!o&&o.team==='p';};
+ const r=reach(e);
+ const hunt=LV.ai==='hunt'&&KINDS[e.kind].wheel;
+ const pick=field=>{let best=null,bv=INF,bc=0;
+  for(const k of r.dest){if(!field.has(k))continue;const[x,y]=unkey(k);
+   let v=field.get(k);if(hunt&&v>0)v+=.3*(W-1-x);const c=r.dist.get(k);
+   if(v<bv||(v===bv&&c<bc)){best=k;bv=v;bc=c;}}
+  return best;};
+ let best=pick(distField(e,src,pblock));
+ if(best===null)best=pick(distField(e,src));
+ if(best!==null&&best!==key(e.x,e.y)){await walk(e,pathTo(r,best),70);await sleep(90);}
+ t=adjCatch(e);if(t)return doCatch(e,t);
+ return false;
+}
+
+/* ================= BATTLE AI (enemies; also drives auto-play tests) ================= */
+async function aiAct(u){
+ if(u.still||!active(u))return false;
+ const mine=u.team==='p';
+ if(!u.rng){
+  const src=[];if(LV.goal==='escape'){for(let y=0;y<H;y++)if(isExit(W-1,y))src.push([W-1,y,0]);}
+  else{const m=moses();for(const[x,y]of ring(m.x,m.y,1))if(enterCost(u,x,y)<INF&&!unitAt(x,y))src.push([x,y,0]);if(adj(u,m)){u.done=true;return false;}}
+  const f=distField(u,src),r=reach(u);let best=null,bv=INF;
+  for(const k of r.dest){const[x,y]=unkey(k);let v=(f.has(k)?f.get(k):500)+(G.danger.has(k)&&!isExit(x,y)?6:0);if(v<bv){bv=v;best=k;}}
+  if(best&&best!==key(u.x,u.y))await walk(u,pathTo(r,best),70);
+  u.done=true;if(await arrive(u))return true;await checkHands();return false;
+ }
+ u.acts=u.kind==='joshua'?2:1;
+ const foes=units.filter(v=>active(v)&&v.team!==u.team&&!v.still);
+ if(!foes.length)return false;
+ const r=reach(u),ox=u.x,oy=u.y;let best=null,bs=-1e9;
+ for(const k of r.dest){const[x,y]=unkey(k);u.x=x;u.y=y;
+  for(const t of foes){if(!inRng(u,t))continue;const d=dmg(u,t),kill=d>=t.hp,c=!kill&&inRng(t,u)?dmg(t,u):0;
+   let s=Math.min(d,t.hp)*2+(kill?25:0)+(t.rng?0:10)+(t.major?2:0)+(t.boss?4:0)-c+(ch(x,y)==='^'?2:0)-r.dist.get(k)*.01;
+   if(c>=u.hp)s-=60;if(mine&&LV.weary&&!G.hands&&!kill)s-=c*2+4;if(mine&&G.danger.has(k)&&u.hp<u.max*.4)s-=6;
+   if(s>bs){bs=s;best={k,t};}}}
+ u.x=ox;u.y=oy;
+ if(best&&bs>-30){
+  if(best.k!==key(ox,oy))await walk(u,pathTo(r,best.k),70);
+  u.done=true;if(mine)await checkHands();
+  if(await fight(u,best.t))return true;
+  if(active(u)&&u.acts>0){const m=[...targetsOf(u).values()].filter(v=>v.c<u.hp).sort((a,b)=>(b.d>=b.t.hp)-(a.d>=a.t.hp)||b.d-a.d)[0];if(m&&await fight(u,m.t))return true;}
+  return false;
+ }
+ u.done=true;
+ if(u.hold)return false;
+ if(mine&&LV.weary&&!G.hands){let b=null,bv=INF;for(const k of r.dest){const[x,y]=unkey(k);const v=(G.danger.has(k)?50:0)+Math.abs(x-5)+r.dist.get(k)*.1;if(v<bv){bv=v;b=k;}}
+  if(b&&b!==key(u.x,u.y))await walk(u,pathTo(r,b),70);return false;}
+ const src=[];for(const t of foes)for(const[x,y]of ring(t.x,t.y,u.rng)){const o=unitAt(x,y);if(enterCost(u,x,y)<INF&&!(o&&o.team!==u.team))src.push([x,y,0]);}
+ const blk=(x,y)=>{const o=unitAt(x,y);return !!o&&o.team!==u.team;};
+ const pick=f=>{let b=null,bv=INF;for(const k of r.dest){if(!f.has(k))continue;const v=f.get(k)+r.dist.get(k)*.01;if(v<bv){bv=v;b=k;}}return b;};
+ let b=pick(distField(u,src,blk));if(b===null)b=pick(distField(u,src));
+ if(b!==null&&b!==key(u.x,u.y)){await walk(u,pathTo(r,b),70);await sleep(60);}
+ return false;
+}
+async function enemyPhase(){
+ G.phase='enemy';G.busy=true;clearSel();G.eRange=null;G.carry=null;G.atk=null;G.danger=new Set();updateUI();
+ await banner('enemy');
+ if(G.turn<=LV.delay){setInfo(LV.boss,G.turn===1?L().lv[lvIdx].taunt:L().preparing);await sleep(1300);}
+ else if(G.pillarActive){setInfo('N',L().pillarBlock);await sleep(1300);}
+ else{
+  setInfo('','');
+  const order=battle()?enemies().sort((a,b)=>a.x-b.x):enemies().sort((a,b)=>b.x-a.x);
+  for(const e of order){if(G.phase!=='enemy')return;if(!e.alive)continue;if(await(battle()?aiAct(e):enemyAct(e)))return;}
+ }
+ if(G.phase!=='enemy')return;
+ G.pillarActive=false;G.turn++;
+ players().forEach(p=>{p.done=false;p.acts=p.kind==='joshua'?2:1;});
+ G.phase='player';calcDanger();updateUI();await banner('player');
+ const m=units.find(u=>u.team==='p'&&active(u)&&!u.still);if(m)G.cur={x:m.x,y:m.y};
+ G.busy=false;setInfo('',LV.weary&&!G.hands?L().weary:'');updateUI();
+}
+/* test helper: let the computer play the Israelites' turn */
+async function autoTurn(skipHelpers){
+ G.busy=true;calcDanger();
+ const ps=players().filter(p=>active(p)&&!p.done).sort((a,b)=>(!a.rng)-(!b.rng)||b.x-a.x);
+ for(const u of ps){if(G.phase!=='player')return;if(skipHelpers&&!u.rng&&LV.weary)continue;players().forEach(p=>{if(p.rng&&!p.done)p.acts=p.kind==='joshua'?2:1;});if(await aiAct(u))return;calcDanger();}
+ if(G.phase==='player')await enemyPhase();
+}
+
+/* ================= LEVEL FLOW ================= */
+async function startLevel(i){
+ setup(i);ov.classList.remove('on');
+ G.phase='intro';setInfo('','');updateUI();
+ const P=L();
+ await cine(P.chapter+' '+LV.ch+' · '+lvTag(LV),P.lv[i].name,P.lv[i].cine,LV.cast,LV.sea);
+ await say(P.lv[i].tips);
+ players().forEach(p=>{p.acts=p.kind==='joshua'?2:1;});
+ G.phase='player';calcDanger();updateUI();await banner('player');
+ setInfo('N',LV.weary?P.weary:battle()?P.hintB:P.hint);updateUI();
+}
+async function winLevel(info){
+ G.busy=true;G.phase='ending';clearSel();G.atk=null;G.danger=new Set();updateUI();
+ const P=L(),i=lvIdx;let st,extra;
+ if(info){st=info.saved===info.total?3:info.saved>=info.total-2?2:1;prog.army=Math.max(2,info.saved);extra=P.savedMsg(info.saved,info.total,prog.army);}
+ else{st=G.turn<=LV.par?3:G.turn<=LV.par+2?2:1;extra=P.par(LV.par);}
+ prog.s[i]=Math.max(prog.s[i]||0,st);store('ssq_prog2',JSON.stringify(prog));
+ if(LV.finale==='sea'){
+  await say([['N',P.win1]]);
+  SFX.part();
+  for(let f=1;f<=Math.ceil(H/2);f++){G.flood=f;enemies().forEach(e=>{if(e.y<f||e.y>=H-f)e.alive=false;});await sleep(420);}
+  await say([['moses',P.win2],['N',P.verse]]);
+ }
+ if(LV.finale==='altar'){
+  await say([['joshua',P.won4]]);
+  await cine(P.epilogue,'Yahweh Nissi',P.epi,['moses','aaron','hur','joshua','caleb']);
+ }
+ G.phase='win';G.busy=false;SFX.win();updateUI();
+ const fin=LV.finale&&P.fin[LV.finale];setInfo('N',LV.finale==='sea'?P.verse:fin?fin[1]:battle()?P.victory:P.clear);
+ const body='<h2>'+(fin?fin[0]:battle()?P.victory:P.clear)+'</h2><div class="stars">'+'★'.repeat(st)+'<span style="opacity:.25">'+'★'.repeat(3-st)+'</span></div><p>'+lvTag(LV)+' · '+P.turns(G.turn)+'</p><p>'+(fin?fin[1]:extra)+'</p>';
+ const btns=[];if(i+1<LEVELS.length)btns.push(['▶ '+(LEVELS[i+1].ch!==LV.ch?P.chapter+' '+LEVELS[i+1].ch:P.next),()=>startLevel(i+1)]);
+ btns.push(['↻ '+P.again,()=>startLevel(i)],[P.menu,showTitle]);
+ showEnd(body,btns);
+}
+async function loseLevel(msg,who,caught){
+ G.phase='lose';G.busy=false;G.atk=null;SFX.lose();updateUI();
+ const P=L();setInfo(who,msg);
+ await sleep(700);const i=lvIdx;
+ showEnd('<h2>'+(caught?P.caughtT:P.lose)+'</h2><p>'+msg+'</p>',[['↻ '+P.again,()=>startLevel(i)],[P.menu,showTitle]]);
+}
+
+/* ================= CONTROLS ================= */
+function press(k){
+ if($('help').classList.contains('on')){if(k==='b'||k==='a')closeHelp();return;}
+ if(elCine.classList.contains('on')){if(k==='a'||k==='start')elCine.onpointerdown({target:elCine});return;}
+ if(dlg){if(k==='a'||k==='b'||k==='start')advance();return;}
+ if(G.phase!=='player'||G.busy)return;
+ if(k==='start'){endTurn();return;}
+ const mv={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[k];
+ if(mv){G.kb=true;const nx=G.cur.x+mv[0],ny=G.cur.y+mv[1];if(inB(nx,ny)){G.cur={x:nx,y:ny};SFX.cur();if(!G.sel&&!G.carry&&!G.atk){const u=unitAt(nx,ny);if(u)showUnitInfo(u);else showTileInfo(nx,ny);}}return;}
+ if(k==='a')tapTile(G.cur.x,G.cur.y);
+ if(k==='b'){if(G.carry){const m=moses();tapTile(m.x,m.y);return;}if(G.atk){tapTile(G.atk.u.x,G.atk.u.y);return;}if(G.sel||G.eRange)SFX.cancel();clearSel();G.eRange=null;}
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();press(b.dataset.k);}));
+const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$('bFs').onclick=async()=>{const d=document,el=d.documentElement;SFX.sel();
+ try{
+  if(fsOn()){await (d.exitFullscreen||d.webkitExitFullscreen).call(d);}
+  else if(el.requestFullscreen){await el.requestFullscreen();try{await screen.orientation.lock('landscape');}catch(e){}}
+  else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen();}
+  else throw 0;
+ }catch(e){document.body.classList.toggle('big');}
+};
+for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>document.body.classList.toggle('big',!!fsOn()));
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+ const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',z:'a',Z:'a',' ':'a',x:'b',X:'b',Escape:'b',Enter:'start'}[e.key];
+ if(m){e.preventDefault();press(m);}
+});
+
+setup(0);
+showTitle();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

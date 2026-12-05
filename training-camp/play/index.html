@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
-<title>The Shepherd Squad: Training Camp | Bible Activities for Kids | Dunong Laro</title>
-<meta name="description" content="Free Bible activities from The Shepherd Squad VBS: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz, with levels for Primary, Middlers, Juniors and Teens.">
+<title>Shepherd Squad: Training Camp | Bible Activities for Kids | Dunong Laro</title>
+<meta name="description" content="Free Bible activities from the Shepherd Squad VBS: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz, with levels for Primary, Middlers, Juniors and Teens.">
 <link rel="canonical" href="https://laro.dunong.org/training-camp/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#7a4e1d">
 <style>
@@ -213,7 +213,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 max(3vw,12px) 20px;font-size:14p
 <footer id="foot"></footer>
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span></a></li><li style="--dfc:#8fcf6a"><div aria-current="page"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
 <script>
-// ===== Content from The Shepherd Squad Field Manual (v2026.11.27) =====
+// ===== Content from Shepherd Squad Field Manual (v2026.11.27) =====
 // Groups: P = Primary (4-6), M = Middlers (7-9), J = Juniors (10-12), T = Teens (13-16)
 const GROUPS = [
   {id:'P', name:'Primary', ages:'4–6', icon:'🐑'},
@@ -732,11 +732,11 @@ function fitNote(g){
  return `<span class="fit no">${older ? T('Best for older kids', 'Para sa mas nakatatanda') : T('Best for younger kids', 'Para sa mas bata')}</span>`;
 }
 function renderHome(){
- document.title = 'The Shepherd Squad: Training Camp | Dunong Laro';
+ document.title = 'Shepherd Squad: Training Camp | Dunong Laro';
  const day = DAYS[S.day];
  $('#app').innerHTML = `
  <section class="hero">
-  <span class="tag">🐑 The Shepherd Squad</span>
+  <span class="tag">🐑 Shepherd Squad</span>
   <h1>Training Camp</h1>
   ${T('<p>Bible activities from the Shepherd Squad VBS: puzzles, mazes, coloring and more. Each activity has a level for every age group.</p>',
       '<p>Bible activities mula sa Shepherd Squad VBS: puzzles, mazes, coloring at iba pa. May level ang bawat activity para sa bawat age group.</p>')}
@@ -780,7 +780,7 @@ function renderGame(g, d, l){
    <div class="lvlnote">${T(note[0], note[1])} · ${T('⭐ = recommended', '⭐ = recommended')}</div></div>
   <div><div class="lbl">${T('Mission day', 'Mission day')}</div><div class="seg" id="dsel">${DAYS.map((x, i) => `<button type="button" data-d="${i}" aria-pressed="${i === d}">${x.icon} ${x.leader}</button>`).join('')}</div></div>
  </div>
- <div class="stage" id="stage"><div class="printhead"><b>The Shepherd Squad · ${g.name.en}</b> — Day ${day.n}: ${day.leader}, ${day.title} · ${groupName(l)} · ${T('Name', 'Pangalan')}: ____________________</div><div id="gbox"></div></div>`;
+ <div class="stage" id="stage"><div class="printhead"><b>Shepherd Squad · ${g.name.en}</b> — Day ${day.n}: ${day.leader}, ${day.title} · ${groupName(l)} · ${T('Name', 'Pangalan')}: ____________________</div><div id="gbox"></div></div>`;
  $('#backBtn').onclick = () => go('#/');
  $$('#lvls button').forEach(b => b.onclick = () => go(`#/${g.id}/${d + 1}/${b.dataset.l}`));
  $$('#dsel button').forEach(b => b.onclick = () => { S.day = +b.dataset.d; save(); go(`#/${g.id}/${+b.dataset.d + 1}/${l}`); });
@@ -807,8 +807,8 @@ function renderGame(g, d, l){
 function tools(btns){ return '<div class="tools">' + btns + '</div>'; }
 
 // ---- footer ----
-$('#foot').innerHTML = T(`The Shepherd Squad: Training Camp is based on <i>The Shepherd Squad Field Manual</i>. Bible verses as used in the manual (ESV, NKJV, NLT). <a href="/privacy/">Privacy</a> · <a href="/shepherd-squad/">Play Road to Zion</a> · <a href="/guides/">Guides</a>`,
- `Ang The Shepherd Squad: Training Camp ay batay sa <i>The Shepherd Squad Field Manual</i>. Ang Bible verses ay ayon sa manual (ESV, NKJV, NLT). <a href="/privacy/">Privacy</a> · <a href="/shepherd-squad/">Laruin ang Road to Zion</a> · <a href="/guides/">Guides</a>`);
+$('#foot').innerHTML = T(`Shepherd Squad: Training Camp is based on <i>Shepherd Squad Field Manual</i>. Bible verses as used in the manual (ESV, NKJV, NLT). <a href="/privacy/">Privacy</a> · <a href="/shepherd-squad/">Play Road to Zion</a> · <a href="/guides/">Guides</a>`,
+ `Ang Shepherd Squad: Training Camp ay batay sa <i>Shepherd Squad Field Manual</i>. Ang Bible verses ay ayon sa manual (ESV, NKJV, NLT). <a href="/privacy/">Privacy</a> · <a href="/shepherd-squad/">Laruin ang Road to Zion</a> · <a href="/guides/">Guides</a>`);
 
 // ===== Verse Builder =====
 IMPL.verse = ctx => {

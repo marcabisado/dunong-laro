@@ -92,13 +92,13 @@ window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.ne
 # (slug, English title, Tagalog title, English blurb, Tagalog blurb)
 GUIDES = [
     ('paano-laruin-ang-shepherd-squad',
-     'How to Play The Shepherd Squad: Road to Zion', 'Paano Laruin ang The Shepherd Squad: Road to Zion',
-     'Controls, tips and how to get a high score in the free Bible running game The Shepherd Squad.',
-     'Controls, tips at paano kumuha ng mataas na score sa libreng Bible running game na The Shepherd Squad.'),
+     'How to Play Shepherd Squad: Road to Zion', 'Paano Laruin ang Shepherd Squad: Road to Zion',
+     'Controls, tips and how to get a high score in the free Bible running game Shepherd Squad.',
+     'Controls, tips at paano kumuha ng mataas na score sa libreng Bible running game na Shepherd Squad.'),
     ('bible-game-sa-vbs-at-sunday-school',
      'How to Use a Bible Game in VBS and Sunday School', 'Paano Gamitin ang Bible Game sa VBS at Sunday School',
-     'A simple plan for using The Shepherd Squad in VBS or Sunday School, with daily, weekly and monthly prizes.',
-     'Isang simpleng plano para gamitin ang The Shepherd Squad sa VBS o Sunday School, kasama ang daily, weekly at monthly prizes.'),
+     'A simple plan for using Shepherd Squad in VBS or Sunday School, with daily, weekly and monthly prizes.',
+     'Isang simpleng plano para gamitin ang Shepherd Squad sa VBS o Sunday School, kasama ang daily, weekly at monthly prizes.'),
     ('ligtas-na-online-games-para-sa-bata',
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
@@ -128,7 +128,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -159,10 +159,11 @@ def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong 
 
 # ---------- home ----------
 page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games for Kids',
-     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids and youth on phone, tablet or computer, no sign-up. Start with The Shepherd Squad: Road to Zion.',
+     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids and youth on phone, tablet or computer, no sign-up. Start with Shepherd Squad: Road to Zion.',
      f'''<div class="grid">
-<a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/og.png" alt="The Shepherd Squad: Road to Zion game screen" loading="lazy"><h2>The Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>The Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/og.png" alt="Shepherd Squad: Road to Zion game screen" loading="lazy"><h2>Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/tactics/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
@@ -182,7 +183,7 @@ ROUNDS = [
 ]
 rows = ''.join(f'<tr><td>{a}</td><td><b>{b}</b></td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in ROUNDS)
 SS_EN = f'''<h2>About the game</h2>
-<p><b>The Shepherd Squad: Road to Zion</b> is a free Bible running game for children and youth. With the Squad and their sheep, you run from Egypt, through the wilderness and the Promised Land, up Mount Zion, all the way to Spiritual Zion, our Highest Home. Every round ends with a lesson and a Bible verse.</p>
+<p><b>Shepherd Squad: Road to Zion</b> is a free Bible running game for children and youth. With the Squad and their sheep, you run from Egypt, through the wilderness and the Promised Land, up Mount Zion, all the way to Spiritual Zion, our Highest Home. Every round ends with a lesson and a Bible verse.</p>
 <table><thead><tr><th>Round</th><th>Leader</th><th>Route</th><th>Verse</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>How to play</h2>
 <ul><li>Tap the screen, or press <b>Space</b> or <b>↑</b>, to jump. Tap again in the air to <b>double jump</b>.</li>
@@ -194,9 +195,9 @@ SS_EN = f'''<h2>About the game</h2>
 <p>After each round you can save your score to the shared leaderboard. It has Today, This Week, This Month and All-Time lists, so a church or teacher can give daily, weekly and monthly prizes. Each player appears once (with their best score), so different children can win.</p>
 <div class="box">Reminder: everyone can see the leaderboard. Use only a first name or nickname. Read the <a href="/privacy/">privacy notice</a>.</div>
 <h2>For VBS and Sunday School</h2>
-<p>This game was made for the VBS <b>The Shepherd Squad</b>, but any church or Sunday School class can use it. Read the <a href="/guides/bible-game-sa-vbs-at-sunday-school/">guide for teachers</a>.</p>'''
+<p>This game was made for the VBS <b>Shepherd Squad</b>, but any church or Sunday School class can use it. Read the <a href="/guides/bible-game-sa-vbs-at-sunday-school/">guide for teachers</a>.</p>'''
 SS_TL = f'''<h2>Tungkol sa laro</h2>
-<p>Ang <b>The Shepherd Squad: Road to Zion</b> ay libreng Bible running game para sa mga bata at kabataan. Kasama ang Squad at ang kanilang mga tupa, tatakbo ka mula Egypt, dadaan sa wilderness at Promised Land, aakyat sa Mount Zion, hanggang makarating sa Spiritual Zion, ang ating Highest Home. Bawat round ay may aral at Bible verse sa dulo.</p>
+<p>Ang <b>Shepherd Squad: Road to Zion</b> ay libreng Bible running game para sa mga bata at kabataan. Kasama ang Squad at ang kanilang mga tupa, tatakbo ka mula Egypt, dadaan sa wilderness at Promised Land, aakyat sa Mount Zion, hanggang makarating sa Spiritual Zion, ang ating Highest Home. Bawat round ay may aral at Bible verse sa dulo.</p>
 <table><thead><tr><th>Round</th><th>Leader</th><th>Daan</th><th>Verse</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>Paano maglaro</h2>
 <ul><li>I-tap ang screen, o pindutin ang <b>Space</b> o <b>↑</b>, para tumalon. Tap ulit habang nasa ere para sa <b>double jump</b>.</li>
@@ -208,18 +209,18 @@ SS_TL = f'''<h2>Tungkol sa laro</h2>
 <p>Pagkatapos ng bawat round, puwedeng i-save ang score sa shared leaderboard. May Today, This Week, This Month at All-Time na listahan, kaya puwedeng magbigay ang church o teacher ng daily, weekly at monthly prizes. Isang linya lang bawat player (ang pinakamataas niyang score), para iba-iba ang mananalo.</p>
 <div class="box">Paalala: nakikita ng lahat ang leaderboard. Gamitin lang ang first name o nickname. Basahin ang <a href="/privacy/">privacy notice</a>.</div>
 <h2>Para sa VBS at Sunday School</h2>
-<p>Ginawa ang larong ito para sa VBS na <b>The Shepherd Squad</b>, pero puwede itong gamitin ng kahit anong church o Sunday School class. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>'''
-page('/shepherd-squad/', 'The Shepherd Squad: Road to Zion | Free Bible Running Game',
-     'Play The Shepherd Squad: Road to Zion, a free Bible running game. Laruin nang libre: tumakbo mula Egypt hanggang Spiritual Zion kasama sina Moses, Joshua, David at Jesus.',
+<p>Ginawa ang larong ito para sa VBS na <b>Shepherd Squad</b>, pero puwede itong gamitin ng kahit anong church o Sunday School class. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>'''
+page('/shepherd-squad/', 'Shepherd Squad: Road to Zion | Free Bible Running Game',
+     'Play Shepherd Squad: Road to Zion, a free Bible running game. Laruin nang libre: tumakbo mula Egypt hanggang Spiritual Zion kasama sina Moses, Joshua, David at Jesus.',
      f'''{crumb(('Dunong Laro', '/'), ('Shepherd Squad', '/shepherd-squad/'))}
-<div class="game"><iframe src="/shepherd-squad/play/" title="The Shepherd Squad: Road to Zion" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
+<div class="game"><iframe src="/shepherd-squad/play/" title="Shepherd Squad: Road to Zion" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
 <p><a class="btn" href="/shepherd-squad/play/">▶ {T('Play full screen', 'Maglaro nang full screen')}</a><a class="btn alt" href="/guides/paano-laruin-ang-shepherd-squad/">{T('How to play', 'Paano laruin')}</a></p>
 {B(SS_EN, SS_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>''',
-     hero=hero('The Shepherd Squad: Road to Zion', 'The Shepherd Squad: Road to Zion',
+     hero=hero('Shepherd Squad: Road to Zion', 'Shepherd Squad: Road to Zion',
                'A free Bible running game. Run, jump and follow the Good Shepherd all the way to Spiritual Zion.',
                'Libreng Bible running game. Tumakbo, tumalon at sundan ang Good Shepherd hanggang Spiritual Zion.'),
-     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "The Shepherd Squad: Road to Zion", "url": SITE + "/shepherd-squad/",
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Shepherd Squad: Road to Zion", "url": SITE + "/shepherd-squad/",
          "image": SITE + "/shepherd-squad/og.png", "genre": ["Running game", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"],
          "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
@@ -240,7 +241,7 @@ CAMP = [  # (icon, name, best for, en: what changes, tl)
 crow_en = ''.join(f'<tr><td>{a} <b>{b}</b></td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d, e in CAMP)
 crow_tl = ''.join(f'<tr><td>{a} <b>{b}</b></td><td>{c.replace("All ages", "Lahat ng edad")}</td><td>{e}</td></tr>' for a, b, c, d, e in CAMP)
 CAMP_EN = f"""<h2>Eight activities, four levels each</h2>
-<p><b>The Shepherd Squad: Training Camp</b> turns the Field Manual lessons into Bible activities. Pick an age group and a mission day (Moses, Joshua, David or Jesus), and every activity uses that day's vocabulary, follow-up questions and memory verse for that age group.</p>
+<p><b>Shepherd Squad: Training Camp</b> turns the Field Manual lessons into Bible activities. Pick an age group and a mission day (Moses, Joshua, David or Jesus), and every activity uses that day's vocabulary, follow-up questions and memory verse for that age group.</p>
 <table><thead><tr><th>Activity</th><th>Best for</th><th>What changes by level</th></tr></thead><tbody>{crow_en}</tbody></table>
 <h2>Age groups</h2>
 <ul><li><b>Primary</b> (4–6): pictures, big buttons and read-aloud help.</li><li><b>Middlers</b> (7–9): short words and a word bank.</li><li><b>Juniors</b> (10–12): fuller vocabulary and deeper questions.</li><li><b>Teens</b> (13–16): leadership vocabulary, harder puzzles and timers.</li></ul>
@@ -249,7 +250,7 @@ CAMP_EN = f"""<h2>Eight activities, four levels each</h2>
 <ul><li>Use the same mission day as the day's lesson, so the activities review the story.</li><li>The crossword, word search and coloring pages can be printed for class (there is a Print button in each).</li><li>Stars stay on the device, so nobody needs an account.</li></ul>
 <div class="verse">“My sheep hear My voice, and I know them, and they follow Me.” (John 10:27, NKJV)</div>"""
 CAMP_TL = f"""<h2>Walong activity, apat na level bawat isa</h2>
-<p>Ginagawang Bible activities ng <b>The Shepherd Squad: Training Camp</b> ang lessons ng Field Manual. Pumili ng age group at mission day (Moses, Joshua, David o Jesus), at gagamitin ng bawat activity ang vocabulary, follow-up questions at memory verse ng araw na iyon para sa age group na iyon.</p>
+<p>Ginagawang Bible activities ng <b>Shepherd Squad: Training Camp</b> ang lessons ng Field Manual. Pumili ng age group at mission day (Moses, Joshua, David o Jesus), at gagamitin ng bawat activity ang vocabulary, follow-up questions at memory verse ng araw na iyon para sa age group na iyon.</p>
 <table><thead><tr><th>Activity</th><th>Para sa</th><th>Ano ang nagbabago bawat level</th></tr></thead><tbody>{crow_tl}</tbody></table>
 <h2>Age groups</h2>
 <ul><li><b>Primary</b> (4–6): may larawan, malalaking button at read aloud.</li><li><b>Middlers</b> (7–9): maiikling words at word bank.</li><li><b>Juniors</b> (10–12): mas buong vocabulary at mas malalim na tanong.</li><li><b>Teens</b> (13–16): leadership vocabulary, mas mahirap na puzzles at timers.</li></ul>
@@ -257,25 +258,72 @@ CAMP_TL = f"""<h2>Walong activity, apat na level bawat isa</h2>
 <h2>Para sa VBS at Sunday School</h2>
 <ul><li>Gamitin ang parehong mission day ng lesson sa araw na iyon, para ma-review ang kuwento.</li><li>Puwedeng i-print ang crossword, word search at coloring pages para sa klase (may Print button sa bawat isa).</li><li>Naka-save sa device ang stars, kaya walang kailangang account.</li></ul>
 <div class="verse">“My sheep hear My voice, and I know them, and they follow Me.” (John 10:27, NKJV)</div>"""
-page('/training-camp/', 'The Shepherd Squad: Training Camp | Free Bible Activities for Kids',
-     'Free Bible activities from The Shepherd Squad VBS: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz, with levels for Primary, Middlers, Juniors and Teens.',
+page('/training-camp/', 'Shepherd Squad: Training Camp | Free Bible Activities for Kids',
+     'Free Bible activities from the Shepherd Squad VBS: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz, with levels for Primary, Middlers, Juniors and Teens.',
      f"""{crumb(('Dunong Laro', '/'), ('Training Camp', '/training-camp/'))}
 <p><a class="btn" href="/training-camp/play/">▶ {T('Open Training Camp', 'Buksan ang Training Camp')}</a><a class="btn alt" href="/shepherd-squad/">{T('Play Road to Zion', 'Laruin ang Road to Zion')}</a></p>
 {B(CAMP_EN, CAMP_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
-     hero=hero('The Shepherd Squad: Training Camp', 'The Shepherd Squad: Training Camp',
+     hero=hero('Shepherd Squad: Training Camp', 'Shepherd Squad: Training Camp',
                'Bible puzzles, mazes and coloring pages from the Shepherd Squad VBS, with a level for every age from 4 to 16.',
                'Bible puzzles, mazes at coloring pages mula sa Shepherd Squad VBS, may level para sa bawat edad mula 4 hanggang 16.'),
-     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "The Shepherd Squad: Training Camp", "url": SITE + "/training-camp/",
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Shepherd Squad: Training Camp", "url": SITE + "/training-camp/",
          "genre": ["Puzzle", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"], "applicationCategory": "Game",
          "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "typicalAgeRange": "4-16",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
          "description": "Free Bible activities with levels for ages 4 to 16: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz.",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
+# ---------- Tactics ----------
+TAC_EN = """<h2>About the game</h2>
+<p><b>Shepherd Squad: Tactics</b> is a free turn-based Bible strategy game for children and youth. You move your people one at a time on a map, then the enemy moves. Think before every step: one careless move and someone gets caught.</p>
+<table><thead><tr><th>Chapter</th><th>Story</th><th>Parts</th></tr></thead><tbody>
+<tr><td><b>Chapter 1</b></td><td>Crossing the Red Sea (Exodus 12–14)</td><td>Leaving Egypt · Into the Wilderness · By the Sea · Through the Sea</td></tr>
+<tr><td><b>Chapter 2</b></td><td>The Battle with Amalek (Exodus 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr></tbody></table>
+<h2>How to play</h2>
+<ul><li>Tap one of your people, then tap a blue tile to move there. No diagonal moves. You can also use the arrow buttons and <b>Select</b> for exact placement.</li>
+<li>When everyone has moved, the enemy takes its turn. Red striped tiles show where the enemy can reach next.</li>
+<li><b>Chapter 1:</b> bring everyone, even the sheep, to the far side of the map. Moses can carry a friend next to him, and the Pillar of Cloud stops the Egyptians for one turn.</li>
+<li><b>Chapter 2:</b> fighters have HP, Attack and Defense. Sword beats axe, axe beats archer, archer beats sword. Joshua can strike twice in one turn, and Caleb makes the friends beside him stronger.</li></ul>
+<p>Fewer turns earn more stars. Rotate your phone sideways, or press ⛶, for a bigger map. The game is in English.</p>
+<h2>For VBS and Sunday School</h2>
+<p>Each part opens with the Bible story, so children can play after the lesson about the Red Sea or about Joshua, Aaron and Hur. Read the <a href="/guides/bible-game-sa-vbs-at-sunday-school/">guide for teachers</a>.</p>
+<div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>"""
+TAC_TL = """<h2>Tungkol sa laro</h2>
+<p>Ang <b>Shepherd Squad: Tactics</b> ay libreng turn-based Bible strategy game para sa mga bata at kabataan. Isa-isa mong ginagalaw ang iyong mga tao sa mapa, tapos kalaban naman ang gagalaw. Mag-isip bago humakbang: isang maling galaw at may mahuhuli.</p>
+<table><thead><tr><th>Chapter</th><th>Kuwento</th><th>Bahagi</th></tr></thead><tbody>
+<tr><td><b>Chapter 1</b></td><td>Pagtawid sa Dagat na Pula (Exodo 12–14)</td><td>Leaving Egypt · Into the Wilderness · By the Sea · Through the Sea</td></tr>
+<tr><td><b>Chapter 2</b></td><td>Ang Labanan sa Amalek (Exodo 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr></tbody></table>
+<h2>Paano maglaro</h2>
+<ul><li>I-tap ang isa sa iyong mga tao, tapos i-tap ang asul na tile para pumunta roon. Bawal ang pahilis. Puwede ring gamitin ang arrow buttons at <b>Select</b> para eksakto ang puwesto.</li>
+<li>Kapag nakagalaw na ang lahat, kalaban naman ang gagalaw. Ipinapakita ng pulang guhit na tiles kung saan makakaabot ang kalaban.</li>
+<li><b>Chapter 1:</b> dalhin ang lahat, pati ang mga tupa, sa kabilang dulo ng mapa. Kayang buhatin ni Moises ang katabi niya, at pinipigilan ng Haligi ng Ulap ang mga Ehipsiyo nang isang turn.</li>
+<li><b>Chapter 2:</b> may HP, Attack at Defense ang mga mandirigma. Panalo ang sword sa axe, ang axe sa archer, at ang archer sa sword. Dalawang beses umaatake si Joshua sa isang turn, at pinalalakas ni Caleb ang mga katabi niya.</li></ul>
+<p>Mas kaunting turns, mas maraming stars. I-rotate ang phone, o pindutin ang ⛶, para mas malaki ang mapa. English ang laro.</p>
+<h2>Para sa VBS at Sunday School</h2>
+<p>Nagsisimula ang bawat bahagi sa kuwento mula sa Biblia, kaya puwedeng laruin ito pagkatapos ng lesson tungkol sa Dagat na Pula o kina Joshua, Aaron at Hur. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>
+<div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>"""
+page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
+     'Play Shepherd Squad: Tactics, a free turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.',
+     f"""{crumb(('Dunong Laro', '/'), ('Tactics', '/tactics/'))}
+<a href="/tactics/play/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" style="width:100%;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
+<p><a class="btn" href="/tactics/play/">▶ {T('Play Tactics', 'Laruin ang Tactics')}</a><a class="btn alt" href="/shepherd-squad/">{T('Play Road to Zion', 'Laruin ang Road to Zion')}</a></p>
+{B(TAC_EN, TAC_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+     hero=hero('Shepherd Squad: Tactics', 'Shepherd Squad: Tactics',
+               'A turn-based Bible strategy game. Cross the Red Sea and stand with Joshua against Amalek.',
+               'Turn-based Bible strategy game. Tumawid sa Dagat na Pula at tumayo kasama si Joshua laban sa Amalek.'),
+     og_image=SITE + '/tactics/og.png',
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Shepherd Squad: Tactics", "url": SITE + "/tactics/",
+         "image": SITE + "/tactics/og.png", "genre": ["Strategy", "Turn-based tactics", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"],
+         "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en"],
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "A free turn-based Bible strategy game: cross the Red Sea with Moses, then fight beside Joshua and Caleb against the Amalekites.",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
+
 # ---------- guides ----------
 page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
-     'Guides for parents, teachers and VBS workers: how to play The Shepherd Squad, using it in VBS and Sunday School, and safe play. Mga gabay sa English at Tagalog.',
+     'Guides for parents, teachers and VBS workers: how to play Shepherd Squad, using it in VBS and Sunday School, and safe play. Mga gabay sa English at Tagalog.',
      crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + guide_cards(),
      hero=hero('Guides', 'Guides',
                'For parents, teachers and VBS workers who want to make the most of our Bible games.',
@@ -283,7 +331,7 @@ page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
 
 G = {}
 G['paano-laruin-ang-shepherd-squad'] = ('''
-<p>The Shepherd Squad: Road to Zion is a running game: the player runs by itself, so your job is to jump at the right time. The controls are simple, but there are many ways to raise your score.</p>
+<p>Shepherd Squad: Road to Zion is a running game: the player runs by itself, so your job is to jump at the right time. The controls are simple, but there are many ways to raise your score.</p>
 <h2>Controls</h2>
 <table><tbody>
 <tr><td><b>Jump</b></td><td>Tap the screen, or Space / ↑ / W on a keyboard</td></tr>
@@ -315,7 +363,7 @@ G['paano-laruin-ang-shepherd-squad'] = ('''
 <p>You can restart the whole round, or go back to the last <b>rest stop ⛺</b> you passed with full hearts again. Don't give up! As the verse in the game says: <span class="verse">“Whenever I am afraid, I will trust in You.” (Psalm 56:3, NKJV)</span></p>
 <p><a class="btn" href="/shepherd-squad/play/">▶ Play now</a></p>
 ''', '''
-<p>Ang The Shepherd Squad: Road to Zion ay running game: kusa nang tumatakbo ang player, kaya ang trabaho mo ay tumalon sa tamang oras. Simple ang controls, pero maraming paraan para tumaas ang score.</p>
+<p>Ang Shepherd Squad: Road to Zion ay running game: kusa nang tumatakbo ang player, kaya ang trabaho mo ay tumalon sa tamang oras. Simple ang controls, pero maraming paraan para tumaas ang score.</p>
 <h2>Controls</h2>
 <table><tbody>
 <tr><td><b>Talon</b></td><td>Tap sa screen, o Space / ↑ / W sa keyboard</td></tr>
@@ -348,7 +396,7 @@ G['paano-laruin-ang-shepherd-squad'] = ('''
 <p><a class="btn" href="/shepherd-squad/play/">▶ Maglaro na</a></p>
 ''')
 G['bible-game-sa-vbs-at-sunday-school'] = ('''
-<p>Children love to play. When a game has a story and a verse from the Bible, it becomes a way for them to remember the lesson even after class. Here is how you can use The Shepherd Squad in VBS or Sunday School.</p>
+<p>Children love to play. When a game has a story and a verse from the Bible, it becomes a way for them to remember the lesson even after class. Here is how you can use Shepherd Squad in VBS or Sunday School.</p>
 <h2>1. Match the round to the lesson</h2>
 <table><thead><tr><th>Lesson</th><th>Round</th><th>Lesson point</th></tr></thead><tbody>
 <tr><td>Day 1</td><td>Moses: The Rescue</td><td>God calls us and equips us. He rescues us and guides us.</td></tr>
@@ -376,9 +424,9 @@ G['bible-game-sa-vbs-at-sunday-school'] = ('''
 <li>“Why did they need to pick up 12 stones from the Jordan River?”</li>
 <li>“Who is Jesus looking for in the Night Pasture? How does He look for you?”</li>
 </ul>
-<p><a class="btn" href="/shepherd-squad/">Open The Shepherd Squad</a></p>
+<p><a class="btn" href="/shepherd-squad/">Open Shepherd Squad</a></p>
 ''', '''
-<p>Mahilig maglaro ang mga bata. Kapag ang laro ay may kuwento at verse mula sa Biblia, nagiging paraan ito para maalala nila ang aral kahit tapos na ang klase. Ganito puwedeng gamitin ang The Shepherd Squad sa VBS o Sunday School.</p>
+<p>Mahilig maglaro ang mga bata. Kapag ang laro ay may kuwento at verse mula sa Biblia, nagiging paraan ito para maalala nila ang aral kahit tapos na ang klase. Ganito puwedeng gamitin ang Shepherd Squad sa VBS o Sunday School.</p>
 <h2>1. Itugma ang round sa lesson</h2>
 <table><thead><tr><th>Lesson</th><th>Round</th><th>Aral</th></tr></thead><tbody>
 <tr><td>Day 1</td><td>Moses: The Rescue</td><td>Tinatawag at ini-equip tayo ng Diyos. Inililigtas Niya tayo at ginagabayan.</td></tr>
@@ -490,11 +538,11 @@ page('/privacy/', 'Privacy Notice | Dunong Laro',
      hero=hero('Privacy Notice', 'Privacy Notice', 'Simple and clear: what is saved and why.', 'Simple at malinaw: ano ang naka-save at bakit.'))
 
 page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
-     f'<p style="margin-top:56px"><a class="btn" href="/">{T("Back to Dunong Laro", "Bumalik sa Dunong Laro")}</a><a class="btn alt" href="/shepherd-squad/">{T("Play The Shepherd Squad", "Laruin ang Shepherd Squad")}</a></p>',
+     f'<p style="margin-top:56px"><a class="btn" href="/">{T("Back to Dunong Laro", "Bumalik sa Dunong Laro")}</a><a class="btn alt" href="/shepherd-squad/">{T("Play Shepherd Squad", "Laruin ang Shepherd Squad")}</a></p>',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
