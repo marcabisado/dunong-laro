@@ -59,3 +59,8 @@ If the API can't be reached, scores are saved on the device and the board shows 
 ## Dunong sites strip
 
 The "Bahagi ng Dunong" block before `</body>` links Balitang Panalo, Dunong Basa, Dunong Agapay and Dunong Laro. The same block is on all four sites; change it in all four repos together.
+
+## Accounts and played questions (Bible Bakbakan, Bible Quiz Bee)
+
+An account is a church/group or an individual (`kind` church | person, chosen on the sign-up form; table `feud_churches`). Bible Bakbakan remembers which questions were shown on the board (regular rounds and Fast Money) in `feud_played` (per account and game; key `p:<pack>:<n>` for ready-made questions, so English and Tagalog count as one, or `t:<normalized text>`). API: `GET /church?played=bakbakan` returns `played: [{k, at}]`; `POST /church` {action: 'played-add', game, keys[≤60]} and {action: 'played-reset', game}. Signed out, the list stays on the device (`dunongFeudPlayed`) and is added to the account at the next sign-in on that device. The Fast Money randomizer picks never-played questions first, then those played longest ago; the setup and Ready-made pages show “n of N already played” and a **Reset played list** button.
+

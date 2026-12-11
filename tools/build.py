@@ -354,7 +354,7 @@ FEUD_EN = """<h2>How it works</h2>
 <li><b>Pick the top answers.</b> Similar answers (like “Lion” and “lions”) are grouped for you. Merge, rename or leave out answers, then add the top 8 to your game.</li>
 <li><b>Play!</b> Two teams take turns guessing. Reveal answers with the number keys, give strikes with X, and give the round's points to a team with A or B.</li></ol>
 <h2>Your church's own questions</h2>
-<ul><li><b>Saved online:</b> make a church account with just a name and a PIN (no email). You get a church code. With the code and PIN, any leader can open your question sets on any laptop or phone.</li>
+<ul><li><b>Saved online:</b> make a church or personal account with just a name and a PIN (no email). You get a code. With the code and PIN, you or any leader you trust can open your question sets on any laptop or phone. The account also remembers which questions you already played, so random picks give you fresh ones.</li>
 <li><b>Library:</b> share a set so other churches can use it, or add a set another church shared to your game. Dunong's ready-made sets are there too, in English-only and Tagalog-only versions.</li>
 <li><b>Question ideas:</b> over 80 ready questions by topic (Old Testament, Jesus, church life, family, youth, Christmas, Pinoy icebreakers) to use in a survey.</li></ul>
 <h2>Made for a church projector</h2>
@@ -374,7 +374,7 @@ FEUD_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Piliin ang top answers.</b> Kusang pinagsasama ang magkakamukhang sagot (gaya ng “Lion” at “lions”). Puwedeng i-merge, palitan ang pangalan o tanggalin ang sagot, tapos idagdag ang top 8 sa laro.</li>
 <li><b>Maglaro!</b> Magsasalitan ang dalawang team sa paghula. Ipakita ang sagot gamit ang number keys, magbigay ng strike gamit ang X, at ibigay ang points ng round sa team gamit ang A o B.</li></ol>
 <h2>Sariling questions ng church ninyo</h2>
-<ul><li><b>Naka-save online:</b> gumawa ng church account gamit lang ang pangalan at PIN (walang email). Bibigyan kayo ng church code. Gamit ang code at PIN, mabubuksan ng kahit sinong leader ang question sets ninyo sa kahit anong laptop o phone.</li>
+<ul><li><b>Naka-save online:</b> gumawa ng church o personal na account gamit lang ang pangalan at PIN (walang email). Bibigyan kayo ng code. Naaalala rin ng account kung aling tanong ang nalaro na, kaya bago ang mga tanong na random na mapipili. Gamit ang code at PIN, mabubuksan ng kahit sinong leader ang question sets ninyo sa kahit anong laptop o phone.</li>
 <li><b>Library:</b> ibahagi ang set para magamit ng ibang churches, o idagdag sa laro ninyo ang set na ibinahagi ng ibang church. Nandoon din ang ready-made sets ng Dunong, may English-only at Tagalog-only na bersyon.</li>
 <li><b>Question ideas:</b> mahigit 80 handang tanong ayon sa topic (Lumang Tipan, si Jesus, buhay simbahan, pamilya, kabataan, Pasko, Pinoy icebreakers) na puwedeng gamitin sa survey.</li></ul>
 <h2>Ginawa para sa projector ng church</h2>
@@ -794,7 +794,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <li><b>Type your own.</b> Write a question with answers and points.</li>
 <li><b>Use the library or question ideas.</b> Add a set another church shared, or pick from over 80 question ideas by topic.</li>
 </ol>
-<p><b>Save your church's sets online.</b> Make a free church account (only a name and a PIN, no email). Press <b>💾 Save as a set</b> and your questions are kept online, so any leader with your church code and PIN can open them next Sunday on another laptop. You can also share a set in the library for other churches.</p>
+<p><b>Save your church's sets online.</b> Make a free church or personal account (only a name and a PIN, no email). Press <b>💾 Save as a set</b> and your questions are kept online, so any leader with your church code and PIN can open them next Sunday on another laptop. You can also share a set in the library for other churches.</p>
 <p>Four to six rounds take about 30 to 45 minutes. Make the last rounds ×2 or ×3 so the game stays exciting until the end.</p>
 <h2>Step 2: How a round is played</h2>
 <ol>
@@ -849,7 +849,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <li><b>Mag-type ng sarili.</b> Isulat ang tanong, mga sagot at points.</li>
 <li><b>Gamitin ang library o question ideas.</b> Magdagdag ng set na ibinahagi ng ibang church, o pumili sa mahigit 80 question ideas ayon sa topic.</li>
 </ol>
-<p><b>I-save online ang sets ng church ninyo.</b> Gumawa ng libreng church account (pangalan at PIN lang, walang email). Pindutin ang <b>💾 I-save bilang set</b> at mase-save online ang questions ninyo, kaya mabubuksan ito ng kahit sinong leader na may church code at PIN sa susunod na Linggo, kahit sa ibang laptop. Puwede rin ninyong ibahagi ang set sa library para sa ibang churches.</p>
+<p><b>I-save online ang sets ng church ninyo.</b> Gumawa ng libreng church o personal na account (pangalan at PIN lang, walang email). Pindutin ang <b>💾 I-save bilang set</b> at mase-save online ang questions ninyo, kaya mabubuksan ito ng kahit sinong leader na may church code at PIN sa susunod na Linggo, kahit sa ibang laptop. Puwede rin ninyong ibahagi ang set sa library para sa ibang churches.</p>
 <p>Ang apat hanggang anim na round ay mga 30 hanggang 45 minuto. Gawing ×2 o ×3 ang huling rounds para exciting hanggang dulo.</p>
 <h2>Step 2: Paano nilalaro ang isang round</h2>
 <ol>
@@ -914,7 +914,7 @@ G['paano-gumawa-ng-bible-quiz-bee'] = ('''
 <h2>Sample program</h2>
 <ol><li>Opening prayer and a short Bible reading (5 minutes)</li><li>Easy round (10 minutes)</li><li>Sword Drill (10 minutes)</li><li>Average round (10 minutes)</li><li>Difficult round (10 minutes)</li><li>Clincher if needed, awarding and closing prayer (10 minutes)</li></ol>
 <h2>Save and share your questions</h2>
-<p>Make a free church account (just a name and a PIN) to save your quiz online and open it on another laptop. You can also share it in the library so other churches can use it.</p>
+<p>Make a free church or personal account (just a name and a PIN) to save your quiz online and open it on another laptop. You can also share it in the library so other churches can use it.</p>
 <div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
 ''', '''
 <p>Ang Bible quiz bee ay isa sa pinakamadaling paraan para sabay-sabay na mag-aral ng Biblia ang buong church. Puwedeng maglaban bilang teams ang kids, youth at adults, at agad na tinitingnan ang sagot gamit ang Bible reference. Narito ang simpleng plano, gamit ang libreng <a href="/quizbee/">Bible Quiz Bee</a> board.</p>
@@ -943,7 +943,7 @@ G['paano-gumawa-ng-bible-quiz-bee'] = ('''
 <h2>Sample program</h2>
 <ol><li>Panimulang panalangin at maikling pagbasa ng Biblia (5 minuto)</li><li>Easy round (10 minuto)</li><li>Sword Drill (10 minuto)</li><li>Average round (10 minuto)</li><li>Difficult round (10 minuto)</li><li>Clincher kung kailangan, awarding at pangwakas na panalangin (10 minuto)</li></ol>
 <h2>I-save at ibahagi ang mga tanong</h2>
-<p>Gumawa ng libreng church account (pangalan at PIN lang) para ma-save online ang quiz at mabuksan sa ibang laptop. Puwede mo rin itong ibahagi sa library para magamit ng ibang churches.</p>
+<p>Gumawa ng libreng church o personal na account (pangalan at PIN lang) para ma-save online ang quiz at mabuksan sa ibang laptop. Puwede mo rin itong ibahagi sa library para magamit ng ibang churches.</p>
 <div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
 ''')
 G['sword-drill-sa-church'] = ('''
@@ -1012,8 +1012,8 @@ page('/privacy/', 'Privacy Notice | Dunong Laro',
 <p>If you want a name or score removed from the leaderboard, tell your church or teacher, or contact Dunong at <a href="https://dunong.org/">dunong.org</a>. The Dunong admin can remove it.</p>
 <h2>Bible Bakbakan surveys</h2>
 <p>When you answer a Bible Bakbakan survey, the Dunong server keeps your answers, the time, and a random code made by your device (so you can change your answers). It does not ask for your name. Only the person who made the survey can see the answers. A short code made from your internet address is kept to stop spam. Surveys and their answers are erased after 90 days, or sooner if the host deletes them.</p>
-<h2>Bible Bakbakan church accounts</h2>
-<p>A church account keeps only the church or group name, a PIN (stored scrambled, so nobody can read it) and the question sets you save. If you share a set in the library, everyone can see the set and your church name. Anyone can report a set; sets with several reports are hidden until Dunong checks them. You can delete your church account and all its sets at any time: sign in and press <b>Delete account</b>. If you forget your PIN, press <b>Forgot the PIN? Ask for a reset</b> on the sign-in page. Your request (church, your name and how to reach you) is sent by email to the Dunong admin and kept for up to a year, only so we can help you.</p>
+<h2>Dunong Laro accounts (church or personal)</h2>
+<p>An account can be for a church or group, or for one person. It keeps only the name you type (a church or group name, or your own name), a PIN (stored scrambled, so nobody can read it), the question sets you save, and a list of which questions were already played and when, so the random pickers can give you fresh ones. You can clear that list any time with <b>Reset played list</b>. If you share a set in the library, everyone can see the set and the account name. Anyone can report a set; sets with several reports are hidden until Dunong checks them. You can delete your account, its sets and its played list at any time: sign in and press <b>Delete account</b>. If you forget your PIN, press <b>Forgot the PIN? Ask for a reset</b> on the sign-in page. Your request (church, your name and how to reach you) is sent by email to the Dunong admin and kept for up to a year, only so we can help you.</p>
 <h2>No ads or tracking in the game</h2>
 <p>There are no ads and no tracking cookies inside the game.</p>''', '''
 <h2>Walang account</h2>
@@ -1025,8 +1025,8 @@ page('/privacy/', 'Privacy Notice | Dunong Laro',
 <p>Kung gusto mong ipaalis ang isang pangalan o score sa leaderboard, sabihin sa church o teacher mo, o makipag-ugnayan sa Dunong sa <a href="https://dunong.org/">dunong.org</a>. Puwede itong alisin ng Dunong admin.</p>
 <h2>Mga survey ng Bible Bakbakan</h2>
 <p>Kapag sumagot ka sa Bible Bakbakan survey, iniingatan ng Dunong server ang mga sagot mo, ang oras, at isang random code na gawa ng device mo (para mapalitan mo ang sagot mo). Hindi nito hinihingi ang pangalan mo. Ang gumawa lang ng survey ang makakakita ng mga sagot. May maikling code mula sa internet address para mapigilan ang spam. Binubura ang survey at mga sagot pagkalipas ng 90 araw, o mas maaga kung buburahin ito ng host.</p>
-<h2>Church accounts ng Bible Bakbakan</h2>
-<p>Ang church account ay nag-iingat lang ng pangalan ng church o grupo, PIN (naka-scramble, kaya walang makakabasa nito) at ang question sets na sine-save ninyo. Kapag ibinahagi ninyo ang set sa library, makikita ng lahat ang set at ang pangalan ng church ninyo. Puwedeng i-report ng kahit sino ang set; itinatago ang set na maraming report hanggang masuri ng Dunong. Puwede ninyong burahin anumang oras ang church account at lahat ng sets nito: mag-sign in at pindutin ang <b>Burahin ang account</b>. Kapag nakalimutan ang PIN, pindutin ang <b>Nakalimutan ang PIN? Mag-request ng reset</b> sa sign-in page. Ipapadala sa email ng Dunong admin ang request mo (church, pangalan mo at paano ka makokontak) at iingatan nang hanggang isang taon, para lang matulungan ka.</p>
+<h2>Accounts sa Dunong Laro (church o personal)</h2>
+<p>Puwedeng para sa church o grupo ang account, o para sa isang tao. Iniingatan lang nito ang pangalang itina-type ninyo (pangalan ng church o grupo, o sarili mong pangalan), PIN (naka-scramble, kaya walang makakabasa nito), ang question sets na sine-save ninyo, at listahan ng mga tanong na nalaro na at kung kailan, para makapili ng bagong tanong ang random pickers. Puwedeng i-clear ang listahang ito anumang oras gamit ang <b>I-reset ang nalaro na</b>. Kapag ibinahagi ninyo ang set sa library, makikita ng lahat ang set at ang pangalan ng account. Puwedeng i-report ng kahit sino ang set; itinatago ang set na maraming report hanggang masuri ng Dunong. Puwede ninyong burahin anumang oras ang account, ang sets nito at ang listahan ng nalaro na: mag-sign in at pindutin ang <b>Burahin ang account</b>. Kapag nakalimutan ang PIN, pindutin ang <b>Nakalimutan ang PIN? Mag-request ng reset</b> sa sign-in page. Ipapadala sa email ng Dunong admin ang request mo (church, pangalan mo at paano ka makokontak) at iingatan nang hanggang isang taon, para lang matulungan ka.</p>
 <h2>Walang ads o tracking sa laro</h2>
 <p>Walang ads at walang tracking cookies sa loob ng laro.</p>''', 'article'),
      hero=hero('Privacy Notice', 'Privacy Notice', 'Simple and clear: what is saved and why.', 'Simple at malinaw: ano ang naka-save at bakit.'))

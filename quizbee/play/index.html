@@ -202,6 +202,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .titlecard::before,.titlecard>*{display:none}
 #sheet{display:none}
 @media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:12pt/1.4 Outfit,sans-serif;color:#000}#sheet h2{font-size:14pt;margin:14px 0 4px}#sheet li{margin:3px 0}}
+.kindpick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kindpick label{flex:1 1 130px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;cursor:pointer;background:#fff}.kindpick label:has(input:checked){border-color:var(--gold);background:#fff8e6}.kindpick input{width:18px;height:18px}
+#newChurch .k-person{display:none}#newChurch.person .k-person{display:inline}#newChurch.person .k-church{display:none}
 </style>
 </head>
 <body>
@@ -286,19 +288,20 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 <!-- CHURCH SIGN-IN -->
 <main class="page view hide" id="v-church">
   <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
-  <h1><span class="l-en">Your church's quizzes, saved online</span><span class="l-tl">Quizzes ng church ninyo, naka-save online</span></h1>
-  <p class="lead"><span class="l-en">This is the same church account as Bible Bakbakan: one church code and PIN for both games. No email, no password.</span><span class="l-tl">Ito rin ang church account sa Bible Bakbakan: iisang church code at PIN para sa dalawang laro. Walang email, walang password.</span></p>
+  <h1><span class="l-en">Your quizzes, saved online</span><span class="l-tl">Quizzes ninyo, naka-save online</span></h1>
+  <p class="lead"><span class="l-en">Make an account for your church or group, or a personal one just for you. It's the same account as Bible Bakbakan: one code and PIN for both games. No email, no password.</span><span class="l-tl">Gumawa ng account para sa church o grupo ninyo, o personal na account para sa iyo lang. Ito rin ang account sa Bible Bakbakan: iisang code at PIN para sa dalawang laro. Walang email, walang password.</span></p>
   <div class="grid">
     <form class="card" id="newChurch" autocomplete="off">
-      <h2 style="margin-top:0"><span class="l-en">New church</span><span class="l-tl">Bagong church</span></h2>
-      <label style="font-weight:600"><span class="l-en">Church or group name</span><span class="l-tl">Pangalan ng church o grupo</span><input type="text" id="ncName" maxlength="80" required></label>
+      <h2 style="margin-top:0"><span class="l-en">New account</span><span class="l-tl">Bagong account</span></h2>
+      <div class="kindpick" role="radiogroup" aria-label="Account type"><label><input type="radio" name="ncKind" value="church" checked> ⛪ <span class="l-en">Church or group</span><span class="l-tl">Church o grupo</span></label><label><input type="radio" name="ncKind" value="person"> 🙋 <span class="l-en">Individual</span><span class="l-tl">Personal</span></label></div>
+      <label style="font-weight:600"><span class="k-church"><span class="l-en">Church or group name</span><span class="l-tl">Pangalan ng church o grupo</span></span><span class="k-person"><span class="l-en">Your name (e.g. Ptr. Juan, Teacher Ana)</span><span class="l-tl">Pangalan mo (hal. Ptr. Juan, Teacher Ana)</span></span><input type="text" id="ncName" maxlength="80" required></label>
       <label style="display:block;margin-top:10px;font-weight:600"><span class="l-en">Choose a PIN (4 to 8 numbers)</span><span class="l-tl">Pumili ng PIN (4 hanggang 8 numero)</span><input type="password" inputmode="numeric" id="ncPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
       <label style="display:block;margin-top:10px;font-weight:600"><span class="l-en">Type the PIN again</span><span class="l-tl">I-type ulit ang PIN</span><input type="password" inputmode="numeric" id="ncPin2" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
       <p><button class="btn" type="submit">⛪ <span class="l-en">Create</span><span class="l-tl">Gumawa</span></button></p>
     </form>
     <form class="card" id="loginChurch" autocomplete="off">
       <h2 style="margin-top:0"><span class="l-en">Sign in</span><span class="l-tl">Mag-sign in</span></h2>
-      <label style="font-weight:600"><span class="l-en">Church code</span><span class="l-tl">Church code</span><input type="text" id="lgCode" maxlength="8" style="text-transform:uppercase;letter-spacing:.1em" required></label>
+      <label style="font-weight:600"><span class="l-en">Church or account code</span><span class="l-tl">Church o account code</span><input type="text" id="lgCode" maxlength="8" style="text-transform:uppercase;letter-spacing:.1em" required></label>
       <label style="display:block;margin-top:10px;font-weight:600">PIN<input type="password" inputmode="numeric" id="lgPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
       <p><button class="btn" type="submit">🔓 <span class="l-en">Sign in</span><span class="l-tl">Mag-sign in</span></button></p>
       <p style="margin:4px 0 0"><a class="btn sm alt" href="/bakbakan/play/#church">🆘 <span class="l-en">Forgot the PIN? Ask for a reset</span><span class="l-tl">Nakalimutan ang PIN? Mag-request ng reset</span></a></p>
@@ -778,12 +781,13 @@ $('modal').onclick = function (e) { if (e.target === $('modal')) closeModal(); }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').classList.contains('hide')) closeModal(); });
 function renderChurch() {
   var b = $('churchBox');
-  if (CH) b.innerHTML = '<span class="ic">⛪</span><div class="who"><b>' + esc(CH.name) + '</b><small>' + T('Church code', 'Church code') + ' <b style="display:inline;font-size:inherit;letter-spacing:.08em">' + esc(CH.code) + '</b> · ' + T('same account as Bible Bakbakan', 'parehong account sa Bible Bakbakan') + '</small></div><button class="btn sm alt" id="chOut">' + T('Sign out', 'Sign out') + '</button>';
-  else b.innerHTML = '<span class="ic">⛪</span><div class="who"><b>' + T('Save your church’s quizzes online', 'I-save online ang quizzes ng church ninyo') + '</b><small>' + T('Use the same church code and PIN as Bible Bakbakan. No email needed.', 'Gamitin ang parehong church code at PIN sa Bible Bakbakan. Walang email.') + '</small></div><button class="btn sm" id="chIn">' + T('Create or sign in', 'Gumawa o mag-sign in') + '</button>';
+  var me = CH && CH.kind === 'person';
+  if (CH) b.innerHTML = '<span class="ic">' + (me ? '🙋' : '⛪') + '</span><div class="who"><b>' + esc(CH.name) + '</b><small>' + (me ? T('Account code', 'Account code') : T('Church code', 'Church code')) + ' <b style="display:inline;font-size:inherit;letter-spacing:.08em">' + esc(CH.code) + '</b> · ' + T('same account as Bible Bakbakan', 'parehong account sa Bible Bakbakan') + '</small></div><button class="btn sm alt" id="chOut">' + T('Sign out', 'Sign out') + '</button>';
+  else b.innerHTML = '<span class="ic">⛪</span><div class="who"><b>' + T('Save your quizzes online', 'I-save online ang quizzes ninyo') + '</b><small>' + T('Use a church or personal account, the same code and PIN as Bible Bakbakan. No email needed.', 'Gumamit ng church o personal na account, parehong code at PIN sa Bible Bakbakan. Walang email.') + '</small></div><button class="btn sm" id="chIn">' + T('Create or sign in', 'Gumawa o mag-sign in') + '</button>';
   if ($('chIn')) $('chIn').onclick = function () { location.hash = '#church'; };
   if ($('chOut')) $('chOut').onclick = function () { if (!confirm(L('Sign out on this device? Your sets stay saved online.', 'Mag-sign out sa device na ito? Mananatiling naka-save online ang sets ninyo.'))) return; CH = null; SETS = null; save('dunongFeudChurch', null); renderHome(); };
 }
-function loadSets() { if (!CH) { SETS = null; renderSets(); return; } api('/church').then(function (d) { if (d.ok) { SETS = d.sets.filter(function (x) { return x.game === 'quizbee'; }); CH.name = d.name; save('dunongFeudChurch', CH); renderChurch(); } renderSets(); }); }
+function loadSets() { if (!CH) { SETS = null; renderSets(); return; } api('/church').then(function (d) { if (d.ok) { SETS = d.sets.filter(function (x) { return x.game === 'quizbee'; }); CH.name = d.name; CH.kind = d.kind || CH.kind || 'church'; save('dunongFeudChurch', CH); renderChurch(); } renderSets(); }); }
 function langLabel(l) { return l === 'en' ? 'English' : l === 'tl' ? 'Tagalog' : 'Taglish'; }
 function quizData() { return { qs: Q.qs, drill: Q.drill, set: Q.set, order: Q.order }; }
 function renderSets() {
@@ -832,18 +836,20 @@ $('newChurch').onsubmit = function (e) {
   e.preventDefault(); var pin = $('ncPin').value.trim();
   if (!/^\d{4,8}$/.test(pin)) { toast(L('The PIN must be 4 to 8 numbers.', 'Dapat 4 hanggang 8 numero ang PIN.')); return; }
   if (pin !== $('ncPin2').value.trim()) { toast(L('The two PINs are not the same.', 'Hindi magkapareho ang dalawang PIN.')); return; }
-  api('/church/new', { auth: false, body: { name: $('ncName').value.trim(), pin: pin } }).then(function (d) {
+  var kind = (document.querySelector('[name=ncKind]:checked') || {}).value === 'person' ? 'person' : 'church';
+  api('/church/new', { auth: false, body: { name: $('ncName').value.trim(), pin: pin, kind: kind } }).then(function (d) {
     if (!d.ok) { toast(d.error); return; }
-    CH = { code: d.code, name: d.name, token: d.token }; save('dunongFeudChurch', CH); SETS = [];
-    modal('<h2>⛪ ' + esc(d.name) + '</h2><p>' + T('Your church code is:', 'Ang church code ninyo ay:') + '</p><div class="bigcode">' + esc(d.code) + '</div><p class="note"><b>' + T('Write down or take a screenshot of the church code and your PIN.', 'Isulat o i-screenshot ang church code at ang PIN.') + '</b> ' + T('It works for Bible Bakbakan too.', 'Gumagana rin ito sa Bible Bakbakan.') + '</p><p><button class="btn" id="mOk">✓ ' + T('Got it', 'Sige') + '</button></p>');
+    CH = { code: d.code, name: d.name, token: d.token, kind: d.kind || kind }; save('dunongFeudChurch', CH); SETS = [];
+    modal('<h2>' + (CH.kind === 'person' ? '🙋 ' : '⛪ ') + esc(d.name) + '</h2><p>' + (CH.kind === 'person' ? T('Your account code is:', 'Ang account code mo ay:') : T('Your church code is:', 'Ang church code ninyo ay:')) + '</p><div class="bigcode">' + esc(d.code) + '</div><p class="note"><b>' + T('Write down or take a screenshot of the church code and your PIN.', 'Isulat o i-screenshot ang church code at ang PIN.') + '</b> ' + T('It works for Bible Bakbakan too.', 'Gumagana rin ito sa Bible Bakbakan.') + '</p><p><button class="btn" id="mOk">✓ ' + T('Got it', 'Sige') + '</button></p>');
     $('mOk').onclick = function () { closeModal(); location.hash = '#home'; };
   });
 };
+document.querySelectorAll('[name=ncKind]').forEach(function (r) { r.onchange = function () { $('newChurch').classList.toggle('person', r.value === 'person' && r.checked); }; });
 $('loginChurch').onsubmit = function (e) {
   e.preventDefault();
   api('/church/login', { auth: false, body: { code: $('lgCode').value, pin: $('lgPin').value } }).then(function (d) {
-    if (!d.ok) { toast(d._s === 401 ? L('The church code or PIN is not right.', 'Mali ang church code o PIN.') : d.error); return; }
-    CH = { code: d.code, name: d.name, token: d.token }; save('dunongFeudChurch', CH); SETS = null; $('lgPin').value = ''; location.hash = '#home';
+    if (!d.ok) { toast(d._s === 401 ? L('The code or PIN is not right.', 'Mali ang code o PIN.') : d.error); return; }
+    CH = { code: d.code, name: d.name, token: d.token, kind: d.kind || 'church' }; save('dunongFeudChurch', CH); SETS = null; $('lgPin').value = ''; location.hash = '#home';
   });
 };
 /* library */
