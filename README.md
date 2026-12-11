@@ -37,6 +37,20 @@ If the API can't be reached, scores are saved on the device and the board shows 
 
 `tactics/play/index.html` is one hand-written page (no build step): a turn-based Bible strategy game, English only. Chapter 1 (Crossing the Red Sea) has four parts; Chapter 2 (The Battle with Amalek) has four battles and the Yahweh Nissi epilogue. Maps and units are in the `LEVELS` array, unit stats in `KINDS`, story text in `S`. Characters are drawn in code (`CH`), so there are no image files. Easy/Hard difficulty is chosen on the title card (`hard()`; Easy adds a turn before the chase, a second Cloud, weaker Amalekites and +6 HP for Joshua and Caleb). Mid-level surprises and character lines are in `EV` (per level: turn or condition, lines, spawns); goals, bonus objectives and verses are in `MIS`. Stars: win, turn limit (`par`), bonus. Chapters 3 (Sihon) and 4 (Og) are teased as coming soon. Progress stays on the device (`localStorage` key `ssq_prog3`, stars per difficulty). The landing page `tactics/index.html` is written by `build.py`; `tactics/og.png` is a screenshot of the game.
 
+## Bible Bakbakan (Family Feud-style survey game)
+
+`bakbakan/play/index.html` is the host app, one hand-written page (no build step). `bakbakan/play/packs.js` holds the ready-made questions (English and Tagalog; the points are sample answers, not a real survey). `bakbakan/s/index.html` is the phone page where people answer a survey (`/bakbakan/s/#CODE`). `bakbakan/qrcode.min.js` is qrcode-generator by Kazuhiko Arase (MIT). The landing page `bakbakan/index.html` is written by `build.py`.
+
+- The game (teams, rounds, scores) stays on the device (`localStorage` key `dunongFeudGame`). **Two screens**: the host window opens `?view=audience#play` for the TV; both windows stay in step with `BroadcastChannel('dunong-feud')`, and the host window shows the hidden answers faintly.
+- Keys: 1–8 reveal (Shift: no points), X strike, A/B give the round's points, R show the rest, ←/→ rounds, U undo, F full screen, H hide buttons; buzzer mode uses Z and M, Space resets.
+- Surveys use `https://api.dunong.org/v1/laro/feud` (Worker in the `dunong-basa` repo, tables `feud_surveys` and `feud_answers`):
+  - `POST /new` {title, questions[≤20]} → {code, key}. The key is the host's secret; it is kept on the device (`dunongFeudSurveys`) and in the host link `/bakbakan/play/#survey/CODE~KEY`.
+  - `GET /survey?code=` → questions. `POST /answer` {code, rid, answers[]}: one set per device (`rid`), sending again replaces it.
+  - `GET /results?code=` and `POST /set` {code, open | action:'delete'} need `Authorization: Bearer <key>`.
+  - Surveys and answers are erased after 90 days.
+- Grouping similar answers is done in the host page (`norm`, `alike`); the host's merges, renames and hidden answers stay on the device (`dunongFeudEdits`). Points on the board = percent of people who answered that question.
+- On `localhost`/`127.0.0.1` the pages call a local Worker at `http://127.0.0.1:8787` (`wrangler dev`).
+
 ## Dunong sites strip
 
 The "Bahagi ng Dunong" block before `</body>` links Balitang Panalo, Dunong Basa, Dunong Agapay and Dunong Laro. The same block is on all four sites; change it in all four repos together.

@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -103,6 +103,10 @@ GUIDES = [
      'How to Use a Bible Game in VBS and Sunday School', 'Paano Gamitin ang Bible Game sa VBS at Sunday School',
      'A simple plan for using Shepherd Squad in VBS or Sunday School, with daily, weekly and monthly prizes.',
      'Isang simpleng plano para gamitin ang Shepherd Squad sa VBS o Sunday School, kasama ang daily, weekly at monthly prizes.'),
+    ('paano-maglaro-ng-bible-family-feud',
+     'How to Play Bible Family Feud in Church (Bible Bakbakan)', 'Paano Maglaro ng Bible Family Feud sa Church (Bible Bakbakan)',
+     'Rules, setup, scoring and question ideas for a Family Feud-style Bible game for youth, kids and adults, with a free board and survey.',
+     'Rules, setup, scoring at question ideas para sa Family Feud-style Bible game ng youth, kids at adults, may libreng board at survey.'),
     ('ligtas-na-online-games-para-sa-bata',
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
@@ -132,7 +136,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -168,6 +172,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/og.png" alt="Shepherd Squad: Road to Zion game screen" loading="lazy"><h2>Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/tactics/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/bakbakan/"><div style="aspect-ratio:16/9;border-radius:10px;background:radial-gradient(circle at 50% 20%,#2a5fd0,#0b1f4d 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><span style="background:#f2b632;color:#0b1f4d;font-weight:900;font-size:clamp(22px,4vw,34px);padding:4px 16px;border-radius:10px">BIBLE BAKBAKAN</span><span style="font-size:clamp(24px,4vw,34px)">📱 ➜ 📊 ➜ 🏆</span></div><h2>Bible Bakbakan</h2>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
@@ -331,6 +336,53 @@ page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
          "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
          "description": "A free turn-based Bible strategy game: cross the Red Sea with Moses, then fight beside Joshua and Caleb against the Amalekites.",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
+
+# ---------- Bible Bakbakan (Family Feud-style survey game) ----------
+FEUD_EN = """<h2>How it works</h2>
+<ol><li><b>Choose your questions.</b> Use ready-made Bible, church-life and Christmas questions, type your own, or make a survey.</li>
+<li><b>Survey your church (optional).</b> Show the QR code on the screen or send the link to your group chat. People answer on their phones with a 5-letter code. No app and no sign-up.</li>
+<li><b>Pick the top answers.</b> Similar answers (like “Lion” and “lions”) are grouped for you. Merge, rename or leave out answers, then add the top 8 to your game.</li>
+<li><b>Play!</b> Two teams take turns guessing. Reveal answers with the number keys, give strikes with X, and give the round's points to a team with A or B.</li></ol>
+<h2>Made for a church projector</h2>
+<ul><li><b>Two screens:</b> open the board in a second window on the TV or projector, while your laptop shows the answers only to you.</li>
+<li><b>One screen:</b> print the host answer sheet.</li>
+<li>Double and triple rounds, a buzzer for face-offs (Z and M keys), sounds, undo and full screen.</li>
+<li>English and Tagalog. Works on a laptop, tablet or phone.</li></ul>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>1–8</b></td><td>Reveal an answer (Shift + number: reveal without points)</td></tr><tr><td><b>X</b></td><td>Strike</td></tr><tr><td><b>A</b> / <b>B</b></td><td>Give the round's points to Team 1 / Team 2</td></tr><tr><td><b>R</b></td><td>Show the remaining answers</td></tr><tr><td><b>→</b> / <b>←</b></td><td>Next / previous round</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr><tr><td><b>H</b></td><td>Hide the buttons</td></tr></tbody></table>
+<h2>Privacy</h2>
+<p>Survey answers are anonymous and only the host can see them. Surveys are erased after 90 days. Read the <a href="/privacy/">privacy notice</a>.</p>
+<div class="verse">“Let all things be done decently and in order.” (1 Corinthians 14:40)</div>"""
+FEUD_TL = """<h2>Paano ito gumagana</h2>
+<ol><li><b>Pumili ng mga tanong.</b> Gamitin ang ready-made Bible, buhay-simbahan at Pasko questions, mag-type ng sarili, o gumawa ng survey.</li>
+<li><b>I-survey ang church (optional).</b> Ipakita ang QR code sa screen o ipadala ang link sa group chat. Sasagot ang mga tao sa phone nila gamit ang 5-letter code. Walang app at walang sign-up.</li>
+<li><b>Piliin ang top answers.</b> Kusang pinagsasama ang magkakamukhang sagot (gaya ng “Lion” at “lions”). Puwedeng i-merge, palitan ang pangalan o tanggalin ang sagot, tapos idagdag ang top 8 sa laro.</li>
+<li><b>Maglaro!</b> Magsasalitan ang dalawang team sa paghula. Ipakita ang sagot gamit ang number keys, magbigay ng strike gamit ang X, at ibigay ang points ng round sa team gamit ang A o B.</li></ol>
+<h2>Ginawa para sa projector ng church</h2>
+<ul><li><b>Two screens:</b> buksan ang board sa pangalawang window sa TV o projector, habang sa laptop mo lang makikita ang mga sagot.</li>
+<li><b>Isang screen:</b> i-print ang answer sheet ng host.</li>
+<li>May doble at triple rounds, buzzer para sa face-off (Z at M keys), sounds, undo at full screen.</li>
+<li>English at Tagalog. Gumagana sa laptop, tablet o phone.</li></ul>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>1–8</b></td><td>Ipakita ang sagot (Shift + number: ipakita nang walang points)</td></tr><tr><td><b>X</b></td><td>Strike</td></tr><tr><td><b>A</b> / <b>B</b></td><td>Ibigay ang points ng round sa Team 1 / Team 2</td></tr><tr><td><b>R</b></td><td>Ipakita ang natitirang sagot</td></tr><tr><td><b>→</b> / <b>←</b></td><td>Susunod / nakaraang round</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr><tr><td><b>H</b></td><td>Itago ang buttons</td></tr></tbody></table>
+<h2>Privacy</h2>
+<p>Anonymous ang mga sagot sa survey at ang host lang ang makakakita. Binubura ang survey pagkalipas ng 90 araw. Basahin ang <a href="/privacy/">privacy notice</a>.</p>
+<div class="verse">“Let all things be done decently and in order.” (1 Corinthians 14:40)</div>"""
+page('/bakbakan/', 'Bible Bakbakan: Free Family Feud-Style Bible Survey Game for Church',
+     'Bible Bakbakan is a free Family Feud-style game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector. Libre, walang sign-up.',
+     f"""{crumb(('Dunong Laro', '/'), ('Bible Bakbakan', '/bakbakan/'))}
+<p><a class="btn" href="/bakbakan/play/">▶ {T('Open Bible Bakbakan', 'Buksan ang Bible Bakbakan')}</a><a class="btn alt" href="/guides/paano-maglaro-ng-bible-family-feud/">{T('How to play', 'Paano laruin')}</a><a class="btn alt" href="/bakbakan/s/">📱 {T('Answer a survey', 'Sumagot sa survey')}</a></p>
+{B(FEUD_EN, FEUD_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+     hero=hero('Bible Bakbakan', 'Bible Bakbakan',
+               'Guess the top answers! A Family Feud-style game for church groups, youth and families. The answers come from the Bible or from a survey of your own church.',
+               'Hulaan ang top sagot! Family Feud-style na laro para sa church groups, kabataan at pamilya. Galing ang mga sagot sa Biblia o sa survey ng sarili ninyong church.'),
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Bakbakan", "url": SITE + "/bakbakan/",
+         "genre": ["Party game", "Quiz", "Bible game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
+         "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "A free Family Feud-style survey game for church groups: survey people on their phones, then play the top answers on a projector.",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 # ---------- guides ----------
@@ -658,6 +710,97 @@ G['ligtas-na-online-games-para-sa-bata'] = ('''
 <p>Pagkatapos maglaro, tanungin ang bata: “Ano ang natutunan mo sa round na iyon?” Ang memory verse sa dulo ng bawat round ay magandang simula ng usapan sa bahay.</p>
 <div class="verse">“My sheep hear My voice, and I know them, and they follow Me.” (John 10:27, NKJV)</div>
 ''')
+G['paano-maglaro-ng-bible-family-feud'] = ('''
+<p><b>Bible Bakbakan</b> is a free Family Feud-style game for church groups. Two teams try to guess the most popular answers to a question, like “Name a book of the Bible.” It works for youth fellowships, family days, VBS, Christmas parties and Bible studies, because kids, teens and adults can all play on the same team.</p>
+<p><a class="btn" href="/bakbakan/play/">▶ Open Bible Bakbakan</a></p>
+<h2>What you need</h2>
+<ul>
+<li>A laptop, tablet or phone with internet. A TV or projector is best so everyone can see the board.</li>
+<li>Two teams of 3 to 6 players. Mix ages on each team.</li>
+<li>A <b>host</b> who runs the board, and if you like, a helper who watches who answers first.</li>
+<li>Optional: a table and a bell or a “buzzer” for the face-off. The game also has a keyboard buzzer (Z for Team 1, M for Team 2).</li>
+</ul>
+<h2>Step 1: Prepare the questions</h2>
+<p>Open Bible Bakbakan and choose one of three ways:</p>
+<ol>
+<li><b>Ready-made questions.</b> Bible basics, church life and Christmas, in English and Tagalog. Their points are sample answers, good for a quick game.</li>
+<li><b>Survey your church.</b> This is the most fun, because the answers come from your own people. Make a survey, show the QR code after the service or send the link to your group chat, and let people answer on their phones. After 20 or more answers, add the top 8 to your game.</li>
+<li><b>Type your own.</b> Write a question with answers and points.</li>
+</ol>
+<p>Four to six rounds take about 30 to 45 minutes. Make the last rounds ×2 or ×3 so the game stays exciting until the end.</p>
+<h2>Step 2: How a round is played</h2>
+<ol>
+<li><b>Face-off.</b> One player from each team comes to the front. The host reads the question. The first to buzz in answers. If their answer is on the board but not the top answer, the other player may try to beat it.</li>
+<li><b>Play or pass.</b> The team that won the face-off chooses to play the question or pass it to the other team.</li>
+<li><b>Guessing.</b> Players on the playing team answer one at a time. A correct answer is revealed (press its number) and its points go to the round bank. A wrong answer gets a <b>strike</b> (press X).</li>
+<li><b>Three strikes.</b> After three strikes, the other team gets one chance to <b>steal</b>. They agree on one answer. If it is on the board, they win the whole bank; if not, the playing team keeps it.</li>
+<li><b>Award the points.</b> Press A or B (or tap the team's score) to give the bank to the winning team. Press R to show the answers nobody guessed, then → for the next round.</li>
+</ol>
+<h2>Scoring</h2>
+<p>When the answers come from a survey, each answer's points are the percent of people who gave it. If 40 people answered and 18 said “David,” then “David” is worth 45 points. In ×2 and ×3 rounds, every answer is worth double or triple. The team with the most points after the last round wins.</p>
+<h2>Tips for mixed ages</h2>
+<ul>
+<li>Let the youngest player on each team take the first face-off. Small children love buzzing in.</li>
+<li>Accept answers that clearly mean the same thing (“Noah's ark” and “the ark”). The host decides.</li>
+<li>Use the two-screen mode so the TV shows only the board while your laptop shows you the answers. If you have only one screen, print the host answer sheet.</li>
+<li>Keep it friendly. Cheer for both teams, and end with a short prayer or a Bible verse.</li>
+</ul>
+<h2>Question ideas</h2>
+<ul>
+<li>Name something Noah needed for the ark.</li>
+<li>Name someone in the Bible who prayed.</li>
+<li>Name a song you sing in church.</li>
+<li>Name something a Christian can do to help a neighbor.</li>
+<li>Name a place where you can read your Bible.</li>
+</ul>
+<p>Good questions have many possible answers. Avoid questions with only one correct answer, which work better in a quiz bee.</p>
+<div class="verse">“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1)</div>
+''', '''
+<p>Ang <b>Bible Bakbakan</b> ay libreng Family Feud-style na laro para sa church groups. Huhulaan ng dalawang team ang pinakasikat na sagot sa isang tanong, gaya ng “Magbigay ng isang aklat ng Biblia.” Swak ito sa youth fellowship, family day, VBS, Christmas party at Bible study, kasi puwedeng magkakasama sa isang team ang kids, teens at adults.</p>
+<p><a class="btn" href="/bakbakan/play/">▶ Buksan ang Bible Bakbakan</a></p>
+<h2>Ano ang kailangan</h2>
+<ul>
+<li>Laptop, tablet o phone na may internet. Mas maganda kung may TV o projector para kita ng lahat ang board.</li>
+<li>Dalawang team na may 3 hanggang 6 na players. Paghaluin ang edad sa bawat team.</li>
+<li>Isang <b>host</b> na hahawak sa board, at kung gusto ninyo, isang helper na titingin kung sino ang unang sumagot.</li>
+<li>Optional: mesa at bell o “buzzer” para sa face-off. May keyboard buzzer din ang laro (Z para sa Team 1, M para sa Team 2).</li>
+</ul>
+<h2>Step 1: Ihanda ang mga tanong</h2>
+<p>Buksan ang Bible Bakbakan at pumili sa tatlong paraan:</p>
+<ol>
+<li><b>Ready-made questions.</b> Bible basics, buhay simbahan at Pasko, sa English at Tagalog. Sample na sagot ang points nila, maganda para sa mabilisang laro.</li>
+<li><b>I-survey ang church.</b> Ito ang pinakamasaya, kasi galing sa sarili ninyong members ang mga sagot. Gumawa ng survey, ipakita ang QR code pagkatapos ng service o ipadala ang link sa group chat, at hayaang sumagot ang mga tao sa phone nila. Kapag may 20 o higit pang sagot, idagdag ang top 8 sa laro.</li>
+<li><b>Mag-type ng sarili.</b> Isulat ang tanong, mga sagot at points.</li>
+</ol>
+<p>Ang apat hanggang anim na round ay mga 30 hanggang 45 minuto. Gawing ×2 o ×3 ang huling rounds para exciting hanggang dulo.</p>
+<h2>Step 2: Paano nilalaro ang isang round</h2>
+<ol>
+<li><b>Face-off.</b> Pupunta sa harap ang isang player mula sa bawat team. Babasahin ng host ang tanong. Ang unang mag-buzz ang sasagot. Kung nasa board ang sagot niya pero hindi ito ang top answer, puwedeng subukang lampasan ito ng kalaban.</li>
+<li><b>Play o pass.</b> Ang team na nanalo sa face-off ang pipili kung lalaruin nila ang tanong o ipapasa sa kabilang team.</li>
+<li><b>Hulaan.</b> Isa-isang sasagot ang players ng naglalarong team. Ipapakita ang tamang sagot (pindutin ang number nito) at mapupunta ang points sa round bank. Ang maling sagot ay may <b>strike</b> (pindutin ang X).</li>
+<li><b>Tatlong strike.</b> Pagkatapos ng tatlong strike, may isang pagkakataon ang kabilang team na mag-<b>steal</b>. Magkakasundo sila sa isang sagot. Kung nasa board ito, sa kanila ang buong bank; kung wala, sa naglalarong team ito.</li>
+<li><b>Ibigay ang points.</b> Pindutin ang A o B (o i-tap ang score ng team) para ibigay ang bank sa nanalong team. Pindutin ang R para ipakita ang hindi nahulaang sagot, tapos → para sa susunod na round.</li>
+</ol>
+<h2>Scoring</h2>
+<p>Kapag galing sa survey ang mga sagot, ang points ng bawat sagot ay ang porsiyento ng taong nagbigay nito. Kung 40 tao ang sumagot at 18 ang nagsabing “David,” 45 points ang “David.” Sa ×2 at ×3 rounds, doble o triple ang bawat sagot. Ang team na may pinakamaraming points pagkatapos ng huling round ang panalo.</p>
+<h2>Tips para sa iba-ibang edad</h2>
+<ul>
+<li>Hayaang ang pinakabata sa bawat team ang unang mag-face-off. Gustong-gusto ng maliliit na bata ang mag-buzz.</li>
+<li>Tanggapin ang mga sagot na malinaw na pareho ang ibig sabihin (“Noah's ark” at “arko”). Ang host ang magdedesisyon.</li>
+<li>Gamitin ang two-screen mode para board lang ang nasa TV habang nakikita mo ang mga sagot sa laptop. Kung isang screen lang, i-print ang answer sheet ng host.</li>
+<li>Panatilihing friendly. Palakpakan ang dalawang team, at tapusin sa maikling panalangin o Bible verse.</li>
+</ul>
+<h2>Question ideas</h2>
+<ul>
+<li>Magbigay ng kailangan ni Noe para sa arko.</li>
+<li>Magbigay ng tauhan sa Biblia na nanalangin.</li>
+<li>Magbigay ng kantang kinakanta sa church.</li>
+<li>Magbigay ng puwedeng gawin ng Kristiyano para tulungan ang kapitbahay.</li>
+<li>Magbigay ng lugar kung saan puwede kang magbasa ng Biblia.</li>
+</ul>
+<p>Ang magandang tanong ay may maraming posibleng sagot. Iwasan ang tanong na iisa lang ang tamang sagot; mas bagay iyon sa quiz bee.</p>
+<div class="verse">“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1)</div>
+''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
     page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
@@ -679,6 +822,8 @@ page('/privacy/', 'Privacy Notice | Dunong Laro',
 <p>So use only a first name or nickname. Never type a full name or any personal information.</p>
 <h2>Removing a score</h2>
 <p>If you want a name or score removed from the leaderboard, tell your church or teacher, or contact Dunong at <a href="https://dunong.org/">dunong.org</a>. The Dunong admin can remove it.</p>
+<h2>Bible Bakbakan surveys</h2>
+<p>When you answer a Bible Bakbakan survey, the Dunong server keeps your answers, the time, and a random code made by your device (so you can change your answers). It does not ask for your name. Only the person who made the survey can see the answers. A short code made from your internet address is kept to stop spam. Surveys and their answers are erased after 90 days, or sooner if the host deletes them.</p>
 <h2>No ads or tracking in the game</h2>
 <p>There are no ads and no tracking cookies inside the game.</p>''', '''
 <h2>Walang account</h2>
@@ -688,6 +833,8 @@ page('/privacy/', 'Privacy Notice | Dunong Laro',
 <p>Kaya first name o nickname lang ang gamitin. Huwag ilagay ang buong pangalan o anumang personal na impormasyon.</p>
 <h2>Pag-alis ng score</h2>
 <p>Kung gusto mong ipaalis ang isang pangalan o score sa leaderboard, sabihin sa church o teacher mo, o makipag-ugnayan sa Dunong sa <a href="https://dunong.org/">dunong.org</a>. Puwede itong alisin ng Dunong admin.</p>
+<h2>Mga survey ng Bible Bakbakan</h2>
+<p>Kapag sumagot ka sa Bible Bakbakan survey, iniingatan ng Dunong server ang mga sagot mo, ang oras, at isang random code na gawa ng device mo (para mapalitan mo ang sagot mo). Hindi nito hinihingi ang pangalan mo. Ang gumawa lang ng survey ang makakakita ng mga sagot. May maikling code mula sa internet address para mapigilan ang spam. Binubura ang survey at mga sagot pagkalipas ng 90 araw, o mas maaga kung buburahin ito ng host.</p>
 <h2>Walang ads o tracking sa laro</h2>
 <p>Walang ads at walang tracking cookies sa loob ng laro.</p>''', 'article'),
      hero=hero('Privacy Notice', 'Privacy Notice', 'Simple and clear: what is saved and why.', 'Simple at malinaw: ano ang naka-save at bakit.'))
@@ -697,7 +844,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
