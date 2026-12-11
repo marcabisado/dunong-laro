@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://laro.dunong.org/bakbakan/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b1f4d">
+<meta property="og:image" content="https://laro.dunong.org/bakbakan/og.jpg"><meta property="og:title" content="Bible Bakbakan"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +74,33 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .ans b{text-align:center;color:var(--soft)}
 .qrow{display:grid;grid-template-columns:28px 1fr 36px;gap:8px;align-items:center;margin:6px 0}
 .qrow b{text-align:center;color:var(--soft)}
+/* church, library, modal */
+.church{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:6px 0 18px}
+.church .ic{font-size:28px}
+.church .who{flex:1 1 220px}
+.church .who b{display:block;font-size:18px}
+.church .who small{color:var(--soft)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef6e4;color:var(--acd);margin-left:6px;vertical-align:middle}
+.badge.pub{background:#fff3d6;color:#8a5a00}
+.badge.warn{background:#fdecea;color:#8a2418}
+.set{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.set h3{margin:0 0 2px;font-size:18px}
+.set small{color:var(--soft)}
+.set .qs{margin:8px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.set .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.filters input{flex:1 1 240px}
+.filters select{border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(15,25,10,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#fff;border-radius:18px;padding:20px;max-width:460px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal h2{margin:0 0 10px}
+.modal label{display:block;font-weight:600;margin:10px 0 0}
+.modal .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}
+.modal .chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.bigcode{font-size:40px;font-weight:900;letter-spacing:.14em;color:var(--navy);text-align:center;background:#f2faea;border-radius:12px;padding:8px;margin:8px 0}
 /* survey host */
 .join{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .qr{background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line);width:180px;flex:none}
@@ -147,6 +175,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .splash b{font-size:clamp(36px,12vh,130px);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 1vh 0 rgba(0,0,0,.4)}
 .splash span{font-size:clamp(18px,5vh,52px);font-weight:800;margin-top:1.4vh}
 @keyframes fade{0%{opacity:0;transform:scale(1.1)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.titlescr{position:absolute;inset:0;z-index:7;background:#050f2b url(/bakbakan/title.jpg) center/contain no-repeat;cursor:pointer}
+.titlescr span{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);background:rgba(5,15,43,.8);color:#fff;font-weight:800;font-size:clamp(14px,3vh,28px);padding:1vh 2.4vw;border-radius:999px;border:.3vh solid var(--gold);white-space:nowrap;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.55}}
 .win{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,15,43,.88);text-align:center;gap:2vh}
 .win>b{font-size:clamp(34px,10vh,110px);font-weight:900;color:var(--gold);line-height:1.05}
 .win>span{font-size:clamp(18px,4.4vh,44px);font-weight:700}
@@ -181,14 +212,19 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <!-- HOME / SETUP -->
 <main class="page view" id="v-home">
+  <img src="/bakbakan/title-640.jpg" srcset="/bakbakan/title-640.jpg 640w, /bakbakan/title.jpg 1280w" sizes="(max-width:700px) 100vw, 460px" alt="" width="640" height="360" style="width:min(100%,460px);height:auto;border-radius:14px;display:block;margin:0 0 10px;box-shadow:0 12px 30px -18px rgba(0,0,0,.6)">
   <h1>Bible Bakbakan</h1>
   <p style="margin:-4px 0 8px;font-weight:800;color:#a8770f;font-size:19px"><span class="l-en">Guess the top answers!</span><span class="l-tl">Hulaan ang top sagot!</span></p>
+  <p id="curSet" class="hide" style="margin:0 0 6px"></p>
   <p class="lead"><span class="l-en">A Family Feud-style game for church groups. Two teams guess the most popular answers. Pick ready-made Bible questions, type your own, or survey your church first for real answers.</span><span class="l-tl">Family Feud-style na laro para sa church groups. Huhulaan ng dalawang team ang pinakasikat na sagot. Pumili ng ready-made Bible questions, mag-type ng sarili, o mag-survey muna sa church para totoong sagot ang lumabas.</span></p>
 
+  <div class="church" id="churchBox"></div>
   <div class="grid">
     <button class="choice" data-go="#packs"><span class="ic">📖</span><b><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></b><span><span class="l-en">Bible, church life and Christmas, with sample answers.</span><span class="l-tl">Bible, buhay simbahan at Pasko, may sample na sagot.</span></span></button>
     <button class="choice" data-go="#new-survey"><span class="ic">📱</span><b><span class="l-en">Make a survey</span><span class="l-tl">Gumawa ng survey</span></b><span><span class="l-en">People answer on their phones. Their top answers go on the board.</span><span class="l-tl">Sasagot ang mga tao sa phone nila. Ang top answers nila ang ilalagay sa board.</span></span></button>
     <button class="choice" data-go="#edit/new"><span class="ic">✏️</span><b><span class="l-en">Type your own round</span><span class="l-tl">Mag-type ng sariling round</span></b><span><span class="l-en">Write a question with answers and points.</span><span class="l-tl">Isulat ang tanong, mga sagot at points.</span></span></button>
+    <button class="choice" data-go="#library"><span class="ic">📚</span><b><span class="l-en">Library from other churches</span><span class="l-tl">Library ng ibang churches</span></b><span><span class="l-en">Question sets that churches shared for everyone.</span><span class="l-tl">Question sets na ibinahagi ng churches para sa lahat.</span></span></button>
+    <button class="choice" data-go="#suggest"><span class="ic">💡</span><b><span class="l-en">Question ideas</span><span class="l-tl">Question ideas</span></b><span><span class="l-en">Over 80 ideas by topic. Use them in a survey or add your own answers.</span><span class="l-tl">Mahigit 80 ideas ayon sa topic. Gamitin sa survey o lagyan ng sariling sagot.</span></span></button>
   </div>
 
   <h2><span class="l-en">Your game</span><span class="l-tl">Ang laro mo</span></h2>
@@ -201,10 +237,14 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <div class="empty hide" id="noRounds"><span class="l-en">No rounds yet. Add ready-made questions, survey results or your own round above.</span><span class="l-tl">Wala pang round. Magdagdag ng ready-made questions, survey results o sariling round sa itaas.</span></div>
   <p style="margin-top:16px">
     <button class="btn big" id="startBtn">▶ <span class="l-en">Start game</span><span class="l-tl">Simulan ang laro</span></button>
+    <button class="btn alt" id="saveSetBtn">💾 <span class="l-en">Save as a set</span><span class="l-tl">I-save bilang set</span></button>
     <button class="btn alt" id="sheetBtn">🖨 <span class="l-en">Host answer sheet</span><span class="l-tl">Answer sheet ng host</span></button>
     <button class="btn alt" id="resetScores">↺ <span class="l-en">New game (scores to 0)</span><span class="l-tl">Bagong laro (scores sa 0)</span></button>
   </p>
   <div class="note"><span class="l-en"><b>Tip for projectors:</b> on the game screen press <b>🖥 Two screens</b>. One window (for the TV) shows the board; the window on your laptop shows the answers so only you can see them.</span><span class="l-tl"><b>Tip sa projector:</b> sa game screen, pindutin ang <b>🖥 Two screens</b>. Ang isang window (para sa TV) ay board lang; ang window sa laptop mo ay may makikitang sagot, ikaw lang ang makakakita.</span></div>
+
+  <h2><span class="l-en">Our church's sets</span><span class="l-tl">Sets ng church namin</span></h2>
+  <div id="mySets"></div>
 
   <h2><span class="l-en">My surveys</span><span class="l-tl">Surveys ko</span></h2>
   <div id="mySurveys"></div>
@@ -221,6 +261,58 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <button class="btn alt" id="packSurvey">📱 <span class="l-en">Use as survey questions</span><span class="l-tl">Gawing survey questions</span></button>
   </div>
 </main>
+
+<!-- CHURCH SIGN-IN -->
+<main class="page view hide" id="v-church">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1><span class="l-en">Your church's questions, saved online</span><span class="l-tl">Questions ng church ninyo, naka-save online</span></h1>
+  <p class="lead"><span class="l-en">Save your question sets and open them on any laptop or phone. No email and no password: just a church code and a PIN. Any leader or teacher you give them to can use your sets.</span><span class="l-tl">I-save ang question sets ninyo at buksan sa kahit anong laptop o phone. Walang email at walang password: church code at PIN lang. Magagamit ng kahit sinong leader o teacher na bibigyan ninyo nito.</span></p>
+  <div class="grid">
+    <form class="card" id="newChurch" autocomplete="off">
+      <h2 style="margin-top:0"><span class="l-en">New church</span><span class="l-tl">Bagong church</span></h2>
+      <label><span class="l-en">Church or group name</span><span class="l-tl">Pangalan ng church o grupo</span><input type="text" id="ncName" maxlength="80" required></label>
+      <label style="display:block;margin-top:10px"><span class="l-en">Choose a PIN (4 to 8 numbers)</span><span class="l-tl">Pumili ng PIN (4 hanggang 8 numero)</span><input type="password" inputmode="numeric" pattern="[0-9]*" id="ncPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
+      <label style="display:block;margin-top:10px"><span class="l-en">Type the PIN again</span><span class="l-tl">I-type ulit ang PIN</span><input type="password" inputmode="numeric" pattern="[0-9]*" id="ncPin2" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
+      <p><button class="btn" type="submit">⛪ <span class="l-en">Create</span><span class="l-tl">Gumawa</span></button></p>
+    </form>
+    <form class="card" id="loginChurch" autocomplete="off">
+      <h2 style="margin-top:0"><span class="l-en">Sign in</span><span class="l-tl">Mag-sign in</span></h2>
+      <label><span class="l-en">Church code</span><span class="l-tl">Church code</span><input type="text" id="lgCode" maxlength="8" style="text-transform:uppercase;letter-spacing:.1em" required></label>
+      <label style="display:block;margin-top:10px">PIN<input type="password" inputmode="numeric" pattern="[0-9]*" id="lgPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
+      <p><button class="btn" type="submit">🔓 <span class="l-en">Sign in</span><span class="l-tl">Mag-sign in</span></button></p>
+      <small style="color:var(--soft)"><span class="l-en">Forgot the PIN? Ask Dunong at dunong.org to reset it.</span><span class="l-tl">Nakalimutan ang PIN? Ipa-reset sa Dunong sa dunong.org.</span></small>
+    </form>
+  </div>
+</main>
+
+<!-- LIBRARY -->
+<main class="page view hide" id="v-library">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1><span class="l-en">Library</span><span class="l-tl">Library</span></h1>
+  <p class="lead"><span class="l-en">Question sets shared by churches. Add one to your game, or save a copy for your church and change it.</span><span class="l-tl">Question sets na ibinahagi ng churches. Idagdag sa laro mo, o mag-save ng kopya para sa church ninyo at baguhin ito.</span></p>
+  <div class="filters">
+    <input type="text" id="libQ" placeholder="Search: Christmas, David, youth…" aria-label="Search">
+    <select id="libLang" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="tl">Tagalog</option><option value="mix">Taglish / mixed</option></select>
+    <select id="libSort" aria-label="Sort"><option value="top">Most used</option><option value="new">Newest</option></select>
+  </div>
+  <div id="libList" class="grid"></div>
+  <p><button class="btn alt hide" id="libMore"><span class="l-en">Show more</span><span class="l-tl">Ipakita pa</span></button></p>
+</main>
+
+<!-- QUESTION IDEAS -->
+<main class="page view hide" id="v-suggest">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1><span class="l-en">Question ideas</span><span class="l-tl">Question ideas</span></h1>
+  <p class="lead"><span class="l-en">Pick a topic and tick the questions you like. The best way to use them: make a survey, so the answers come from your own church.</span><span class="l-tl">Pumili ng topic at i-tsek ang mga tanong na gusto mo. Pinakamagandang gamit: gumawa ng survey, para galing sa sarili ninyong church ang mga sagot.</span></p>
+  <div class="chips" id="ideaTopics"></div>
+  <div id="ideaList"></div>
+  <div class="sticky">
+    <button class="btn" id="ideaSurvey">📱 <span class="l-en">Use in a survey</span><span class="l-tl">Gamitin sa survey</span> (<span id="ideaN">0</span>)</button>
+    <button class="btn alt" id="ideaRound">✏️ <span class="l-en">Add as rounds (I'll type the answers)</span><span class="l-tl">Gawing rounds (ako ang magta-type ng sagot)</span></button>
+  </div>
+</main>
+
+<div class="modal hide" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
 
 <!-- ROUND EDITOR -->
 <main class="page view hide" id="v-edit">
@@ -310,6 +402,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <script src="/bakbakan/qrcode.min.js"></script>
 <script src="/bakbakan/play/packs.js"></script>
+<script src="/bakbakan/play/suggest.js"></script>
 <script>
 (function () {
 'use strict';
@@ -431,6 +524,11 @@ function renderBoard(fx) {
     if (k === 'strike') { var bx = document.createElement('div'); bx.className = 'bigx'; bx.innerHTML = new Array(G.strikes + 1).join('<span>✕</span>'); $('board').appendChild(bx); setTimeout(function () { bx.remove(); }, 1000); }
     if (k === 'round' && r) { var sp = document.createElement('div'); sp.className = 'splash'; sp.innerHTML = '<b>' + T('ROUND ', 'ROUND ') + (G.cur + 1) + '</b>' + (mult(r) > 1 ? '<span>' + (mult(r) === 2 ? T('Double points!', 'Doble points!') : T('Triple points!', 'Triple points!')) + '</span>' : ''); $('board').appendChild(sp); setTimeout(function () { sp.remove(); }, 2500); }
   }
+  var ts = $('board').querySelector('.titlescr');
+  if (G.title && !G.done) {
+    if (!ts) { ts = document.createElement('div'); ts.className = 'titlescr'; ts.setAttribute('role', 'button'); ts.setAttribute('aria-label', 'Start'); $('board').appendChild(ts); ts.onclick = beginGame; }
+    ts.innerHTML = '<span>' + T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula') + '</span>';
+  } else if (ts) ts.remove();
   var w = $('board').querySelector('.win');
   if (G.done) {
     if (!w) { w = document.createElement('div'); w.className = 'win'; $('board').appendChild(w); confetti(); }
@@ -440,17 +538,20 @@ function renderBoard(fx) {
     if (!AUD) { $('wBack').onclick = function () { act(function () { G.done = false; }); }; $('wMenu').onclick = closeBoard; }
   } else if (w) w.remove();
 }
+function beginGame() { if (G.title) act(function () { G.title = false; }, 'round:start' + Date.now()); }
 function confetti() { var cs = ['#f2b632', '#ff7a59', '#3fd0c0', '#fff', '#8fcf6a']; for (var i = 0; i < 90; i++) { var c = document.createElement('div'); c.className = 'conf'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cs[i % cs.length]; c.style.animationDuration = (2.4 + Math.random() * 2.4) + 's'; c.style.animationDelay = Math.random() * 1.2 + 's'; $('board').appendChild(c); setTimeout(c.remove.bind(c), 6000); } }
 function updTwo() { var on = audienceOpen(); $('cTwo').classList.toggle('on', on); $('cTwo').textContent = on ? '🖥 ' + L('TV window open', 'Bukas ang TV window') : '🖥 Two screens'; }
 setInterval(function () { if (!AUD && !$('board').classList.contains('hide')) { var was = $('hostTag').classList.contains('hide'); if (was === audienceOpen()) renderBoard(); } }, 2000);
 
 function openBoard() {
   if (!G.rounds.length) { toast(L('Add at least one round first.', 'Magdagdag muna ng kahit isang round.')); return; }
+  var empty = G.rounds.map(function (r, i) { return r.answers.length ? 0 : i + 1; }).filter(Boolean);
+  if (empty.length) { toast(L('Round ' + empty.join(', ') + ' has no answers yet. Tap ✏️ to add them, or remove it.', 'Wala pang sagot ang round ' + empty.join(', ') + '. I-tap ang ✏️ para lagyan, o tanggalin ito.')); if (location.hash === '#play') history.replaceState(null, '', '#home'); route(); return; }
   if (G.cur >= G.rounds.length) startRound(0);
   if (!G.rev || G.rev.length !== round().answers.length) startRound(G.cur);
   document.querySelectorAll('.view').forEach(function (v) { v.classList.add('hide'); });
   $('topbar').classList.add('hide'); $('board').classList.remove('hide');
-  var isNew = !G.started; G.started = true; commit(isNew ? 'round:start' : null);
+  var isNew = !G.started; G.started = true; if (isNew) G.title = true; commit();
   if (location.hash !== '#play') history.replaceState(null, '', '#play');
 }
 function closeBoard() { $('board').classList.add('hide'); $('topbar').classList.remove('hide'); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); location.hash = '#home'; }
@@ -468,6 +569,7 @@ $('cTwo').onclick = function () {
 };
 document.addEventListener('keydown', function (e) {
   if ($('board').classList.contains('hide') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (G.title && !G.done && $('modal').classList.contains('hide')) { if (e.key !== 'f' && e.key !== 'F' && e.key !== 'Escape') { beginGame(); e.preventDefault(); return; } }
   var k = e.key.toLowerCase();
   if (/^[1-9]$/.test(k)) { reveal(+k - 1, e.shiftKey); }
   else if (e.code && /^Digit[1-9]$/.test(e.code)) { reveal(+e.code.slice(5) - 1, true); }
@@ -490,6 +592,8 @@ document.addEventListener('keydown', function (e) {
 
 /* ---------- home ---------- */
 function renderHome() {
+  renderChurch(); if (CH && !SETS) loadSets(); else renderSets();
+  $('curSet').classList.toggle('hide', !G.setName); $('curSet').innerHTML = G.setName ? '📂 ' + T('Set:', 'Set:') + ' <b>' + esc(G.setName) + '</b>' : '';
   $('teamA').value = G.teams[0].name; $('teamB').value = G.teams[1].name;
   $('teamA').placeholder = 'Team 1'; $('teamB').placeholder = 'Team 2';
   var ul = $('roundList');
@@ -730,9 +834,191 @@ $('srDel').onclick = function () {
     }).catch(function () { toast(L('No internet connection.', 'Walang internet.')); });
 };
 
+/* ---------- church account, saved sets ---------- */
+var BASE = API; // .../v1/laro/feud
+var CH = load('dunongFeudChurch', null), SETS = null, ADMIN = '';
+try { ADMIN = localStorage.getItem('dunongLaroAdmin') || ''; } catch (e) {}
+function api(path, opt) {
+  opt = opt || {}; var h = { 'Content-Type': 'application/json' };
+  var tok = opt.admin ? ADMIN : (CH && CH.token); if (tok && opt.auth !== false) h.Authorization = 'Bearer ' + tok;
+  return fetch(BASE + path, { method: opt.body ? 'POST' : 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined })
+    .then(function (r) { return r.json().then(function (d) { d._s = r.status; return d; }); })
+    .then(function (d) { if (d._s === 401 && !opt.admin && opt.auth !== false && CH) { CH = null; save('dunongFeudChurch', null); SETS = null; renderChurch(); } return d; })
+    .catch(function () { return { ok: false, error: L('No internet connection. Please try again.', 'Walang internet. Pakisubukan ulit.') }; });
+}
+function closeModal() { $('modal').classList.add('hide'); }
+function modal(html) { $('modalBox').innerHTML = html; $('modal').classList.remove('hide'); var f = $('modalBox').querySelector('input,select,button'); if (f) f.focus(); }
+$('modal').onclick = function (e) { if (e.target === $('modal')) closeModal(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').classList.contains('hide')) closeModal(); });
+function renderChurch() {
+  var b = $('churchBox'); if (!b) return;
+  if (CH) b.innerHTML = '<span class="ic">⛪</span><div class="who"><b>' + esc(CH.name) + '</b><small>' + T('Church code', 'Church code') + ' <b style="display:inline;font-size:inherit;letter-spacing:.08em">' + esc(CH.code) + '</b> · ' + T('your sets are saved online', 'naka-save online ang sets ninyo') + '</small></div><button class="btn sm alt" id="chPin">🔑 ' + T('Change PIN', 'Palitan ang PIN') + '</button><button class="btn sm alt" id="chOut">' + T('Sign out', 'Sign out') + '</button>';
+  else b.innerHTML = '<span class="ic">⛪</span><div class="who"><b>' + T('Save your church’s questions online', 'I-save online ang questions ng church ninyo') + '</b><small>' + T('Open your sets on any device with a church code and PIN. No email needed.', 'Buksan ang sets ninyo sa kahit anong device gamit ang church code at PIN. Walang email.') + '</small></div><button class="btn sm" data-go2="#church">' + T('Create or sign in', 'Gumawa o mag-sign in') + '</button>';
+  b.querySelectorAll('[data-go2]').forEach(function (x) { x.onclick = function () { location.hash = x.dataset.go2; }; });
+  if ($('chOut')) $('chOut').onclick = function () { if (!confirm(L('Sign out on this device? Your sets stay saved online.', 'Mag-sign out sa device na ito? Mananatiling naka-save online ang sets ninyo.'))) return; api('/church', { body: { action: 'logout' } }); CH = null; SETS = null; save('dunongFeudChurch', null); renderHome(); };
+  if ($('chPin')) $('chPin').onclick = function () {
+    modal('<h2>' + T('Change PIN', 'Palitan ang PIN') + '</h2><label>' + T('New PIN (4 to 8 numbers)', 'Bagong PIN (4 hanggang 8 numero)') + '<input type="password" inputmode="numeric" id="mPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label><p class="note">' + T('Other devices will be signed out.', 'Masa-sign out ang ibang devices.') + '</p><p><button class="btn" id="mOk">✓ ' + T('Save', 'I-save') + '</button><button class="btn alt" id="mNo">' + T('Cancel', 'Kanselahin') + '</button></p>');
+    $('mNo').onclick = closeModal;
+    $('mOk').onclick = function () { api('/church', { body: { action: 'pin', pin: $('mPin').value } }).then(function (d) { if (d.ok) { closeModal(); toast(L('PIN changed.', 'Napalitan ang PIN.')); } else toast(d.error); }); };
+  };
+}
+function loadSets() {
+  if (!CH) { SETS = null; renderSets(); return; }
+  api('/church').then(function (d) { if (d.ok) { SETS = d.sets; CH.name = d.name; save('dunongFeudChurch', CH); renderChurch(); } renderSets(); });
+}
+function langLabel(l) { return l === 'en' ? 'English' : l === 'tl' ? 'Tagalog' : 'Taglish'; }
+function noAns(rs) { return rs.filter(function (r) { return !r.answers.length; }).length; }
+function renderSets() {
+  var box = $('mySets'); if (!box) return;
+  if (!CH) { box.innerHTML = '<div class="empty">' + T('Sign in as a church to save question sets online.', 'Mag-sign in bilang church para mag-save ng question sets online.') + '</div>'; return; }
+  if (!SETS) { box.innerHTML = '<p>' + T('Loading…', 'Naglo-load…') + '</p>'; return; }
+  if (!SETS.length) { box.innerHTML = '<div class="empty">' + T('No sets yet. Build your rounds above, then press 💾 Save as a set.', 'Wala pang set. Buuin ang rounds sa itaas, tapos pindutin ang 💾 I-save bilang set.') + '</div>'; return; }
+  box.innerHTML = '<div class="grid">' + SETS.map(function (x, i) {
+    return '<div class="set"><h3>' + esc(x.name) + (x.public ? '<span class="badge pub">' + T('In library', 'Nasa library') + '</span>' : '') + (x.hidden ? '<span class="badge warn">' + T('hidden', 'nakatago') + '</span>' : '') + '</h3><small>' + x.rounds.length + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + (x.public ? ' · ' + x.uses + ' ' + T('uses', 'gumamit') : '') + '</small>' +
+      '<div class="row"><button class="btn sm" data-open="' + i + '">▶ ' + T('Open', 'Buksan') + '</button><button class="btn sm alt" data-pub="' + i + '">' + (x.public ? T('Remove from library', 'Alisin sa library') : '📚 ' + T('Share in library', 'Ibahagi sa library')) + '</button><button class="ico" data-delset="' + i + '" aria-label="Delete">🗑</button></div></div>';
+  }).join('') + '</div>';
+  box.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { openSet(SETS[+b.dataset.open]); }; });
+  box.querySelectorAll('[data-pub]').forEach(function (b) { b.onclick = function () {
+    var x = SETS[+b.dataset.pub];
+    if (!x.public && noAns(x.rounds)) { toast(L('Every question needs answers before you can share the set.', 'Kailangang may sagot ang bawat tanong bago maibahagi ang set.')); return; }
+    if (!x.public && !confirm(L('Share “' + x.name + '” in the public library? Other churches will see it with your church name.', 'Ibahagi ang “' + x.name + '” sa public library? Makikita ito ng ibang churches kasama ang pangalan ng church ninyo.'))) return;
+    api('/church', { body: { action: 'save', id: x.id, name: x.name, rounds: x.rounds, lang: x.lang, public: !x.public } }).then(function (d) { if (d.ok) { toast(x.public ? L('Removed from the library.', 'Inalis sa library.') : L('Shared in the library. Thank you!', 'Naibahagi sa library. Salamat!')); loadSets(); } else toast(d.error); });
+  }; });
+  box.querySelectorAll('[data-delset]').forEach(function (b) { b.onclick = function () {
+    var x = SETS[+b.dataset.delset];
+    if (!confirm(L('Delete the set “' + x.name + '”? This cannot be undone.', 'Burahin ang set na “' + x.name + '”? Hindi na ito maibabalik.'))) return;
+    api('/church', { body: { action: 'delete', id: x.id } }).then(function (d) { if (d.ok) { if (G.setId === x.id) { G.setId = null; G.setName = ''; commit(); } loadSets(); } else toast(d.error); });
+  }; });
+}
+function cloneRounds(rs) { return rs.map(function (r) { return { q: r.q, answers: r.answers.map(function (a) { return { t: a.t, p: a.p }; }), mult: r.mult || 1 }; }); }
+function openSet(x) {
+  if (G.rounds.length && !confirm(L('Replace the rounds in your game with “' + x.name + '”? Team names stay.', 'Palitan ang rounds sa laro mo ng “' + x.name + '”? Mananatili ang team names.'))) return;
+  G.rounds = cloneRounds(x.rounds); G.setId = x.id; G.setName = x.name; G.teams.forEach(function (t) { t.score = 0; }); startRound(0); G.started = false; commit();
+  renderHome(); toast(L('Opened “' + x.name + '”.', 'Nabuksan ang “' + x.name + '”.')); window.scrollTo(0, 0);
+}
+$('saveSetBtn').onclick = function () {
+  if (!G.rounds.length) { toast(L('Add some rounds first.', 'Magdagdag muna ng rounds.')); return; }
+  if (!CH) { toast(L('Create or sign in to your church account first.', 'Gumawa o mag-sign in muna sa church account.')); location.hash = '#church'; return; }
+  var mine = SETS && SETS.filter(function (x) { return x.id === G.setId; })[0];
+  var lg = mine ? mine.lang : lang() === 'en' ? 'en' : 'tl';
+  modal('<h2>💾 ' + T('Save as a set', 'I-save bilang set') + '</h2><label>' + T('Set name', 'Pangalan ng set') + '<input type="text" id="mName" maxlength="80" value="' + esc(mine ? mine.name : G.setName || '') + '" placeholder="' + esc(L('e.g. Youth Night, December', 'hal. Youth Night, Disyembre')) + '"></label>' +
+    '<label>' + T('Language of the questions', 'Wika ng mga tanong') + '<select id="mLang" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:#fff">' + ['en', 'tl', 'mix'].map(function (l) { return '<option value="' + l + '"' + (l === lg ? ' selected' : '') + '>' + langLabel(l) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="chk"><input type="checkbox" id="mPub"' + (mine && mine.public ? ' checked' : '') + '><span>' + T('Share in the public library so other churches can use it (your church name is shown).', 'Ibahagi sa public library para magamit ng ibang churches (makikita ang pangalan ng church ninyo).') + '</span></label>' +
+    '<p>' + (mine ? '<button class="btn" id="mUpd">✓ ' + T('Save changes', 'I-save ang changes') + '</button><button class="btn alt" id="mNew">＋ ' + T('Save as new set', 'I-save bilang bagong set') + '</button>' : '<button class="btn" id="mNew">✓ ' + T('Save', 'I-save') + '</button>') + '<button class="btn alt" id="mNo">' + T('Cancel', 'Kanselahin') + '</button></p>');
+  $('mNo').onclick = closeModal;
+  var go = function (id) {
+    var name = $('mName').value.trim(); if (!name) { toast(L('Give the set a name.', 'Bigyan ng pangalan ang set.')); $('mName').focus(); return; }
+    var pub = $('mPub').checked;
+    if (pub && noAns(G.rounds)) { toast(L('Every question needs answers before you can share the set.', 'Kailangang may sagot ang bawat tanong bago maibahagi ang set.')); return; }
+    api('/church', { body: { action: 'save', id: id || undefined, name: name, rounds: G.rounds, lang: $('mLang').value, public: pub } }).then(function (d) {
+      if (!d.ok) { toast(d.error); return; }
+      G.setId = d.id; G.setName = name; commit(); closeModal(); toast(L('Saved online.', 'Naka-save online.')); loadSets(); renderHome();
+    });
+  };
+  if ($('mUpd')) $('mUpd').onclick = function () { go(mine.id); };
+  $('mNew').onclick = function () { go(null); };
+};
+$('newChurch').onsubmit = function (e) {
+  e.preventDefault();
+  var name = $('ncName').value.trim(), pin = $('ncPin').value.trim();
+  if (!/^\d{4,8}$/.test(pin)) { toast(L('The PIN must be 4 to 8 numbers.', 'Dapat 4 hanggang 8 numero ang PIN.')); return; }
+  if (pin !== $('ncPin2').value.trim()) { toast(L('The two PINs are not the same.', 'Hindi magkapareho ang dalawang PIN.')); return; }
+  api('/church/new', { auth: false, body: { name: name, pin: pin } }).then(function (d) {
+    if (!d.ok) { toast(d.error); return; }
+    CH = { code: d.code, name: d.name, token: d.token }; save('dunongFeudChurch', CH); SETS = [];
+    modal('<h2>⛪ ' + esc(d.name) + '</h2><p>' + T('Your church code is:', 'Ang church code ninyo ay:') + '</p><div class="bigcode">' + esc(d.code) + '</div><p class="note"><b>' + T('Write down or take a screenshot of the church code and your PIN.', 'Isulat o i-screenshot ang church code at ang PIN.') + '</b> ' + T('You need both to open your sets on another device. Give them only to leaders you trust.', 'Kailangan ang dalawa para mabuksan ang sets ninyo sa ibang device. Ibigay lang sa leaders na pinagkakatiwalaan ninyo.') + '</p><p><button class="btn" id="mOk">✓ ' + T('Got it', 'Sige') + '</button></p>');
+    $('mOk').onclick = function () { closeModal(); location.hash = '#home'; };
+  });
+};
+$('loginChurch').onsubmit = function (e) {
+  e.preventDefault();
+  api('/church/login', { auth: false, body: { code: $('lgCode').value, pin: $('lgPin').value } }).then(function (d) {
+    if (!d.ok) { toast(d._s === 401 ? L('The church code or PIN is not right.', 'Mali ang church code o PIN.') : d.error); return; }
+    CH = { code: d.code, name: d.name, token: d.token }; save('dunongFeudChurch', CH); SETS = null; $('lgPin').value = '';
+    toast(L('Welcome, ' + d.name + '!', 'Maligayang pagdating, ' + d.name + '!')); location.hash = '#home';
+  });
+};
+
+/* ---------- library ---------- */
+var LIB = [], libOff = 0, libTimer;
+function loadLib(more) {
+  if (!more) { libOff = 0; LIB = []; $('libList').innerHTML = '<p>' + T('Loading…', 'Naglo-load…') + '</p>'; }
+  var qs = '?q=' + encodeURIComponent($('libQ').value.trim()) + '&lang=' + $('libLang').value + '&sort=' + $('libSort').value + '&offset=' + libOff;
+  api('/library' + qs, { auth: false }).then(function (d) {
+    if (!d.ok) { $('libList').innerHTML = '<div class="empty">' + esc(d.error || 'Error') + '</div>'; return; }
+    LIB = LIB.concat(d.sets); libOff += d.sets.length; $('libMore').classList.toggle('hide', d.sets.length < 30); drawLib();
+  });
+}
+function drawLib() {
+  var box = $('libList');
+  if (!LIB.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">' + T('No sets found yet. Be the first to share one: save a set and tick “Share in the public library.”', 'Wala pang nakitang set. Ikaw na ang mauna: mag-save ng set at i-tsek ang “Ibahagi sa public library.”') + '</div>'; return; }
+  box.innerHTML = LIB.map(function (x, i) {
+    return '<div class="set"><h3>' + esc(x.name) + '</h3><small>' + T('by', 'mula sa') + ' ' + esc(x.church) + ' · ' + x.count + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + ' · ' + x.uses + ' ' + T('uses', 'gumamit') + '</small><ol class="qs">' +
+      x.rounds.slice(0, 4).map(function (r) { return '<li>' + esc(r.q) + '</li>'; }).join('') + (x.rounds.length > 4 ? '<li style="list-style:none">…</li>' : '') + '</ol>' +
+      '<div class="row"><button class="btn sm" data-ladd="' + i + '">＋ ' + T('Add to my game', 'Idagdag sa laro ko') + '</button><button class="btn sm alt" data-lcopy="' + i + '">💾 ' + T('Save a copy', 'Mag-save ng kopya') + '</button><button class="btn sm alt" data-lrep="' + i + '" title="Report">⚑</button>' +
+      (ADMIN ? '<button class="btn sm danger" data-lhide="' + i + '">Admin: hide</button>' : '') + '</div></div>';
+  }).join('');
+  box.querySelectorAll('[data-ladd]').forEach(function (b) { b.onclick = function () {
+    var x = LIB[+b.dataset.ladd]; cloneRounds(x.rounds).forEach(function (r) { r.src = L('library', 'library') + ': ' + x.name; G.rounds.push(r); }); commit();
+    api('/library', { auth: false, body: { action: 'use', id: x.id } }); toast(L(x.rounds.length + ' round(s) added to your game.', x.rounds.length + ' round ang naidagdag sa laro mo.'));
+  }; });
+  box.querySelectorAll('[data-lcopy]').forEach(function (b) { b.onclick = function () {
+    var x = LIB[+b.dataset.lcopy];
+    if (!CH) { toast(L('Create or sign in to your church account first.', 'Gumawa o mag-sign in muna sa church account.')); location.hash = '#church'; return; }
+    api('/church', { body: { action: 'save', name: x.name, rounds: x.rounds, lang: x.lang, public: false } }).then(function (d) {
+      if (d.ok) { api('/library', { auth: false, body: { action: 'use', id: x.id } }); SETS = null; toast(L('Saved to your church’s sets. You can change it there.', 'Na-save sa sets ng church ninyo. Puwede mo itong baguhin doon.')); } else toast(d.error);
+    });
+  }; });
+  box.querySelectorAll('[data-lrep]').forEach(function (b) { b.onclick = function () {
+    var x = LIB[+b.dataset.lrep];
+    if (!confirm(L('Report “' + x.name + '” as wrong or not suitable for church? Sets with several reports are hidden until Dunong checks them.', 'I-report ang “' + x.name + '” bilang mali o hindi angkop sa church? Itinatago ang set na maraming report hanggang masuri ng Dunong.'))) return;
+    api('/library', { auth: false, body: { action: 'report', id: x.id } }).then(function () { toast(L('Thank you. We will check it.', 'Salamat. Titingnan namin ito.')); });
+  }; });
+  box.querySelectorAll('[data-lhide]').forEach(function (b) { b.onclick = function () {
+    var x = LIB[+b.dataset.lhide];
+    api('/admin', { admin: true, body: { action: 'hide', id: x.id } }).then(function (d) { if (d.ok) { LIB.splice(+b.dataset.lhide, 1); drawLib(); toast('Hidden.'); } else toast(d.error); });
+  }; });
+}
+function drawAdmin() {
+  if (!ADMIN) return;
+  api('/admin', { admin: true }).then(function (d) {
+    if (!d.ok) { toast('Admin: ' + d.error); return; }
+    var hid = d.sets.filter(function (x) { return x.hidden || x.reports; }), el = $('libAdmin');
+    if (!el) { el = document.createElement('div'); el.id = 'libAdmin'; $('libList').parentNode.insertBefore(el, $('libList')); }
+    el.innerHTML = '<div class="card" style="margin-bottom:14px"><b>Admin: hidden or reported sets (' + hid.length + ')</b>' + hid.map(function (x) { return '<div class="grp"><span class="lbl">' + esc(x.name) + '<small>' + esc(x.church) + ' (' + esc(x.code) + ') · reports ' + x.reports + (x.hidden ? ' · hidden' : '') + '</small></span><button class="btn sm alt" data-un="' + esc(x.id) + '">Unhide</button><button class="btn sm danger" data-unpub="' + esc(x.id) + '">Remove from library</button></div>'; }).join('') + '</div>';
+    el.querySelectorAll('[data-un]').forEach(function (b) { b.onclick = function () { api('/admin', { admin: true, body: { action: 'unhide', id: b.dataset.un } }).then(function () { drawAdmin(); loadLib(); }); }; });
+    el.querySelectorAll('[data-unpub]').forEach(function (b) { b.onclick = function () { api('/admin', { admin: true, body: { action: 'unpublish', id: b.dataset.unpub } }).then(function () { drawAdmin(); }); }; });
+  });
+}
+$('libQ').oninput = function () { clearTimeout(libTimer); libTimer = setTimeout(function () { loadLib(); }, 350); };
+$('libLang').onchange = $('libSort').onchange = function () { loadLib(); };
+$('libMore').onclick = function () { loadLib(true); };
+
+/* ---------- question ideas ---------- */
+var ideaTopic = FEUD_IDEAS[0].id, ideaPick = {};
+function drawIdeas() {
+  $('ideaTopics').innerHTML = FEUD_IDEAS.map(function (t) { return '<button class="chip" data-t="' + t.id + '" aria-pressed="' + (t.id === ideaTopic) + '">' + esc(li(t.name)) + '</button>'; }).join('');
+  $('ideaTopics').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { ideaTopic = c.dataset.t; drawIdeas(); }; });
+  var t = FEUD_IDEAS.filter(function (x) { return x.id === ideaTopic; })[0];
+  $('ideaList').innerHTML = t.items.map(function (it, j) { var id = t.id + ':' + j; return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (ideaPick[id] ? ' checked' : '') + '><span><b>' + esc(li(it)) + '</b></span></label>'; }).join('');
+  $('ideaList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) ideaPick[c.dataset.id] = 1; else delete ideaPick[c.dataset.id]; $('ideaN').textContent = Object.keys(ideaPick).length; }; });
+  $('ideaN').textContent = Object.keys(ideaPick).length;
+}
+function pickedIdeas() { return Object.keys(ideaPick).map(function (id) { var x = id.split(':'), t = FEUD_IDEAS.filter(function (q) { return q.id === x[0]; })[0]; return t && li(t.items[+x[1]]); }).filter(Boolean); }
+$('ideaSurvey').onclick = function () {
+  var qs = pickedIdeas(); if (!qs.length) { toast(L('Tick at least one question.', 'Mag-tsek ng kahit isang tanong.')); return; }
+  svDraft.qs = svDraft.qs.filter(Boolean).concat(qs).slice(0, 20); ideaPick = {}; location.hash = '#new-survey';
+};
+$('ideaRound').onclick = function () {
+  var qs = pickedIdeas(); if (!qs.length) { toast(L('Tick at least one question.', 'Mag-tsek ng kahit isang tanong.')); return; }
+  qs.forEach(function (q) { G.rounds.push({ q: q, answers: [], mult: 1 }); }); ideaPick = {}; commit();
+  toast(L('Added. Tap ✏️ on each round to type its answers.', 'Naidagdag. I-tap ang ✏️ sa bawat round para i-type ang mga sagot.')); location.hash = '#home';
+};
+
 /* ---------- routing ---------- */
 function route() {
   var h = location.hash || '#home';
+  if (h === '#admin') { var k = prompt('Dunong admin key (leave empty to sign out):', ADMIN); if (k !== null) { ADMIN = k.trim(); try { ADMIN ? localStorage.setItem('dunongLaroAdmin', ADMIN) : localStorage.removeItem('dunongLaroAdmin'); } catch (e) {} } location.hash = '#library'; return; }
   if (AUD) { $('topbar').classList.add('hide'); $('board').classList.remove('hide'); $('board').classList.add('audience'); renderBoard(); return; }
   if (h === '#play') { openBoard(); return; }
   $('board').classList.add('hide'); $('topbar').classList.remove('hide'); $('joinScreen').classList.add('hide');
@@ -745,12 +1031,15 @@ function route() {
   if (v === 'edit') openEditor(h.slice(6));
   if (v === 'new-survey') drawSv();
   if (v === 'survey') openSurvey(h.slice(8));
+  if (v === 'library') { loadLib(); drawAdmin(); }
+  if (v === 'suggest') drawIdeas();
+  if (v === 'church' && CH) { location.hash = '#home'; return; }
   window.scrollTo(0, 0);
 }
 function renderAll() {
   var h = location.hash || '#home';
   if (!$('board').classList.contains('hide')) renderBoard();
-  else if (h === '#packs') renderPacks(); else if (h.indexOf('#survey/') === 0) drawResults(); else if (h === '#home' || h === '') renderHome(); else if (h === '#new-survey') drawSv();
+  else if (h === '#packs') renderPacks(); else if (h.indexOf('#survey/') === 0) drawResults(); else if (h === '#home' || h === '') renderHome(); else if (h === '#new-survey') drawSv(); else if (h === '#library') drawLib(); else if (h === '#suggest') drawIdeas();
 }
 window.addEventListener('hashchange', route);
 if (AUD) { document.title = 'Bible Bakbakan · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
