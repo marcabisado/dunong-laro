@@ -340,17 +340,18 @@ page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
 
 # ---------- Bible Bakbakan (Family Feud-style survey game) ----------
 FEUD_EN = """<h2>How it works</h2>
-<ol><li><b>Choose your questions.</b> Use ready-made Bible, church-life and Christmas questions, type your own, or make a survey.</li>
+<ol><li><b>Choose your questions.</b> Use over 60 ready-made questions (Bible stories, Jesus, youth, kids, Pinoy family, church life, Christmas and Easter) in English or Tagalog, type your own, or make a survey.</li>
 <li><b>Survey your church (optional).</b> Show the QR code on the screen or send the link to your group chat. People answer on their phones with a 5-letter code. No app and no sign-up.</li>
 <li><b>Pick the top answers.</b> Similar answers (like “Lion” and “lions”) are grouped for you. Merge, rename or leave out answers, then add the top 8 to your game.</li>
 <li><b>Play!</b> Two teams take turns guessing. Reveal answers with the number keys, give strikes with X, and give the round's points to a team with A or B.</li></ol>
 <h2>Your church's own questions</h2>
 <ul><li><b>Saved online:</b> make a church account with just a name and a PIN (no email). You get a church code. With the code and PIN, any leader can open your question sets on any laptop or phone.</li>
-<li><b>Library:</b> share a set so other churches can use it, or add a set another church shared to your game.</li>
+<li><b>Library:</b> share a set so other churches can use it, or add a set another church shared to your game. Dunong's ready-made sets are there too, in English-only and Tagalog-only versions.</li>
 <li><b>Question ideas:</b> over 80 ready questions by topic (Old Testament, Jesus, church life, family, youth, Christmas, Pinoy icebreakers) to use in a survey.</li></ul>
 <h2>Made for a church projector</h2>
 <ul><li><b>Two screens:</b> open the board in a second window on the TV or projector, while your laptop shows the answers only to you.</li>
 <li><b>One screen:</b> print the host answer sheet.</li>
+<li><b>⚡ Fast Money:</b> a bonus round for the winning team. Two players answer 5 quick questions against the clock (20 and 25 seconds) and try to reach 200 points together.</li>
 <li>Double and triple rounds, a buzzer for face-offs (Z and M keys), sounds, undo and full screen.</li>
 <li>English and Tagalog. Works on a laptop, tablet or phone.</li></ul>
 <h2>Keyboard shortcuts</h2>
@@ -359,17 +360,18 @@ FEUD_EN = """<h2>How it works</h2>
 <p>Survey answers are anonymous and only the host can see them. Surveys are erased after 90 days. Read the <a href="/privacy/">privacy notice</a>.</p>
 <div class="verse">“Let all things be done decently and in order.” (1 Corinthians 14:40)</div>"""
 FEUD_TL = """<h2>Paano ito gumagana</h2>
-<ol><li><b>Pumili ng mga tanong.</b> Gamitin ang ready-made Bible, buhay-simbahan at Pasko questions, mag-type ng sarili, o gumawa ng survey.</li>
+<ol><li><b>Pumili ng mga tanong.</b> Gamitin ang mahigit 60 ready-made questions (Bible stories, si Jesus, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter) sa English o Tagalog, mag-type ng sarili, o gumawa ng survey.</li>
 <li><b>I-survey ang church (optional).</b> Ipakita ang QR code sa screen o ipadala ang link sa group chat. Sasagot ang mga tao sa phone nila gamit ang 5-letter code. Walang app at walang sign-up.</li>
 <li><b>Piliin ang top answers.</b> Kusang pinagsasama ang magkakamukhang sagot (gaya ng “Lion” at “lions”). Puwedeng i-merge, palitan ang pangalan o tanggalin ang sagot, tapos idagdag ang top 8 sa laro.</li>
 <li><b>Maglaro!</b> Magsasalitan ang dalawang team sa paghula. Ipakita ang sagot gamit ang number keys, magbigay ng strike gamit ang X, at ibigay ang points ng round sa team gamit ang A o B.</li></ol>
 <h2>Sariling questions ng church ninyo</h2>
 <ul><li><b>Naka-save online:</b> gumawa ng church account gamit lang ang pangalan at PIN (walang email). Bibigyan kayo ng church code. Gamit ang code at PIN, mabubuksan ng kahit sinong leader ang question sets ninyo sa kahit anong laptop o phone.</li>
-<li><b>Library:</b> ibahagi ang set para magamit ng ibang churches, o idagdag sa laro ninyo ang set na ibinahagi ng ibang church.</li>
+<li><b>Library:</b> ibahagi ang set para magamit ng ibang churches, o idagdag sa laro ninyo ang set na ibinahagi ng ibang church. Nandoon din ang ready-made sets ng Dunong, may English-only at Tagalog-only na bersyon.</li>
 <li><b>Question ideas:</b> mahigit 80 handang tanong ayon sa topic (Lumang Tipan, si Jesus, buhay simbahan, pamilya, kabataan, Pasko, Pinoy icebreakers) na puwedeng gamitin sa survey.</li></ul>
 <h2>Ginawa para sa projector ng church</h2>
 <ul><li><b>Two screens:</b> buksan ang board sa pangalawang window sa TV o projector, habang sa laptop mo lang makikita ang mga sagot.</li>
 <li><b>Isang screen:</b> i-print ang answer sheet ng host.</li>
+<li><b>⚡ Fast Money:</b> bonus round para sa nanalong team. Dalawang player ang sasagot sa 5 mabibilis na tanong habang tumatakbo ang oras (20 at 25 segundo), at susubukang umabot sa 200 points nang magkasama.</li>
 <li>May doble at triple rounds, buzzer para sa face-off (Z at M keys), sounds, undo at full screen.</li>
 <li>English at Tagalog. Gumagana sa laptop, tablet o phone.</li></ul>
 <h2>Keyboard shortcuts</h2>
@@ -734,7 +736,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Prepare the questions</h2>
 <p>Open Bible Bakbakan and choose one of three ways:</p>
 <ol>
-<li><b>Ready-made questions.</b> Bible basics, church life and Christmas, in English and Tagalog. Their points are sample answers, good for a quick game.</li>
+<li><b>Ready-made questions.</b> Over 60 questions: Bible basics, Old Testament stories, Jesus and the New Testament, youth, kids, Pinoy family, church life, Christmas and Easter. Choose English or Tagalog for the questions. Their points are sample answers, good for a quick game.</li>
 <li><b>Survey your church.</b> This is the most fun, because the answers come from your own people. Make a survey, show the QR code after the service or send the link to your group chat, and let people answer on their phones. After 20 or more answers, add the top 8 to your game.</li>
 <li><b>Type your own.</b> Write a question with answers and points.</li>
 <li><b>Use the library or question ideas.</b> Add a set another church shared, or pick from over 80 question ideas by topic.</li>
@@ -751,6 +753,14 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 </ol>
 <h2>Scoring</h2>
 <p>When the answers come from a survey, each answer's points are the percent of people who gave it. If 40 people answered and 18 said “David,” then “David” is worth 45 points. In ×2 and ×3 rounds, every answer is worth double or triple. The team with the most points after the last round wins.</p>
+<h2>Bonus round: Fast Money</h2>
+<p>After the last round, press <b>⚡ Fast Money</b> on the winner screen (or set it up first from the game page). Two players from the winning team answer the same 5 quick questions.</p>
+<ol>
+<li><b>Player 2 steps out</b> of the room, or wears headphones, so they can't hear Player 1.</li>
+<li><b>Player 1 has 20 seconds.</b> Press T to start the clock and read the questions quickly. For each answer, press the number of the matching answer on your sheet, or 0 if it doesn't match. Press Space to reveal the answers and points one by one.</li>
+<li><b>Player 2 has 25 seconds.</b> Player 1's answers are covered. If Player 2 repeats one of Player 1's answers, press its number and the game buzzes; ask for another answer.</li>
+<li><b>Reach 200 points together</b> and the team wins Fast Money. You can add the total to the team's score.</li>
+</ol>
 <h2>Tips for mixed ages</h2>
 <ul>
 <li>Let the youngest player on each team take the first face-off. Small children love buzzing in.</li>
@@ -781,7 +791,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Ihanda ang mga tanong</h2>
 <p>Buksan ang Bible Bakbakan at pumili sa tatlong paraan:</p>
 <ol>
-<li><b>Ready-made questions.</b> Bible basics, buhay simbahan at Pasko, sa English at Tagalog. Sample na sagot ang points nila, maganda para sa mabilisang laro.</li>
+<li><b>Ready-made questions.</b> Mahigit 60 tanong: Bible basics, kuwento sa Lumang Tipan, si Jesus at ang Bagong Tipan, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter. Piliin kung English o Tagalog ang mga tanong. Sample na sagot ang points nila, maganda para sa mabilisang laro.</li>
 <li><b>I-survey ang church.</b> Ito ang pinakamasaya, kasi galing sa sarili ninyong members ang mga sagot. Gumawa ng survey, ipakita ang QR code pagkatapos ng service o ipadala ang link sa group chat, at hayaang sumagot ang mga tao sa phone nila. Kapag may 20 o higit pang sagot, idagdag ang top 8 sa laro.</li>
 <li><b>Mag-type ng sarili.</b> Isulat ang tanong, mga sagot at points.</li>
 <li><b>Gamitin ang library o question ideas.</b> Magdagdag ng set na ibinahagi ng ibang church, o pumili sa mahigit 80 question ideas ayon sa topic.</li>
@@ -798,6 +808,14 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 </ol>
 <h2>Scoring</h2>
 <p>Kapag galing sa survey ang mga sagot, ang points ng bawat sagot ay ang porsiyento ng taong nagbigay nito. Kung 40 tao ang sumagot at 18 ang nagsabing “David,” 45 points ang “David.” Sa ×2 at ×3 rounds, doble o triple ang bawat sagot. Ang team na may pinakamaraming points pagkatapos ng huling round ang panalo.</p>
+<h2>Bonus round: Fast Money</h2>
+<p>Pagkatapos ng huling round, pindutin ang <b>⚡ Fast Money</b> sa winner screen (o i-set up muna ito sa game page). Dalawang player mula sa nanalong team ang sasagot sa parehong 5 mabibilis na tanong.</p>
+<ol>
+<li><b>Lalabas muna si Player 2</b> sa kuwarto, o magsusuot ng headphones, para hindi niya marinig si Player 1.</li>
+<li><b>May 20 segundo si Player 1.</b> Pindutin ang T para simulan ang oras at basahin nang mabilis ang mga tanong. Sa bawat sagot, pindutin ang numero ng katugmang sagot sa sheet mo, o 0 kung walang tugma. Pindutin ang Space para isa-isang ipakita ang mga sagot at points.</li>
+<li><b>May 25 segundo si Player 2.</b> Natatakpan ang mga sagot ni Player 1. Kapag inulit ni Player 2 ang sagot ni Player 1, pindutin ang numero nito at tutunog ang buzzer; humingi ng ibang sagot.</li>
+<li><b>Umabot sa 200 points nang magkasama</b> at panalo ang team sa Fast Money. Puwedeng idagdag ang total sa score ng team.</li>
+</ol>
 <h2>Tips para sa iba-ibang edad</h2>
 <ul>
 <li>Hayaang ang pinakabata sa bawat team ang unang mag-face-off. Gustong-gusto ng maliliit na bata ang mag-buzz.</li>

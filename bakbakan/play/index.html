@@ -65,7 +65,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .empty{border:2px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--soft)}
 .note{background:#fff8e6;border:1px solid #f4dca0;border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:99;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw}
-.pack h3{margin:20px 0 8px}
+.pack h3{margin:20px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pack h3 .btn{margin:0;font-size:13px}
+.qlang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;font-weight:600}
 .pk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
 .pk input{width:22px;height:22px;margin-top:2px;flex:none}
 .pk small{display:block;color:var(--soft)}
@@ -191,6 +192,65 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .ctrl button.on{background:#fff;color:var(--navy)}
 #board.audience .ctrl{display:none}
 #board.noctrl .ctrl{display:none}
+/* Fast Money */
+#fm{display:none;position:relative;flex:1;flex-direction:column;min-height:0}
+#board.fmode #fm{display:flex}
+#board.fmode .bhead,#board.fmode .qline,#board.fmode .tiles,#board.fmode .strikes,#board.fmode .ctrl,#board.fmode .hosttag{display:none!important}
+.fmhead{position:relative;display:flex;align-items:center;gap:2vw;padding:2.2vh 3vw 0}
+.fmtitle{flex:1;font-weight:900;font-size:clamp(22px,6.4vh,68px);color:var(--gold);line-height:1;text-shadow:0 .5vh 0 rgba(0,0,0,.4);letter-spacing:.02em}
+.fmtitle small{display:block;font-size:.4em;color:#fff;letter-spacing:.06em;margin-top:.8vh;text-shadow:none}
+.fmtimer{min-width:15vh;text-align:center;font-size:clamp(30px,9vh,96px);font-weight:900;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);border:.45vh solid rgba(255,255,255,.3);border-radius:2vh;padding:.2vh 2vw;line-height:1.15}
+.fmtimer.run{border-color:var(--tb)}
+.fmtimer.low{color:#ff6b5a;border-color:var(--red);animation:blink .5s infinite}
+.fmtot{flex:none;min-width:20vh;text-align:center;background:linear-gradient(#ffd56b,var(--gold));color:#2b1d0e;border-radius:2vh;padding:.6vh 2vw;box-shadow:0 .6vh 0 var(--gold2);display:flex;flex-direction:column;justify-content:center}
+.fmtot small{font-size:clamp(10px,1.8vh,18px);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.fmtot b{font-size:clamp(26px,7vh,72px);line-height:1;font-variant-numeric:tabular-nums}
+.fmtot.won{background:linear-gradient(#c8f7a3,#5cc23a);box-shadow:0 .6vh 0 #2f6b12}
+.fmq{position:relative;text-align:center;font-weight:800;font-size:clamp(16px,3.8vh,40px);margin:1.6vh 4vw 0;min-height:2.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;text-wrap:balance;line-height:1.15;text-shadow:0 .3vh 0 rgba(0,0,0,.35)}
+.fmq .rn{display:block;font-size:.45em;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.4vh}
+.fmcols{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2vw;padding:1vh 6vw 0;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(11px,2vh,20px);color:rgba(255,255,255,.75);text-align:center}
+.fmcols .on{color:var(--gold)}
+.fmgrid{position:relative;flex:1;display:grid;grid-template-rows:repeat(5,1fr);gap:1.2vh;padding:1vh 6vw 2vh;min-height:0}
+.fmrow{display:grid;grid-template-columns:1fr 1fr;gap:2vw;min-height:0}
+.fmc{display:flex;align-items:center;border:.4vh solid var(--gold);border-radius:1.2vh;background:linear-gradient(#2459c9,#0f2f7a);overflow:hidden;min-height:0;box-shadow:0 .6vh 0 rgba(0,0,0,.35)}
+.fmc.act{box-shadow:0 0 0 .5vh #fff,0 .6vh 0 rgba(0,0,0,.35)}
+.fmc .t{flex:1;padding:0 1.6vw;font-weight:800;text-transform:uppercase;font-size:clamp(13px,3.4vh,36px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmc .p{flex:none;width:20%;min-width:44px;align-self:stretch;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,3.8vh,40px);background:rgba(0,0,0,.25)}
+.fmc.on{background:linear-gradient(#3b78ee,#1d4fb8)}
+.fmc.on .p{background:linear-gradient(#ffd56b,var(--gold));color:#2b1d0e}
+.fmc.zero .p{background:#38445f;color:#fff}
+.fmc.new{animation:flipin .55s cubic-bezier(.3,1.4,.6,1)}
+.fmc .pv{opacity:.45}
+.fmc .dot{opacity:.55;background:transparent;font-size:.6em}
+.fmc.cover{background:#050f2b;border-color:rgba(242,182,50,.35);justify-content:center;color:rgba(255,255,255,.4);font-weight:800;letter-spacing:.12em;font-size:clamp(12px,2.6vh,26px)}
+@keyframes flipin{0%{transform:perspective(600px) rotateX(90deg)}100%{transform:none}}
+.fmhost{position:relative;background:rgba(0,0,0,.45);padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;z-index:8}
+.fmhost .r{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.fmhost button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:6px 10px;font-weight:600;font-size:14px;min-height:38px}
+.fmhost button:hover{background:rgba(255,255,255,.2)}
+.fmhost button kbd{font:inherit;font-size:11px;opacity:.7;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:0 4px;margin-left:4px}
+.fmhost button.on{background:#fff;color:var(--navy)}
+.fmhost button.gold{background:var(--gold);color:#2b1d0e;border-color:var(--gold)}
+.fmhost button.used{opacity:.4;text-decoration:line-through}
+.fmhost button.pick{background:var(--tb);color:#05302b;border-color:var(--tb)}
+.fmhost button:disabled{opacity:.35}
+.fmhost input{width:240px;max-width:100%;padding:7px 10px;font-size:14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff}
+.fmhost input::placeholder{color:rgba(255,255,255,.6)}
+.fmhost .qt{color:var(--gold);font-weight:700;font-size:14px;max-width:60ch;text-align:center}
+#board.audience .fmhost,#board.noctrl .fmhost{display:none}
+@media(max-aspect-ratio:1/1){.fmhead{flex-wrap:wrap}.fmtitle{flex-basis:100%}.fmgrid,.fmcols{padding-left:3vw;padding-right:3vw}}
+.fmset{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:10px 0}
+.fmset label{font-weight:600;display:flex;flex-direction:column;gap:4px}
+.fmset select,.fmslot select{border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;font-size:16px;width:100%;color:var(--ink)}
+.fmslot{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.fmslot .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;margin-top:4px}
+.fmslot .b{flex:1;min-width:0}
+.fmslot small{color:var(--soft);display:block;margin-top:4px}
+.fmslot .ico{margin-top:4px}
+.fmcard{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.fmcard .ic{font-size:28px}
+.fmcard .who{flex:1 1 220px}
+.fmcard .who small{display:block;color:var(--soft)}
 .hosttag{position:absolute;top:.6vh;left:50%;transform:translateX(-50%);background:var(--gold);color:#2b1d0e;font-weight:800;font-size:12px;border-radius:0 0 8px 8px;padding:2px 10px;z-index:9}
 .conf{position:absolute;width:12px;height:18px;top:-20px;z-index:8;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -220,7 +280,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
   <div class="church" id="churchBox"></div>
   <div class="grid">
-    <button class="choice" data-go="#packs"><span class="ic">📖</span><b><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></b><span><span class="l-en">Bible, church life and Christmas, with sample answers.</span><span class="l-tl">Bible, buhay simbahan at Pasko, may sample na sagot.</span></span></button>
+    <button class="choice" data-go="#packs"><span class="ic">📖</span><b><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></b><span><span class="l-en">Bible stories, youth, kids, family, Christmas and Easter, in English or Tagalog.</span><span class="l-tl">Bible stories, youth, kids, pamilya, Pasko at Easter, sa English o Tagalog.</span></span></button>
     <button class="choice" data-go="#new-survey"><span class="ic">📱</span><b><span class="l-en">Make a survey</span><span class="l-tl">Gumawa ng survey</span></b><span><span class="l-en">People answer on their phones. Their top answers go on the board.</span><span class="l-tl">Sasagot ang mga tao sa phone nila. Ang top answers nila ang ilalagay sa board.</span></span></button>
     <button class="choice" data-go="#edit/new"><span class="ic">✏️</span><b><span class="l-en">Type your own round</span><span class="l-tl">Mag-type ng sariling round</span></b><span><span class="l-en">Write a question with answers and points.</span><span class="l-tl">Isulat ang tanong, mga sagot at points.</span></span></button>
     <button class="choice" data-go="#library"><span class="ic">📚</span><b><span class="l-en">Library from other churches</span><span class="l-tl">Library ng ibang churches</span></b><span><span class="l-en">Question sets that churches shared for everyone.</span><span class="l-tl">Question sets na ibinahagi ng churches para sa lahat.</span></span></button>
@@ -241,6 +301,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <button class="btn alt" id="sheetBtn">🖨 <span class="l-en">Host answer sheet</span><span class="l-tl">Answer sheet ng host</span></button>
     <button class="btn alt" id="resetScores">↺ <span class="l-en">New game (scores to 0)</span><span class="l-tl">Bagong laro (scores sa 0)</span></button>
   </p>
+  <div class="card fmcard" id="fmCard"></div>
   <div class="note"><span class="l-en"><b>Tip for projectors:</b> on the game screen press <b>🖥 Two screens</b>. One window (for the TV) shows the board; the window on your laptop shows the answers so only you can see them.</span><span class="l-tl"><b>Tip sa projector:</b> sa game screen, pindutin ang <b>🖥 Two screens</b>. Ang isang window (para sa TV) ay board lang; ang window sa laptop mo ay may makikitang sagot, ikaw lang ang makakakita.</span></div>
 
   <h2><span class="l-en">Our church's sets</span><span class="l-tl">Sets ng church namin</span></h2>
@@ -255,11 +316,31 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
   <h1><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></h1>
   <p class="lead"><span class="l-en">Tick the questions you want. The points are sample answers made by Dunong, not from a real survey. For real answers from your own church, use them as survey questions.</span><span class="l-tl">I-tsek ang mga tanong na gusto mo. Sample na sagot ang points na ginawa ng Dunong, hindi mula sa totoong survey. Para sa totoong sagot ng sarili ninyong church, gamitin ang mga ito bilang survey questions.</span></p>
+  <div class="qlang" id="packLang"></div>
   <div id="packList"></div>
   <div class="sticky">
     <button class="btn" id="packAdd">＋ <span class="l-en">Add to game</span><span class="l-tl">Idagdag sa laro</span> (<span id="packN">0</span>)</button>
     <button class="btn alt" id="packSurvey">📱 <span class="l-en">Use as survey questions</span><span class="l-tl">Gawing survey questions</span></button>
   </div>
+</main>
+
+<!-- FAST MONEY SETUP -->
+<main class="page view hide" id="v-fast">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1>⚡ Fast Money</h1>
+  <p class="lead"><span class="l-en">A bonus round, usually for the winning team. Two players answer the same 5 quick questions. Player 1 has 20 seconds. Player 2 waits outside the room (or wears headphones), then has 25 seconds and can't repeat Player 1's answers. If their points add up to 200 or more, the team wins Fast Money!</span><span class="l-tl">Bonus round, kadalasan para sa nanalong team. Dalawang player ang sasagot sa parehong 5 mabibilis na tanong. May 20 segundo si Player 1. Maghihintay muna sa labas ng kuwarto si Player 2 (o magsusuot ng headphones), tapos may 25 segundo siya at bawal ulitin ang sagot ni Player 1. Kapag umabot sa 200 o higit pa ang pinagsamang points nila, panalo ang team sa Fast Money!</span></p>
+  <div class="fmset">
+    <label><span class="l-en">Team playing</span><span class="l-tl">Team na maglalaro</span><select id="fmTeamSel"></select></label>
+    <label><span class="l-en">Points to win</span><span class="l-tl">Points para manalo</span><input type="number" id="fmTargetIn" min="50" max="500" step="10" inputmode="numeric"></label>
+    <label><span class="l-en">Player 1 seconds</span><span class="l-tl">Segundo ni Player 1</span><input type="number" id="fmS1" min="5" max="120" inputmode="numeric"></label>
+    <label><span class="l-en">Player 2 seconds</span><span class="l-tl">Segundo ni Player 2</span><input type="number" id="fmS2" min="5" max="120" inputmode="numeric"></label>
+  </div>
+  <h2><span class="l-en">The 5 questions</span><span class="l-tl">Ang 5 tanong</span></h2>
+  <div class="qlang" id="fmLang"></div>
+  <div id="fmSlots"></div>
+  <p><button class="btn alt" id="fmFill">🎲 <span class="l-en">Fill empty slots with quick questions</span><span class="l-tl">Punan ang bakante ng mabibilisang tanong</span></button> <button class="btn alt" id="fmClear">✕ <span class="l-en">Clear all</span><span class="l-tl">Alisin lahat</span></button></p>
+  <div class="note"><span class="l-en">Quick questions with 5 or 6 clear answers work best. To use your own question, make it a round with ✏️ on the game page first, then choose it here. Playing on one screen? Print the host answer sheet; it includes the Fast Money answers.</span><span class="l-tl">Pinakamaganda ang mabibilis na tanong na may 5 o 6 na malinaw na sagot. Para gumamit ng sariling tanong, gawin muna itong round gamit ang ✏️ sa game page, tapos piliin dito. Isang screen lang ang gamit? I-print ang answer sheet ng host; kasama roon ang mga sagot sa Fast Money.</span></div>
+  <p><button class="btn big" id="fmPlay">▶ <span class="l-en">Play Fast Money</span><span class="l-tl">Laruin ang Fast Money</span></button></p>
 </main>
 
 <!-- CHURCH SIGN-IN -->
@@ -396,6 +477,17 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <button id="cFull">⛶ <kbd>F</kbd></button>
     <button id="cMenu">☰ Menu</button>
   </div>
+  <div id="fm">
+    <div class="fmhead">
+      <div class="fmtitle">⚡ FAST MONEY<small id="fmTeam"></small></div>
+      <div class="fmtimer" id="fmTimer" aria-label="Timer">20</div>
+      <div class="fmtot" id="fmTotBox"><small>Total</small><b id="fmTot">0</b><small>/ <span id="fmTarget">200</span></small></div>
+    </div>
+    <div class="fmq" id="fmQ"></div>
+    <div class="fmcols"><span id="fmC1">Player 1</span><span id="fmC2">Player 2</span></div>
+    <div class="fmgrid" id="fmGrid"></div>
+    <div class="fmhost" id="fmHost"></div>
+  </div>
 </div>
 
 <div id="sheet"></div>
@@ -469,7 +561,13 @@ function play(fx) {
   else if (k === 'award') { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * .09, .35, 'triangle', .25); }); }
   else if (k === 'round') { tone(220, 0, .6, 'sawtooth', .12, 880); tone(660, .5, .5, 'triangle', .25); }
   else if (k === 'buzz') { tone(fx.split(':')[1] === '0' ? 600 : 750, 0, .45, 'square', .22); }
-  else if (k === 'win') { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, i * .13, .4, 'triangle', .25); }); }
+  else if (k === 'win' || k === 'fmwin') { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, i * .13, .4, 'triangle', .25); }); }
+  else if (k === 'fmstart' || k === 'fmpl') { tone(220, 0, .6, 'sawtooth', .12, 880); tone(660, .5, .5, 'triangle', .25); }
+  else if (k === 'fmpick') { tone(700, 0, .12, 'triangle', .15); }
+  else if (k === 'fmtime') { tone(880, 0, .15, 'square', .15); }
+  else if (k === 'tick') { tone(1000, 0, .06, 'square', .1); }
+  else if (k === 'dup') { tone(150, 0, .22, 'square', .3); tone(150, .3, .3, 'square', .3); }
+  else if (k === 'timeup') { tone(110, 0, 1.1, 'sawtooth', .35); tone(116, 0, 1.1, 'square', .16); }
 }
 
 /* ---------- round helpers ---------- */
@@ -492,6 +590,8 @@ function undo() { var s = undoStack.pop(); if (!s) { toast(L('Nothing to undo.',
 var lastFx = null;
 function renderBoard(fx) {
   if ($('board').classList.contains('hide')) return;
+  var fmode = fmOn(); $('board').classList.toggle('fmode', fmode);
+  if (fmode) { renderFM(fx); return; }
   var r = round();
   $('tAn').textContent = teamName(0); $('tBn').textContent = teamName(1);
   $('tAs').textContent = G.teams[0].score; $('tBs').textContent = G.teams[1].score;
@@ -534,8 +634,8 @@ function renderBoard(fx) {
     if (!w) { w = document.createElement('div'); w.className = 'win'; $('board').appendChild(w); confetti(); }
     var a0 = G.teams[0].score, b0 = G.teams[1].score;
     w.innerHTML = (a0 === b0 ? '<b>' + T("It's a tie!", 'Tabla!') + '</b>' : '<b>🏆 ' + esc(teamName(a0 > b0 ? 0 : 1)) + '</b><span>' + T('wins!', 'ang panalo!') + '</span>') +
-      '<span>' + esc(teamName(0)) + ' ' + a0 + ' · ' + esc(teamName(1)) + ' ' + b0 + '</span>' + (AUD ? '' : '<p><button class="btn" id="wBack">↶ ' + T('Back to the board', 'Bumalik sa board') + '</button> <button class="btn alt" id="wMenu">☰ Menu</button></p>');
-    if (!AUD) { $('wBack').onclick = function () { act(function () { G.done = false; }); }; $('wMenu').onclick = closeBoard; }
+      '<span>' + esc(teamName(0)) + ' ' + a0 + ' · ' + esc(teamName(1)) + ' ' + b0 + '</span>' + (AUD ? '' : '<p><button class="btn" id="wFm">⚡ Fast Money</button> <button class="btn alt" id="wBack">↶ ' + T('Back to the board', 'Bumalik sa board') + '</button> <button class="btn alt" id="wMenu">☰ Menu</button></p>');
+    if (!AUD) { $('wBack').onclick = function () { act(function () { G.done = false; }); }; $('wMenu').onclick = closeBoard; $('wFm').onclick = function () { fmStart(a0 === b0 ? fmS().team : a0 > b0 ? 0 : 1); }; }
   } else if (w) w.remove();
 }
 function beginGame() { if (G.title) act(function () { G.title = false; }, 'round:start' + Date.now()); }
@@ -544,14 +644,17 @@ function updTwo() { var on = audienceOpen(); $('cTwo').classList.toggle('on', on
 setInterval(function () { if (!AUD && !$('board').classList.contains('hide')) { var was = $('hostTag').classList.contains('hide'); if (was === audienceOpen()) renderBoard(); } }, 2000);
 
 function openBoard() {
-  if (!G.rounds.length) { toast(L('Add at least one round first.', 'Magdagdag muna ng kahit isang round.')); return; }
+  var fm = fmOn();
+  if (!fm) {
+  if (!G.rounds.length) { toast(L('Add at least one round first.', 'Magdagdag muna ng kahit isang round.')); if (location.hash === '#play') { history.replaceState(null, '', '#home'); route(); } return; }
   var empty = G.rounds.map(function (r, i) { return r.answers.length ? 0 : i + 1; }).filter(Boolean);
   if (empty.length) { toast(L('Round ' + empty.join(', ') + ' has no answers yet. Tap ✏️ to add them, or remove it.', 'Wala pang sagot ang round ' + empty.join(', ') + '. I-tap ang ✏️ para lagyan, o tanggalin ito.')); if (location.hash === '#play') history.replaceState(null, '', '#home'); route(); return; }
   if (G.cur >= G.rounds.length) startRound(0);
   if (!G.rev || G.rev.length !== round().answers.length) startRound(G.cur);
+  }
   document.querySelectorAll('.view').forEach(function (v) { v.classList.add('hide'); });
   $('topbar').classList.add('hide'); $('board').classList.remove('hide');
-  var isNew = !G.started; G.started = true; if (isNew) G.title = true; commit();
+  var isNew = !G.started; G.started = true; if (isNew && !fm) G.title = true; commit();
   if (location.hash !== '#play') history.replaceState(null, '', '#play');
 }
 function closeBoard() { $('board').classList.add('hide'); $('topbar').classList.remove('hide'); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); location.hash = '#home'; }
@@ -569,6 +672,7 @@ $('cTwo').onclick = function () {
 };
 document.addEventListener('keydown', function (e) {
   if ($('board').classList.contains('hide') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (fmOn()) { fmKey(e); return; }
   if (G.title && !G.done && $('modal').classList.contains('hide')) { if (e.key !== 'f' && e.key !== 'F' && e.key !== 'Escape') { beginGame(); e.preventDefault(); return; } }
   var k = e.key.toLowerCase();
   if (/^[1-9]$/.test(k)) { reveal(+k - 1, e.shiftKey); }
@@ -590,8 +694,237 @@ document.addEventListener('keydown', function (e) {
   e.preventDefault();
 });
 
+/* ---------- Fast Money (bonus round) ----------
+   Two players from one team answer the same 5 questions against a timer. Player 2 can't repeat Player 1.
+   The host records each answer (1–8 = the matching survey answer, 0 = no match), then reveals them one by one.
+   Points of both players add up; reaching the target (200) wins. State lives in G.fm so the TV window follows. */
+function fmS() {
+  if (!G.fm) G.fm = { qs: [null, null, null, null, null], target: 200, secs: [20, 25], team: 0, on: false };
+  while (G.fm.qs.length < 5) G.fm.qs.push(null);
+  return G.fm;
+}
+function fmOn() { return !!(G.fm && G.fm.on && G.fm.picks); }
+function fmReady() { var f = fmS(); return f.qs.slice(0, 5).every(function (q) { return q && q.q && q.answers && q.answers.length; }); }
+function fmCount() { return fmS().qs.filter(function (q) { return q && q.answers && q.answers.length; }).length; }
+function fmLeft() { var f = G.fm; return f.tEnd ? Math.max(0, f.tEnd - Date.now()) : Math.max(0, f.tLeft || 0); }
+function fmTotal() { var t = 0; (G.fm.picks || []).forEach(function (col) { col.forEach(function (k) { if (k && k.s) t += k.p; }); }); return t; }
+function fmReset(f) { f.picks = [[null, null, null, null, null], [null, null, null, null, null]]; f.pl = 0; f.cur = 0; f.hide1 = false; f.tEnd = 0; f.tLeft = f.secs[0] * 1000; f.added = false; }
+function fmStart(team) {
+  if (!fmReady()) {
+    toast(L('Choose the 5 Fast Money questions first.', 'Piliin muna ang 5 tanong para sa Fast Money.'));
+    if (!$('board').classList.contains('hide')) closeBoard();
+    location.hash = '#fast'; return;
+  }
+  act(function () { var f = fmS(); f.wasDone = !!G.done; f.on = true; f.team = team; fmReset(f); G.done = false; G.title = false; G.started = true; }, 'fmstart:' + Date.now());
+}
+function fmExit() {
+  act(function () { var f = G.fm; f.on = false; f.tEnd = 0; G.done = !!f.wasDone; });
+  if (!G.rounds.length || !G.rounds.every(function (r) { return r.answers.length; })) closeBoard();
+  else { if (G.cur >= G.rounds.length || !G.rev || G.rev.length !== round().answers.length) { startRound(Math.min(G.cur, G.rounds.length - 1)); commit(); } }
+}
+function fmFirstEmpty(f, pl) { for (var i = 0; i < 5; i++) if (!f.picks[pl][i]) return i; return -1; }
+function fmNextEmpty(f) { for (var j = 1; j <= 5; j++) { var i = (f.cur + j) % 5; if (!f.picks[f.pl][i]) return i; } return -1; }
+function fmPick(i, text) {
+  var f = G.fm, q = f.qs[f.cur]; if (!q) return;
+  var k;
+  if (i >= 0) { var a = q.answers[i]; if (!a) return; k = { i: i, t: a.t, p: a.p, s: 0 }; }
+  else k = { i: -1, t: String(text || '').trim().slice(0, 40), p: 0, s: 0 };
+  if (f.pl === 1) {
+    var o = f.picks[0][f.cur];
+    if (o && ((i >= 0 && o.i === i) || (i < 0 && k.t && norm(k.t) && norm(k.t) === norm(o.t)))) {
+      commit('dup:' + Date.now()); toast(L('Player 1 already said that! Ask for another answer.', 'Nasabi na iyan ni Player 1! Humingi ng ibang sagot.')); return;
+    }
+  }
+  act(function () { f.picks[f.pl][f.cur] = k; var nx = fmNextEmpty(f); if (nx >= 0) f.cur = nx; }, 'fmpick:' + Date.now());
+}
+function fmClearPick() { var f = G.fm; if (!f.picks[f.pl][f.cur]) return; act(function () { f.picks[f.pl][f.cur] = null; }); }
+function fmReveal(all) {
+  var f = G.fm, col = f.picks[f.pl], idx = [];
+  for (var i = 0; i < 5; i++) if (col[i] && !col[i].s) idx.push(i);
+  if (!idx.length) { toast(L('Nothing to reveal yet. Record answers with 1–8, or 0 for no match.', 'Wala pang ipapakita. I-record ang sagot gamit ang 1–8, o 0 kung walang tugma.')); return; }
+  var show = all ? idx : idx.slice(0, 1), before = fmTotal(), add = 0;
+  show.forEach(function (i) { add += col[i].p; });
+  var fx = before < f.target && before + add >= f.target ? 'fmwin:' + Date.now() : (add ? 'reveal:fm:' : 'zero:fm:') + f.pl + ':' + (all ? 'all' : show[0]) + ':' + Date.now();
+  act(function () { show.forEach(function (i) { col[i].s = 1; }); f.hide1 = false; f.cur = show[show.length - 1]; if (f.tEnd) { f.tLeft = fmLeft(); f.tEnd = 0; } }, fx);
+}
+function fmPlayer(p) {
+  var f = G.fm; if (f.pl === p) return;
+  act(function () { f.pl = p; var e = fmFirstEmpty(f, p); f.cur = e < 0 ? 0 : e; f.tEnd = 0; f.tLeft = f.secs[p] * 1000; if (p === 1) f.hide1 = true; }, p === 1 ? 'fmpl:' + Date.now() : null);
+}
+function fmTimer(reset) {
+  var f = G.fm;
+  if (reset) { f.tEnd = 0; f.tLeft = f.secs[f.pl] * 1000; commit(); return; }
+  if (f.tEnd) { f.tLeft = fmLeft(); f.tEnd = 0; commit(); return; }
+  if (fmLeft() <= 0) f.tLeft = f.secs[f.pl] * 1000;
+  f.tEnd = Date.now() + f.tLeft; commit('fmtime:' + Date.now());
+}
+function fmMove(d) { var f = G.fm; f.cur = (f.cur + d + 5) % 5; commit(); }
+function fmHide() { act(function () { G.fm.hide1 = !G.fm.hide1; }); }
+function fmAdd() {
+  var f = G.fm, t = fmTotal();
+  if (f.added) { toast(L('Already added.', 'Naidagdag na.')); return; }
+  if (!t) { toast(L('No points yet.', 'Wala pang points.')); return; }
+  act(function () { G.teams[f.team].score += t; f.added = true; }, 'award:fm' + Date.now());
+  toast(L(t + ' points added to ' + teamName(f.team) + '.', 'Naidagdag ang ' + t + ' points sa ' + teamName(f.team) + '.'));
+}
+var fmLastSec = -1;
+function fmTick() {
+  if (!fmOn() || $('board').classList.contains('hide')) return;
+  var f = G.fm, ms = fmLeft(), sec = Math.ceil(ms / 1000), el = $('fmTimer');
+  el.textContent = sec;
+  el.classList.toggle('run', !!f.tEnd); el.classList.toggle('low', !!f.tEnd && sec <= 5);
+  if (f.tEnd && sec !== fmLastSec && sec <= 5 && sec > 0 && (AUD || !audienceOpen())) play('tick');
+  fmLastSec = sec;
+  if (f.tEnd && ms <= 0 && !AUD) { f.tEnd = 0; f.tLeft = 0; commit('timeup:' + Date.now()); }
+}
+setInterval(fmTick, 200);
+
+function fmSplash(big, small) { var sp = document.createElement('div'); sp.className = 'splash'; sp.innerHTML = '<b>' + big + '</b>' + (small ? '<span>' + small + '</span>' : ''); $('board').appendChild(sp); setTimeout(function () { sp.remove(); }, 2500); }
+function renderFM(fx) {
+  var f = G.fm, peek = !AUD && audienceOpen(), tot = fmTotal();
+  ['.win', '.titlescr'].forEach(function (c) { var e = $('board').querySelector(c); if (e) e.remove(); });
+  $('fmTeam').textContent = teamName(f.team);
+  $('fmTot').textContent = tot; $('fmTarget').textContent = f.target;
+  $('fmTotBox').classList.toggle('won', tot >= f.target);
+  $('fmC1').classList.toggle('on', f.pl === 0); $('fmC2').classList.toggle('on', f.pl === 1);
+  var q = f.qs[f.cur];
+  $('fmQ').innerHTML = '<span class="rn">Player ' + (f.pl + 1) + ' · ' + T('Question ', 'Tanong ') + (f.cur + 1) + '/5</span>' + esc(q ? q.q : '');
+  var fp = fx ? fx.split(':') : [], newKey = fp[1] === 'fm' ? fp[2] + ':' + fp[3] : '';
+  var h = '';
+  for (var i = 0; i < 5; i++) {
+    h += '<div class="fmrow">';
+    for (var c = 0; c < 2; c++) {
+      var k = f.picks[c][i], cover = c === 0 && f.hide1;
+      var cls = 'fmc' + (cover ? ' cover' : '') + (!cover && k && k.s ? ' on' + (k.p ? '' : ' zero') + ((newKey === c + ':' + i || newKey === c + ':all') ? ' new' : '') : '') + (c === f.pl && i === f.cur ? ' act' : '');
+      var inner = '';
+      if (cover) inner = i === 2 ? 'PLAYER 1' : '';
+      else if (k && k.s) inner = '<span class="t">' + esc(k.t || '—') + '</span><span class="p">' + k.p + '</span>';
+      else if (k && peek) inner = '<span class="t pv">' + esc(k.t || '—') + '</span><span class="p pv">' + k.p + '</span>';
+      else if (k) inner = '<span class="t"></span><span class="p dot">●</span>';
+      h += '<div class="' + cls + '">' + inner + '</div>';
+    }
+    h += '</div>';
+  }
+  $('fmGrid').innerHTML = h;
+  fmTick();
+  if (!AUD) renderFMHost(peek, tot);
+  if (fx && fx !== lastFx) {
+    lastFx = fx; var k0 = fp[0];
+    if (k0 === 'fmstart') fmSplash('⚡ FAST MONEY', esc(teamName(f.team)) + ' · ' + T('Goal: ', 'Kailangan: ') + f.target + ' points');
+    if (k0 === 'fmpl') fmSplash('PLAYER 2', T("Don't repeat Player 1's answers!", 'Bawal ulitin ang sagot ni Player 1!'));
+    if (k0 === 'timeup') fmSplash(T('TIME!', 'TIME!'));
+    if (k0 === 'dup') { var bx = document.createElement('div'); bx.className = 'bigx'; bx.innerHTML = '<span>✕</span>'; $('board').appendChild(bx); setTimeout(function () { bx.remove(); }, 1000); }
+    if (k0 === 'fmwin') { confetti(); fmSplash('🏆 ' + esc(teamName(f.team)), T('wins Fast Money!', 'panalo sa Fast Money!') + ' ' + tot + ' points'); }
+  }
+}
+function renderFMHost(peek, tot) {
+  var f = G.fm, q = f.qs[f.cur], my = f.picks[f.pl][f.cur], other = f.pl === 1 ? f.picks[0][f.cur] : null;
+  var hb = '<div class="r">' +
+    '<button data-fpl="0" class="' + (f.pl === 0 ? 'on' : '') + '">Player 1</button><button data-fpl="1" class="' + (f.pl === 1 ? 'on' : '') + '">Player 2</button>' +
+    '<button id="fmT" class="' + (f.tEnd ? 'on' : 'gold') + '">' + (f.tEnd ? '⏸ ' + T('Pause timer', 'I-pause') : '▶ ' + T('Start timer', 'Simulan ang timer')) + ' <kbd>T</kbd></button>' +
+    '<button id="fmTR">↺ ' + f.secs[f.pl] + 's</button>' +
+    '<button id="fmPrevQ" title="Previous question">◀ <kbd>←</kbd></button><span class="qt">' + (f.cur + 1) + '. ' + esc(q ? q.q : '') + '</span><button id="fmNextQ" title="Next question"><kbd>→</kbd> ▶</button>' +
+    '</div><div class="r">' +
+    (q ? q.answers.map(function (a, i) {
+      var cls = my && my.i === i ? 'pick' : other && other.i === i ? 'used' : '';
+      return '<button data-fa="' + i + '" class="' + cls + '"><b>' + (i + 1) + '</b>' + (peek ? ' ' + esc(a.t) + ' · ' + a.p : '') + '</button>';
+    }).join('') : '') +
+    '<button data-fa="-1" class="' + (my && my.i < 0 ? 'pick' : '') + '">✕ ' + T('No match / pass', 'Walang tugma / pass') + ' <kbd>0</kbd></button>' +
+    '<input type="text" id="fmOther" maxlength="40" placeholder="' + esc(L('Other answer (0 pts), press Enter', 'Ibang sagot (0 pts), pindutin ang Enter')) + '">' +
+    (my ? '<button id="fmClr">⌫ ' + T('Clear', 'Burahin') + '</button>' : '') +
+    '</div><div class="r">' +
+    '<button id="fmRev" class="gold">' + T('Reveal next', 'Ipakita ang susunod') + ' <kbd>Space</kbd></button>' +
+    '<button id="fmRevAll">' + T('Reveal all', 'Ipakita lahat') + '</button>' +
+    '<button id="fmHideB" class="' + (f.hide1 ? 'on' : '') + '">' + (f.hide1 ? T('Show Player 1', 'Ipakita si Player 1') : T('Hide Player 1', 'Itago si Player 1')) + ' <kbd>P</kbd></button>' +
+    '<button id="fmAddB"' + (f.added || !tot ? ' disabled' : '') + '>➕ ' + T('Add ' + tot + ' to ' + esc(teamName(f.team)), 'Idagdag ang ' + tot + ' sa ' + esc(teamName(f.team))) + '</button>' +
+    '<button id="fmUndo">↶ Undo <kbd>U</kbd></button>' +
+    '<button id="fmTwo" class="' + (audienceOpen() ? 'on' : '') + '">🖥 ' + (audienceOpen() ? L('TV window open', 'Bukas ang TV window') : 'Two screens') + '</button>' +
+    '<button id="fmSnd">' + (sound ? '🔊' : '🔇') + '</button><button id="fmFull">⛶ <kbd>F</kbd></button>' +
+    '<button id="fmExit">' + T('Exit Fast Money', 'Lumabas sa Fast Money') + '</button><button id="fmMenu">☰ Menu</button></div>';
+  var box = $('fmHost'), keep = $('fmOther') ? $('fmOther').value : '', foc = document.activeElement && document.activeElement.id === 'fmOther';
+  if (box.dataset.sig === hb) return;
+  box.innerHTML = hb; box.dataset.sig = hb;
+  if (foc) { $('fmOther').value = keep; $('fmOther').focus(); }
+  box.querySelectorAll('[data-fpl]').forEach(function (b) { b.onclick = function () { fmPlayer(+b.dataset.fpl); }; });
+  box.querySelectorAll('[data-fa]').forEach(function (b) { b.onclick = function () { fmPick(+b.dataset.fa); }; });
+  $('fmOther').onkeydown = function (e) { if (e.key === 'Enter' && this.value.trim()) { var v = this.value; this.value = ''; this.blur(); fmPick(-1, v); } else if (e.key === 'Escape') this.blur(); e.stopPropagation(); };
+  if ($('fmClr')) $('fmClr').onclick = fmClearPick;
+  $('fmT').onclick = function () { fmTimer(); }; $('fmTR').onclick = function () { fmTimer(true); };
+  $('fmPrevQ').onclick = function () { fmMove(-1); }; $('fmNextQ').onclick = function () { fmMove(1); };
+  $('fmRev').onclick = function () { fmReveal(false); }; $('fmRevAll').onclick = function () { fmReveal(true); };
+  $('fmHideB').onclick = fmHide; $('fmAddB').onclick = fmAdd; $('fmUndo').onclick = undo;
+  $('fmTwo').onclick = function () { $('cTwo').click(); }; $('fmSnd').onclick = function () { $('cSound').click(); };
+  $('fmFull').onclick = fullscreen; $('fmExit').onclick = fmExit; $('fmMenu').onclick = closeBoard;
+}
+function fmKey(e) {
+  var tg = e.target; if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+  var k = e.key.toLowerCase();
+  if (k === 'f') fullscreen();
+  else if (AUD) return;
+  else if (/^[1-8]$/.test(k)) fmPick(+k - 1);
+  else if (k === '0' || k === 'x') fmPick(-1);
+  else if (k === 't') fmTimer();
+  else if (k === ' ' || k === 'r') fmReveal(false);
+  else if (k === 'arrowright') fmMove(1);
+  else if (k === 'arrowleft') fmMove(-1);
+  else if (k === 'p') fmHide();
+  else if (k === 'u') undo();
+  else if (k === 'h') $('board').classList.toggle('noctrl');
+  else if (k === 'escape' && !document.fullscreenElement) closeBoard();
+  else return;
+  e.preventDefault();
+}
+
+/* Fast Money setup page */
+function renderFmCard() {
+  var n = fmCount();
+  $('fmCard').innerHTML = '<span class="ic">⚡</span><div class="who"><b>Fast Money</b> <small>' +
+    (n === 5 ? T('Bonus round ready: 5 questions.', 'Handa na ang bonus round: 5 tanong.') : T('Bonus round for the winning team. ' + n + ' of 5 questions chosen.', 'Bonus round para sa nanalong team. ' + n + ' sa 5 tanong ang napili.')) + '</small></div>' +
+    '<button class="btn sm alt" id="fmSetBtn">' + T('Set up', 'I-set up') + '</button>' + (n === 5 ? '<button class="btn sm" id="fmGoBtn">▶ ' + T('Play', 'Laruin') + '</button>' : '');
+  $('fmSetBtn').onclick = function () { location.hash = '#fast'; };
+  if ($('fmGoBtn')) $('fmGoBtn').onclick = function () { fmStart(fmS().team); location.hash = '#play'; };
+}
+function fmFromValue(v) {
+  if (v.indexOf('r:') === 0) { var r = G.rounds[+v.slice(2)]; return r && { q: r.q, answers: r.answers.slice(0, 8).map(function (a) { return { t: a.t, p: a.p }; }) }; }
+  if (v.indexOf('p:') === 0) { var it = packItem(v.slice(2)); if (!it) return null; var x = packRound(it); return { q: x.q, answers: x.answers }; }
+  return null;
+}
+function drawFast() {
+  var f = fmS();
+  $('fmTeamSel').innerHTML = [0, 1].map(function (i) { return '<option value="' + i + '"' + (f.team === i ? ' selected' : '') + '>' + esc(teamName(i)) + '</option>'; }).join('');
+  $('fmTargetIn').value = f.target; $('fmS1').value = f.secs[0]; $('fmS2').value = f.secs[1];
+  packLangBox('fmLang', drawFast);
+  var packs = FEUD_PACKS.filter(function (p) { return p.id === 'quick'; }).concat(FEUD_PACKS.filter(function (p) { return p.id !== 'quick'; }));
+  var choices = (G.rounds.some(function (r) { return r.answers.length; }) ? '<optgroup label="' + esc(L('Your rounds', 'Rounds mo')) + '">' + G.rounds.map(function (r, i) { return r.answers.length ? '<option value="r:' + i + '">' + esc(r.q) + '</option>' : ''; }).join('') + '</optgroup>' : '') +
+    packs.map(function (p) { return '<optgroup label="' + esc(pli(p.name)) + '">' + p.items.map(function (it, j) { return '<option value="p:' + p.id + ':' + j + '">' + esc(pli(it.q)) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+  $('fmSlots').innerHTML = f.qs.slice(0, 5).map(function (q, s) {
+    return '<div class="fmslot"><span class="n">' + (s + 1) + '</span><div class="b"><select data-fs="' + s + '" aria-label="Question ' + (s + 1) + '">' +
+      (q ? '<option value="keep" selected>' + esc(q.q) + '</option>' : '<option value="" selected>' + esc(L('— Choose a question —', '— Pumili ng tanong —')) + '</option>') + choices + '</select>' +
+      (q ? '<small>' + q.answers.map(function (a) { return esc(a.t) + ' ' + a.p; }).join(' · ') + '</small>' : '') + '</div>' +
+      (q ? '<button class="ico" data-fx="' + s + '" aria-label="Remove">✕</button>' : '') + '</div>';
+  }).join('');
+  $('fmSlots').querySelectorAll('[data-fs]').forEach(function (sel) { sel.onchange = function () { var x = fmFromValue(sel.value); if (x) { fmS().qs[+sel.dataset.fs] = x; commit(); } drawFast(); }; });
+  $('fmSlots').querySelectorAll('[data-fx]').forEach(function (b) { b.onclick = function () { fmS().qs[+b.dataset.fx] = null; commit(); drawFast(); }; });
+}
+$('fmTeamSel').onchange = function () { fmS().team = +$('fmTeamSel').value ? 1 : 0; commit(); };
+$('fmTargetIn').onchange = function () { var v = Math.round(+$('fmTargetIn').value) || 200; fmS().target = Math.max(10, Math.min(1000, v)); commit(); drawFast(); };
+[['fmS1', 0], ['fmS2', 1]].forEach(function (x) { $(x[0]).onchange = function () { var v = Math.round(+$(x[0]).value) || (x[1] ? 25 : 20); fmS().secs[x[1]] = Math.max(5, Math.min(120, v)); commit(); drawFast(); }; });
+$('fmFill').onclick = function () {
+  var f = fmS(), have = {};
+  f.qs.forEach(function (q) { if (q) have[q.q] = 1; }); G.rounds.forEach(function (r) { have[r.q] = 1; });
+  var quick = [], rest = [];
+  FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it, j) { if (!have[pli(it.q)]) (p.id === 'quick' ? quick : rest).push(p.id + ':' + j); }); });
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var pool = shuffle(quick).concat(shuffle(rest)), n = 0;
+  for (var s = 0; s < 5; s++) if (!f.qs[s] && pool.length) { var x = packRound(packItem(pool.shift())); f.qs[s] = { q: x.q, answers: x.answers }; n++; }
+  commit(); drawFast(); toast(n ? L(n + ' question(s) added.', n + ' tanong ang naidagdag.') : L('All 5 slots are already filled.', 'Puno na ang 5 slot.'));
+};
+$('fmClear').onclick = function () { if (!confirm(L('Remove all 5 Fast Money questions?', 'Alisin ang 5 tanong sa Fast Money?'))) return; fmS().qs = [null, null, null, null, null]; commit(); drawFast(); };
+$('fmPlay').onclick = function () { if (!fmReady()) { toast(L('Choose all 5 questions first (or press 🎲).', 'Piliin muna ang 5 tanong (o pindutin ang 🎲).')); return; } fmStart(fmS().team); location.hash = '#play'; };
+
 /* ---------- home ---------- */
 function renderHome() {
+  renderFmCard();
   renderChurch(); if (CH && !SETS) loadSets(); else renderSets();
   $('curSet').classList.toggle('hide', !G.setName); $('curSet').innerHTML = G.setName ? '📂 ' + T('Set:', 'Set:') + ' <b>' + esc(G.setName) + '</b>' : '';
   $('teamA').value = G.teams[0].name; $('teamB').value = G.teams[1].name;
@@ -613,38 +946,57 @@ function renderHome() {
   }).join('') + '</div>' : '<div class="empty">' + T('No surveys yet.', 'Wala pang survey.') + '</div>';
 }
 ['teamA', 'teamB'].forEach(function (id, i) { $(id).oninput = function () { G.teams[i].name = $(id).value.trim().slice(0, 24); commit(); }; });
-$('startBtn').onclick = openBoard;
-$('resetScores').onclick = function () { if (!confirm(L('Start a new game? Scores go back to 0 and the game starts at round 1.', 'Magsimula ng bagong laro? Babalik sa 0 ang scores at magsisimula sa round 1.'))) return; G.teams.forEach(function (t) { t.score = 0; }); startRound(0); G.started = false; commit(); toast(L('Scores reset.', 'Na-reset ang scores.')); };
+$('startBtn').onclick = function () { if (G.fm && G.fm.on) { G.fm.on = false; commit(); } openBoard(); };
+$('resetScores').onclick = function () { if (!confirm(L('Start a new game? Scores go back to 0 and the game starts at round 1.', 'Magsimula ng bagong laro? Babalik sa 0 ang scores at magsisimula sa round 1.'))) return; G.teams.forEach(function (t) { t.score = 0; }); startRound(0); G.started = false; if (G.fm) G.fm.on = false; commit(); toast(L('Scores reset.', 'Na-reset ang scores.')); };
 $('sheetBtn').onclick = function () {
   $('sheet').innerHTML = '<h1>Bible Bakbakan · ' + L('Host answer sheet', 'Answer sheet ng host') + '</h1>' + G.rounds.map(function (r, i) {
     return '<h2>' + (i + 1) + '. ' + esc(r.q) + (mult(r) > 1 ? ' (×' + mult(r) + ')' : '') + '</h2><ol>' + r.answers.map(function (a) { return '<li>' + esc(a.t) + ' — ' + a.p + '</li>'; }).join('') + '</ol>';
-  }).join('');
+  }).join('') + (G.fm && G.fm.qs && G.fm.qs.some(Boolean) ? '<h1>⚡ Fast Money</h1>' + G.fm.qs.map(function (q, i) {
+    return q ? '<h2>FM ' + (i + 1) + '. ' + esc(q.q) + '</h2><ol>' + q.answers.map(function (a) { return '<li>' + esc(a.t) + ' — ' + a.p + '</li>'; }).join('') + '</ol>' : '';
+  }).join('') : '');
   window.print();
 };
 document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { location.hash = b.dataset.go; }; });
 
 /* ---------- packs ---------- */
 var picked = {};
+var PL = load('dunongFeudPackLang', null);
+function plang() { return PL === 'en' || PL === 'tl' ? PL : lang(); }
+function pli(arr) { return plang() === 'en' ? arr[0] : arr[1]; }
 function li(arr) { return lang() === 'en' ? arr[0] : arr[1]; }
+function packLangBox(id, redraw) {
+  var el = $(id); if (!el) return;
+  el.innerHTML = '<span>' + T('Question language:', 'Wika ng mga tanong:') + '</span><div class="lang" role="group" aria-label="Question language">' +
+    ['en', 'tl'].map(function (l) { return '<button type="button" data-pl="' + l + '" aria-pressed="' + (plang() === l) + '">' + (l === 'en' ? 'English' : 'Tagalog') + '</button>'; }).join('') + '</div>';
+  el.querySelectorAll('[data-pl]').forEach(function (b) { b.onclick = function () { PL = b.dataset.pl; save('dunongFeudPackLang', PL); redraw(); }; });
+}
+function packItem(id) { var x = id.split(':'), p = FEUD_PACKS.filter(function (q) { return q.id === x[0]; })[0]; return p && p.items[+x[1]]; }
+function packRound(it) { return { q: pli(it.q), answers: it.a.map(function (a) { return { t: plang() === 'en' ? a[0] : a[1], p: a[2] }; }), mult: 1, src: L('sample answers', 'sample na sagot') }; }
 function renderPacks() {
+  packLangBox('packLang', renderPacks);
   $('packList').innerHTML = FEUD_PACKS.map(function (p) {
-    return '<div class="pack"><h3>' + esc(li(p.name)) + '</h3>' + p.items.map(function (it, j) {
+    var all = p.items.every(function (it, j) { return picked[p.id + ':' + j]; });
+    return '<div class="pack"><h3>' + esc(pli(p.name)) + ' <button class="btn sm alt" data-all="' + p.id + '">' + (all ? T('Untick all', 'Alisin lahat') : T('Tick all', 'I-tsek lahat')) + ' (' + p.items.length + ')</button></h3>' + p.items.map(function (it, j) {
       var id = p.id + ':' + j;
-      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(li(it.q)) + '</b><small>' + it.a.map(function (a) { return esc(lang() === 'en' ? a[0] : a[1]); }).join(' · ') + '</small></span></label>';
+      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(pli(it.q)) + '</b><small>' + it.a.map(function (a) { return esc(plang() === 'en' ? a[0] : a[1]); }).join(' · ') + '</small></span></label>';
     }).join('') + '</div>';
   }).join('');
-  $('packList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) picked[c.dataset.id] = 1; else delete picked[c.dataset.id]; $('packN').textContent = Object.keys(picked).length; }; });
+  $('packList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) picked[c.dataset.id] = 1; else delete picked[c.dataset.id]; renderPacks(); }; });
+  $('packList').querySelectorAll('[data-all]').forEach(function (b) { b.onclick = function () {
+    var p = FEUD_PACKS.filter(function (q) { return q.id === b.dataset.all; })[0], all = p.items.every(function (it, j) { return picked[p.id + ':' + j]; });
+    p.items.forEach(function (it, j) { if (all) delete picked[p.id + ':' + j]; else picked[p.id + ':' + j] = 1; }); renderPacks();
+  }; });
   $('packN').textContent = Object.keys(picked).length;
 }
-function pickedItems() { return Object.keys(picked).map(function (id) { var x = id.split(':'), p = FEUD_PACKS.filter(function (q) { return q.id === x[0]; })[0]; return p && p.items[+x[1]]; }).filter(Boolean); }
+function pickedItems() { return Object.keys(picked).map(packItem).filter(Boolean); }
 $('packAdd').onclick = function () {
   var its = pickedItems(); if (!its.length) { toast(L('Tick at least one question.', 'Mag-tsek ng kahit isang tanong.')); return; }
-  its.forEach(function (it) { G.rounds.push({ q: li(it.q), answers: it.a.map(function (a) { return { t: lang() === 'en' ? a[0] : a[1], p: a[2] }; }), mult: 1, src: L('sample answers', 'sample na sagot') }); });
+  its.forEach(function (it) { G.rounds.push(packRound(it)); });
   picked = {}; commit(); toast(L(its.length + ' round(s) added.', its.length + ' round ang naidagdag.')); location.hash = '#home';
 };
 $('packSurvey').onclick = function () {
   var its = pickedItems(); if (!its.length) { toast(L('Tick at least one question.', 'Mag-tsek ng kahit isang tanong.')); return; }
-  svDraft.qs = svDraft.qs.filter(Boolean).concat(its.map(function (it) { return li(it.q); })).slice(0, 20); picked = {}; location.hash = '#new-survey';
+  svDraft.qs = svDraft.qs.filter(Boolean).concat(its.map(function (it) { return pli(it.q); })).slice(0, 20); picked = {}; location.hash = '#new-survey';
 };
 
 /* ---------- round editor ---------- */
@@ -904,7 +1256,7 @@ function renderSets() {
 function cloneRounds(rs) { return rs.map(function (r) { return { q: r.q, answers: r.answers.map(function (a) { return { t: a.t, p: a.p }; }), mult: r.mult || 1 }; }); }
 function openSet(x) {
   if (G.rounds.length && !confirm(L('Replace the rounds in your game with “' + x.name + '”? Team names stay.', 'Palitan ang rounds sa laro mo ng “' + x.name + '”? Mananatili ang team names.'))) return;
-  G.rounds = cloneRounds(x.rounds); G.setId = x.id; G.setName = x.name; G.teams.forEach(function (t) { t.score = 0; }); startRound(0); G.started = false; commit();
+  G.rounds = cloneRounds(x.rounds); G.setId = x.id; G.setName = x.name; G.teams.forEach(function (t) { t.score = 0; }); startRound(0); G.started = false; if (G.fm) G.fm.on = false; commit();
   renderHome(); toast(L('Opened “' + x.name + '”.', 'Nabuksan ang “' + x.name + '”.')); window.scrollTo(0, 0);
 }
 $('saveSetBtn').onclick = function () {
@@ -986,7 +1338,7 @@ function drawLib() {
   var box = $('libList');
   if (!LIB.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">' + T('No sets found yet. Be the first to share one: save a set and tick “Share in the public library.”', 'Wala pang nakitang set. Ikaw na ang mauna: mag-save ng set at i-tsek ang “Ibahagi sa public library.”') + '</div>'; return; }
   box.innerHTML = LIB.map(function (x, i) {
-    return '<div class="set"><h3>' + esc(x.name) + '</h3><small>' + T('by', 'mula sa') + ' ' + esc(x.church) + ' · ' + x.count + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + ' · ' + x.uses + ' ' + (x.uses === 1 ? T('use', 'gumamit') : T('uses', 'gumamit')) + '</small><ol class="qs">' +
+    return '<div class="set"><h3>' + esc(x.name) + (x.official ? '<span class="badge pub">✓ ' + T('Ready-made by Dunong', 'Ready-made ng Dunong') + '</span>' : '') + '</h3><small>' + T('by', 'mula sa') + ' ' + esc(x.church) + ' · ' + x.count + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + ' · ' + x.uses + ' ' + (x.uses === 1 ? T('use', 'gumamit') : T('uses', 'gumamit')) + '</small><ol class="qs">' +
       x.rounds.slice(0, 4).map(function (r) { return '<li>' + esc(r.q) + '</li>'; }).join('') + (x.rounds.length > 4 ? '<li style="list-style:none">…</li>' : '') + '</ol>' +
       '<div class="row"><button class="btn sm" data-ladd="' + i + '">＋ ' + T('Add to my game', 'Idagdag sa laro ko') + '</button><button class="btn sm alt" data-lcopy="' + i + '">💾 ' + T('Save a copy', 'Mag-save ng kopya') + '</button><button class="btn sm alt" data-lrep="' + i + '" title="Report">⚑</button>' +
       (ADMIN ? '<button class="btn sm danger" data-lhide="' + i + '">Admin: hide</button>' : '') + '</div></div>';
@@ -1084,13 +1436,14 @@ function route() {
   if (v === 'survey') openSurvey(h.slice(8));
   if (v === 'library') { loadLib(); drawAdmin(); }
   if (v === 'suggest') drawIdeas();
+  if (v === 'fast') drawFast();
   if (v === 'church' && CH) { location.hash = '#home'; return; }
   window.scrollTo(0, 0);
 }
 function renderAll() {
   var h = location.hash || '#home';
   if (!$('board').classList.contains('hide')) renderBoard();
-  else if (h === '#packs') renderPacks(); else if (h.indexOf('#survey/') === 0) drawResults(); else if (h === '#home' || h === '') renderHome(); else if (h === '#new-survey') drawSv(); else if (h === '#library') drawLib(); else if (h === '#suggest') drawIdeas();
+  else if (h === '#packs') renderPacks(); else if (h.indexOf('#survey/') === 0) drawResults(); else if (h === '#home' || h === '') renderHome(); else if (h === '#new-survey') drawSv(); else if (h === '#library') drawLib(); else if (h === '#suggest') drawIdeas(); else if (h === '#fast') drawFast();
 }
 window.addEventListener('hashchange', route);
 if (AUD) { document.title = 'Bible Bakbakan · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
