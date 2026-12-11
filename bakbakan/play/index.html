@@ -247,6 +247,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .fmslot .b{flex:1;min-width:0}
 .fmslot small{color:var(--soft);display:block;margin-top:4px}
 .fmslot .ico{margin-top:4px}
+.fmrand{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:12px 0}.fmrand label{font-weight:600;display:flex;flex-direction:column;gap:4px;flex:1 1 220px}.fmrand select{border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;font-size:16px;color:var(--ink)}.fmrand .btn{margin:0}
+.fmslot .roll{flex:none;border:2px solid var(--line);background:#fff;border-radius:10px;min-width:40px;min-height:40px;font-size:18px;margin-top:2px}
 .fmcard{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
 .fmcard .ic{font-size:28px}
 .fmcard .who{flex:1 1 220px}
@@ -338,7 +340,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <h2><span class="l-en">The 5 questions</span><span class="l-tl">Ang 5 tanong</span></h2>
   <div class="qlang" id="fmLang"></div>
   <div id="fmSlots"></div>
-  <p><button class="btn alt" id="fmFill">🎲 <span class="l-en">Fill empty slots with quick questions</span><span class="l-tl">Punan ang bakante ng mabibilisang tanong</span></button> <button class="btn alt" id="fmClear">✕ <span class="l-en">Clear all</span><span class="l-tl">Alisin lahat</span></button></p>
+  <div class="fmrand">
+    <label><span class="l-en">Random questions from</span><span class="l-tl">Random na tanong mula sa</span>
+      <select id="fmSrc"></select></label>
+    <button class="btn" id="fmRand">🎲 <span class="l-en">Pick 5 at random</span><span class="l-tl">Pumili ng 5 nang random</span></button>
+    <button class="btn alt" id="fmFill">🎲 <span class="l-en">Fill empty slots only</span><span class="l-tl">Punan lang ang bakante</span></button>
+    <button class="btn alt" id="fmClear">✕ <span class="l-en">Clear all</span><span class="l-tl">Alisin lahat</span></button>
+  </div>
   <div class="note"><span class="l-en">Quick questions with 5 or 6 clear answers work best. To use your own question, make it a round with ✏️ on the game page first, then choose it here. Playing on one screen? Print the host answer sheet; it includes the Fast Money answers.</span><span class="l-tl">Pinakamaganda ang mabibilis na tanong na may 5 o 6 na malinaw na sagot. Para gumamit ng sariling tanong, gawin muna itong round gamit ang ✏️ sa game page, tapos piliin dito. Isang screen lang ang gamit? I-print ang answer sheet ng host; kasama roon ang mga sagot sa Fast Money.</span></div>
   <p><button class="btn big" id="fmPlay">▶ <span class="l-en">Play Fast Money</span><span class="l-tl">Laruin ang Fast Money</span></button></p>
 </main>
@@ -710,6 +718,7 @@ function fmLeft() { var f = G.fm; return f.tEnd ? Math.max(0, f.tEnd - Date.now(
 function fmTotal() { var t = 0; (G.fm.picks || []).forEach(function (col) { col.forEach(function (k) { if (k && k.s) t += k.p; }); }); return t; }
 function fmReset(f) { f.picks = [[null, null, null, null, null], [null, null, null, null, null]]; f.pl = 0; f.cur = 0; f.hide1 = false; f.tEnd = 0; f.tLeft = f.secs[0] * 1000; f.added = false; }
 function fmStart(team) {
+  if (!fmReady()) { var e = []; fmS().qs.forEach(function (q, i) { if (!q || !q.answers || !q.answers.length) e.push(i); }); fmRandom(e, true); if (fmReady()) toast(L('Random questions picked for Fast Money.', 'Random na tanong ang napili para sa Fast Money.')); }
   if (!fmReady()) {
     toast(L('Choose the 5 Fast Money questions first.', 'Piliin muna ang 5 tanong para sa Fast Money.'));
     if (!$('board').classList.contains('hide')) closeBoard();
@@ -879,10 +888,10 @@ function fmKey(e) {
 function renderFmCard() {
   var n = fmCount();
   $('fmCard').innerHTML = '<span class="ic">⚡</span><div class="who"><b>Fast Money</b> <small>' +
-    (n === 5 ? T('Bonus round ready: 5 questions.', 'Handa na ang bonus round: 5 tanong.') : T('Bonus round for the winning team. ' + n + ' of 5 questions chosen.', 'Bonus round para sa nanalong team. ' + n + ' sa 5 tanong ang napili.')) + '</small></div>' +
-    '<button class="btn sm alt" id="fmSetBtn">' + T('Set up', 'I-set up') + '</button>' + (n === 5 ? '<button class="btn sm" id="fmGoBtn">▶ ' + T('Play', 'Laruin') + '</button>' : '');
+    (n === 5 ? T('Bonus round ready: 5 questions.', 'Handa na ang bonus round: 5 tanong.') : T('Bonus round for the winning team. ' + n + ' of 5 questions chosen; the rest are picked at random when you play.', 'Bonus round para sa nanalong team. ' + n + ' sa 5 tanong ang napili; random na pipiliin ang iba pagsimula ng laro.')) + '</small></div>' +
+    '<button class="btn sm alt" id="fmSetBtn">' + T('Set up', 'I-set up') + '</button><button class="btn sm" id="fmGoBtn">▶ ' + T('Play', 'Laruin') + '</button>';
   $('fmSetBtn').onclick = function () { location.hash = '#fast'; };
-  if ($('fmGoBtn')) $('fmGoBtn').onclick = function () { fmStart(fmS().team); location.hash = '#play'; };
+  $('fmGoBtn').onclick = function () { fmStart(fmS().team); if (fmReady()) location.hash = '#play'; };
 }
 function fmFromValue(v) {
   if (v.indexOf('r:') === 0) { var r = G.rounds[+v.slice(2)]; return r && { q: r.q, answers: r.answers.slice(0, 8).map(function (a) { return { t: a.t, p: a.p }; }) }; }
@@ -901,26 +910,52 @@ function drawFast() {
     return '<div class="fmslot"><span class="n">' + (s + 1) + '</span><div class="b"><select data-fs="' + s + '" aria-label="Question ' + (s + 1) + '">' +
       (q ? '<option value="keep" selected>' + esc(q.q) + '</option>' : '<option value="" selected>' + esc(L('— Choose a question —', '— Pumili ng tanong —')) + '</option>') + choices + '</select>' +
       (q ? '<small>' + q.answers.map(function (a) { return esc(a.t) + ' ' + a.p; }).join(' · ') + '</small>' : '') + '</div>' +
+      '<button class="roll" data-roll="' + s + '" title="' + esc(L('Random question', 'Random na tanong')) + '" aria-label="Random question">🎲</button>' +
       (q ? '<button class="ico" data-fx="' + s + '" aria-label="Remove">✕</button>' : '') + '</div>';
   }).join('');
   $('fmSlots').querySelectorAll('[data-fs]').forEach(function (sel) { sel.onchange = function () { var x = fmFromValue(sel.value); if (x) { fmS().qs[+sel.dataset.fs] = x; commit(); } drawFast(); }; });
+  $('fmSlots').querySelectorAll('[data-roll]').forEach(function (b) { b.onclick = function () { fmRandom([+b.dataset.roll]); }; });
+  var src = fmSrc(), packsAll = FEUD_PACKS.map(function (p) { return '<option value="' + p.id + '"' + (src === p.id ? ' selected' : '') + '>' + esc(pli(p.name)) + '</option>'; }).join('');
+  $('fmSrc').innerHTML = '<option value="all"' + (src === 'all' ? ' selected' : '') + '>' + esc(L('All ready-made questions', 'Lahat ng ready-made questions')) + '</option>' +
+    (G.rounds.some(function (r) { return r.answers.length; }) ? '<option value="rounds"' + (src === 'rounds' ? ' selected' : '') + '>' + esc(L('Your rounds', 'Rounds mo')) + '</option><option value="mine+all"' + (src === 'mine+all' ? ' selected' : '') + '>' + esc(L('Your rounds + all ready-made', 'Rounds mo + lahat ng ready-made')) + '</option>' : '') +
+    '<optgroup label="' + esc(L('One pack', 'Isang pack')) + '">' + packsAll + '</optgroup>';
   $('fmSlots').querySelectorAll('[data-fx]').forEach(function (b) { b.onclick = function () { fmS().qs[+b.dataset.fx] = null; commit(); drawFast(); }; });
 }
 $('fmTeamSel').onchange = function () { fmS().team = +$('fmTeamSel').value ? 1 : 0; commit(); };
 $('fmTargetIn').onchange = function () { var v = Math.round(+$('fmTargetIn').value) || 200; fmS().target = Math.max(10, Math.min(1000, v)); commit(); drawFast(); };
 [['fmS1', 0], ['fmS2', 1]].forEach(function (x) { $(x[0]).onchange = function () { var v = Math.round(+$(x[0]).value) || (x[1] ? 25 : 20); fmS().secs[x[1]] = Math.max(5, Math.min(120, v)); commit(); drawFast(); }; });
+function fmSrc() { var v = load('dunongFeudFmSrc', 'quick') || 'quick'; if ((v === 'rounds' || v === 'mine+all') && !G.rounds.some(function (r) { return r.answers.length; })) v = 'quick'; return v; }
+function fmPool(src) {
+  var out = [];
+  if (src === 'rounds' || src === 'mine+all') G.rounds.forEach(function (r) { if (r.answers.length) out.push({ q: r.q, answers: r.answers.slice(0, 8).map(function (a) { return { t: a.t, p: a.p }; }) }); });
+  if (src !== 'rounds') FEUD_PACKS.forEach(function (p) { if (src === 'all' || src === 'mine+all' || src === p.id) p.items.forEach(function (it) { var x = packRound(it); out.push({ q: x.q, answers: x.answers }); }); });
+  return out;
+}
+/* Put random questions in the given slots (no repeats, and not a question already used as a regular round unless the source is your rounds). */
+function fmRandom(slots, quiet) {
+  var f = fmS(), src = fmSrc(), used = {};
+  f.qs.forEach(function (q, i) { if (q && slots.indexOf(i) < 0) used[q.q] = 1; });
+  if (src !== 'rounds' && src !== 'mine+all') G.rounds.forEach(function (r) { used[r.q] = 1; });
+  var old = {}; slots.forEach(function (i) { if (f.qs[i]) old[f.qs[i].q] = 1; });
+  var pool = fmPool(src).filter(function (x) { return !used[x.q]; });
+  for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  // prefer questions that weren't just in these slots, so a re-roll gives something new
+  pool.sort(function (a, b) { return (old[a.q] ? 1 : 0) - (old[b.q] ? 1 : 0); });
+  var n = 0;
+  slots.forEach(function (s) { if (pool.length) { f.qs[s] = pool.shift(); n++; } });
+  commit(); if (location.hash === '#fast') drawFast();
+  if (!quiet && n < slots.length) toast(L('Not enough questions in this source. Choose a bigger one, like All ready-made questions.', 'Kulang ang tanong sa napili. Pumili ng mas marami, gaya ng Lahat ng ready-made questions.'));
+  return n;
+}
+$('fmSrc').onchange = function () { save('dunongFeudFmSrc', $('fmSrc').value); };
+$('fmRand').onclick = function () { if (fmRandom([0, 1, 2, 3, 4]) === 5) toast(L('5 random questions picked. Press 🎲 again for others.', 'Nakapili ng 5 random na tanong. Pindutin ulit ang 🎲 para sa iba.')); };
 $('fmFill').onclick = function () {
-  var f = fmS(), have = {};
-  f.qs.forEach(function (q) { if (q) have[q.q] = 1; }); G.rounds.forEach(function (r) { have[r.q] = 1; });
-  var quick = [], rest = [];
-  FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it, j) { if (!have[pli(it.q)]) (p.id === 'quick' ? quick : rest).push(p.id + ':' + j); }); });
-  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var pool = shuffle(quick).concat(shuffle(rest)), n = 0;
-  for (var s = 0; s < 5; s++) if (!f.qs[s] && pool.length) { var x = packRound(packItem(pool.shift())); f.qs[s] = { q: x.q, answers: x.answers }; n++; }
-  commit(); drawFast(); toast(n ? L(n + ' question(s) added.', n + ' tanong ang naidagdag.') : L('All 5 slots are already filled.', 'Puno na ang 5 slot.'));
+  var e = []; fmS().qs.forEach(function (q, i) { if (!q) e.push(i); });
+  if (!e.length) { toast(L('All 5 slots are already filled.', 'Puno na ang 5 slot.')); return; }
+  fmRandom(e);
 };
 $('fmClear').onclick = function () { if (!confirm(L('Remove all 5 Fast Money questions?', 'Alisin ang 5 tanong sa Fast Money?'))) return; fmS().qs = [null, null, null, null, null]; commit(); drawFast(); };
-$('fmPlay').onclick = function () { if (!fmReady()) { toast(L('Choose all 5 questions first (or press 🎲).', 'Piliin muna ang 5 tanong (o pindutin ang 🎲).')); return; } fmStart(fmS().team); location.hash = '#play'; };
+$('fmPlay').onclick = function () { fmStart(fmS().team); if (fmReady()) location.hash = '#play'; };
 
 /* ---------- home ---------- */
 function renderHome() {
