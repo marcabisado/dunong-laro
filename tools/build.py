@@ -349,7 +349,7 @@ page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
 
 # ---------- Bible Bakbakan (Family Feud-style survey game) ----------
 FEUD_EN = """<h2>How it works</h2>
-<ol><li><b>Choose your questions.</b> Use over 60 ready-made questions (Bible stories, Jesus, youth, kids, Pinoy family, church life, Christmas and Easter) in English or Tagalog, type your own, or make a survey.</li>
+<ol><li><b>Choose your questions.</b> Use over 90 ready-made questions (Bible stories, Jesus, youth, kids, Pinoy family, church life, Christmas and Easter) in English or Tagalog, type your own, or make a survey.</li>
 <li><b>Survey your church (optional).</b> Show the QR code on the screen or send the link to your group chat. People answer on their phones with a 5-letter code. No app and no sign-up.</li>
 <li><b>Pick the top answers.</b> Similar answers (like “Lion” and “lions”) are grouped for you. Merge, rename or leave out answers, then add the top 8 to your game.</li>
 <li><b>Play!</b> Two teams take turns guessing. Reveal answers with the number keys, give strikes with X, and give the round's points to a team with A or B.</li></ol>
@@ -369,7 +369,7 @@ FEUD_EN = """<h2>How it works</h2>
 <p>Survey answers are anonymous and only the host can see them. Surveys are erased after 90 days. Read the <a href="/privacy/">privacy notice</a>.</p>
 <div class="verse">“Let all things be done decently and in order.” (1 Corinthians 14:40)</div>"""
 FEUD_TL = """<h2>Paano ito gumagana</h2>
-<ol><li><b>Pumili ng mga tanong.</b> Gamitin ang mahigit 60 ready-made questions (Bible stories, si Jesus, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter) sa English o Tagalog, mag-type ng sarili, o gumawa ng survey.</li>
+<ol><li><b>Pumili ng mga tanong.</b> Gamitin ang mahigit 90 ready-made questions (Bible stories, si Jesus, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter) sa English o Tagalog, mag-type ng sarili, o gumawa ng survey.</li>
 <li><b>I-survey ang church (optional).</b> Ipakita ang QR code sa screen o ipadala ang link sa group chat. Sasagot ang mga tao sa phone nila gamit ang 5-letter code. Walang app at walang sign-up.</li>
 <li><b>Piliin ang top answers.</b> Kusang pinagsasama ang magkakamukhang sagot (gaya ng “Lion” at “lions”). Puwedeng i-merge, palitan ang pangalan o tanggalin ang sagot, tapos idagdag ang top 8 sa laro.</li>
 <li><b>Maglaro!</b> Magsasalitan ang dalawang team sa paghula. Ipakita ang sagot gamit ang number keys, magbigay ng strike gamit ang X, at ibigay ang points ng round sa team gamit ang A o B.</li></ol>
@@ -789,7 +789,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Prepare the questions</h2>
 <p>Open Bible Bakbakan and choose one of three ways:</p>
 <ol>
-<li><b>Ready-made questions.</b> Over 60 questions: Bible basics, Old Testament stories, Jesus and the New Testament, youth, kids, Pinoy family, church life, Christmas and Easter. Choose English or Tagalog for the questions. Their points are sample answers, good for a quick game.</li>
+<li><b>Ready-made questions.</b> Over 90 questions: Bible basics, Old Testament stories, Jesus and the New Testament, youth, kids, Pinoy family, church life, Christmas and Easter. Choose English or Tagalog for the questions. Their points are sample answers, good for a quick game.</li>
 <li><b>Survey your church.</b> This is the most fun, because the answers come from your own people. Make a survey, show the QR code after the service or send the link to your group chat, and let people answer on their phones. After 20 or more answers, add the top 8 to your game.</li>
 <li><b>Type your own.</b> Write a question with answers and points.</li>
 <li><b>Use the library or question ideas.</b> Add a set another church shared, or pick from over 80 question ideas by topic.</li>
@@ -844,7 +844,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Ihanda ang mga tanong</h2>
 <p>Buksan ang Bible Bakbakan at pumili sa tatlong paraan:</p>
 <ol>
-<li><b>Ready-made questions.</b> Mahigit 60 tanong: Bible basics, kuwento sa Lumang Tipan, si Jesus at ang Bagong Tipan, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter. Piliin kung English o Tagalog ang mga tanong. Sample na sagot ang points nila, maganda para sa mabilisang laro.</li>
+<li><b>Ready-made questions.</b> Mahigit 90 tanong: Bible basics, kuwento sa Lumang Tipan, si Jesus at ang Bagong Tipan, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter. Piliin kung English o Tagalog ang mga tanong. Sample na sagot ang points nila, maganda para sa mabilisang laro.</li>
 <li><b>I-survey ang church.</b> Ito ang pinakamasaya, kasi galing sa sarili ninyong members ang mga sagot. Gumawa ng survey, ipakita ang QR code pagkatapos ng service o ipadala ang link sa group chat, at hayaang sumagot ang mga tao sa phone nila. Kapag may 20 o higit pang sagot, idagdag ang top 8 sa laro.</li>
 <li><b>Mag-type ng sarili.</b> Isulat ang tanong, mga sagot at points.</li>
 <li><b>Gamitin ang library o question ideas.</b> Magdagdag ng set na ibinahagi ng ibang church, o pumili sa mahigit 80 question ideas ayon sa topic.</li>
