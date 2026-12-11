@@ -200,6 +200,10 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .hosttag{background:#5b2ca0;color:#fff}
 .titlecard{background:#f9c33a url(/quizbee/title-640.jpg) center/cover no-repeat;aspect-ratio:16/9;max-width:520px;padding:0}
 .titlecard::before,.titlecard>*{display:none}
+/* played and random */
+.played{color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}.played .btn{margin:0}
+.pbadge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#fdecea;color:#8a2418;margin-left:6px;vertical-align:middle}
+.randbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 #sheet{display:none}
 @media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:12pt/1.4 Outfit,sans-serif;color:#000}#sheet h2{font-size:14pt;margin:14px 0 4px}#sheet li{margin:3px 0}}
 .kindpick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kindpick label{flex:1 1 130px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;cursor:pointer;background:#fff}.kindpick label:has(input:checked){border-color:var(--gold);background:#fff8e6}.kindpick input{width:18px;height:18px}
@@ -234,6 +238,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <button class="btn sm alt" data-go="#edit/new">✏️ <span class="l-en">Type a question</span><span class="l-tl">Mag-type ng tanong</span></button>
     <button class="btn sm alt" data-go="#library">🌐 <span class="l-en">Library from other churches</span><span class="l-tl">Library ng ibang churches</span></button>
   </p>
+  <p class="played" id="qPlayed"></p>
   <div id="qList"></div>
 
   <h2>3. ⚔️ Sword Drill</h2>
@@ -261,6 +266,12 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <h1><span class="l-en">Question bank</span><span class="l-tl">Question bank</span></h1>
   <p class="lead"><span class="l-en">Bible questions with answers and Bible references, in English and Tagalog. Tick the ones you want. They go to the round of their level; you can move them later.</span><span class="l-tl">Bible questions na may sagot at Bible reference, sa English at Tagalog. I-tsek ang gusto mo. Mapupunta sila sa round ng kanilang level; puwede mong ilipat mamaya.</span></p>
   <div class="chips" id="bankTabs" style="margin-bottom:10px"></div>
+  <p class="played" id="bankPlayed"></p>
+  <div class="card randbar"><b>🎲 <span class="l-en">Random questions</span><span class="l-tl">Random na tanong</span></b>
+    <select id="brN" aria-label="How many"><option>3</option><option selected>5</option><option>10</option><option>15</option></select>
+    <span id="brLv"></span>
+    <button class="btn sm" id="brGo">🎲 <span class="l-en">Add to quiz</span><span class="l-tl">Idagdag sa quiz</span></button>
+    <small style="color:var(--soft);flex-basis:100%"><span class="l-en">Questions not played yet come first, then the ones played longest ago. Questions already in your quiz are skipped.</span><span class="l-tl">Uunahin ang mga tanong na hindi pa nalalaro, tapos ang pinakamatagal nang nalaro. Hindi isasama ang tanong na nasa quiz mo na.</span></small></div>
   <p style="margin:0 0 8px"><button class="btn sm alt" id="bankAll">☑ <span class="l-en">Tick all shown</span><span class="l-tl">I-tsek lahat ng nakikita</span></button></p>
   <div id="bankList"></div>
   <div class="sticky"><button class="btn" id="bankAdd">＋ <span class="l-en">Add to quiz</span><span class="l-tl">Idagdag sa quiz</span> (<span id="bankN">0</span>)</button></div>
@@ -517,6 +528,7 @@ var LET = ['A', 'B', 'C', 'D'];
 function renderBoard(fx) {
   if ($('board').classList.contains('hide')) return;
   var st = cur(), s = steps(), peek = !AUD && audienceOpen(), stage = $('stage'), h = '', hint = '', main = '';
+  if (!AUD && !Q.title && st) { if (st.k === 'q') markPlayed([qkey(Q.qs[st.i].q)]); else if (st.k === 'drill' && Q.phase !== 'att' && Q.phase !== 'draw') markPlayed([dkey(Q.drill.items[st.i])]); }
   $('hostTag').classList.toggle('hide', !peek);
   var qn = 0, qt = 0;
   if (st.k === 'q') { var l = st.c ? qsOf('clincher') : qsOf(Q.qs[st.i].round); qn = l.indexOf(st.i) + 1; qt = l.length; }
@@ -645,11 +657,21 @@ function renderHome() {
   var h = '';
   ['easy', 'average', 'difficult', 'clincher'].forEach(function (r) {
     var l = qsOf(r);
-    h += '<div class="round-h"><h3><span class="pill ' + PILL[r] + '">' + esc(rn(r)) + '</span></h3><small style="color:var(--soft)">' + l.length + ' ' + (l.length === 1 ? T('question', 'tanong') : T('questions', 'tanong')) + ' · ' + pts(r) + ' pt · ' + secs(r) + 's</small><button class="btn sm alt" data-addr="' + r + '">＋</button></div>';
-    h += l.length ? '<ul class="rows">' + l.map(function (i, j) { var q = Q.qs[i]; return '<li><span class="n">' + (j + 1) + '</span><span class="q">' + esc(uiQ(q)) + (q.qt ? ' <span class="pill s">EN/TL</span>' : '') + '<small>' + ({ mc: L('Multiple choice', 'Multiple choice'), tf: L('True or false', 'Tama o mali'), id: L('Identification', 'Identification') })[q.type] + ' · ' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + (q.ref ? ' · ' + esc(q.ref) : '') + '</small></span><button class="ico" data-up="' + i + '" aria-label="Move up">↑</button><button class="ico" data-ed="' + i + '" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" aria-label="Remove">✕</button></li>'; }).join('') + '</ul>' : '<div class="empty">' + (r === 'clincher' ? T('Optional: questions for breaking a tie at the end.', 'Optional: mga tanong para sa tie-breaker sa dulo.') : T('No questions yet.', 'Wala pang tanong.')) + '</div>';
+    h += '<div class="round-h"><h3><span class="pill ' + PILL[r] + '">' + esc(rn(r)) + '</span></h3><small style="color:var(--soft)">' + l.length + ' ' + (l.length === 1 ? T('question', 'tanong') : T('questions', 'tanong')) + ' · ' + pts(r) + ' pt · ' + secs(r) + 's</small><button class="btn sm alt" data-addr="' + r + '" title="' + esc(L('Type a question', 'Mag-type ng tanong')) + '">＋</button><button class="btn sm alt" data-rnd="' + r + '" title="' + esc(L('Add 5 random questions', 'Magdagdag ng 5 random na tanong')) + '">🎲 +5</button></div>';
+    h += l.length ? '<ul class="rows">' + l.map(function (i, j) { var q = Q.qs[i]; return '<li><span class="n">' + (j + 1) + '</span><span class="q">' + esc(uiQ(q)) + (q.qt ? ' <span class="pill s">EN/TL</span>' : '') + '<small>' + ({ mc: L('Multiple choice', 'Multiple choice'), tf: L('True or false', 'Tama o mali'), id: L('Identification', 'Identification') })[q.type] + ' · ' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + (q.ref ? ' · ' + esc(q.ref) : '') + (playedAt(qkey(q.q)) ? ' <span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</small></span><button class="ico" data-up="' + i + '" aria-label="Move up">↑</button><button class="ico" data-rr="' + i + '" title="' + esc(L('Change to another random question', 'Palitan ng ibang random na tanong')) + '" aria-label="Random">🎲</button><button class="ico" data-ed="' + i + '" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" aria-label="Remove">✕</button></li>'; }).join('') + '</ul>' : '<div class="empty">' + (r === 'clincher' ? T('Optional: questions for breaking a tie at the end.', 'Optional: mga tanong para sa tie-breaker sa dulo.') : T('No questions yet.', 'Wala pang tanong.')) + '</div>';
   });
   $('qList').innerHTML = h;
   $('qList').querySelectorAll('[data-addr]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/new-' + b.dataset.addr; }; });
+  $('qList').querySelectorAll('[data-rnd]').forEach(function (b) { b.onclick = function () { var add = randomInto(b.dataset.rnd, 5); if (!add.length) { toast(L('No more questions of this level in the bank.', 'Wala nang tanong sa level na ito sa bank.')); return; } Q.qs = Q.qs.concat(add); Q.started = false; commit(); renderHome(); toast(L(add.length + ' random question(s) added.', add.length + ' random na tanong ang naidagdag.')); }; });
+  $('qList').querySelectorAll('[data-rr]').forEach(function (b) { b.onclick = function () {
+    var i = +b.dataset.rr, old = Q.qs[i];
+    if (!old.qt && !confirm(L('Replace your own question with a random one from the bank?', 'Palitan ang sarili mong tanong ng random mula sa bank?'))) return;
+    var av = {}; av[qkey(old.q)] = 1; var n = randomInto(old.round, 1, av)[0];
+    if (!n) { toast(L('No other questions of this level in the bank.', 'Wala nang ibang tanong sa level na ito sa bank.')); return; }
+    Q.qs[i] = n; Q.started = false; commit(); renderHome();
+  }; });
+  var allK = Q.qs.map(function (q) { return qkey(q.q); }).concat(Q.drill.items.map(dkey));
+  $('qPlayed').innerHTML = allK.length ? playedInfo(allK) : ''; wirePreset($('qPlayed'));
   $('qList').querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/' + b.dataset.ed; }; });
   $('qList').querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { Q.qs.splice(+b.dataset.del, 1); Q.aw = {}; Q.started = false; commit(); renderHome(); }; });
   $('qList').querySelectorAll('[data-up]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.up, r = Q.qs[i].round, l = qsOf(r), p = l.indexOf(i); if (p <= 0) return; var j = l[p - 1], t = Q.qs[i]; Q.qs[i] = Q.qs[j]; Q.qs[j] = t; Q.aw = {}; commit(); renderHome(); }; });
@@ -665,7 +687,7 @@ function renderDrill() {
   $('drillBox').innerHTML = '<label class="pk" style="margin-top:0"><input type="checkbox" id="dOn"' + (d.on ? ' checked' : '') + '><span><b>' + T('Include a Sword Drill round', 'Isama ang Sword Drill round') + '</b><small>' + T('Players race to find a Bible verse (or book) in their own Bibles. Commands: Attention, Draw swords, Charge!', 'Mag-uunahan ang players sa paghanap ng Bible verse (o aklat) sa sarili nilang Biblia. Commands: Attention, Draw swords, Charge!') + '</small></span></label>' +
     '<div class="chips" style="margin:8px 0"><button class="chip" data-mode="verse" aria-pressed="' + (d.mode === 'verse') + '">' + T('Find the verse', 'Hanapin ang talata') + '</button><button class="chip" data-mode="book" aria-pressed="' + (d.mode === 'book') + '">' + T('Find the book (for kids)', 'Hanapin ang aklat (para sa bata)') + '</button>' +
     '<select id="dPos" aria-label="When"><option value="0"' + (pos === 0 ? ' selected' : '') + '>' + L('First round', 'Unang round') + '</option><option value="1"' + (pos === 1 ? ' selected' : '') + '>' + L('After Easy', 'Pagkatapos ng Easy') + '</option><option value="2"' + (pos === 2 ? ' selected' : '') + '>' + L('After Average', 'Pagkatapos ng Average') + '</option><option value="3"' + (pos === 3 ? ' selected' : '') + '>' + L('Last round', 'Huling round') + '</option></select></div>' +
-    '<div class="chips" id="dItems" style="margin:8px 0">' + (d.items.length ? d.items.map(function (x, i) { return '<span class="chip">' + (i + 1) + '. ' + esc(x) + '<button data-dx="' + i + '" aria-label="Remove">✕</button></span>'; }).join('') : '<span style="color:var(--soft)">' + T('No ' + (d.mode === 'book' ? 'books' : 'verses') + ' yet.', 'Wala pang ' + (d.mode === 'book' ? 'aklat' : 'talata') + '.') + '</span>') + '</div>' +
+    '<div class="chips" id="dItems" style="margin:8px 0">' + (d.items.length ? d.items.map(function (x, i) { return '<span class="chip">' + (i + 1) + '. ' + esc(x) + (playedAt(dkey(x)) ? ' <span class="pbadge" style="margin:0">✓</span>' : '') + '<button data-dx="' + i + '" aria-label="Remove">✕</button></span>'; }).join('') : '<span style="color:var(--soft)">' + T('No ' + (d.mode === 'book' ? 'books' : 'verses') + ' yet.', 'Wala pang ' + (d.mode === 'book' ? 'aklat' : 'talata') + '.') + '</span>') + '</div>' +
     '<p style="margin:6px 0"><button class="btn sm" id="dRand">🎲 ' + T('Add 5 random', 'Magdagdag ng 5 random') + '</button>' + (d.mode === 'verse' ? '<label style="font-size:14px;margin-right:8px"><input type="checkbox" id="dHard"> ' + T('include harder books', 'isama ang mas mahirap na aklat') + '</label>' : '') + '<button class="btn sm alt" id="dType">✏️ ' + T('Type one', 'Mag-type') + '</button>' + (d.items.length ? '<button class="btn sm alt" id="dClear">🗑 ' + T('Clear', 'Burahin lahat') + '</button>' : '') + '</p>' +
     '<p style="margin:6px 0;font-size:15px">' + T('Points:', 'Points:') + ' 🥇 <input type="number" min="0" max="100" data-dp="0" value="' + d.pts[0] + '" style="width:70px"> 🥈 <input type="number" min="0" max="100" data-dp="1" value="' + d.pts[1] + '" style="width:70px"> 🥉 <input type="number" min="0" max="100" data-dp="2" value="' + d.pts[2] + '" style="width:70px"></p>';
   $('dOn').onchange = function () { Q.drill.on = this.checked; commit(); };
@@ -674,8 +696,9 @@ function renderDrill() {
   $('dItems').querySelectorAll('[data-dx]').forEach(function (b) { b.onclick = function () { Q.drill.items.splice(+b.dataset.dx, 1); commit(); renderDrill(); }; });
   $('dRand').onclick = function () {
     var pool = Q.drill.mode === 'book' ? QB_BOOKS.map(function (b, i) { return bookName(i); }) : QB_VERSES.filter(function (v) { return $('dHard') && $('dHard').checked ? true : !v[2]; }).map(verseRef);
-    pool = pool.filter(function (x) { return Q.drill.items.indexOf(x) < 0; });
-    for (var n = 0; n < 5 && pool.length; n++) { Q.drill.items.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); }
+    var have = {}; Q.drill.items.forEach(function (x) { have[dkey(x)] = 1; });
+    pool = shuffleFresh(pool.filter(function (x) { return !have[dkey(x)]; }).map(function (x) { return { v: x }; }), function (o) { return dkey(o.v); }).map(function (o) { return o.v; });
+    pool.slice(0, 5).forEach(function (x) { Q.drill.items.push(x); });
     commit(); renderDrill();
   };
   $('dType').onclick = function () {
@@ -705,6 +728,72 @@ $('sheetBtn').onclick = function () {
 };
 document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { location.hash = b.dataset.go; }; });
 
+/* ---------- played questions ----------
+   Every question and Sword Drill item that shows on the board is remembered as played (on this device, and in the
+   account when signed in), so the random pickers choose fresh questions first. Same idea as Bible Bakbakan. */
+var PLAYED = {}, playedFor = null, playedSent = {}, playedQ = [], playedT = null;
+function nrm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+var BANKKEY = null;
+function qkey(text) { // English and Tagalog text of a bank question share one key
+  if (!BANKKEY) { BANKKEY = {}; QB_BANK.forEach(function (b) { var k = ('q:' + nrm(b.q[0])).slice(0, 120); BANKKEY[nrm(b.q[0])] = BANKKEY[nrm(b.q[1])] = k; }); }
+  var n = nrm(text); return BANKKEY[n] || ('q:' + n).slice(0, 120);
+}
+var DRILLKEY = null;
+function dkey(item) { // "John 3:16" and "Juan 3:16" share one key
+  if (!DRILLKEY) { DRILLKEY = {}; QB_BOOKS.forEach(function (b, i) { DRILLKEY[nrm(b[0])] = DRILLKEY[nrm(b[1])] = 'b' + i; }); DRILLKEY.psalm = 'b18'; }
+  var n = nrm(item), m = n.match(/^(.*?)\s*(\d+\s\d+)?$/), book = m && DRILLKEY[m[1]];
+  return ('d:' + (book ? book + (m[2] ? ' ' + m[2] : '') : n)).slice(0, 60);
+}
+function playedKey() { return 'dunongQuizPlayed' + (CH ? ':' + CH.code : ''); }
+function played() { var k = playedKey(); if (playedFor !== k) { PLAYED = load(k, {}) || {}; playedFor = k; playedSent = {}; } return PLAYED; }
+function playedAt(k) { return played()[k] || 0; }
+function markPlayed(keys) {
+  var P = played(), t = Date.now(), add = [];
+  keys.forEach(function (k) { if (!k || playedSent[k]) return; playedSent[k] = 1; P[k] = t; add.push(k); });
+  if (!add.length) return;
+  save(playedFor, P);
+  if (CH) { playedQ = playedQ.concat(add); clearTimeout(playedT); playedT = setTimeout(flushPlayed, 800); }
+}
+function flushPlayed() {
+  if (!CH || !playedQ.length) return;
+  var ks = playedQ.splice(0, 60);
+  api('/church', { body: { action: 'played-add', game: 'quizbee', keys: ks } });
+  if (playedQ.length) playedT = setTimeout(flushPlayed, 400);
+}
+function gotOnlinePlayed(list) {
+  if (!CH || !Array.isArray(list)) return;
+  var P = load(playedKey(), {}) || {};
+  list.forEach(function (x) { if (!P[x.k] || P[x.k] < x.at) P[x.k] = x.at; });
+  var anon = load('dunongQuizPlayed', {}) || {}, push = Object.keys(anon).filter(function (k) { return !P[k] || P[k] < anon[k]; });
+  push.forEach(function (k) { P[k] = anon[k]; });
+  if (push.length) { save('dunongQuizPlayed', {}); playedQ = playedQ.concat(push); flushPlayed(); }
+  PLAYED = P; playedFor = playedKey(); save(playedFor, P);
+}
+function resetPlayed() {
+  if (!confirm(L('Start the played list over? All questions and Sword Drill verses will count as not played yet.', 'Uulitin ang listahan ng nalaro na? Ituturing na hindi pa nalalaro ang lahat ng tanong at Sword Drill verses.'))) return;
+  played(); PLAYED = {}; playedSent = {}; playedQ = []; save(playedFor, {});
+  if (CH) api('/church', { body: { action: 'played-reset', game: 'quizbee' } });
+  toast(L('Played list cleared.', 'Na-clear ang listahan ng nalaro na.')); renderAll();
+}
+function playedInfo(keys) {
+  var n = keys.filter(function (k) { return playedAt(k); }).length;
+  return '<span>✓ ' + T(n + ' of ' + keys.length + ' already played', n + ' sa ' + keys.length + ' ang nalaro na') + ' · ' + (CH ? T('remembered in your account', 'naaalala sa account mo') : T('remembered on this device', 'naaalala sa device na ito')) + '</span>' +
+    (n ? ' <button type="button" class="btn sm alt" data-preset>↺ ' + T('Reset played list', 'I-reset ang nalaro na') + '</button>' : '');
+}
+function wirePreset(el) { var b = el.querySelector('[data-preset]'); if (b) b.onclick = resetPlayed; }
+function shuffleFresh(pool, keyOf, avoid) { // random order, then fresh first, then played longest ago
+  for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  pool.forEach(function (x) { x._at = playedAt(keyOf(x)); });
+  pool.sort(function (a, b) { return ((avoid && avoid[keyOf(a)] ? 1 : 0) - (avoid && avoid[keyOf(b)] ? 1 : 0)) || (a._at - b._at); });
+  pool.forEach(function (x) { delete x._at; });
+  return pool;
+}
+function inQuiz() { var h = {}; Q.qs.forEach(function (q) { h[qkey(q.q)] = 1; }); return h; }
+function randomInto(round, n, avoid) {
+  var have = inQuiz(), lv = round === 'clincher' ? ['average', 'difficult'] : [round];
+  var pool = shuffleFresh(QB_BANK.filter(function (b) { return lv.indexOf(b.lv) >= 0 && !have[qkey(b.q[0])]; }), function (b) { return qkey(b.q[0]); }, avoid);
+  return pool.slice(0, n).map(function (b) { var o = bankToQ(b); o.round = round; return o; });
+}
 /* ---------- bank ---------- */
 var bankLv = 'easy', bankPick = {};
 function li(a) { return Array.isArray(a) ? (lang() === 'en' ? a[0] : a[1]) : a; }
@@ -718,15 +807,22 @@ function bankToQ(b) {
 function renderBank() {
   $('bankTabs').innerHTML = ['easy', 'average', 'difficult'].map(function (r) { return '<button class="chip" data-lv="' + r + '" aria-pressed="' + (r === bankLv) + '">' + esc(rn(r)) + ' (' + QB_BANK.filter(function (b) { return b.lv === r; }).length + ')</button>'; }).join('');
   $('bankTabs').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { bankLv = c.dataset.lv; renderBank(); }; });
-  var have = {}; Q.qs.forEach(function (q) { have[q.q] = 1; });
+  var have = inQuiz();
+  $('bankPlayed').innerHTML = playedInfo(QB_BANK.filter(function (b) { return b.lv === bankLv; }).map(function (b) { return qkey(b.q[0]); })); wirePreset($('bankPlayed'));
+  $('brLv').innerHTML = '<b>' + esc(rn(bankLv)) + '</b>';
   $('bankList').innerHTML = QB_BANK.map(function (b, i) {
     if (b.lv !== bankLv) return '';
-    var q = bankToQ(b), dup = have[q.q] || have[b.q[0]] || have[b.q[1]];
-    return '<label class="pk"' + (dup ? ' style="opacity:.55"' : '') + '><input type="checkbox" data-b="' + i + '"' + (bankPick[i] ? ' checked' : '') + '><span><b>' + esc(uiQ(q)) + '</b><small>' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + ' · ' + esc(b.r) + (dup ? ' · ' + T('already in your quiz', 'nasa quiz mo na') : '') + '</small></span></label>';
+    var q = bankToQ(b), dup = have[qkey(b.q[0])], pl = playedAt(qkey(b.q[0]));
+    return '<label class="pk"' + (dup ? ' style="opacity:.55"' : '') + '><input type="checkbox" data-b="' + i + '"' + (bankPick[i] ? ' checked' : '') + '><span><b>' + esc(uiQ(q)) + (pl ? '<span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b><small>' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + ' · ' + esc(b.r) + (dup ? ' · ' + T('already in your quiz', 'nasa quiz mo na') : '') + '</small></span></label>';
   }).join('');
   $('bankList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) bankPick[c.dataset.b] = 1; else delete bankPick[c.dataset.b]; $('bankN').textContent = Object.keys(bankPick).length; }; });
   $('bankN').textContent = Object.keys(bankPick).length;
 }
+$('brGo').onclick = function () {
+  var add = randomInto(bankLv, +$('brN').value);
+  if (!add.length) { toast(L('All questions of this level are already in your quiz.', 'Nasa quiz mo na ang lahat ng tanong sa level na ito.')); return; }
+  Q.qs = Q.qs.concat(add); Q.started = false; commit(); toast(L(add.length + ' random question(s) added to ' + rn(bankLv) + '.', add.length + ' random na tanong ang naidagdag sa ' + rn(bankLv) + '.')); location.hash = '#home';
+};
 $('bankAll').onclick = function () { $('bankList').querySelectorAll('input').forEach(function (c) { if (!c.checked) { c.checked = true; bankPick[c.dataset.b] = 1; } }); $('bankN').textContent = Object.keys(bankPick).length; };
 $('bankAdd').onclick = function () {
   var ids = Object.keys(bankPick); if (!ids.length) { toast(L('Tick at least one question.', 'Mag-tsek ng kahit isang tanong.')); return; }
@@ -787,7 +883,7 @@ function renderChurch() {
   if ($('chIn')) $('chIn').onclick = function () { location.hash = '#church'; };
   if ($('chOut')) $('chOut').onclick = function () { if (!confirm(L('Sign out on this device? Your sets stay saved online.', 'Mag-sign out sa device na ito? Mananatiling naka-save online ang sets ninyo.'))) return; CH = null; SETS = null; save('dunongFeudChurch', null); renderHome(); };
 }
-function loadSets() { if (!CH) { SETS = null; renderSets(); return; } api('/church').then(function (d) { if (d.ok) { SETS = d.sets.filter(function (x) { return x.game === 'quizbee'; }); CH.name = d.name; CH.kind = d.kind || CH.kind || 'church'; save('dunongFeudChurch', CH); renderChurch(); } renderSets(); }); }
+function loadSets() { if (!CH) { SETS = null; renderSets(); return; } api('/church?played=quizbee').then(function (d) { if (d.ok) { SETS = d.sets.filter(function (x) { return x.game === 'quizbee'; }); CH.name = d.name; CH.kind = d.kind || CH.kind || 'church'; save('dunongFeudChurch', CH); renderChurch(); gotOnlinePlayed(d.played); renderHome(); } renderSets(); }); }
 function langLabel(l) { return l === 'en' ? 'English' : l === 'tl' ? 'Tagalog' : 'Taglish'; }
 function quizData() { return { qs: Q.qs, drill: Q.drill, set: Q.set, order: Q.order }; }
 function renderSets() {
@@ -839,7 +935,7 @@ $('newChurch').onsubmit = function (e) {
   var kind = (document.querySelector('[name=ncKind]:checked') || {}).value === 'person' ? 'person' : 'church';
   api('/church/new', { auth: false, body: { name: $('ncName').value.trim(), pin: pin, kind: kind } }).then(function (d) {
     if (!d.ok) { toast(d.error); return; }
-    CH = { code: d.code, name: d.name, token: d.token, kind: d.kind || kind }; save('dunongFeudChurch', CH); SETS = [];
+    CH = { code: d.code, name: d.name, token: d.token, kind: d.kind || kind }; save('dunongFeudChurch', CH); SETS = null; loadSets();
     modal('<h2>' + (CH.kind === 'person' ? '🙋 ' : '⛪ ') + esc(d.name) + '</h2><p>' + (CH.kind === 'person' ? T('Your account code is:', 'Ang account code mo ay:') : T('Your church code is:', 'Ang church code ninyo ay:')) + '</p><div class="bigcode">' + esc(d.code) + '</div><p class="note"><b>' + T('Write down or take a screenshot of the church code and your PIN.', 'Isulat o i-screenshot ang church code at ang PIN.') + '</b> ' + T('It works for Bible Bakbakan too.', 'Gumagana rin ito sa Bible Bakbakan.') + '</p><p><button class="btn" id="mOk">✓ ' + T('Got it', 'Sige') + '</button></p>');
     $('mOk').onclick = function () { closeModal(); location.hash = '#home'; };
   });

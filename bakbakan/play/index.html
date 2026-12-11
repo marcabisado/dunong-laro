@@ -323,6 +323,11 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <p class="lead"><span class="l-en">Tick the questions you want. The points are sample answers made by Dunong, not from a real survey. For real answers from your own church, use them as survey questions.</span><span class="l-tl">I-tsek ang mga tanong na gusto mo. Sample na sagot ang points na ginawa ng Dunong, hindi mula sa totoong survey. Para sa totoong sagot ng sarili ninyong church, gamitin ang mga ito bilang survey questions.</span></p>
   <div class="qlang" id="packLang"></div>
   <p class="played" id="packPlayed"></p>
+  <div class="card" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>🎲 <span class="l-en">Random rounds</span><span class="l-tl">Random na rounds</span></b>
+    <select id="prN" aria-label="How many"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+    <select id="prSrc" aria-label="From"></select>
+    <button class="btn sm" id="prGo">🎲 <span class="l-en">Add to game</span><span class="l-tl">Idagdag sa laro</span></button>
+    <small style="color:var(--soft);flex-basis:100%"><span class="l-en">Questions not played yet come first, then the ones played longest ago. Questions already in your game are skipped.</span><span class="l-tl">Uunahin ang mga tanong na hindi pa nalalaro, tapos ang pinakamatagal nang nalaro. Hindi isasama ang tanong na nasa laro mo na.</span></small></div>
   <div id="packList"></div>
   <div class="sticky">
     <button class="btn" id="packAdd">＋ <span class="l-en">Add to game</span><span class="l-tl">Idagdag sa laro</span> (<span id="packN">0</span>)</button>
@@ -1066,7 +1071,19 @@ function packLangBox(id, redraw) {
 }
 function packItem(id) { var x = id.split(':'), p = FEUD_PACKS.filter(function (q) { return q.id === x[0]; })[0]; return p && p.items[+x[1]]; }
 function packRound(it) { return { q: pli(it.q), answers: it.a.map(function (a) { return { t: plang() === 'en' ? a[0] : a[1], p: a[2] }; }), mult: 1, src: L('sample answers', 'sample na sagot') }; }
+function packRandom(n, src) {
+  var have = {}; G.rounds.forEach(function (r) { have[qkey(r.q)] = 1; });
+  var pool = [];
+  FEUD_PACKS.forEach(function (p) { if (src === 'all' || src === p.id) p.items.forEach(function (it) { if (!have[qkey(it.q[0])]) pool.push(it); }); });
+  for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  pool.sort(function (a, b) { return playedAt(a.q[0]) - playedAt(b.q[0]); }); // fresh first, then played longest ago
+  var take = pool.slice(0, n); take.forEach(function (it) { G.rounds.push(packRound(it)); });
+  return take.length;
+}
 function renderPacks() {
+  var srcSel = $('prSrc'), cur = srcSel.value || load('dunongFeudPrSrc', 'all');
+  srcSel.innerHTML = '<option value="all">' + esc(L('All ready-made questions', 'Lahat ng ready-made questions')) + '</option>' + FEUD_PACKS.map(function (p) { return '<option value="' + p.id + '">' + esc(pli(p.name)) + '</option>'; }).join('');
+  srcSel.value = [].some.call(srcSel.options, function (o) { return o.value === cur; }) ? cur : 'all';
   packLangBox('packLang', renderPacks);
   var allQ = []; FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it) { allQ.push(it.q[0]); }); });
   $('packPlayed').innerHTML = '✓ ' + playedInfo(allQ); var pr = $('packPlayed').querySelector('[data-preset]'); if (pr) pr.onclick = resetPlayed;
@@ -1085,6 +1102,12 @@ function renderPacks() {
   $('packN').textContent = Object.keys(picked).length;
 }
 function pickedItems() { return Object.keys(picked).map(packItem).filter(Boolean); }
+$('prSrc').onchange = function () { save('dunongFeudPrSrc', $('prSrc').value); };
+$('prGo').onclick = function () {
+  var n = packRandom(+$('prN').value, $('prSrc').value);
+  if (!n) { toast(L('No more questions in this source that are not in your game yet.', 'Wala nang tanong dito na wala pa sa laro mo.')); return; }
+  commit(); toast(L(n + ' random round(s) added.', n + ' random na round ang naidagdag.')); location.hash = '#home';
+};
 $('packAdd').onclick = function () {
   var its = pickedItems(); if (!its.length) { toast(L('Tick at least one question.', 'Mag-tsek ng kahit isang tanong.')); return; }
   its.forEach(function (it) { G.rounds.push(packRound(it)); });
