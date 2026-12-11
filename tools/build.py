@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -107,6 +107,14 @@ GUIDES = [
      'How to Play Bible Family Feud in Church (Bible Bakbakan)', 'Paano Maglaro ng Bible Family Feud sa Church (Bible Bakbakan)',
      'Rules, setup, scoring and question ideas for a Family Feud-style Bible game for youth, kids and adults, with a free board and survey.',
      'Rules, setup, scoring at question ideas para sa Family Feud-style Bible game ng youth, kids at adults, may libreng board at survey.'),
+    ('paano-gumawa-ng-bible-quiz-bee',
+     'How to Run a Bible Quiz Bee in Church', 'Paano Magpatakbo ng Bible Quiz Bee sa Church',
+     'Teams, rounds, scoring, timing, question ideas and a sample program for a Bible quiz bee for kids, youth and adults.',
+     'Teams, rounds, scoring, oras, question ideas at sample program para sa Bible quiz bee ng kids, youth at adults.'),
+    ('sword-drill-sa-church',
+     'Sword Drill: Rules, Commands and Tips for Church', 'Sword Drill sa Church: Rules, Commands at Tips',
+     'How the Bible Sword Drill works: Attention, Draw swords, Charge!, fair judging, scoring and practice tips for kids and youth.',
+     'Paano ginagawa ang Bible Sword Drill: Attention, Draw swords, Charge!, patas na paghuhusga, scoring at practice tips para sa kids at youth.'),
     ('ligtas-na-online-games-para-sa-bata',
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
@@ -136,7 +144,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -173,6 +181,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/tactics/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h2>Bible Bakbakan</h2>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h2>Bible Quiz Bee</h2>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
@@ -397,6 +406,50 @@ page('/bakbakan/', 'Bible Bakbakan: Free Family Feud-Style Bible Survey Game for
          "image": SITE + "/bakbakan/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/bakbakan/og.jpg')
+
+# ---------- Bible Quiz Bee ----------
+QB_EN = """<h2>How it works</h2>
+<ol><li><b>Make teams.</b> 2 to 10 teams or contestants, each with its own color and number key.</li>
+<li><b>Choose questions.</b> Pick from the question bank (over 130 Bible questions with answers and Bible references, in English and Tagalog), type your own, or use a set another church shared.</li>
+<li><b>Play on a projector.</b> Read the question, start the timer, “Time’s up! Raise your boards!”, show the answer, then tap the teams that got it right.</li>
+<li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, show the reference, “Charge!” Players race to find the verse in their own Bibles; tap the teams in the order they stand and read: 1st, 2nd, 3rd.</li>
+<li><b>Tie?</b> The Clincher round breaks it: only the tied teams answer.</li></ol>
+<h2>Rounds</h2>
+<table><tbody><tr><td><b>Easy</b></td><td>1 point, 15 seconds (multiple choice and true or false)</td></tr><tr><td><b>Average</b></td><td>3 points, 30 seconds</td></tr><tr><td><b>Difficult</b></td><td>5 points, 60 seconds</td></tr><tr><td><b>Sword Drill</b></td><td>3, 2 and 1 points for 1st, 2nd and 3rd. “Find the verse”, or “Find the book” for kids</td></tr><tr><td><b>Clincher</b></td><td>Tie-breaker for the top teams</td></tr></tbody></table>
+<p>You can change every number. Save your quiz with your church code and PIN (the same account as Bible Bakbakan) and open it on any device.</p>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>Space</b></td><td>Next step: start timer, show answer, next question</td></tr><tr><td><b>1–9, 0</b></td><td>Mark a team correct (Sword Drill: 1st, 2nd, 3rd)</td></tr><tr><td><b>R</b></td><td>Show the answer</td></tr><tr><td><b>P</b></td><td>Pause or resume the timer</td></tr><tr><td><b>S</b></td><td>Scoreboard</td></tr><tr><td><b>← / →</b></td><td>Previous / skip</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“For the word of God is quick, and powerful, and sharper than any twoedged sword.” (Hebrews 4:12)</div>"""
+QB_TL = """<h2>Paano ito gumagana</h2>
+<ol><li><b>Gumawa ng teams.</b> 2 hanggang 10 teams o contestants, bawat isa may sariling kulay at number key.</li>
+<li><b>Pumili ng tanong.</b> Mula sa question bank (mahigit 130 Bible questions na may sagot at Bible reference, sa English at Tagalog), mag-type ng sarili, o gamitin ang set na ibinahagi ng ibang church.</li>
+<li><b>Maglaro sa projector.</b> Basahin ang tanong, simulan ang timer, “Tapos na ang oras! Itaas ang boards!”, ipakita ang sagot, tapos i-tap ang teams na tama.</li>
+<li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, ipakita ang reference, “Charge!” Mag-uunahan ang players sa paghanap ng talata sa sarili nilang Biblia; i-tap ang teams ayon sa pagkakasunod ng pagtayo at pagbasa: 1st, 2nd, 3rd.</li>
+<li><b>Tabla?</b> Ang Clincher round ang magpapasya: ang tablang teams lang ang sasagot.</li></ol>
+<h2>Rounds</h2>
+<table><tbody><tr><td><b>Easy</b></td><td>1 point, 15 segundo (multiple choice at tama o mali)</td></tr><tr><td><b>Average</b></td><td>3 points, 30 segundo</td></tr><tr><td><b>Difficult</b></td><td>5 points, 60 segundo</td></tr><tr><td><b>Sword Drill</b></td><td>3, 2 at 1 point para sa 1st, 2nd at 3rd. “Hanapin ang talata”, o “Hanapin ang aklat” para sa bata</td></tr><tr><td><b>Clincher</b></td><td>Tie-breaker para sa nangungunang teams</td></tr></tbody></table>
+<p>Puwedeng baguhin ang lahat ng numero. I-save ang quiz gamit ang church code at PIN (parehong account sa Bible Bakbakan) at buksan sa kahit anong device.</p>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>Space</b></td><td>Susunod na hakbang: simulan ang timer, ipakita ang sagot, susunod na tanong</td></tr><tr><td><b>1–9, 0</b></td><td>Markahan ang team na tama (Sword Drill: 1st, 2nd, 3rd)</td></tr><tr><td><b>R</b></td><td>Ipakita ang sagot</td></tr><tr><td><b>P</b></td><td>I-pause o ituloy ang timer</td></tr><tr><td><b>S</b></td><td>Scoreboard</td></tr><tr><td><b>← / →</b></td><td>Nakaraan / laktawan</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“For the word of God is quick, and powerful, and sharper than any twoedged sword.” (Hebrews 4:12)</div>"""
+page('/quizbee/', 'Bible Quiz Bee with Sword Drill: Free Projector Quiz for Church',
+     'Bible Quiz Bee is a free projector quiz for church groups, youth and kids: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker. Libre, walang sign-up.',
+     f"""{crumb(('Dunong Laro', '/'), ('Bible Quiz Bee', '/quizbee/'))}
+<a href="/quizbee/play/"><img src="/quizbee/title.jpg" alt="Bible Quiz Bee" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
+<p><a class="btn" href="/quizbee/play/">▶ {T('Open Bible Quiz Bee', 'Buksan ang Bible Quiz Bee')}</a><a class="btn alt" href="/guides/paano-gumawa-ng-bible-quiz-bee/">{T('How to run a quiz bee', 'Paano magpatakbo ng quiz bee')}</a><a class="btn alt" href="/guides/sword-drill-sa-church/">{T('Sword Drill guide', 'Gabay sa Sword Drill')}</a></p>
+{B(QB_EN, QB_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+     hero=hero('Bible Quiz Bee', 'Bible Quiz Bee',
+               'Easy, Average and Difficult rounds, a Sword Drill round and a tie-breaker, ready for your church projector.',
+               'Easy, Average at Difficult rounds, Sword Drill round at tie-breaker, handa para sa projector ng church ninyo.'),
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Quiz Bee", "url": SITE + "/quizbee/",
+         "genre": ["Quiz", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
+         "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "A free projector Bible quiz bee for church groups with Easy, Average and Difficult rounds, a Sword Drill round and a tie-breaker.",
+         "image": SITE + "/quizbee/og.jpg",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
+     og_image=SITE + '/quizbee/og.jpg')
 
 # ---------- guides ----------
 page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
@@ -834,6 +887,108 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <p>Ang magandang tanong ay may maraming posibleng sagot. Iwasan ang tanong na iisa lang ang tamang sagot; mas bagay iyon sa quiz bee.</p>
 <div class="verse">“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1)</div>
 ''')
+G['paano-gumawa-ng-bible-quiz-bee'] = ('''
+<p>A Bible quiz bee is one of the easiest ways to make a whole church study the Bible together. Kids, youth and adults can compete as teams, and the answers are checked right away with a Bible reference. Here is a simple plan, using the free <a href="/quizbee/">Bible Quiz Bee</a> board.</p>
+<p><a class="btn" href="/quizbee/play/">▶ Open Bible Quiz Bee</a></p>
+<h2>What you need</h2>
+<ul><li>A laptop and a TV or projector. A phone also works for small groups.</li>
+<li>For each team: a small whiteboard (or bond paper), a marker and an eraser. For the Sword Drill: one Bible per player, all the same translation if possible.</li>
+<li>A <b>quizmaster</b> who reads the questions and runs the board, and one or two <b>judges</b> who check the boards.</li></ul>
+<h2>Teams</h2>
+<p>Use 2 to 10 teams of 3 to 5 players. Mix ages on each team, or hold separate categories (Kids, Youth, Adults) with their own questions. Give each team a name; the board shows each team with its own color and number key.</p>
+<h2>Rounds and scoring</h2>
+<table><tbody><tr><td><b>Easy</b></td><td>1 point · 15 seconds · multiple choice and true or false</td></tr>
+<tr><td><b>Average</b></td><td>3 points · 30 seconds · short answers</td></tr>
+<tr><td><b>Difficult</b></td><td>5 points · 60 seconds · short answers</td></tr>
+<tr><td><b>Sword Drill</b></td><td>3, 2 and 1 points for the first three teams to find the verse</td></tr>
+<tr><td><b>Clincher</b></td><td>Tie-breaker for the top teams only</td></tr></tbody></table>
+<p>Five to ten questions per round take about 45 to 60 minutes. You can change every number on the setup page.</p>
+<h2>How each question goes</h2>
+<ol><li>The quizmaster reads the question (press <b>Space</b> to start the timer).</li>
+<li>Teams write their answer on the whiteboard and keep it hidden.</li>
+<li>When time is up, the board says “Time’s up! Raise your boards!”</li>
+<li>Show the answer and its Bible reference, then tap the teams that got it right (or press <b>1–9</b> and <b>0</b>). The scores update at once.</li></ol>
+<p>Tip: decide your rules before the game. For example, spelling mistakes are fine if the answer is clear, but the answer must be written before time is up.</p>
+<h2>English, Tagalog or both</h2>
+<p>Every ready-made question has an English and a Tagalog version. On the setup page, choose <b>Board language</b>: English, Tagalog, or English + Tagalog. When you type your own question, you can add a Tagalog version too.</p>
+<h2>Sample program</h2>
+<ol><li>Opening prayer and a short Bible reading (5 minutes)</li><li>Easy round (10 minutes)</li><li>Sword Drill (10 minutes)</li><li>Average round (10 minutes)</li><li>Difficult round (10 minutes)</li><li>Clincher if needed, awarding and closing prayer (10 minutes)</li></ol>
+<h2>Save and share your questions</h2>
+<p>Make a free church account (just a name and a PIN) to save your quiz online and open it on another laptop. You can also share it in the library so other churches can use it.</p>
+<div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
+''', '''
+<p>Ang Bible quiz bee ay isa sa pinakamadaling paraan para sabay-sabay na mag-aral ng Biblia ang buong church. Puwedeng maglaban bilang teams ang kids, youth at adults, at agad na tinitingnan ang sagot gamit ang Bible reference. Narito ang simpleng plano, gamit ang libreng <a href="/quizbee/">Bible Quiz Bee</a> board.</p>
+<p><a class="btn" href="/quizbee/play/">▶ Buksan ang Bible Quiz Bee</a></p>
+<h2>Ano ang kailangan</h2>
+<ul><li>Laptop at TV o projector. Puwede rin ang phone para sa maliit na grupo.</li>
+<li>Para sa bawat team: maliit na whiteboard (o bond paper), marker at pambura. Para sa Sword Drill: isang Biblia bawat player, iisang translation kung maaari.</li>
+<li>Isang <b>quizmaster</b> na magbabasa ng tanong at hahawak ng board, at isa o dalawang <b>judge</b> na titingin sa boards.</li></ul>
+<h2>Teams</h2>
+<p>Gumamit ng 2 hanggang 10 teams na may 3 hanggang 5 players. Paghaluin ang edad sa bawat team, o gumawa ng hiwalay na kategorya (Kids, Youth, Adults) na may sariling tanong. Bigyan ng pangalan ang bawat team; may sariling kulay at number key ang bawat team sa board.</p>
+<h2>Rounds at scoring</h2>
+<table><tbody><tr><td><b>Easy</b></td><td>1 point · 15 segundo · multiple choice at tama o mali</td></tr>
+<tr><td><b>Average</b></td><td>3 points · 30 segundo · maikling sagot</td></tr>
+<tr><td><b>Difficult</b></td><td>5 points · 60 segundo · maikling sagot</td></tr>
+<tr><td><b>Sword Drill</b></td><td>3, 2 at 1 point para sa unang tatlong team na makahanap ng talata</td></tr>
+<tr><td><b>Clincher</b></td><td>Tie-breaker para sa nangungunang teams lang</td></tr></tbody></table>
+<p>Ang lima hanggang sampung tanong bawat round ay mga 45 hanggang 60 minuto. Puwedeng baguhin ang lahat ng numero sa setup page.</p>
+<h2>Paano tumatakbo ang bawat tanong</h2>
+<ol><li>Babasahin ng quizmaster ang tanong (pindutin ang <b>Space</b> para simulan ang timer).</li>
+<li>Isusulat ng teams ang sagot sa whiteboard at itatago muna.</li>
+<li>Pagkaubos ng oras, lalabas sa board ang “Tapos na ang oras! Itaas ang boards!”</li>
+<li>Ipakita ang sagot at ang Bible reference, tapos i-tap ang teams na tama (o pindutin ang <b>1–9</b> at <b>0</b>). Agad na magbabago ang scores.</li></ol>
+<p>Tip: pagkasunduan ang rules bago magsimula. Halimbawa, ayos lang ang maling spelling kung malinaw ang sagot, pero dapat nakasulat ang sagot bago maubos ang oras.</p>
+<h2>English, Tagalog o pareho</h2>
+<p>May English at Tagalog na bersyon ang bawat ready-made na tanong. Sa setup page, piliin ang <b>Wika sa board</b>: English, Tagalog, o English + Tagalog. Kapag nag-type ka ng sariling tanong, puwede ka ring maglagay ng Tagalog na bersyon.</p>
+<h2>Sample program</h2>
+<ol><li>Panimulang panalangin at maikling pagbasa ng Biblia (5 minuto)</li><li>Easy round (10 minuto)</li><li>Sword Drill (10 minuto)</li><li>Average round (10 minuto)</li><li>Difficult round (10 minuto)</li><li>Clincher kung kailangan, awarding at pangwakas na panalangin (10 minuto)</li></ol>
+<h2>I-save at ibahagi ang mga tanong</h2>
+<p>Gumawa ng libreng church account (pangalan at PIN lang) para ma-save online ang quiz at mabuksan sa ibang laptop. Puwede mo rin itong ibahagi sa library para magamit ng ibang churches.</p>
+<div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
+''')
+G['sword-drill-sa-church'] = ('''
+<p>A <b>Sword Drill</b> is a race to find a Bible verse. It takes its name from Ephesians 6:17, which calls the word of God “the sword of the Spirit.” It helps kids and youth learn the order of the books of the Bible and find verses quickly. Run it on a projector with the free <a href="/quizbee/">Bible Quiz Bee</a> board.</p>
+<p><a class="btn" href="/quizbee/play/">▶ Open Bible Quiz Bee</a></p>
+<h2>The commands</h2>
+<ol><li><b>“Attention!”</b> Players stand straight with their Bibles closed, held at their side.</li>
+<li><b>“Draw swords!”</b> Players hold their Bibles flat in front of them, closed, with hands on the covers. No fingers between the pages.</li>
+<li>The leader reads the <b>reference</b> clearly, two times (for example, “John 3:16 … John 3:16”). The board shows it in big letters.</li>
+<li><b>“Charge!”</b> Players open their Bibles and race to find the verse. The first to find it steps forward (or stands up) and reads it aloud.</li></ol>
+<h2>Judging fairly</h2>
+<ul><li>A player only wins if they read the correct verse. If they read the wrong verse, the next player gets the chance.</li>
+<li>Anyone who opens the Bible before “Charge!” is out for that verse.</li>
+<li>Use one translation for everyone if you can, so the reading is easy to check.</li>
+<li>On the board, tap the teams in the order they finished: 1st, 2nd, 3rd (3, 2 and 1 points by default).</li></ul>
+<h2>Two levels</h2>
+<ul><li><b>Find the book</b> (for younger kids): the leader says only the name of a book, such as “Exodus” or “Habakkuk.” The first to open to that book wins.</li>
+<li><b>Find the verse</b> (for older kids, youth and adults): use full references. The board can pick well-known verses, and you can include harder books such as Nahum or Zephaniah.</li></ul>
+<h2>Practice tips</h2>
+<ul><li>Learn the books in order with a song, in groups: Law, History, Poetry, Prophets, Gospels, History, Letters, Prophecy.</li>
+<li>Remember where the middle is: Psalms is near the middle of the Bible.</li>
+<li>Practice the short books that are easy to miss: Obadiah, Philemon, 2 John, 3 John, Jude.</li></ul>
+<div class="verse">“And take the helmet of salvation, and the sword of the Spirit, which is the word of God.” (Ephesians 6:17)</div>
+''', '''
+<p>Ang <b>Sword Drill</b> ay paligsahan sa paghanap ng talata sa Biblia. Galing ang pangalan nito sa Efeso 6:17, na tinatawag ang salita ng Diyos na “tabak ng Espiritu.” Tinutulungan nito ang kids at youth na matutunan ang pagkakasunod-sunod ng mga aklat ng Biblia at mabilis na makahanap ng talata. Patakbuhin ito sa projector gamit ang libreng <a href="/quizbee/">Bible Quiz Bee</a> board.</p>
+<p><a class="btn" href="/quizbee/play/">▶ Buksan ang Bible Quiz Bee</a></p>
+<h2>Ang commands</h2>
+<ol><li><b>“Attention!”</b> Nakatayo nang tuwid ang players, sarado ang Biblia at nasa tagiliran.</li>
+<li><b>“Draw swords!”</b> Hawak ang Biblia nang pahiga sa harap, sarado, nakapatong ang kamay sa cover. Walang daliring nakasingit sa pahina.</li>
+<li>Babasahin nang malinaw ng leader ang <b>reference</b>, dalawang beses (halimbawa, “Juan 3:16 … Juan 3:16”). Ipapakita ito ng board sa malalaking letra.</li>
+<li><b>“Charge!”</b> Bubuksan ng players ang Biblia at mag-uunahang hanapin ang talata. Ang unang makahanap ay hahakbang paharap (o tatayo) at babasahin ito nang malakas.</li></ol>
+<h2>Patas na paghuhusga</h2>
+<ul><li>Panalo lang ang player kung tama ang talatang binasa. Kung mali, ang susunod na player ang may pagkakataon.</li>
+<li>Out sa talatang iyon ang sinumang nagbukas ng Biblia bago ang “Charge!”</li>
+<li>Kung maaari, iisang translation ang gamitin ng lahat para madaling tingnan ang binasa.</li>
+<li>Sa board, i-tap ang teams ayon sa pagkakasunod ng pagtapos: 1st, 2nd, 3rd (3, 2 at 1 point bilang default).</li></ul>
+<h2>Dalawang level</h2>
+<ul><li><b>Hanapin ang aklat</b> (para sa mas batang kids): pangalan lang ng aklat ang sasabihin ng leader, gaya ng “Exodo” o “Habakuk.” Panalo ang unang makabuklat sa aklat na iyon.</li>
+<li><b>Hanapin ang talata</b> (para sa mas malaking kids, youth at adults): buong reference ang gamitin. Puwedeng pumili ang board ng kilalang talata, at puwedeng isama ang mas mahirap na aklat gaya ng Nahum o Sofonias.</li></ul>
+<h2>Practice tips</h2>
+<ul><li>Kabisaduhin ang mga aklat ayon sa pagkakasunod gamit ang kanta, nang pa-grupo: Kautusan, Kasaysayan, Panulaan, mga Propeta, mga Ebanghelyo, Kasaysayan, mga Sulat, Propesiya.</li>
+<li>Tandaan kung nasaan ang gitna: malapit sa gitna ng Biblia ang Mga Awit.</li>
+<li>Sanayin ang maiikling aklat na madaling malaktawan: Obadias, Filemon, 2 Juan, 3 Juan, Judas.</li></ul>
+<div class="verse">“And take the helmet of salvation, and the sword of the Spirit, which is the word of God.” (Ephesians 6:17)</div>
+''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
     page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
@@ -881,7 +1036,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')

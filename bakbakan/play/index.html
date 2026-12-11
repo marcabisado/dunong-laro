@@ -1262,7 +1262,7 @@ function renderChurch() {
 }
 function loadSets() {
   if (!CH) { SETS = null; renderSets(); return; }
-  api('/church').then(function (d) { if (d.ok) { SETS = d.sets; CH.name = d.name; save('dunongFeudChurch', CH); renderChurch(); } renderSets(); });
+  api('/church').then(function (d) { if (d.ok) { SETS = d.sets.filter(function (x) { return !x.game || x.game === 'bakbakan'; }); CH.name = d.name; save('dunongFeudChurch', CH); renderChurch(); } renderSets(); });
 }
 function langLabel(l) { return l === 'en' ? 'English' : l === 'tl' ? 'Tagalog' : 'Taglish'; }
 function noAns(rs) { return rs.filter(function (r) { return !r.answers.length; }).length; }
