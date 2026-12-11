@@ -172,11 +172,11 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .bigx span{font-size:38vh;font-weight:900;color:var(--red);line-height:1;-webkit-text-stroke:1vh #fff;text-shadow:0 0 6vh rgba(224,65,47,.9);animation:pop .9s ease-out forwards}
 @keyframes pop{0%{transform:scale(.2);opacity:0}20%{transform:scale(1.1);opacity:1}75%{opacity:1}100%{transform:scale(1);opacity:0}}
 .splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:6;background:rgba(5,15,43,.82);animation:fade 2.4s forwards;pointer-events:none;text-align:center}
-.splash b{font-size:clamp(36px,12vh,130px);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 1vh 0 rgba(0,0,0,.4)}
-.splash span{font-size:clamp(18px,5vh,52px);font-weight:800;margin-top:1.4vh}
+.splash>b{font-size:clamp(36px,12vh,130px);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 1vh 0 rgba(0,0,0,.4)}
+.splash>span{font-size:clamp(18px,5vh,52px);font-weight:800;margin-top:1.4vh}
 @keyframes fade{0%{opacity:0;transform:scale(1.1)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 .titlescr{position:absolute;inset:0;z-index:7;background:#050f2b url(/bakbakan/title.jpg) center/contain no-repeat;cursor:pointer}
-.titlescr span{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);background:rgba(5,15,43,.8);color:#fff;font-weight:800;font-size:clamp(14px,3vh,28px);padding:1vh 2.4vw;border-radius:999px;border:.3vh solid var(--gold);white-space:nowrap;animation:blink 1.6s infinite}
+.titlescr>span{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);background:rgba(5,15,43,.8);color:#fff;font-weight:800;font-size:clamp(14px,3vh,28px);padding:1vh 2.4vw;border-radius:999px;border:.3vh solid var(--gold);white-space:nowrap;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.55}}
 .win{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,15,43,.88);text-align:center;gap:2vh}
 .win>b{font-size:clamp(34px,10vh,110px);font-weight:900;color:var(--gold);line-height:1.05}
@@ -598,7 +598,7 @@ function renderHome() {
   $('teamA').placeholder = 'Team 1'; $('teamB').placeholder = 'Team 2';
   var ul = $('roundList');
   ul.innerHTML = G.rounds.map(function (r, i) {
-    return '<li><span class="n">' + (i + 1) + '</span><span class="q">' + esc(r.q) + '<small>' + r.answers.length + ' ' + T('answers', 'sagot') + (r.src ? ' · ' + esc(r.src) : '') + '</small></span>' +
+    return '<li><span class="n">' + (i + 1) + '</span><span class="q">' + esc(r.q) + '<small>' + (r.answers.length ? r.answers.length + ' ' + T('answers', 'sagot') : '<span class="badge warn" style="margin:0">' + T('needs answers', 'kailangan ng sagot') + '</span>') + (r.src ? ' · ' + esc(r.src) : '') + '</small></span>' +
       '<select data-m="' + i + '" aria-label="Points multiplier">' + [1, 2, 3].map(function (m) { return '<option value="' + m + '"' + (mult(r) === m ? ' selected' : '') + '>×' + m + '</option>'; }).join('') + '</select>' +
       '<button class="ico" data-up="' + i + '" title="Move up" aria-label="Move up">↑</button><button class="ico" data-ed="' + i + '" title="Edit" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" title="Remove" aria-label="Remove">✕</button></li>';
   }).join('');
@@ -874,7 +874,7 @@ function renderSets() {
   if (!SETS) { box.innerHTML = '<p>' + T('Loading…', 'Naglo-load…') + '</p>'; return; }
   if (!SETS.length) { box.innerHTML = '<div class="empty">' + T('No sets yet. Build your rounds above, then press 💾 Save as a set.', 'Wala pang set. Buuin ang rounds sa itaas, tapos pindutin ang 💾 I-save bilang set.') + '</div>'; return; }
   box.innerHTML = '<div class="grid">' + SETS.map(function (x, i) {
-    return '<div class="set"><h3>' + esc(x.name) + (x.public ? '<span class="badge pub">' + T('In library', 'Nasa library') + '</span>' : '') + (x.hidden ? '<span class="badge warn">' + T('hidden', 'nakatago') + '</span>' : '') + '</h3><small>' + x.rounds.length + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + (x.public ? ' · ' + x.uses + ' ' + T('uses', 'gumamit') : '') + '</small>' +
+    return '<div class="set"><h3>' + esc(x.name) + (x.public ? '<span class="badge pub">' + T('In library', 'Nasa library') + '</span>' : '') + (x.hidden ? '<span class="badge warn">' + T('hidden', 'nakatago') + '</span>' : '') + '</h3><small>' + x.rounds.length + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + (x.public ? ' · ' + x.uses + ' ' + (x.uses === 1 ? T('use', 'gumamit') : T('uses', 'gumamit')) : '') + '</small>' +
       '<div class="row"><button class="btn sm" data-open="' + i + '">▶ ' + T('Open', 'Buksan') + '</button><button class="btn sm alt" data-pub="' + i + '">' + (x.public ? T('Remove from library', 'Alisin sa library') : '📚 ' + T('Share in library', 'Ibahagi sa library')) + '</button><button class="ico" data-delset="' + i + '" aria-label="Delete">🗑</button></div></div>';
   }).join('') + '</div>';
   box.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { openSet(SETS[+b.dataset.open]); }; });
@@ -953,7 +953,7 @@ function drawLib() {
   var box = $('libList');
   if (!LIB.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">' + T('No sets found yet. Be the first to share one: save a set and tick “Share in the public library.”', 'Wala pang nakitang set. Ikaw na ang mauna: mag-save ng set at i-tsek ang “Ibahagi sa public library.”') + '</div>'; return; }
   box.innerHTML = LIB.map(function (x, i) {
-    return '<div class="set"><h3>' + esc(x.name) + '</h3><small>' + T('by', 'mula sa') + ' ' + esc(x.church) + ' · ' + x.count + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + ' · ' + x.uses + ' ' + T('uses', 'gumamit') + '</small><ol class="qs">' +
+    return '<div class="set"><h3>' + esc(x.name) + '</h3><small>' + T('by', 'mula sa') + ' ' + esc(x.church) + ' · ' + x.count + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + ' · ' + x.uses + ' ' + (x.uses === 1 ? T('use', 'gumamit') : T('uses', 'gumamit')) + '</small><ol class="qs">' +
       x.rounds.slice(0, 4).map(function (r) { return '<li>' + esc(r.q) + '</li>'; }).join('') + (x.rounds.length > 4 ? '<li style="list-style:none">…</li>' : '') + '</ol>' +
       '<div class="row"><button class="btn sm" data-ladd="' + i + '">＋ ' + T('Add to my game', 'Idagdag sa laro ko') + '</button><button class="btn sm alt" data-lcopy="' + i + '">💾 ' + T('Save a copy', 'Mag-save ng kopya') + '</button><button class="btn sm alt" data-lrep="' + i + '" title="Report">⚑</button>' +
       (ADMIN ? '<button class="btn sm danger" data-lhide="' + i + '">Admin: hide</button>' : '') + '</div></div>';
