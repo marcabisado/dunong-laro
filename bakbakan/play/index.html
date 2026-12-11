@@ -280,7 +280,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
       <label><span class="l-en">Church code</span><span class="l-tl">Church code</span><input type="text" id="lgCode" maxlength="8" style="text-transform:uppercase;letter-spacing:.1em" required></label>
       <label style="display:block;margin-top:10px">PIN<input type="password" inputmode="numeric" pattern="[0-9]*" id="lgPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
       <p><button class="btn" type="submit">🔓 <span class="l-en">Sign in</span><span class="l-tl">Mag-sign in</span></button></p>
-      <small style="color:var(--soft)"><span class="l-en">Forgot the PIN? Ask Dunong at dunong.org to reset it.</span><span class="l-tl">Nakalimutan ang PIN? Ipa-reset sa Dunong sa dunong.org.</span></small>
+      <p style="margin:4px 0 0"><button type="button" class="btn sm alt" id="forgotPin">🆘 <span class="l-en">Forgot the PIN? Ask for a reset</span><span class="l-tl">Nakalimutan ang PIN? Mag-request ng reset</span></button></p>
     </form>
   </div>
 </main>
@@ -941,6 +941,28 @@ $('newChurch').onsubmit = function (e) {
     $('mOk').onclick = function () { closeModal(); location.hash = '#home'; };
   });
 };
+$('forgotPin').onclick = function () {
+  var inp = 'style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"';
+  modal('<h2>🆘 ' + T('Ask for a PIN reset', 'Mag-request ng PIN reset') + '</h2><p style="margin:0 0 4px;color:var(--soft)">' + T('Dunong will check that you belong to the church, then send you a new PIN.', 'Titingnan ng Dunong kung kabilang ka sa church, tapos padadalhan ka ng bagong PIN.') + '</p>' +
+    '<label>' + T('Church code (if you know it)', 'Church code (kung alam mo)') + '<input type="text" id="prCode" maxlength="8" ' + inp + ' value="' + esc($('lgCode').value.trim().toUpperCase()) + '" autocapitalize="characters"></label>' +
+    '<label>' + T('Church or group name', 'Pangalan ng church o grupo') + '<input type="text" id="prChurch" maxlength="80" ' + inp + '></label>' +
+    '<label>' + T('Your name and role (e.g. Ptr. Juan, youth leader)', 'Pangalan mo at tungkulin (hal. Ptr. Juan, youth leader)') + '<input type="text" id="prName" maxlength="60" ' + inp + '></label>' +
+    '<label>' + T('How can we reach you? (mobile, email or Messenger)', 'Paano ka namin makokontak? (mobile, email o Messenger)') + '<input type="text" id="prContact" maxlength="100" ' + inp + '></label>' +
+    '<label>' + T('Message (optional)', 'Mensahe (optional)') + '<textarea id="prMsg" maxlength="500" rows="2"></textarea></label>' +
+    '<p><button class="btn" id="mOk">📨 ' + T('Send request', 'Ipadala ang request') + '</button><button class="btn alt" id="mNo">' + T('Cancel', 'Kanselahin') + '</button></p>');
+  $('mNo').onclick = closeModal;
+  $('mOk').onclick = function () {
+    var b = { code: $('prCode').value, church: $('prChurch').value, name: $('prName').value, contact: $('prContact').value, message: $('prMsg').value };
+    if (!b.code.trim() && !b.church.trim()) { toast(L('Type your church code or church name.', 'I-type ang church code o pangalan ng church.')); return; }
+    if (!b.name.trim() || !b.contact.trim()) { toast(L('Type your name and how we can reach you.', 'I-type ang pangalan mo at kung paano ka makokontak.')); return; }
+    $('mOk').disabled = true;
+    api('/pin-request', { auth: false, body: b }).then(function (d) {
+      if (!d.ok) { $('mOk').disabled = false; toast(d.error); return; }
+      modal('<h2>📨 ' + T('Request sent', 'Naipadala ang request') + '</h2><p>' + T('Thank you! Dunong will contact you soon with your new PIN.', 'Salamat! Kokontakin ka ng Dunong sa lalong madaling panahon para sa bagong PIN.') + '</p><p><button class="btn" id="mNo">✓ OK</button></p>');
+      $('mNo').onclick = closeModal;
+    });
+  };
+};
 $('loginChurch').onsubmit = function (e) {
   e.preventDefault();
   api('/church/login', { auth: false, body: { code: $('lgCode').value, pin: $('lgPin').value } }).then(function (d) {
@@ -997,6 +1019,17 @@ function drawAdmin() {
     var hid = d.sets.filter(function (x) { return x.hidden || x.reports; }), el = $('libAdmin');
     if (!el) { el = document.createElement('div'); el.id = 'libAdmin'; $('libList').parentNode.insertBefore(el, $('libList')); }
     el.innerHTML = '<div class="card" style="margin-bottom:14px"><b>Admin: church account</b><div class="filters" style="margin:8px 0 0"><input type="text" id="adCode" placeholder="Church code" maxlength="8" style="text-transform:uppercase"><input type="text" id="adPin" placeholder="New PIN (for reset)" maxlength="8" inputmode="numeric"></div><div class="tools"><button class="btn sm alt" id="adFind">🔎 Find</button><button class="btn sm alt" id="adReset">🔑 Reset PIN</button><button class="btn sm danger" id="adDel">🗑 Delete church</button></div><div id="adOut" style="color:var(--soft)"></div></div>' + '<div class="card" style="margin-bottom:14px"><b>Admin: hidden or reported sets (' + hid.length + ')</b>' + hid.map(function (x) { return '<div class="grp"><span class="lbl">' + esc(x.name) + '<small>' + esc(x.church) + ' (' + esc(x.code) + ') · reports ' + x.reports + (x.hidden ? ' · hidden' : '') + '</small></span><button class="btn sm alt" data-un="' + esc(x.id) + '">Unhide</button><button class="btn sm danger" data-unpub="' + esc(x.id) + '">Remove from library</button></div>'; }).join('') + '</div>';
+    api('/admin', { admin: true, body: { action: 'pin-requests' } }).then(function (q) {
+      if (!q.ok) return; var box = document.createElement('div'); box.className = 'card'; box.style.marginBottom = '14px';
+      var open = q.requests.filter(function (r) { return !r.done; });
+      box.innerHTML = '<b>Admin: PIN reset requests (' + open.length + ' open)</b>' + (q.requests.length ? q.requests.map(function (r) {
+        return '<div class="grp"' + (r.done ? ' style="opacity:.5"' : '') + '><span class="lbl">' + esc(r.church_name || r.found_name || '?') + ' · ' + esc(r.code || 'no code') + (r.code ? (r.found_name ? ' ✓ ' + esc(r.found_name) : ' ✗ code not found') : '') + '<small>' + esc(r.contact_name) + ' · ' + esc(r.contact) + (r.message ? ' · “' + esc(r.message) + '”' : '') + ' · ' + new Date(r.created_at).toLocaleString() + (r.emailed ? '' : ' · not emailed') + '</small></span>' +
+          (r.code ? '<button class="btn sm alt" data-usecode="' + esc(r.code) + '">Use code</button>' : '') + (r.done ? '' : '<button class="btn sm alt" data-prdone="' + esc(r.id) + '">✓ Done</button>') + '</div>';
+      }).join('') : '<div style="color:var(--soft)">None yet.</div>');
+      el.insertBefore(box, el.children[1] || null);
+      box.querySelectorAll('[data-usecode]').forEach(function (b) { b.onclick = function () { $('adCode').value = b.dataset.usecode; $('adCode').scrollIntoView({ block: 'center' }); $('adPin').focus(); }; });
+      box.querySelectorAll('[data-prdone]').forEach(function (b) { b.onclick = function () { api('/admin', { admin: true, body: { action: 'pin-request-done', id: b.dataset.prdone } }).then(function () { drawAdmin(); }); }; });
+    });
     var adCode = function () { return $('adCode').value.trim(); }, out = function (t) { $('adOut').textContent = t; }, armed = '';
     $('adFind').onclick = function () { api('/admin', { admin: true, body: { action: 'church', code: adCode() } }).then(function (d) { out(d.ok ? d.name + ' (' + d.code + ') · made ' + new Date(d.created).toLocaleDateString() + ' · ' + d.sets + ' sets, ' + d.shared + ' shared' : d.error); }); };
     $('adReset').onclick = function () { api('/admin', { admin: true, body: { action: 'pin', code: adCode(), pin: $('adPin').value } }).then(function (d) { out(d.ok ? 'PIN reset. Give the new PIN to the church.' : d.error); }); };
