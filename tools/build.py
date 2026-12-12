@@ -145,6 +145,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
 {FAMILY}
 {LANG_JS}
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
