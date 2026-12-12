@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, akyatan/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, climb/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -110,8 +110,8 @@ GUIDES = [
      'Sword Drill: Rules, Commands and Tips for Church', 'Sword Drill sa Church: Rules, Commands at Tips',
      'How the Bible Sword Drill works: Attention, Draw swords, Charge!, fair judging, scoring and practice tips for kids and youth.',
      'Paano ginagawa ang Bible Sword Drill: Attention, Draw swords, Charge!, patas na paghuhusga, scoring at practice tips para sa kids at youth.'),
-    ('paano-laruin-ang-bible-akyatan',
-     'How to Play Bible Akyatan, a Millionaire-Style Bible Quiz', 'Paano Laruin ang Bible Akyatan, Millionaire-Style na Bible Quiz',
+    ('paano-laruin-ang-bible-climb',
+     'How to Play Bible Climb, a Millionaire-Style Bible Quiz', 'Paano Laruin ang Bible Climb, Millionaire-Style na Bible Quiz',
      'Rules, the 15-step ladder, safe steps, lifelines and hosting tips for a Millionaire-style Bible game for youth night or family day.',
      'Rules, ang 15-hakbang na hagdan, safe steps, lifelines at tips sa pag-host ng Millionaire-style na Bible game para sa youth night o family day.'),
     ('ligtas-na-online-games-para-sa-bata',
@@ -143,7 +143,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/akyatan/">Akyatan</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -182,7 +182,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/tactics/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h2>Bible Bakbakan</h2>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h2>Bible Quiz Bee</h2>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/akyatan/"><img src="/akyatan/title-640.jpg" alt="Bible Akyatan title art" loading="lazy"><h2>Bible Akyatan</h2>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h2>Bible Climb</h2>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
@@ -452,7 +452,7 @@ page('/quizbee/', 'Bible Quiz Bee with Sword Drill: Free Projector Quiz for Chur
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/quizbee/og.jpg')
 
-# ---------- Bible Akyatan ----------
+# ---------- Bible Climb ----------
 AK_EN = """<h2>How it works</h2>
 <ol><li><b>List the contestants.</b> One person or one team climbs at a time. Everyone else watches, prays and cheers.</li>
 <li><b>Climb 15 steps.</b> Each step is a multiple-choice question with four choices, A to D. Steps 1 to 5 are Easy, 6 to 10 Average and 11 to 15 Difficult.</li>
@@ -477,24 +477,24 @@ AK_TL = """<h2>Paano ito gumagana</h2>
 <h2>Keyboard shortcuts</h2>
 <table><tbody><tr><td><b>A–D</b></td><td>Pumili ng sagot</td></tr><tr><td><b>Enter</b></td><td>Final answer</td></tr><tr><td><b>Space</b></td><td>Susunod na hakbang o susunod na contestant</td></tr><tr><td><b>5–8</b></td><td>Lifelines</td></tr><tr><td><b>W</b></td><td>Walk away</td></tr><tr><td><b>S</b></td><td>Results</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“The fear of the LORD is the beginning of wisdom.” (Proverbs 9:10)</div>"""
-page('/akyatan/', 'Bible Akyatan: Free Millionaire-Style Bible Quiz for Church',
-     'Bible Akyatan is a free Millionaire-style Bible quiz for church groups: climb 15 steps of harder questions with lifelines, safe steps and a leaderboard on a projector. Libre, walang sign-up.',
-     f"""{crumb(('Dunong Laro', '/'), ('Bible Akyatan', '/akyatan/'))}
-<a href="/akyatan/play/"><img src="/akyatan/title.jpg" alt="Bible Akyatan" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
-<p><a class="btn" href="/akyatan/play/">▶ {T('Open Bible Akyatan', 'Buksan ang Bible Akyatan')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-akyatan/">{T('How to play', 'Paano laruin')}</a></p>
+page('/climb/', 'Bible Climb: Free Millionaire-Style Bible Quiz for Church',
+     'Bible Climb is a free Millionaire-style Bible quiz for church groups: climb 15 steps of harder questions with lifelines, safe steps and a leaderboard on a projector. Libre, walang sign-up.',
+     f"""{crumb(('Dunong Laro', '/'), ('Bible Climb', '/climb/'))}
+<a href="/climb/play/"><img src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
+<p><a class="btn" href="/climb/play/">▶ {T('Open Bible Climb', 'Buksan ang Bible Climb')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-climb/">{T('How to play', 'Paano laruin')}</a></p>
 {B(AK_EN, AK_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
-     hero=hero('Bible Akyatan', 'Bible Akyatan',
+     hero=hero('Bible Climb', 'Bible Climb',
                'A Millionaire-style Bible quiz: climb 15 steps, use your lifelines, and reach the top of the ladder of wisdom.',
                'Millionaire-style na Bible quiz: umakyat sa 15 hakbang, gamitin ang lifelines, at abutin ang tuktok ng hagdan ng karunungan.'),
-     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Akyatan", "url": SITE + "/akyatan/",
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Climb", "url": SITE + "/climb/",
          "genre": ["Quiz", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
          "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1},
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
          "description": "A free Millionaire-style Bible quiz for church groups with a 15-step ladder, safe steps, four lifelines and a leaderboard.",
-         "image": SITE + "/akyatan/og.jpg",
+         "image": SITE + "/climb/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
-     og_image=SITE + '/akyatan/og.jpg')
+     og_image=SITE + '/climb/og.jpg')
 
 # ---------- guides ----------
 page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
@@ -1034,9 +1034,9 @@ G['sword-drill-sa-church'] = ('''
 <li>Sanayin ang maiikling aklat na madaling malaktawan: Obadias, Filemon, 2 Juan, 3 Juan, Judas.</li></ul>
 <div class="verse">“And take the helmet of salvation, and the sword of the Spirit, which is the word of God.” (Ephesians 6:17)</div>
 ''')
-G['paano-laruin-ang-bible-akyatan'] = ('''
-<p>Bible Akyatan is a Bible quiz in the style of the TV game show “Who Wants to Be a Millionaire?”. One contestant at a time climbs a ladder of 15 questions, each harder than the last, while the whole church watches on a projector. It works for youth night, family day, a church anniversary or a Sunday School party. Everything below uses the free <a href="/akyatan/">Bible Akyatan</a> board.</p>
-<p><a class="btn" href="/akyatan/play/">▶ Open Bible Akyatan</a></p>
+G['paano-laruin-ang-bible-climb'] = ('''
+<p>Bible Climb is a Bible quiz in the style of the TV game show “Who Wants to Be a Millionaire?”. One contestant at a time climbs a ladder of 15 questions, each harder than the last, while the whole church watches on a projector. It works for youth night, family day, a church anniversary or a Sunday School party. Everything below uses the free <a href="/climb/">Bible Climb</a> board.</p>
+<p><a class="btn" href="/climb/play/">▶ Open Bible Climb</a></p>
 <h2>What you need</h2>
 <ul><li>A laptop and a projector or TV. A phone works for small groups.</li><li>A host who reads the questions with some drama.</li><li>A few Bibles for the “Open the Bible” lifeline.</li><li>Small prizes, if you like: snacks, a Bible bookmark, or simply applause.</li></ul>
 <h2>The ladder</h2>
@@ -1064,8 +1064,8 @@ G['paano-laruin-ang-bible-akyatan'] = ('''
 <ul><li>Pause before the reveal. The waiting is half the fun.</li><li>Read the Bible reference after each answer, so everyone learns something.</li><li>Cheer for every climber, even a wrong answer at step 2. Make it a safe place to try.</li><li>End in prayer, thanking God for His word.</li></ul>
 <div class="verse">“If any of you lack wisdom, let him ask of God, that giveth to all men liberally.” (James 1:5)</div>
 ''', '''
-<p>Ang Bible Akyatan ay Bible quiz na hango sa TV game show na “Who Wants to Be a Millionaire?”. Isa-isang contestant ang aakyat sa hagdan ng 15 tanong na palalim nang palalim, habang nanonood ang buong church sa projector. Bagay ito sa youth night, family day, church anniversary o Sunday School party. Lahat ng nasa ibaba ay gamit ang libreng <a href="/akyatan/">Bible Akyatan</a> board.</p>
-<p><a class="btn" href="/akyatan/play/">▶ Buksan ang Bible Akyatan</a></p>
+<p>Ang Bible Climb ay Bible quiz na hango sa TV game show na “Who Wants to Be a Millionaire?”. Isa-isang contestant ang aakyat sa hagdan ng 15 tanong na palalim nang palalim, habang nanonood ang buong church sa projector. Bagay ito sa youth night, family day, church anniversary o Sunday School party. Lahat ng nasa ibaba ay gamit ang libreng <a href="/climb/">Bible Climb</a> board.</p>
+<p><a class="btn" href="/climb/play/">▶ Buksan ang Bible Climb</a></p>
 <h2>Ang kailangan</h2>
 <ul><li>Laptop at projector o TV. Puwede ang phone sa maliit na grupo.</li><li>Host na magbabasa ng tanong nang may konting drama.</li><li>Ilang Biblia para sa lifeline na “Buklatin ang Biblia”.</li><li>Maliliit na premyo kung gusto: snacks, Bible bookmark, o palakpak lang.</li></ul>
 <h2>Ang hagdan</h2>
@@ -1140,7 +1140,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/akyatan/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')

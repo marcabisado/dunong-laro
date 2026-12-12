@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
-<title>Bible Akyatan: Millionaire-Style Bible Quiz | Dunong Laro</title>
-<meta name="description" content="Bible Akyatan: a free Millionaire-style Bible quiz for church groups. Climb 15 steps of harder questions with lifelines, safe steps and a leaderboard, on a projector.">
-<link rel="canonical" href="https://laro.dunong.org/akyatan/">
+<title>Bible Climb: Millionaire-Style Bible Quiz | Dunong Laro</title>
+<meta name="description" content="Bible Climb: a free Millionaire-style Bible quiz for church groups. Climb 15 steps of harder questions with lifelines, safe steps and a leaderboard, on a projector.">
+<link rel="canonical" href="https://laro.dunong.org/climb/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0c0f2e">
-<meta property="og:image" content="https://laro.dunong.org/akyatan/og.jpg"><meta property="og:title" content="Bible Akyatan"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://laro.dunong.org/climb/og.jpg"><meta property="og:title" content="Bible Climb"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
 <style>
@@ -185,17 +185,17 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 <body>
 <header class="top" id="topbar">
   <a class="home" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Dunong Laro</span></a>
-  <span class="brand">› <i>BIBLE AKYATAN</i></span>
+  <span class="brand">› <i>BIBLE CLIMB</i></span>
   <span class="sp"></span>
-  <a href="/akyatan/"><span class="l-en">About</span><span class="l-tl">Tungkol</span></a>
+  <a href="/climb/"><span class="l-en">About</span><span class="l-tl">Tungkol</span></a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div>
 </header>
 
 <main class="page view" id="v-home">
-  <img class="titleimg" src="/akyatan/title.jpg" alt="Bible Akyatan" width="1280" height="720">
-  <h1>Bible Akyatan</h1>
+  <img class="titleimg" src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720">
+  <h1>Bible Climb</h1>
   <p class="lead"><span class="l-en">A Millionaire-style Bible quiz. One contestant at a time climbs 15 steps of harder and harder questions, with lifelines and safe steps. Play it on a projector at youth night, family day or a church party.</span><span class="l-tl">Millionaire-style na Bible quiz. Isa-isang contestant ang aakyat sa 15 hakbang ng palalim na palalim na tanong, may lifelines at safe steps. Laruin sa projector sa youth night, family day o church party.</span></p>
-  <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-akyatan/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
+  <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-climb/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
   <p id="curSet" class="hide" style="margin:0 0 6px"></p>
   <div class="church" id="churchBox"></div>
 
@@ -290,7 +290,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 <div class="modal hide" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
 
 <!-- BOARD -->
-<div id="board" class="hide" role="application" aria-label="Bible Akyatan board">
+<div id="board" class="hide" role="application" aria-label="Bible Climb board">
   <div class="hosttag hide" id="hostTag"><span class="l-en">HOST SCREEN · the right answer is marked for you only</span><span class="l-tl">HOST SCREEN · ikaw lang ang nakakakita ng tamang sagot</span></div>
   <div class="btop"><div class="bwho" id="who"></div><span class="sp"></span><div class="life" id="life"></div></div>
   <div class="mid" id="main"></div>
@@ -311,7 +311,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </div>
 <div id="sheet"></div>
 
-<script src="/akyatan/play/bank.js"></script>
+<script src="/climb/play/bank.js"></script>
 <script>
 (function () {
 'use strict';
@@ -522,7 +522,7 @@ function renderBoard(fx) {
   // title screen
   if (A.title) {
     var t = document.createElement('div'); t.className = 'ov title'; t.id = 'ovt'; t.onclick = mainAction;
-    t.innerHTML = '<b>BIBLE<br><em>AKYATAN</em></b><div class="tag">' + T('Climb the ladder of wisdom!', 'Umakyat sa hagdan ng karunungan!') + '</div>' + (c ? '<p>🧗 ' + esc(pname(c.p)) + '</p>' : '') + '<div class="go">' + T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula') + '</div>';
+    t.innerHTML = '<b>BIBLE<br><em>CLIMB</em></b><div class="tag">' + T('Climb the ladder of wisdom!', 'Umakyat sa hagdan ng karunungan!') + '</div>' + (c ? '<p>🧗 ' + esc(pname(c.p)) + '</p>' : '') + '<div class="go">' + T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula') + '</div>';
     $('board').appendChild(t);
   }
   // ladder
@@ -532,7 +532,7 @@ function renderBoard(fx) {
     return '<div class="' + cls + '"><b>' + (i + 1) + '</b><span>' + (SAFE.indexOf(i) >= 0 ? '<span class="sh">🛡</span> ' : '') + fmt(v) + '</span></div>';
   }).join('');
   if (!c) {
-    $('who').innerHTML = 'Bible Akyatan';
+    $('who').innerHTML = 'Bible Climb';
     $('life').innerHTML = ''; $('main').innerHTML = ''; $('hint').innerHTML = '';
     var n = nextPlayer();
     $('cMain').innerHTML = (n >= 0 ? '🧗 ' + esc(L('Start: ', 'Simulan: ') + pname(n)) : '🏆 ' + T('Results', 'Results')) + ' <kbd>Space</kbd>';
@@ -812,7 +812,7 @@ function route() {
 function renderAll() { if (!$('board').classList.contains('hide')) renderBoard(); else { var h = location.hash || '#home'; if (h === '#home' || h === '') renderHome(); else if (h === '#bank') renderBank(); } }
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', function (e) { if (e.key === 'dunongLaroLang' && (e.newValue === 'en' || e.newValue === 'tl')) setLang(e.newValue); });
-if (AUD) { document.title = 'Bible Akyatan · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
+if (AUD) { document.title = 'Bible Climb · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
 setLang(lang());
 route();
 })();

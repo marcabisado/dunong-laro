@@ -1,4 +1,4 @@
-/* Bible Akyatan: multiple-choice questions for the 15-step ladder.
+/* Bible Climb: multiple-choice questions for the 15-step ladder.
    Steps 1–5 use Easy, 6–10 Average, 11–15 Difficult.
    Each: t = tier; q = [English, Tagalog]; c = 4 choices [[en, tl], ...]; a = index of the right choice; r = Bible reference. */
 window.AK_BANK = [
