@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, akyatan/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -110,6 +110,10 @@ GUIDES = [
      'Sword Drill: Rules, Commands and Tips for Church', 'Sword Drill sa Church: Rules, Commands at Tips',
      'How the Bible Sword Drill works: Attention, Draw swords, Charge!, fair judging, scoring and practice tips for kids and youth.',
      'Paano ginagawa ang Bible Sword Drill: Attention, Draw swords, Charge!, patas na paghuhusga, scoring at practice tips para sa kids at youth.'),
+    ('paano-laruin-ang-bible-akyatan',
+     'How to Play Bible Akyatan, a Millionaire-Style Bible Quiz', 'Paano Laruin ang Bible Akyatan, Millionaire-Style na Bible Quiz',
+     'Rules, the 15-step ladder, safe steps, lifelines and hosting tips for a Millionaire-style Bible game for youth night or family day.',
+     'Rules, ang 15-hakbang na hagdan, safe steps, lifelines at tips sa pag-host ng Millionaire-style na Bible game para sa youth night o family day.'),
     ('ligtas-na-online-games-para-sa-bata',
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
@@ -139,7 +143,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/akyatan/">Akyatan</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -178,6 +182,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/tactics/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h2>Bible Bakbakan</h2>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h2>Bible Quiz Bee</h2>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/akyatan/"><img src="/akyatan/title-640.jpg" alt="Bible Akyatan title art" loading="lazy"><h2>Bible Akyatan</h2>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
@@ -446,6 +451,50 @@ page('/quizbee/', 'Bible Quiz Bee with Sword Drill: Free Projector Quiz for Chur
          "image": SITE + "/quizbee/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/quizbee/og.jpg')
+
+# ---------- Bible Akyatan ----------
+AK_EN = """<h2>How it works</h2>
+<ol><li><b>List the contestants.</b> One person or one team climbs at a time. Everyone else watches, prays and cheers.</li>
+<li><b>Climb 15 steps.</b> Each step is a multiple-choice question with four choices, A to D. Steps 1 to 5 are Easy, 6 to 10 Average and 11 to 15 Difficult.</li>
+<li><b>“Is that your final answer?”</b> The contestant chooses, the host locks it in, and after a short wait the board shows green for right or red for wrong.</li>
+<li><b>Safe steps.</b> Steps 5 (1,000 points) and 10 (32,000 points) are safe. A wrong answer drops the contestant to the last safe step they passed.</li>
+<li><b>Walk away.</b> Not sure? The contestant may stop and keep the points they already have.</li></ol>
+<h2>Lifelines (one use each per climb)</h2>
+<table><tbody><tr><td><b>½ 50:50</b></td><td>Removes two wrong answers</td></tr><tr><td><b>👥 Ask the church</b></td><td>The audience raises hands for A, B, C or D; the host taps to count and the board shows the bars</td></tr><tr><td><b>📞 Call a friend</b></td><td>30 seconds to ask one friend in the room</td></tr><tr><td><b>📖 Open the Bible</b></td><td>60 seconds to search the Bible for the answer</td></tr></tbody></table>
+<p>The game picks questions at random from 75 ready-made Bible questions in English and Tagalog, fresh ones first, so a second climb gets new questions. You can add your own and save them with the same church code and PIN as Bible Bakbakan and Bible Quiz Bee.</p>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>A–D</b></td><td>Choose an answer</td></tr><tr><td><b>Enter</b></td><td>Final answer</td></tr><tr><td><b>Space</b></td><td>Next step or next contestant</td></tr><tr><td><b>5–8</b></td><td>Lifelines</td></tr><tr><td><b>W</b></td><td>Walk away</td></tr><tr><td><b>S</b></td><td>Results</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“The fear of the LORD is the beginning of wisdom.” (Proverbs 9:10)</div>"""
+AK_TL = """<h2>Paano ito gumagana</h2>
+<ol><li><b>Ilista ang contestants.</b> Isang tao o isang team ang aakyat bawat round. Manonood, mananalangin at magche-cheer ang iba.</li>
+<li><b>Umakyat sa 15 hakbang.</b> Bawat hakbang ay multiple-choice na tanong na may apat na pagpipilian, A hanggang D. Easy ang hakbang 1 hanggang 5, Average ang 6 hanggang 10 at Difficult ang 11 hanggang 15.</li>
+<li><b>“Final answer mo na ba iyan?”</b> Pipili ang contestant, ila-lock ito ng host, at pagkatapos ng sandaling paghihintay, berde ang ipapakita ng board kung tama o pula kung mali.</li>
+<li><b>Safe steps.</b> Ligtas ang hakbang 5 (1,000 points) at 10 (32,000 points). Kapag nagkamali, babalik ang contestant sa huling safe step na nalampasan niya.</li>
+<li><b>Walk away.</b> Hindi sigurado? Puwedeng huminto ang contestant at iuwi ang points na nakuha na niya.</li></ol>
+<h2>Lifelines (isang beses bawat pag-akyat)</h2>
+<table><tbody><tr><td><b>½ 50:50</b></td><td>Tinatanggal ang dalawang maling sagot</td></tr><tr><td><b>👥 Tanong sa kongregasyon</b></td><td>Itataas ng audience ang kamay para sa A, B, C o D; ita-tap ng host para bilangin at ipapakita ng board ang bars</td></tr><tr><td><b>📞 Tawag sa kaibigan</b></td><td>30 segundo para magtanong sa isang kaibigan sa loob ng kuwarto</td></tr><tr><td><b>📖 Buklatin ang Biblia</b></td><td>60 segundo para hanapin ang sagot sa Biblia</td></tr></tbody></table>
+<p>Random na pumipili ang laro mula sa 75 ready-made na Bible questions sa English at Tagalog, inuuna ang hindi pa nalalaro, kaya bago ang tanong sa susunod na pag-akyat. Puwede kang magdagdag ng sariling tanong at i-save gamit ang parehong church code at PIN sa Bible Bakbakan at Bible Quiz Bee.</p>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>A–D</b></td><td>Pumili ng sagot</td></tr><tr><td><b>Enter</b></td><td>Final answer</td></tr><tr><td><b>Space</b></td><td>Susunod na hakbang o susunod na contestant</td></tr><tr><td><b>5–8</b></td><td>Lifelines</td></tr><tr><td><b>W</b></td><td>Walk away</td></tr><tr><td><b>S</b></td><td>Results</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“The fear of the LORD is the beginning of wisdom.” (Proverbs 9:10)</div>"""
+page('/akyatan/', 'Bible Akyatan: Free Millionaire-Style Bible Quiz for Church',
+     'Bible Akyatan is a free Millionaire-style Bible quiz for church groups: climb 15 steps of harder questions with lifelines, safe steps and a leaderboard on a projector. Libre, walang sign-up.',
+     f"""{crumb(('Dunong Laro', '/'), ('Bible Akyatan', '/akyatan/'))}
+<a href="/akyatan/play/"><img src="/akyatan/title.jpg" alt="Bible Akyatan" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
+<p><a class="btn" href="/akyatan/play/">▶ {T('Open Bible Akyatan', 'Buksan ang Bible Akyatan')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-akyatan/">{T('How to play', 'Paano laruin')}</a></p>
+{B(AK_EN, AK_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+     hero=hero('Bible Akyatan', 'Bible Akyatan',
+               'A Millionaire-style Bible quiz: climb 15 steps, use your lifelines, and reach the top of the ladder of wisdom.',
+               'Millionaire-style na Bible quiz: umakyat sa 15 hakbang, gamitin ang lifelines, at abutin ang tuktok ng hagdan ng karunungan.'),
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Akyatan", "url": SITE + "/akyatan/",
+         "genre": ["Quiz", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
+         "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "A free Millionaire-style Bible quiz for church groups with a 15-step ladder, safe steps, four lifelines and a leaderboard.",
+         "image": SITE + "/akyatan/og.jpg",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
+     og_image=SITE + '/akyatan/og.jpg')
 
 # ---------- guides ----------
 page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
@@ -985,6 +1034,65 @@ G['sword-drill-sa-church'] = ('''
 <li>Sanayin ang maiikling aklat na madaling malaktawan: Obadias, Filemon, 2 Juan, 3 Juan, Judas.</li></ul>
 <div class="verse">“And take the helmet of salvation, and the sword of the Spirit, which is the word of God.” (Ephesians 6:17)</div>
 ''')
+G['paano-laruin-ang-bible-akyatan'] = ('''
+<p>Bible Akyatan is a Bible quiz in the style of the TV game show “Who Wants to Be a Millionaire?”. One contestant at a time climbs a ladder of 15 questions, each harder than the last, while the whole church watches on a projector. It works for youth night, family day, a church anniversary or a Sunday School party. Everything below uses the free <a href="/akyatan/">Bible Akyatan</a> board.</p>
+<p><a class="btn" href="/akyatan/play/">▶ Open Bible Akyatan</a></p>
+<h2>What you need</h2>
+<ul><li>A laptop and a projector or TV. A phone works for small groups.</li><li>A host who reads the questions with some drama.</li><li>A few Bibles for the “Open the Bible” lifeline.</li><li>Small prizes, if you like: snacks, a Bible bookmark, or simply applause.</li></ul>
+<h2>The ladder</h2>
+<p>There are 15 steps. Steps 1 to 5 are Easy, 6 to 10 Average and 11 to 15 Difficult. The points double almost every step, from 100 up to 1,000,000. They are only for fun and bragging rights; no money is involved.</p>
+<p>Steps 5 and 10 are <b>safe steps</b>. Once a contestant passes step 5, a wrong answer can never drop them below 1,000 points. After step 10, they keep at least 32,000.</p>
+<h2>How one climb goes</h2>
+<ol><li>The host reads the question and the four choices, A to D.</li>
+<li>The contestant answers. The host clicks the choice (or presses A–D) and asks, “Is that your final answer?” The choice turns orange.</li>
+<li>If the contestant changes their mind, press <b>Esc</b>. If not, press <b>Enter</b>. After a short wait the answer turns green if right, or red if wrong and the right answer flashes green.</li>
+<li>Right: press <b>Space</b> to climb to the next step. Wrong: the contestant keeps the points of the last safe step.</li>
+<li>Before answering, the contestant may <b>walk away</b> (press <b>W</b>) and keep the points they already have.</li></ol>
+<h2>The four lifelines</h2>
+<p>Each contestant may use each lifeline once per climb. You can turn off any lifeline on the setup page.</p>
+<ul><li><b>50:50</b> removes two wrong answers.</li>
+<li><b>Ask the church</b>: everyone raises a hand for A, then B, then C, then D. The host taps +1 or +5 to count, and the board shows the bars.</li>
+<li><b>Call a friend</b>: the contestant may ask one person in the room, with a 30-second timer.</li>
+<li><b>Open the Bible</b>: the contestant gets 60 seconds to search the Bible. This one teaches the most, because they learn where the answer is.</li></ul>
+<h2>Many players? Use teams</h2>
+<p>Only one contestant climbs at a time, so a big group can take long. For 20 or more people, make teams of 3 to 5 who decide together, and give each team one climb. A climb takes about 5 to 10 minutes. The results screen shows who reached the highest step.</p>
+<h2>Two screens: only the host sees the answer</h2>
+<p>On the game screen, press <b>🖥 Two screens</b> and drag the new window to the projector. The TV shows the board. Your laptop shows the same board, with the right answer softly outlined so you can build the suspense.</p>
+<h2>Your own questions</h2>
+<p>The game already has 75 ready-made questions in English and Tagalog, and it picks fresh ones first. To add your own, press <b>Type our own question</b>, choose the level, type four choices and tick the right one. Make a free church or personal account (a name and a PIN) to save them online and share them with other churches.</p>
+<h2>Hosting tips</h2>
+<ul><li>Pause before the reveal. The waiting is half the fun.</li><li>Read the Bible reference after each answer, so everyone learns something.</li><li>Cheer for every climber, even a wrong answer at step 2. Make it a safe place to try.</li><li>End in prayer, thanking God for His word.</li></ul>
+<div class="verse">“If any of you lack wisdom, let him ask of God, that giveth to all men liberally.” (James 1:5)</div>
+''', '''
+<p>Ang Bible Akyatan ay Bible quiz na hango sa TV game show na “Who Wants to Be a Millionaire?”. Isa-isang contestant ang aakyat sa hagdan ng 15 tanong na palalim nang palalim, habang nanonood ang buong church sa projector. Bagay ito sa youth night, family day, church anniversary o Sunday School party. Lahat ng nasa ibaba ay gamit ang libreng <a href="/akyatan/">Bible Akyatan</a> board.</p>
+<p><a class="btn" href="/akyatan/play/">▶ Buksan ang Bible Akyatan</a></p>
+<h2>Ang kailangan</h2>
+<ul><li>Laptop at projector o TV. Puwede ang phone sa maliit na grupo.</li><li>Host na magbabasa ng tanong nang may konting drama.</li><li>Ilang Biblia para sa lifeline na “Buklatin ang Biblia”.</li><li>Maliliit na premyo kung gusto: snacks, Bible bookmark, o palakpak lang.</li></ul>
+<h2>Ang hagdan</h2>
+<p>May 15 hakbang. Easy ang hakbang 1 hanggang 5, Average ang 6 hanggang 10 at Difficult ang 11 hanggang 15. Halos dumodoble ang points bawat hakbang, mula 100 hanggang 1,000,000. Pang-katuwaan lang ang points; walang perang kasali.</p>
+<p>Ang hakbang 5 at 10 ay <b>safe steps</b>. Kapag nalampasan na ang hakbang 5, hindi na bababa sa 1,000 points ang contestant kahit magkamali. Pagkatapos ng hakbang 10, may 32,000 na siyang siguradong iuuwi.</p>
+<h2>Paano ang isang pag-akyat</h2>
+<ol><li>Babasahin ng host ang tanong at ang apat na pagpipilian, A hanggang D.</li>
+<li>Sasagot ang contestant. I-click ng host ang sagot (o pindutin ang A–D) at itatanong, “Final answer mo na ba iyan?” Magiging orange ang sagot.</li>
+<li>Kung magbabago ang isip ng contestant, pindutin ang <b>Esc</b>. Kung hindi, pindutin ang <b>Enter</b>. Pagkatapos ng sandaling paghihintay, magiging berde ang sagot kung tama, o pula kung mali at kikislap nang berde ang tamang sagot.</li>
+<li>Tama: pindutin ang <b>Space</b> para umakyat sa susunod na hakbang. Mali: iuuwi ng contestant ang points ng huling safe step.</li>
+<li>Bago sumagot, puwedeng <b>mag-walk away</b> ang contestant (pindutin ang <b>W</b>) at iuwi ang points na nakuha na niya.</li></ol>
+<h2>Ang apat na lifelines</h2>
+<p>Isang beses lang magagamit ng contestant ang bawat lifeline sa bawat pag-akyat. Puwedeng i-off ang kahit anong lifeline sa setup page.</p>
+<ul><li><b>50:50</b>: tinatanggal ang dalawang maling sagot.</li>
+<li><b>Tanong sa kongregasyon</b>: itataas ng lahat ang kamay para sa A, tapos B, tapos C, tapos D. Ita-tap ng host ang +1 o +5 para bilangin, at ipapakita ng board ang bars.</li>
+<li><b>Tawag sa kaibigan</b>: puwedeng magtanong ang contestant sa isang tao sa loob ng kuwarto, may 30 segundong timer.</li>
+<li><b>Buklatin ang Biblia</b>: may 60 segundo ang contestant para maghanap sa Biblia. Ito ang pinakanakapagtuturo, dahil natututunan nila kung saan makikita ang sagot.</li></ul>
+<h2>Maraming players? Gumamit ng teams</h2>
+<p>Isa-isa lang ang umaakyat, kaya puwedeng tumagal sa malaking grupo. Kung 20 o higit pa ang tao, gumawa ng teams na may 3 hanggang 5 miyembro na sabay na magpapasya, at bigyan ang bawat team ng isang pag-akyat. Mga 5 hanggang 10 minuto ang isang pag-akyat. Ipapakita ng results screen kung sino ang nakaabot sa pinakamataas na hakbang.</p>
+<h2>Two screens: ang host lang ang nakakakita ng sagot</h2>
+<p>Sa game screen, pindutin ang <b>🖥 Two screens</b> at i-drag ang bagong window sa projector. Board ang makikita sa TV. Sa laptop mo, pareho ang board pero may mahinang outline ang tamang sagot para mapanatili mo ang suspense.</p>
+<h2>Sariling tanong</h2>
+<p>May 75 ready-made na tanong na ang laro sa English at Tagalog, at inuuna nito ang hindi pa nalalaro. Para magdagdag ng sarili, pindutin ang <b>Mag-type ng sariling tanong</b>, piliin ang level, i-type ang apat na pagpipilian at i-tsek ang tama. Gumawa ng libreng church o personal na account (pangalan at PIN) para ma-save online at maibahagi sa ibang churches.</p>
+<h2>Tips sa pag-host</h2>
+<ul><li>Huminto sandali bago ipakita ang sagot. Kalahati ng saya ay ang paghihintay.</li><li>Basahin ang Bible reference pagkatapos ng bawat sagot para may matutunan ang lahat.</li><li>Palakpakan ang bawat umakyat, kahit magkamali sa hakbang 2. Gawin itong ligtas na lugar para sumubok.</li><li>Tapusin sa panalangin, nagpapasalamat sa Diyos para sa Kanyang salita.</li></ul>
+<div class="verse">“If any of you lack wisdom, let him ask of God, that giveth to all men liberally.” (James 1:5)</div>
+''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
     page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
@@ -1032,7 +1140,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/akyatan/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
