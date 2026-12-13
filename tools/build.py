@@ -461,7 +461,7 @@ AK_EN = """<h2>How it works</h2>
 <li><b>Walk away.</b> Not sure? The contestant may stop and keep the points they already have.</li></ol>
 <h2>Lifelines (one use each per climb)</h2>
 <table><tbody><tr><td><b>½ 50:50</b></td><td>Removes two wrong answers</td></tr><tr><td><b>👥 Ask the church</b></td><td>The audience raises hands for A, B, C or D; the host taps to count and the board shows the bars</td></tr><tr><td><b>📞 Call a friend</b></td><td>30 seconds to ask one friend in the room</td></tr><tr><td><b>📖 Open the Bible</b></td><td>60 seconds to search the Bible for the answer</td></tr></tbody></table>
-<p>The game picks questions at random from 75 ready-made Bible questions in English and Tagalog, fresh ones first, so a second climb gets new questions. You can add your own and save them with the same church code and PIN as Bible Bakbakan and Bible Quiz Bee.</p>
+<p>The game picks questions at random from 150 ready-made Bible questions in English and Tagalog, fresh ones first, so a second climb gets new questions. You can add your own and save them with the same church code and PIN as Bible Bakbakan and Bible Quiz Bee.</p>
 <h2>Keyboard shortcuts</h2>
 <table><tbody><tr><td><b>A–D</b></td><td>Choose an answer</td></tr><tr><td><b>Enter</b></td><td>Final answer</td></tr><tr><td><b>Space</b></td><td>Next step or next contestant</td></tr><tr><td><b>5–8</b></td><td>Lifelines</td></tr><tr><td><b>W</b></td><td>Walk away</td></tr><tr><td><b>S</b></td><td>Results</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“The fear of the LORD is the beginning of wisdom.” (Proverbs 9:10)</div>"""
@@ -473,7 +473,7 @@ AK_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Walk away.</b> Hindi sigurado? Puwedeng huminto ang contestant at iuwi ang points na nakuha na niya.</li></ol>
 <h2>Lifelines (isang beses bawat pag-akyat)</h2>
 <table><tbody><tr><td><b>½ 50:50</b></td><td>Tinatanggal ang dalawang maling sagot</td></tr><tr><td><b>👥 Tanong sa kongregasyon</b></td><td>Itataas ng audience ang kamay para sa A, B, C o D; ita-tap ng host para bilangin at ipapakita ng board ang bars</td></tr><tr><td><b>📞 Tawag sa kaibigan</b></td><td>30 segundo para magtanong sa isang kaibigan sa loob ng kuwarto</td></tr><tr><td><b>📖 Buklatin ang Biblia</b></td><td>60 segundo para hanapin ang sagot sa Biblia</td></tr></tbody></table>
-<p>Random na pumipili ang laro mula sa 75 ready-made na Bible questions sa English at Tagalog, inuuna ang hindi pa nalalaro, kaya bago ang tanong sa susunod na pag-akyat. Puwede kang magdagdag ng sariling tanong at i-save gamit ang parehong church code at PIN sa Bible Bakbakan at Bible Quiz Bee.</p>
+<p>Random na pumipili ang laro mula sa 150 ready-made na Bible questions sa English at Tagalog, inuuna ang hindi pa nalalaro, kaya bago ang tanong sa susunod na pag-akyat. Puwede kang magdagdag ng sariling tanong at i-save gamit ang parehong church code at PIN sa Bible Bakbakan at Bible Quiz Bee.</p>
 <h2>Keyboard shortcuts</h2>
 <table><tbody><tr><td><b>A–D</b></td><td>Pumili ng sagot</td></tr><tr><td><b>Enter</b></td><td>Final answer</td></tr><tr><td><b>Space</b></td><td>Susunod na hakbang o susunod na contestant</td></tr><tr><td><b>5–8</b></td><td>Lifelines</td></tr><tr><td><b>W</b></td><td>Walk away</td></tr><tr><td><b>S</b></td><td>Results</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“The fear of the LORD is the beginning of wisdom.” (Proverbs 9:10)</div>"""
@@ -1059,7 +1059,7 @@ G['paano-laruin-ang-bible-climb'] = ('''
 <h2>Two screens: only the host sees the answer</h2>
 <p>On the game screen, press <b>🖥 Two screens</b> and drag the new window to the projector. The TV shows the board. Your laptop shows the same board, with the right answer softly outlined so you can build the suspense.</p>
 <h2>Your own questions</h2>
-<p>The game already has 75 ready-made questions in English and Tagalog, and it picks fresh ones first. To add your own, press <b>Type our own question</b>, choose the level, type four choices and tick the right one. Make a free church or personal account (a name and a PIN) to save them online and share them with other churches.</p>
+<p>The game already has 150 ready-made questions in English and Tagalog, and it picks fresh ones first. To add your own, press <b>Type our own question</b>, choose the level, type four choices and tick the right one. Make a free church or personal account (a name and a PIN) to save them online and share them with other churches.</p>
 <h2>Hosting tips</h2>
 <ul><li>Pause before the reveal. The waiting is half the fun.</li><li>Read the Bible reference after each answer, so everyone learns something.</li><li>Cheer for every climber, even a wrong answer at step 2. Make it a safe place to try.</li><li>End in prayer, thanking God for His word.</li></ul>
 <div class="verse">“If any of you lack wisdom, let him ask of God, that giveth to all men liberally.” (James 1:5)</div>
@@ -1088,7 +1088,7 @@ G['paano-laruin-ang-bible-climb'] = ('''
 <h2>Two screens: ang host lang ang nakakakita ng sagot</h2>
 <p>Sa game screen, pindutin ang <b>🖥 Two screens</b> at i-drag ang bagong window sa projector. Board ang makikita sa TV. Sa laptop mo, pareho ang board pero may mahinang outline ang tamang sagot para mapanatili mo ang suspense.</p>
 <h2>Sariling tanong</h2>
-<p>May 75 ready-made na tanong na ang laro sa English at Tagalog, at inuuna nito ang hindi pa nalalaro. Para magdagdag ng sarili, pindutin ang <b>Mag-type ng sariling tanong</b>, piliin ang level, i-type ang apat na pagpipilian at i-tsek ang tama. Gumawa ng libreng church o personal na account (pangalan at PIN) para ma-save online at maibahagi sa ibang churches.</p>
+<p>May 150 ready-made na tanong na ang laro sa English at Tagalog, at inuuna nito ang hindi pa nalalaro. Para magdagdag ng sarili, pindutin ang <b>Mag-type ng sariling tanong</b>, piliin ang level, i-type ang apat na pagpipilian at i-tsek ang tama. Gumawa ng libreng church o personal na account (pangalan at PIN) para ma-save online at maibahagi sa ibang churches.</p>
 <h2>Tips sa pag-host</h2>
 <ul><li>Huminto sandali bago ipakita ang sagot. Kalahati ng saya ay ang paghihintay.</li><li>Basahin ang Bible reference pagkatapos ng bawat sagot para may matutunan ang lahat.</li><li>Palakpakan ang bawat umakyat, kahit magkamali sa hakbang 2. Gawin itong ligtas na lugar para sumubok.</li><li>Tapusin sa panalangin, nagpapasalamat sa Diyos para sa Kanyang salita.</li></ul>
 <div class="verse">“If any of you lack wisdom, let him ask of God, that giveth to all men liberally.” (James 1:5)</div>
