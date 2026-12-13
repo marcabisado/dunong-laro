@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, climb/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, climb/index.html, henyo/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -114,6 +114,10 @@ GUIDES = [
      'How to Play Bible Climb, a Millionaire-Style Bible Quiz', 'Paano Laruin ang Bible Climb, Millionaire-Style na Bible Quiz',
      'Rules, the 15-step ladder, safe steps, lifelines and hosting tips for a Millionaire-style Bible game for youth night or family day.',
      'Rules, ang 15-hakbang na hagdan, safe steps, lifelines at tips sa pag-host ng Millionaire-style na Bible game para sa youth night o family day.'),
+    ('paano-laruin-ang-bible-henyo',
+     'How to Play Bible Henyo, a Pinoy Henyo-Style Bible Game', 'Paano Laruin ang Bible Henyo, Pinoy Henyo-Style na Bible Game',
+     'Rules, Classic and Rapid modes, scoring and hosting tips for a Bible guessing game where the partner may only answer Oo, Hindi or Pwede.',
+     'Rules, Classic at Rapid mode, scoring at tips sa pag-host ng Bible guessing game kung saan Oo, Hindi o Pwede lang ang sagot ng partner.'),
     ('ligtas-na-online-games-para-sa-bata',
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
@@ -143,7 +147,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -183,6 +187,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h2>Bible Bakbakan</h2>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h2>Bible Quiz Bee</h2>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h2>Bible Climb</h2>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/henyo/"><img src="/henyo/title-640.jpg" alt="Bible Henyo title art" loading="lazy"><h2>Bible Henyo</h2>{B('A Pinoy Henyo-style guessing game: one player guesses a hidden Bible word while the partner may only answer Oo, Hindi or Pwede. Teams, timer and scores.', 'Pinoy Henyo-style na hulaan: huhulaan ng isang player ang nakatagong salita mula sa Biblia habang Oo, Hindi o Pwede lang ang sagot ng partner. May teams, timer at scores.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
@@ -495,6 +500,48 @@ page('/climb/', 'Bible Climb: Free Millionaire-Style Bible Quiz for Church',
          "image": SITE + "/climb/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/climb/og.jpg')
+
+# ---------- Bible Henyo ----------
+HY_EN = """<h2>How it works</h2>
+<ol><li><b>Make teams.</b> Each turn, a team sends a pair: one <b>guesser</b> and one <b>answerer</b>.</li>
+<li><b>The guesser turns away from the screen.</b> The answerer and the audience face it. When the host starts the timer, the Bible word appears.</li>
+<li><b>Ask yes-or-no questions.</b> “Is it a person?” “Is it in the Old Testament?” The answerer may only say <b>Oo</b> (yes), <b>Hindi</b> (no) or <b>Pwede</b> (maybe or partly).</li>
+<li><b>Guess the word before time runs out.</b> The host presses ✓ Nahulaan when the guesser says it.</li></ol>
+<h2>Two ways to play</h2>
+<table><tbody><tr><td><b>Classic</b></td><td>One word per turn. Easy words are worth 1 point, Average 2 and Difficult 3.</td></tr><tr><td><b>Rapid</b></td><td>Guess as many words as you can before time runs out, with a limited number of passes.</td></tr></tbody></table>
+<p>The game has 180 ready-made Bible words in English and Tagalog: people, places, things, animals and events, at three levels. It picks fresh words first. You can add your own words and save them with the same church code and PIN as the other Dunong Bible games. You can also choose the time per turn (1 to 3 minutes), how many turns each team gets, and whether to show the category.</p>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>Space</b></td><td>Start or pause the timer, or go to the next team</td></tr><tr><td><b>Enter</b></td><td>Nahulaan (got it)</td></tr><tr><td><b>P</b></td><td>Pass (Rapid)</td></tr><tr><td><b>N</b></td><td>Next team</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>"""
+HY_TL = """<h2>Paano ito gumagana</h2>
+<ol><li><b>Gumawa ng teams.</b> Bawat turn, magpapadala ang team ng pares: isang <b>manghuhula</b> at isang <b>sasagot</b>.</li>
+<li><b>Tatalikod sa screen ang manghuhula.</b> Nakaharap dito ang sasagot at ang audience. Kapag sinimulan ng host ang oras, lalabas ang salita mula sa Biblia.</li>
+<li><b>Magtanong ng oo-o-hindi.</b> “Tao ba ito?” “Nasa Lumang Tipan ba?” <b>Oo</b>, <b>Hindi</b> o <b>Pwede</b> (puwede o bahagya) lang ang puwedeng isagot.</li>
+<li><b>Hulaan ang salita bago maubos ang oras.</b> Pipindutin ng host ang ✓ Nahulaan kapag nasabi na ito ng manghuhula.</li></ol>
+<h2>Dalawang paraan ng paglalaro</h2>
+<table><tbody><tr><td><b>Classic</b></td><td>Isang salita bawat turn. 1 point ang Easy, 2 ang Average at 3 ang Difficult.</td></tr><tr><td><b>Rapid</b></td><td>Hulaan ang pinakamaraming salita bago maubos ang oras, may limitadong pass.</td></tr></tbody></table>
+<p>May 180 ready-made na salita mula sa Biblia sa English at Tagalog ang laro: tao, lugar, bagay, hayop at pangyayari, sa tatlong level. Inuuna nito ang hindi pa nalalaro. Puwede kang magdagdag ng sariling salita at i-save gamit ang parehong church code at PIN sa ibang Dunong Bible games. Puwede mo ring piliin ang oras bawat turn (1 hanggang 3 minuto), ilang turn bawat team, at kung ipapakita ang kategorya.</p>
+<h2>Keyboard shortcuts</h2>
+<table><tbody><tr><td><b>Space</b></td><td>Simulan o i-pause ang oras, o lumipat sa susunod na team</td></tr><tr><td><b>Enter</b></td><td>Nahulaan</td></tr><tr><td><b>P</b></td><td>Pass (Rapid)</td></tr><tr><td><b>N</b></td><td>Susunod na team</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>"""
+page('/henyo/', 'Bible Henyo: Free Pinoy Henyo-Style Bible Guessing Game',
+     'Bible Henyo is a free Pinoy Henyo-style Bible guessing game for church groups: guess a hidden Bible word with only Oo, Hindi or Pwede answers. Teams, timer and scores on a projector. Libre, walang sign-up.',
+     f"""{crumb(('Dunong Laro', '/'), ('Bible Henyo', '/henyo/'))}
+<a href="/henyo/play/"><img src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
+<p><a class="btn" href="/henyo/play/">▶ {T('Open Bible Henyo', 'Buksan ang Bible Henyo')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-henyo/">{T('How to play', 'Paano laruin')}</a></p>
+{B(HY_EN, HY_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+     hero=hero('Bible Henyo', 'Bible Henyo',
+               'A Pinoy Henyo-style Bible guessing game: one player guesses, the partner may only answer Oo, Hindi or Pwede.',
+               'Pinoy Henyo-style na Bible guessing game: isa ang manghuhula, Oo, Hindi o Pwede lang ang sagot ng partner.'),
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Henyo", "url": SITE + "/henyo/",
+         "genre": ["Guessing game", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
+         "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "A free Pinoy Henyo-style Bible guessing game for church groups with teams, a timer, Classic and Rapid modes and 180 ready-made Bible words.",
+         "image": SITE + "/henyo/og.jpg",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
+     og_image=SITE + '/henyo/og.jpg')
 
 # ---------- guides ----------
 page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
@@ -1093,6 +1140,55 @@ G['paano-laruin-ang-bible-climb'] = ('''
 <ul><li>Huminto sandali bago ipakita ang sagot. Kalahati ng saya ay ang paghihintay.</li><li>Basahin ang Bible reference pagkatapos ng bawat sagot para may matutunan ang lahat.</li><li>Palakpakan ang bawat umakyat, kahit magkamali sa hakbang 2. Gawin itong ligtas na lugar para sumubok.</li><li>Tapusin sa panalangin, nagpapasalamat sa Diyos para sa Kanyang salita.</li></ul>
 <div class="verse">“If any of you lack wisdom, let him ask of God, that giveth to all men liberally.” (James 1:5)</div>
 ''')
+G['paano-laruin-ang-bible-henyo'] = ('''
+<p>Bible Henyo is the Filipino guessing game “Henyo” with Bible words. One player guesses a hidden word. Their partner can see it, but may only answer “Oo”, “Hindi” or “Pwede”. It is quick to learn, loud, and fun for every age: Sunday School, youth night, family day or a church anniversary. Everything below uses the free <a href="/henyo/">Bible Henyo</a> board.</p>
+<p><a class="btn" href="/henyo/play/">▶ Open Bible Henyo</a></p>
+<h2>What you need</h2>
+<ul><li>A laptop and a projector or TV. A phone works for small groups.</li><li>Two or more teams. Each turn, a team sends a pair.</li><li>A host who runs the timer and decides when a word is guessed.</li></ul>
+<h2>How one turn goes</h2>
+<ol><li>The <b>guesser</b> stands with their back to the screen. The <b>answerer</b> stands facing the screen, next to the guesser.</li>
+<li>The screen shows only “?” and the category (for example “Person” or “Place”). When the pair is ready, the host presses <b>Space</b> to start the timer and the word appears.</li>
+<li>The guesser asks yes-or-no questions: “Is it a person?” “Is he a king?” “Is it in the New Testament?”</li>
+<li>The answerer may only say <b>Oo</b> (yes), <b>Hindi</b> (no) or <b>Pwede</b> (maybe, partly, or “close”). No hints, no acting, no pointing.</li>
+<li>When the guesser says the word, the host presses <b>Enter</b> (✓ Nahulaan). If time runs out first, the word is shown and the turn ends.</li>
+<li>Press <b>Space</b> for the next team.</li></ol>
+<h2>Classic or Rapid</h2>
+<ul><li><b>Classic</b>: one word per turn. Easy words are worth 1 point, Average 2, Difficult 3.</li>
+<li><b>Rapid</b>: as many words as possible before time runs out. A team may pass a hard word (press <b>P</b>); you choose how many passes are allowed.</li></ul>
+<h2>Choosing the words</h2>
+<p>The game has 180 ready-made Bible words in English and Tagalog, sorted into people, places, things, animals and events. Choose a level (Easy is best for kids), turn categories on or off, and pick English, Tagalog or both on the board. It picks words that have not been played yet first. To add your own (for example, words from this month’s sermon series), press <b>Add our own word</b>. Make a free church or personal account to save them online and share them.</p>
+<h2>Fair-play rules</h2>
+<ul><li>The answerer may not say any part of the word, act it out, or make sounds.</li><li>“Pwede” is for answers that are partly true. Use it honestly.</li><li>The host’s decision is final. If a word is too hard or unclear, press 🔁 <b>Other word</b> before the timer starts.</li></ul>
+<h2>Good questions to teach the guessers</h2>
+<ul><li>Is it a person, a place or a thing?</li><li>Is it in the Old Testament?</li><li>Is it a man? Is he a king? A prophet? A disciple?</li><li>Is it connected to Jesus? To Moses?</li><li>Can you eat it? Is it alive?</li></ul>
+<h2>Hosting tips</h2>
+<ul><li>Use <b>🖥 Two screens</b> so you can see the next word on your laptop before the TV shows it.</li><li>After each word, read the Bible reference and say one sentence about it. The game becomes a short Bible lesson.</li><li>Let younger kids play in pairs with an older youth as the answerer.</li></ul>
+<div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>
+''', '''
+<p>Ang Bible Henyo ay ang paboritong Pinoy na hulaang “Henyo” gamit ang mga salita mula sa Biblia. Huhulaan ng isang player ang nakatagong salita. Nakikita ito ng partner niya, pero “Oo”, “Hindi” o “Pwede” lang ang puwede niyang isagot. Madaling matutunan, maingay, at masaya sa lahat ng edad: Sunday School, youth night, family day o church anniversary. Lahat ng nasa ibaba ay gamit ang libreng <a href="/henyo/">Bible Henyo</a> board.</p>
+<p><a class="btn" href="/henyo/play/">▶ Buksan ang Bible Henyo</a></p>
+<h2>Ang kailangan</h2>
+<ul><li>Laptop at projector o TV. Puwede ang phone sa maliit na grupo.</li><li>Dalawa o higit pang teams. Bawat turn, magpapadala ang team ng isang pares.</li><li>Host na hahawak ng oras at magpapasya kung nahulaan ang salita.</li></ul>
+<h2>Paano ang isang turn</h2>
+<ol><li>Nakatalikod sa screen ang <b>manghuhula</b>. Nakaharap sa screen ang <b>sasagot</b>, katabi ng manghuhula.</li>
+<li>“?” at ang kategorya lang (halimbawa “Tao” o “Lugar”) ang nasa screen. Kapag handa na ang pares, pipindutin ng host ang <b>Space</b> para simulan ang oras at lalabas ang salita.</li>
+<li>Magtatanong ang manghuhula ng oo-o-hindi: “Tao ba ito?” “Hari ba siya?” “Nasa Bagong Tipan ba?”</li>
+<li><b>Oo</b>, <b>Hindi</b> o <b>Pwede</b> (puwede, bahagya, o “malapit na”) lang ang puwedeng sagot. Bawal ang hint, pag-arte o pagturo.</li>
+<li>Kapag nasabi na ng manghuhula ang salita, pipindutin ng host ang <b>Enter</b> (✓ Nahulaan). Kapag naubos muna ang oras, ipapakita ang salita at tapos na ang turn.</li>
+<li>Pindutin ang <b>Space</b> para sa susunod na team.</li></ol>
+<h2>Classic o Rapid</h2>
+<ul><li><b>Classic</b>: isang salita bawat turn. 1 point ang Easy, 2 ang Average, 3 ang Difficult.</li>
+<li><b>Rapid</b>: pinakamaraming salita bago maubos ang oras. Puwedeng mag-pass sa mahirap na salita (pindutin ang <b>P</b>); ikaw ang pipili kung ilang pass ang puwede.</li></ul>
+<h2>Pagpili ng mga salita</h2>
+<p>May 180 ready-made na salita mula sa Biblia ang laro sa English at Tagalog, nakaayos sa tao, lugar, bagay, hayop at pangyayari. Pumili ng level (pinakamainam ang Easy sa mga bata), i-on o i-off ang kategorya, at piliin ang English, Tagalog o pareho sa board. Inuuna nito ang hindi pa nalalaro. Para magdagdag ng sarili (halimbawa, mga salita mula sa sermon series ngayong buwan), pindutin ang <b>Magdagdag ng sariling salita</b>. Gumawa ng libreng church o personal na account para ma-save online at maibahagi.</p>
+<h2>Patas na laro</h2>
+<ul><li>Bawal sabihin ng sasagot ang kahit anong bahagi ng salita, bawal umarte o gumawa ng tunog.</li><li>Ang “Pwede” ay para sa sagot na bahagyang totoo. Gamitin ito nang tapat.</li><li>Pinal ang desisyon ng host. Kung masyadong mahirap o malabo ang salita, pindutin ang 🔁 <b>Ibang salita</b> bago simulan ang oras.</li></ul>
+<h2>Magagandang tanong na ituturo sa manghuhula</h2>
+<ul><li>Tao, lugar o bagay ba ito?</li><li>Nasa Lumang Tipan ba?</li><li>Lalaki ba? Hari ba? Propeta? Alagad?</li><li>May kinalaman ba kay Jesus? Kay Moises?</li><li>Nakakain ba? Buhay ba?</li></ul>
+<h2>Tips sa pag-host</h2>
+<ul><li>Gamitin ang <b>🖥 Two screens</b> para makita mo sa laptop ang susunod na salita bago ito lumabas sa TV.</li><li>Pagkatapos ng bawat salita, basahin ang Bible reference at magsabi ng isang pangungusap tungkol dito. Magiging maikling Bible lesson ang laro.</li><li>Ipares ang maliliit na bata sa isang mas nakatatandang kabataan bilang sasagot.</li></ul>
+<div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>
+''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
     page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
@@ -1140,7 +1236,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
