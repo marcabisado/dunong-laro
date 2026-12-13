@@ -509,7 +509,7 @@ HY_EN = """<h2>How it works</h2>
 <li><b>Guess the word before time runs out.</b> The host presses ✓ Nahulaan when the guesser says it.</li></ol>
 <h2>Two ways to play</h2>
 <table><tbody><tr><td><b>Classic</b></td><td>One word per turn. Easy words are worth 1 point, Average 2 and Difficult 3.</td></tr><tr><td><b>Rapid</b></td><td>Guess as many words as you can before time runs out, with a limited number of passes.</td></tr></tbody></table>
-<p>The game has 180 ready-made Bible words in English and Tagalog: people, places, things, animals and events, at three levels. It picks fresh words first. You can add your own words and save them with the same church code and PIN as the other Dunong Bible games. You can also choose the time per turn (1 to 3 minutes), how many turns each team gets, and whether to show the category.</p>
+<p>The game has 540 ready-made Bible words in English and Tagalog: people, places, things, animals and events, at three levels. It picks fresh words first. You can add your own words and save them with the same church code and PIN as the other Dunong Bible games. You can also choose the time per turn (1 to 3 minutes), how many turns each team gets, and whether to show the category.</p>
 <h2>Keyboard shortcuts</h2>
 <table><tbody><tr><td><b>Space</b></td><td>Start or pause the timer, or go to the next team</td></tr><tr><td><b>Enter</b></td><td>Nahulaan (got it)</td></tr><tr><td><b>P</b></td><td>Pass (Rapid)</td></tr><tr><td><b>N</b></td><td>Next team</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>"""
@@ -520,7 +520,7 @@ HY_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Hulaan ang salita bago maubos ang oras.</b> Pipindutin ng host ang ✓ Nahulaan kapag nasabi na ito ng manghuhula.</li></ol>
 <h2>Dalawang paraan ng paglalaro</h2>
 <table><tbody><tr><td><b>Classic</b></td><td>Isang salita bawat turn. 1 point ang Easy, 2 ang Average at 3 ang Difficult.</td></tr><tr><td><b>Rapid</b></td><td>Hulaan ang pinakamaraming salita bago maubos ang oras, may limitadong pass.</td></tr></tbody></table>
-<p>May 180 ready-made na salita mula sa Biblia sa English at Tagalog ang laro: tao, lugar, bagay, hayop at pangyayari, sa tatlong level. Inuuna nito ang hindi pa nalalaro. Puwede kang magdagdag ng sariling salita at i-save gamit ang parehong church code at PIN sa ibang Dunong Bible games. Puwede mo ring piliin ang oras bawat turn (1 hanggang 3 minuto), ilang turn bawat team, at kung ipapakita ang kategorya.</p>
+<p>May 540 ready-made na salita mula sa Biblia sa English at Tagalog ang laro: tao, lugar, bagay, hayop at pangyayari, sa tatlong level. Inuuna nito ang hindi pa nalalaro. Puwede kang magdagdag ng sariling salita at i-save gamit ang parehong church code at PIN sa ibang Dunong Bible games. Puwede mo ring piliin ang oras bawat turn (1 hanggang 3 minuto), ilang turn bawat team, at kung ipapakita ang kategorya.</p>
 <h2>Keyboard shortcuts</h2>
 <table><tbody><tr><td><b>Space</b></td><td>Simulan o i-pause ang oras, o lumipat sa susunod na team</td></tr><tr><td><b>Enter</b></td><td>Nahulaan</td></tr><tr><td><b>P</b></td><td>Pass (Rapid)</td></tr><tr><td><b>N</b></td><td>Susunod na team</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>"""
@@ -538,7 +538,7 @@ page('/henyo/', 'Bible Henyo: Free Pinoy Henyo-Style Bible Guessing Game',
          "genre": ["Guessing game", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
          "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2},
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
-         "description": "A free Pinoy Henyo-style Bible guessing game for church groups with teams, a timer, Classic and Rapid modes and 180 ready-made Bible words.",
+         "description": "A free Pinoy Henyo-style Bible guessing game for church groups with teams, a timer, Classic and Rapid modes and 540 ready-made Bible words.",
          "image": SITE + "/henyo/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/henyo/og.jpg')
@@ -1156,7 +1156,7 @@ G['paano-laruin-ang-bible-henyo'] = ('''
 <ul><li><b>Classic</b>: one word per turn. Easy words are worth 1 point, Average 2, Difficult 3.</li>
 <li><b>Rapid</b>: as many words as possible before time runs out. A team may pass a hard word (press <b>P</b>); you choose how many passes are allowed.</li></ul>
 <h2>Choosing the words</h2>
-<p>The game has 180 ready-made Bible words in English and Tagalog, sorted into people, places, things, animals and events. Choose a level (Easy is best for kids), turn categories on or off, and pick English, Tagalog or both on the board. It picks words that have not been played yet first. To add your own (for example, words from this month’s sermon series), press <b>Add our own word</b>. Make a free church or personal account to save them online and share them.</p>
+<p>The game has 540 ready-made Bible words in English and Tagalog, sorted into people, places, things, animals and events. Choose a level (Easy is best for kids), turn categories on or off, and pick English, Tagalog or both on the board. It picks words that have not been played yet first. To add your own (for example, words from this month’s sermon series), press <b>Add our own word</b>. Make a free church or personal account to save them online and share them.</p>
 <h2>Fair-play rules</h2>
 <ul><li>The answerer may not say any part of the word, act it out, or make sounds.</li><li>“Pwede” is for answers that are partly true. Use it honestly.</li><li>The host’s decision is final. If a word is too hard or unclear, press 🔁 <b>Other word</b> before the timer starts.</li></ul>
 <h2>Good questions to teach the guessers</h2>
@@ -1180,7 +1180,7 @@ G['paano-laruin-ang-bible-henyo'] = ('''
 <ul><li><b>Classic</b>: isang salita bawat turn. 1 point ang Easy, 2 ang Average, 3 ang Difficult.</li>
 <li><b>Rapid</b>: pinakamaraming salita bago maubos ang oras. Puwedeng mag-pass sa mahirap na salita (pindutin ang <b>P</b>); ikaw ang pipili kung ilang pass ang puwede.</li></ul>
 <h2>Pagpili ng mga salita</h2>
-<p>May 180 ready-made na salita mula sa Biblia ang laro sa English at Tagalog, nakaayos sa tao, lugar, bagay, hayop at pangyayari. Pumili ng level (pinakamainam ang Easy sa mga bata), i-on o i-off ang kategorya, at piliin ang English, Tagalog o pareho sa board. Inuuna nito ang hindi pa nalalaro. Para magdagdag ng sarili (halimbawa, mga salita mula sa sermon series ngayong buwan), pindutin ang <b>Magdagdag ng sariling salita</b>. Gumawa ng libreng church o personal na account para ma-save online at maibahagi.</p>
+<p>May 540 ready-made na salita mula sa Biblia ang laro sa English at Tagalog, nakaayos sa tao, lugar, bagay, hayop at pangyayari. Pumili ng level (pinakamainam ang Easy sa mga bata), i-on o i-off ang kategorya, at piliin ang English, Tagalog o pareho sa board. Inuuna nito ang hindi pa nalalaro. Para magdagdag ng sarili (halimbawa, mga salita mula sa sermon series ngayong buwan), pindutin ang <b>Magdagdag ng sariling salita</b>. Gumawa ng libreng church o personal na account para ma-save online at maibahagi.</p>
 <h2>Patas na laro</h2>
 <ul><li>Bawal sabihin ng sasagot ang kahit anong bahagi ng salita, bawal umarte o gumawa ng tunog.</li><li>Ang “Pwede” ay para sa sagot na bahagyang totoo. Gamitin ito nang tapat.</li><li>Pinal ang desisyon ng host. Kung masyadong mahirap o malabo ang salita, pindutin ang 🔁 <b>Ibang salita</b> bago simulan ang oras.</li></ul>
 <h2>Magagandang tanong na ituturo sa manghuhula</h2>
