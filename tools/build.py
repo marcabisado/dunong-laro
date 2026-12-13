@@ -147,7 +147,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -1242,4 +1242,7 @@ with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 with open(os.path.join(ROOT, 'robots.txt'), 'w') as f:
     f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+# Dunong bar (lamp + strand name) at the top of every page with the Dunong strip, hand-written pages included
+import dunong_bar
+dunong_bar.apply_all(ROOT, 'laro')
 print('built', len(urls), 'pages')
