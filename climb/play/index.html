@@ -328,8 +328,8 @@ function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return 
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 var toastT;
 function toast(m) { var t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.add('hide'); }, 3000); }
-function setLang(l) { R.setAttribute('data-lang', l); try { localStorage.setItem('dunongLaroLang', l); } catch (e) {} document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); }); renderAll(); }
-document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
+function setLang(l, user) { R.setAttribute('data-lang', l); if (user && typeof A !== 'undefined' && A && A.qlang !== 'both' && A.qlang !== l) { A.qlang = l; save(KEY, A); if (chan) chan.postMessage({ type: 'state', state: A, fx: null }); } try { localStorage.setItem('dunongLaroLang', l); } catch (e) {} document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); }); renderAll(); }
+document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
 
 var LADDER = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
 var SAFE = [4, 9];
