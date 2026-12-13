@@ -336,7 +336,7 @@ var SAFE = [4, 9];
 var TIERS = ['easy', 'average', 'difficult'];
 var TN = { easy: ['Easy', 'Easy'], average: ['Average', 'Average'], difficult: ['Difficult', 'Difficult'] };
 var LET = ['A', 'B', 'C', 'D'];
-var LIFE = { fifty: ['50:50', '50:50', '½'], aud: ['Ask the church', 'Tanong sa kongregasyon', '👥'], call: ['Call a friend (30s)', 'Tawag sa kaibigan (30s)', '📞'], bible: ['Open the Bible (60s)', 'Buklatin ang Biblia (60s)', '📖'] };
+var LIFE = { fifty: ['50:50', '50:50', '½', '50:50', '50:50'], aud: ['Ask the church', 'Tanong sa kongregasyon', '👥', 'Church', 'Kongregasyon'], call: ['Call a friend (30s)', 'Tawag sa kaibigan (30s)', '📞', 'Friend', 'Kaibigan'], bible: ['Open the Bible (60s)', 'Buklatin ang Biblia (60s)', '📖', 'Bible', 'Biblia'] };
 function tn(t) { return L(TN[t][0], TN[t][1]); }
 function fmt(n) { return Number(n).toLocaleString('en-US'); }
 function tierOf(step) { return step < 5 ? 'easy' : step < 10 ? 'average' : 'difficult'; }
@@ -544,7 +544,7 @@ function renderBoard(fx) {
   }
   var q = curQ(), tier = tierOf(c.step);
   $('who').innerHTML = '🧗 ' + esc(pname(c.p)) + '<small>' + T('Safe: ', 'Ligtas: ') + fmt(safeAt(c.step)) + ' · ' + T('Now: ', 'Ngayon: ') + fmt(c.step ? LADDER[c.step - 1] : 0) + ' pts</small>';
-  $('life').innerHTML = Object.keys(LIFE).map(function (k, i) { return '<button class="lf' + (A.life[k] ? '' : ' off') + (c.used[k] ? ' used' : '') + '" data-lf="' + k + '" title="' + esc(L(LIFE[k][0], LIFE[k][1])) + ' (' + (i + 5) + ')">' + LIFE[k][2] + '<small>' + esc(L(LIFE[k][0], LIFE[k][1]).replace(/ \(.*\)/, '')) + '</small></button>'; }).join('');
+  $('life').innerHTML = Object.keys(LIFE).map(function (k, i) { return '<button class="lf' + (A.life[k] ? '' : ' off') + (c.used[k] ? ' used' : '') + '" data-lf="' + k + '" title="' + esc(L(LIFE[k][0], LIFE[k][1])) + ' (' + (i + 5) + ')">' + LIFE[k][2] + '<small>' + esc(L(LIFE[k][3], LIFE[k][4])) + '</small></button>'; }).join('');
   $('life').querySelectorAll('[data-lf]').forEach(function (b) { b.onclick = function () { lifeline(b.dataset.lf); }; });
   var showRight = c.phase === 'right' || c.phase === 'wrong' || c.phase === 'walk' || c.phase === 'won';
   var h = '<div class="qbox"><span class="stepnum">' + T('Step ', 'Hakbang ') + (c.step + 1) + ' · ' + fmt(LADDER[c.step]) + ' pts · ' + esc(tn(tier)) + '</span>' + pick(q.q, q.qt) + '</div><div class="answers">';
@@ -562,7 +562,7 @@ function renderBoard(fx) {
   if (c.phase === 'ask') markPlayed(qkey(q.q)), (A.usedToday[qkey(q.q)] = 1);
   // hint + main button
   var hint = '', main = '';
-  if (c.phase === 'ask') { hint = T('The contestant chooses an answer (A–D), or uses a lifeline (5–8).', 'Pipili ng sagot ang contestant (A–D), o gagamit ng lifeline (5–8).'); main = '…'; }
+  if (c.phase === 'ask') { hint = T('The contestant chooses an answer (A–D), or uses a lifeline (5–8).', 'Pipili ng sagot ang contestant (A–D), o gagamit ng lifeline (5–8).'); main = T('Choose A–D', 'Pumili ng A–D'); }
   else if (c.phase === 'lock') { hint = '“' + T('Is that your final answer?', 'Final answer mo na ba iyan?') + '”'; main = '✓ ' + T('Final answer', 'Final answer'); }
   else if (c.phase === 'judge') { hint = '…'; main = '…'; }
   else if (c.phase === 'right') { hint = '✓ ' + T('Correct! ', 'Tama! ') + fmt(LADDER[c.step]) + ' pts' + (q.ref ? ' · 📖 ' + esc(q.ref) : ''); main = T('Next step', 'Susunod na hakbang') + ' ▶'; }
@@ -605,10 +605,11 @@ function showScores(force, next) {
   var o = document.createElement('div'); o.className = 'ov'; o.id = 'ovs';
   o.innerHTML = '<h2>🏆 ' + T('Results', 'Results') + '</h2>' + (rk.length ? '<div class="lb">' + rk.map(function (x, j) { return '<div class="' + (j === 0 ? 'first' : '') + '"><span class="p">' + (j + 1) + '</span><span class="nm">' + esc(pname(x.i)) + '</span><span>' + fmt(x.p.pts) + ' pts' + (x.p.how === 'won' ? ' 🏆' : x.p.how === 'walk' ? ' 🚶' : '') + '</span></div>'; }).join('') + '</div>' : '<p>' + T('No climbs yet.', 'Wala pang umakyat.') + '</p>') +
     (next >= 0 ? '<p>' + T('Next contestant: ', 'Susunod na contestant: ') + '<b>' + esc(pname(next)) + '</b></p>' : (rk.length ? '<p>' + T('Everyone has climbed. Thank you for playing!', 'Nakaakyat na ang lahat. Salamat sa paglalaro!') + '</p>' : '')) +
-    '<div class="btns">' + (next >= 0 ? '<button class="btn" id="ovNext">🧗 ' + T('Start: ', 'Simulan: ') + esc(pname(next)) + '</button>' : '') + '<button class="btn alt" id="ovMenu">☰ Menu</button></div>';
+    '<div class="btns">' + (next < 0 && rk.length ? '<button class="btn" id="ovAgain">↺ ' + T('Play again', 'Maglaro ulit') + '</button>' : '') + (next >= 0 ? '<button class="btn" id="ovNext">🧗 ' + T('Start: ', 'Simulan: ') + esc(pname(next)) + '</button>' : '') + '<button class="btn alt" id="ovMenu">☰ Menu</button></div>';
   $('board').appendChild(o);
   if ($('ovNext')) $('ovNext').onclick = mainAction;
   $('ovMenu').onclick = closeBoard;
+  if ($('ovAgain')) $('ovAgain').onclick = function () { if (!AUD && !confirm(L('Clear the results and play again? Fresh questions will be picked.', 'Burahin ang results at maglaro ulit? Bagong tanong ang pipiliin.'))) return; act(function () { A.players.forEach(function (p) { p.pts = null; p.how = null; }); A.scores = false; startClimb(0); }, null); };
 }
 function confetti() { var cs = ['#34d399', '#fbbf24', '#cbd5e1', '#a78bfa', '#fff']; for (var i = 0; i < 100; i++) { var c = document.createElement('div'); c.className = 'conf'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cs[i % cs.length]; c.style.animationDuration = (2.4 + Math.random() * 2.4) + 's'; c.style.animationDelay = Math.random() * 1.2 + 's'; $('board').appendChild(c); setTimeout(c.remove.bind(c), 6000); } }
 
