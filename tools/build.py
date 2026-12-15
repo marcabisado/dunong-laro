@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, climb/index.html, henyo/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, climb/index.html, henyo/index.html, sinoako/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -127,6 +127,10 @@ GUIDES = [
      'How to Play Bible Henyo, a Pinoy Henyo-Style Bible Game', 'Paano Laruin ang Bible Henyo, Pinoy Henyo-Style na Bible Game',
      'Rules, Classic and Rapid modes, scoring and hosting tips for a Bible guessing game where the partner may only answer Oo, Hindi or Pwede.',
      'Rules, Classic at Rapid mode, scoring at tips sa pag-host ng Bible guessing game kung saan Oo, Hindi o Pwede lang ang sagot ng partner.'),
+    ('paano-laruin-ang-bible-sino-ako',
+     'How to Play Bible Sino Ako?, a Clue-by-Clue Bible Guessing Game', 'Paano Laruin ang Bible Sino Ako?, Clue-by-Clue na Bible Guessing Game',
+     'Simple rules, scoring, the Ano Ako? variant and hosting tips for a Bible guessing game where teams guess a hidden person from up to 5 clues.',
+     'Simpleng rules, scoring, ang Ano Ako? variant at tips sa pag-host ng Bible guessing game kung saan huhulaan ng teams ang nakatagong tao mula sa hanggang 5 clue.'),
     ('ligtas-na-online-games-para-sa-bata',
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
@@ -156,7 +160,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/sinoako/">Bible Sino Ako?</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></header>
 '''
     hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -188,7 +192,7 @@ def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong 
 
 # ---------- home ----------
 page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games for Kids',
-     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids, youth and church groups: Bible group games for the projector (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo) and Shepherd Squad games for kids. No sign-up.',
+     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids, youth and church groups: Bible group games for the projector (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, Bible Sino Ako?) and Shepherd Squad games for kids. No sign-up.',
      f'''<section class="cluster">
 <div class="cl-head"><span class="cl-tag">{T('👥 For church groups', '👥 Para sa church groups')}</span>{B('Bible group games', 'Bible group games', 'h2')}{B('Play together on a projector or TV, for church groups, youth, kids and families. Free, with ready-made questions and new ones every month.', 'Sabay-sabay na laro sa projector o TV para sa church groups, kabataan, bata at pamilya. Libre, may ready-made na tanong at may bago bawat buwan.', 'p')}</div>
 <div class="grid">
@@ -197,6 +201,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h3>Bible Quiz Bee</h3>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker. New questions every month.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h3>Bible Climb</h3>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard. New questions every month.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/henyo/"><img src="/henyo/title-640.jpg" alt="Bible Henyo title art" loading="lazy"><h3>Bible Henyo</h3>{B('A Pinoy Henyo-style guessing game: one player guesses a hidden Bible word while the partner may only answer Oo, Hindi or Pwede. Teams, timer and scores. New words every month.', 'Pinoy Henyo-style na hulaan: huhulaan ng isang player ang nakatagong salita mula sa Biblia habang Oo, Hindi o Pwede lang ang sagot ng partner. May teams, timer at scores. May bagong salita bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/sinoako/"><img src="/sinoako/title-640.jpg" alt="Bible Sino Ako? title art" loading="lazy"><h3>Bible Sino Ako?</h3>{B('A clue-by-clue guessing game: guess the hidden Bible person (Sino Ako?) or thing, place or event (Ano Ako?) from up to 5 clues. Guess early for more points. New questions every month.', 'Clue-by-clue na hulaan: hulaan ang nakatagong tao sa Biblia (Sino Ako?) o bagay, lugar o pangyayari (Ano Ako?) mula sa hanggang 5 clue. Mas maagang hula, mas malaking points. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 </div>
 </section>
 <section class="sec">{B('Shepherd Squad games for kids', 'Shepherd Squad games para sa mga bata', 'h2')}
@@ -561,6 +566,54 @@ page('/henyo/', 'Bible Henyo: Free Pinoy Henyo-Style Bible Guessing Game',
          "image": SITE + "/henyo/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/henyo/og.jpg')
+
+# ---------- Bible Sino Ako? ----------
+SA_EN = """<h2>The rules (simple!)</h2>
+<ol><li><b>The board shows Clue 1</b> about a hidden Bible person, written as if the person is talking: “I lived for 950 years.”</li>
+<li><b>Know the answer? Raise your hand.</b> The host calls on the first team.</li>
+<li><b>Right answer = points.</b> After Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. The earlier you guess, the more you get.</li>
+<li><b>Wrong answer?</b> That team sits out the rest of that question, and the next clue is shown for everyone else.</li>
+<li><b>Nobody gets it after Clue 5?</b> The answer is shown and nobody scores. The team with the most points at the end wins.</li></ol>
+<h2>Sino Ako? or Ano Ako?</h2>
+<table><tbody><tr><td><b>🙋 Sino Ako?</b></td><td>Guess the Bible person: Noah, Esther, Zacchaeus, Barnabas…</td></tr><tr><td><b>📦 Ano Ako?</b></td><td>Guess the thing, place, event or animal: Noah’s ark, the Red Sea, Pentecost, Balaam’s donkey…</td></tr><tr><td><b>🔀 Both</b></td><td>A mix of both.</td></tr></tbody></table>
+<h2>Two ways to answer</h2>
+<table><tbody><tr><td><b>✋ Raise hands</b></td><td>Any team can answer after any clue. The fastest hand gets the chance. Best for youth and adults.</td></tr><tr><td><b>🔄 Take turns</b></td><td>Each clue goes to the next team. Best for kids and small groups, so nobody is left out.</td></tr></tbody></table>
+<p>The game has 200 ready-made questions in English and Tagalog, each with 5 clues and a Bible reference, at three levels. <b>New questions are added every month.</b> It picks questions you haven’t played first. You can make your own questions and save them with the same church code and PIN as the other Dunong Bible games.</p>
+<h2>Keyboard shortcuts for the host</h2>
+<table><tbody><tr><td><b>Space</b></td><td>Next clue, then show the answer, then next question</td></tr><tr><td><b>1–9</b></td><td>Choose the team that answered</td></tr><tr><td><b>Enter</b></td><td>Right</td></tr><tr><td><b>X</b></td><td>Wrong</td></tr><tr><td><b>R</b></td><td>Show the answer now</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“Now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known.” (1 Corinthians 13:12)</div>"""
+SA_TL = """<h2>Ang rules (simple lang!)</h2>
+<ol><li><b>Lalabas sa board ang Clue 1</b> tungkol sa isang nakatagong tao sa Biblia, na parang siya mismo ang nagsasalita: “Nabuhay ako nang 950 taon.”</li>
+<li><b>Alam mo ang sagot? Magtaas ng kamay.</b> Tatawagin ng host ang unang team.</li>
+<li><b>Tamang sagot = points.</b> Sa Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. Mas maagang hula, mas malaking points.</li>
+<li><b>Mali ang sagot?</b> Hindi na makakasagot ang team na iyon sa tanong na iyon, at ipapakita ang susunod na clue para sa iba.</li>
+<li><b>Walang nakahula pagkatapos ng Clue 5?</b> Ipapakita ang sagot at walang makakakuha ng points. Panalo ang team na may pinakamaraming points sa dulo.</li></ol>
+<h2>Sino Ako? o Ano Ako?</h2>
+<table><tbody><tr><td><b>🙋 Sino Ako?</b></td><td>Hulaan ang tao sa Biblia: Noe, Esther, Zaqueo, Bernabe…</td></tr><tr><td><b>📦 Ano Ako?</b></td><td>Hulaan ang bagay, lugar, pangyayari o hayop: arko ni Noe, Dagat na Pula, Pentecostes, asno ni Balaam…</td></tr><tr><td><b>🔀 Pareho</b></td><td>Halo ng dalawa.</td></tr></tbody></table>
+<h2>Dalawang paraan ng pagsagot</h2>
+<table><tbody><tr><td><b>✋ Taas-kamay</b></td><td>Puwedeng sumagot ang kahit anong team pagkatapos ng kahit anong clue. Ang pinakamabilis na kamay ang may pagkakataon. Bagay sa kabataan at matatanda.</td></tr><tr><td><b>🔄 Salitan</b></td><td>Bawat clue ay para sa susunod na team. Bagay sa mga bata at maliit na grupo, para walang maiwan.</td></tr></tbody></table>
+<p>May 200 ready-made na tanong ang laro sa English at Tagalog, bawat isa may 5 clue at Bible reference, sa tatlong level. <b>May bagong tanong na idinadagdag bawat buwan.</b> Inuuna nito ang hindi pa nalalaro. Puwede kang gumawa ng sariling tanong at i-save gamit ang parehong church code at PIN sa ibang Dunong Bible games.</p>
+<h2>Keyboard shortcuts para sa host</h2>
+<table><tbody><tr><td><b>Space</b></td><td>Susunod na clue, tapos ipakita ang sagot, tapos susunod na tanong</td></tr><tr><td><b>1–9</b></td><td>Piliin ang team na sumagot</td></tr><tr><td><b>Enter</b></td><td>Tama</td></tr><tr><td><b>X</b></td><td>Mali</td></tr><tr><td><b>R</b></td><td>Ipakita agad ang sagot</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
+<div class="verse">“Now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known.” (1 Corinthians 13:12)</div>"""
+page('/sinoako/', 'Bible Sino Ako?: Free Clue-by-Clue Bible Guessing Game',
+     'Bible Sino Ako? is a free clue-by-clue Bible guessing game for church groups: guess the hidden Bible person, thing or place from up to 5 clues. Guess early for more points. Libre, walang sign-up.',
+     f"""{crumb(('Dunong Laro', '/'), ('Bible Sino Ako?', '/sinoako/'))}
+<a href="/sinoako/play/"><img src="/sinoako/title.jpg" alt="Bible Sino Ako?" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
+<p><a class="btn" href="/sinoako/play/">▶ {T('Open Bible Sino Ako?', 'Buksan ang Bible Sino Ako?')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sino-ako/">{T('How to play', 'Paano laruin')}</a></p>
+{B(SA_EN, SA_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+     hero=hero('Bible Sino Ako?', 'Bible Sino Ako?',
+               'A clue-by-clue Bible guessing game: guess the hidden person or thing. The earlier you guess, the more points!',
+               'Clue-by-clue na Bible guessing game: hulaan ang nakatagong tao o bagay. Mas maagang hula, mas malaking points!'),
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Sino Ako?", "url": SITE + "/sinoako/",
+         "genre": ["Guessing game", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
+         "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "A free clue-by-clue Bible guessing game for church groups: Sino Ako? (people) and Ano Ako? (things, places, events) with 200 ready-made questions, 5 clues each.",
+         "image": SITE + "/sinoako/og.jpg",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
+     og_image=SITE + '/sinoako/og.jpg')
 
 # ---------- guides ----------
 page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
@@ -1216,6 +1269,63 @@ G['paano-laruin-ang-bible-henyo'] = ('''
 <ul><li>Gamitin ang <b>🖥 Two screens</b> para makita mo sa laptop ang susunod na salita bago ito lumabas sa TV.</li><li>Pagkatapos ng bawat salita, basahin ang Bible reference at magsabi ng isang pangungusap tungkol dito. Magiging maikling Bible lesson ang laro.</li><li>Ipares ang maliliit na bata sa isang mas nakatatandang kabataan bilang sasagot.</li></ul>
 <div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>
 ''')
+G['paano-laruin-ang-bible-sino-ako'] = ('''
+<p>Bible Sino Ako? is a guessing game with clues. The board shows clues about a hidden Bible person, one at a time, from hardest to easiest. Teams try to guess who it is as early as possible, because early guesses are worth more points. It works for Sunday School, youth night, family day and Bible study groups. Everything below uses the free <a href="/sinoako/">Bible Sino Ako?</a> board.</p>
+<p><a class="btn" href="/sinoako/play/">▶ Open Bible Sino Ako?</a></p>
+<h2>What you need</h2>
+<ul><li>A laptop and a projector or TV. A phone works for small groups.</li><li>Two or more teams. Two to four teams work best.</li><li>A host who reads the clues and decides if an answer is right.</li></ul>
+<h2>The rules</h2>
+<ol><li>The board shows <b>Clue 1</b>. The clues sound like the person is talking: “I lived for 950 years.”</li>
+<li>A team that knows the answer raises a hand. The host calls on the first team.</li>
+<li>If the answer is right, the team gets points: <b>5 points after Clue 1, 4 after Clue 2, 3 after Clue 3, 2 after Clue 4, and 1 after Clue 5.</b></li>
+<li>If the answer is wrong, that team cannot answer again on this question, and the next clue is shown for the other teams.</li>
+<li>If nobody gets it after Clue 5, the answer is shown and nobody scores.</li>
+<li>After all the questions, the team with the most points wins.</li></ol>
+<h2>Sino Ako? and Ano Ako?</h2>
+<p>In step 2 of the game page, choose <b>🙋 Sino Ako?</b> for Bible people, <b>📦 Ano Ako?</b> for things, places, events and animals (like Noah’s ark, the Red Sea or Pentecost), or <b>🔀 Both</b> for a mix.</p>
+<h2>Raise hands or take turns</h2>
+<ul><li><b>✋ Raise hands</b> (default): any team can answer after any clue. Fast and exciting for youth and adults.</li>
+<li><b>🔄 Take turns</b>: Clue 1 goes to Team 1, Clue 2 to Team 2, and so on. A team can answer or say “Pass”. Best for kids, so the quick ones don’t answer every time.</li></ul>
+<p>Choose this in <b>⚙ Settings</b> in step 3, together with the number of questions (5, 10, 15 or 20) and the level.</p>
+<h2>How the host runs it</h2>
+<ul><li>Press <b>Space</b> to show the next clue. After Clue 5, Space shows the answer. Then Space goes to the next question.</li>
+<li>When a team answers, press their number (<b>1</b>, <b>2</b>, <b>3</b>…), then <b>Enter</b> if right or <b>X</b> if wrong. You can also tap the ✓ and ✗ buttons next to each team.</li>
+<li>Made a mistake? Press <b>U</b> to undo.</li>
+<li>Use <b>🖥 Two screens</b> so the TV shows only the clues, while your laptop also shows you the answer.</li></ul>
+<h2>Your own questions</h2>
+<p>The game has 200 ready-made questions in English and Tagalog, and new ones are added every month. To make your own (for example, about this month’s sermon series), press <b>Make your own</b> in step 2. Type the answer and 5 clues, from hardest to easiest. Make a free church or personal account to save them online and share them with other churches.</p>
+<h2>Tips for good clues</h2>
+<ul><li>Start with a true but less-known fact, and end with the most famous one.</li><li>Never write the answer inside a clue.</li><li>Use the Bible reference after each answer to share one short lesson.</li></ul>
+<div class="verse">“Now we see through a glass, darkly; but then face to face.” (1 Corinthians 13:12)</div>
+''', '''
+<p>Ang Bible Sino Ako? ay hulaang may clues. Isa-isang ipapakita sa board ang clues tungkol sa isang nakatagong tao sa Biblia, mula pinakamahirap hanggang pinakamadali. Susubukan ng teams na hulaan kung sino siya nang pinakamaaga, dahil mas malaki ang points ng maagang hula. Bagay ito sa Sunday School, youth night, family day at Bible study groups. Lahat ng nasa ibaba ay gamit ang libreng <a href="/sinoako/">Bible Sino Ako?</a> board.</p>
+<p><a class="btn" href="/sinoako/play/">▶ Buksan ang Bible Sino Ako?</a></p>
+<h2>Ang kailangan</h2>
+<ul><li>Laptop at projector o TV. Puwede ang phone sa maliit na grupo.</li><li>Dalawa o higit pang teams. Pinakamaganda ang dalawa hanggang apat.</li><li>Host na magbabasa ng clues at magpapasya kung tama ang sagot.</li></ul>
+<h2>Ang rules</h2>
+<ol><li>Lalabas sa board ang <b>Clue 1</b>. Parang ang tao mismo ang nagsasalita: “Nabuhay ako nang 950 taon.”</li>
+<li>Magtataas ng kamay ang team na alam ang sagot. Tatawagin ng host ang unang team.</li>
+<li>Kung tama, may points ang team: <b>5 points sa Clue 1, 4 sa Clue 2, 3 sa Clue 3, 2 sa Clue 4, at 1 sa Clue 5.</b></li>
+<li>Kung mali, hindi na makakasagot ulit ang team na iyon sa tanong na ito, at ipapakita ang susunod na clue para sa ibang teams.</li>
+<li>Kung walang nakahula pagkatapos ng Clue 5, ipapakita ang sagot at walang makakakuha ng points.</li>
+<li>Pagkatapos ng lahat ng tanong, panalo ang team na may pinakamaraming points.</li></ol>
+<h2>Sino Ako? at Ano Ako?</h2>
+<p>Sa step 2 ng game page, piliin ang <b>🙋 Sino Ako?</b> para sa mga tao sa Biblia, <b>📦 Ano Ako?</b> para sa bagay, lugar, pangyayari at hayop (gaya ng arko ni Noe, Dagat na Pula o Pentecostes), o <b>🔀 Pareho</b> para sa halo.</p>
+<h2>Taas-kamay o salitan</h2>
+<ul><li><b>✋ Taas-kamay</b> (default): puwedeng sumagot ang kahit anong team pagkatapos ng kahit anong clue. Mabilis at masaya para sa kabataan at matatanda.</li>
+<li><b>🔄 Salitan</b>: ang Clue 1 ay para sa Team 1, ang Clue 2 sa Team 2, at iba pa. Puwedeng sumagot o magsabi ng “Pass” ang team. Bagay sa mga bata, para hindi palaging ang mabibilis ang sumasagot.</li></ul>
+<p>Piliin ito sa <b>⚙ Settings</b> sa step 3, kasama ang bilang ng tanong (5, 10, 15 o 20) at ang level.</p>
+<h2>Paano patakbuhin ng host</h2>
+<ul><li>Pindutin ang <b>Space</b> para ipakita ang susunod na clue. Pagkatapos ng Clue 5, ipapakita ng Space ang sagot. Tapos, Space ulit para sa susunod na tanong.</li>
+<li>Kapag sumagot ang isang team, pindutin ang numero nila (<b>1</b>, <b>2</b>, <b>3</b>…), tapos <b>Enter</b> kung tama o <b>X</b> kung mali. Puwede ring i-tap ang ✓ at ✗ sa tabi ng bawat team.</li>
+<li>Nagkamali? Pindutin ang <b>U</b> para i-undo.</li>
+<li>Gamitin ang <b>🖥 Two screens</b> para clues lang ang nasa TV, habang makikita mo rin ang sagot sa laptop mo.</li></ul>
+<h2>Sariling tanong</h2>
+<p>May 200 ready-made na tanong ang laro sa English at Tagalog, at may bagong idinadagdag bawat buwan. Para gumawa ng sarili (halimbawa, tungkol sa sermon series ngayong buwan), pindutin ang <b>Gumawa ng sarili</b> sa step 2. I-type ang sagot at 5 clue, mula pinakamahirap hanggang pinakamadali. Gumawa ng libreng church o personal na account para ma-save online at maibahagi sa ibang churches.</p>
+<h2>Tips para sa magandang clues</h2>
+<ul><li>Magsimula sa totoo pero hindi gaanong kilalang detalye, at tapusin sa pinakakilala.</li><li>Huwag isulat ang sagot sa loob ng clue.</li><li>Gamitin ang Bible reference pagkatapos ng bawat sagot para magbahagi ng maikling aral.</li></ul>
+<div class="verse">“Now we see through a glass, darkly; but then face to face.” (1 Corinthians 13:12)</div>
+''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
     page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
@@ -1263,7 +1373,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
