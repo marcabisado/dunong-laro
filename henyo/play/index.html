@@ -176,6 +176,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(max-aspect-ratio:1/1){#board{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto auto}.side{grid-column:1;grid-row:2;margin:1vh 2vw;flex-direction:row;flex-wrap:wrap;padding:.8vh}.side h3,.side .rd{display:none}.side .t{flex:1 1 40%;font-size:13px}.stage{grid-row:3}.wcard{width:100%;min-height:24vh}.wcard .w{font-size:clamp(26px,9vw,54px)}.timer{width:70px;height:70px}.timer b{font-size:17px}.hint,.ctrl{grid-column:1}.ov.title .go{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.timer.low b,.ov.title .go,.wcard .stamp{animation:none}}
+.step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
 </style>
 </head>
 <body>
@@ -199,7 +200,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
       <div class="sh"><span class="sn">1</span><h2><span class="l-en">Name the teams</span><span class="l-tl">Pangalanan ang teams</span></h2></div>
       <p class="shint"><span class="l-en">Type the team names (optional). Each turn, a team sends a pair: one guesser and one answerer.</span><span class="l-tl">I-type ang pangalan ng teams (optional). Bawat turn, magpapadala ang team ng pares: isang manghuhula at isang sasagot.</span></p>
       <div class="teams" id="tmList"></div>
-      <p style="margin:8px 0 0"><button class="btn sm alt" id="addTm">＋ <span class="l-en">Add team</span><span class="l-tl">Magdagdag ng team</span></button> <button class="btn sm alt hide" id="resetSc">↺ <span class="l-en">Reset scores</span><span class="l-tl">I-reset ang scores</span></button></p>
+      <p style="margin:8px 0 0"><button class="btn sm alt" id="addTm">＋ <span class="l-en">Add team</span><span class="l-tl">Magdagdag ng team</span></button></p>
     </li>
     <li class="step done" id="st2">
       <div class="sh"><span class="sn">2</span><h2><span class="l-en">Words</span><span class="l-tl">Mga salita</span></h2><span class="scount" id="st2count"></span></div>
@@ -220,6 +221,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
       <p class="shint" id="st3hint"></p>
       <p class="sum" id="st3sum"></p>
       <button class="btn big" id="startBtn">▶ <span class="l-en">Start the game</span><span class="l-tl">Simulan ang laro</span></button>
+      <p class="more2"><button class="btn sm alt" id="resetSc">↺ <span class="l-en">New game (scores to 0)</span><span class="l-tl">Bagong laro (scores sa 0)</span></button></p>
       <details class="opts" id="optsBox">
         <summary>⚙ <span class="l-en">Settings: mode, time, turns, level and categories</span><span class="l-tl">Settings: mode, oras, turns, level at kategorya</span></summary>
         <h3><span class="l-en">How to play</span><span class="l-tl">Paano maglaro</span></h3>
@@ -660,7 +662,6 @@ function homeSteps() {
   var nc = A.custom.length, np = pool().length, nb = HY_BANK.length, any = A.teams.some(function (x) { return x.score; });
   var total = totalTurns(), over = A.turnNo >= total, going = !over && A.turn && (A.turnNo > 0 || A.turn.phase !== 'ready');
   var filtered = A.level !== 'mix' || CATS.some(function (c) { return !A.cats[c]; }) || (A.useMine === 'mine' && nc);
-  $('resetSc').classList.toggle('hide', !any);
   $('saveSetBtn').classList.toggle('hide', !nc);
   $('st2').classList.toggle('done', np > 0); $('st2').classList.toggle('warn', !np);
   $('st2count').innerHTML = !np ? '✕ ' + T('0 words', '0 salita')
@@ -674,13 +675,14 @@ function homeSteps() {
     ' · ' + (A.level === 'mix' ? T('All levels', 'Lahat ng level') : TN[A.level]) +
     (on.length < CATS.length ? ' · ' + on.map(function (c) { return CN[c][2] + ' ' + esc(cn(c)); }).join(', ') : '') +
     ' <small style="font-weight:400;color:var(--soft)">(' + T('change in ⚙ Settings', 'palitan sa ⚙ Settings') + ')</small>';
-  $('st3hint').innerHTML = going ? T('A game is in progress (turn ' + (A.turnNo + 1) + ' of ' + total + '). Press the button to go back to it.', 'May laro pang tuloy (turn ' + (A.turnNo + 1) + ' sa ' + total + '). Pindutin ang button para bumalik dito.')
+  $('startBtn').innerHTML = '▶ ' + (going ? T('Continue the game', 'Ituloy ang laro') : T('Start the game', 'Simulan ang laro'));
+  $('st3hint').innerHTML = going ? T('A game is in progress (turn ' + (A.turnNo + 1) + ' of ' + total + '). Press Continue to go back to it, or New game to start over.', 'May laro pang tuloy (turn ' + (A.turnNo + 1) + ' sa ' + total + '). Pindutin ang Ituloy para bumalik dito, o Bagong laro para magsimula ulit.')
     : over && A.turnNo > 0 ? T('The game is over. Press Start to play again (scores go back to 0).', 'Tapos na ang laro. Pindutin ang Start para maglaro ulit (babalik sa 0 ang scores).')
     : T('Everything is ready. Press Start, then show the screen to everyone. First up: ', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat. Unang maglalaro: ') + '<b>' + esc(tname(curTeam())) + '</b>' + (A.teams.length > 1 ? ' (' + T(A.teams.length + ' teams', A.teams.length + ' teams') + ')' : '');
 }
 $('goSaved').onclick = function () { $('savedH').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 $('addTm').onclick = function () { if (A.teams.length < 10) { A.teams.push({ name: '', score: 0 }); commit(); renderHome(); } };
-$('resetSc').onclick = function () { if (!confirm(L('Reset all scores and start over?', 'I-reset lahat ng scores at magsimula ulit?'))) return; A.teams.forEach(function (x) { x.score = 0; }); A.turn = null; A.turnNo = 0; A.usedToday = {}; A.scores = false; commit(); renderHome(); };
+$('resetSc').onclick = function () { if (!confirm(L('Start a new game? Scores go back to 0 and new words will be picked.', 'Magsimula ng bagong laro? Babalik sa 0 ang scores at bagong salita ang pipiliin.'))) return; A.teams.forEach(function (x) { x.score = 0; }); A.turn = null; A.turnNo = 0; A.title = false; A.scores = false; commit(); renderHome(); toast(L('New game ready. Press Start!', 'Handa na ang bagong laro. Pindutin ang Start!')); };
 $('startBtn').onclick = function () {
   if (A.turnNo >= totalTurns()) { A.teams.forEach(function (x) { x.score = 0; }); A.turnNo = 0; A.turn = null; }
   if (!A.turn) { var t = newTurn(); if (!t) { toast(L('No words match. Turn on more categories or levels.', 'Walang tugmang salita. Mag-on ng mas maraming kategorya o level.')); return; } A.turn = t; A.title = true; }

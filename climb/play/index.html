@@ -206,6 +206,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media(prefers-reduced-motion:reduce){.ans.blink,.ov.title .go{animation:none}}
 #sheet{display:none}
 @media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:12pt/1.4 Lexend,sans-serif;color:#000}#sheet h2{font-size:14pt;margin:14px 0 4px}}
+.step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
 </style>
 </head>
 <body>
@@ -229,7 +230,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
       <div class="sh"><span class="sn">1</span><h2><span class="l-en">Who will climb?</span><span class="l-tl">Sino ang aakyat?</span></h2></div>
       <p class="hint"><span class="l-en">Type the names (optional). A contestant can be one person or a team. They climb one at a time.</span><span class="l-tl">I-type ang pangalan (optional). Puwedeng isang tao o isang team ang contestant. Isa-isa silang aakyat.</span></p>
       <div class="players" id="plList"></div>
-      <p style="margin:8px 0 0"><button class="btn sm alt" id="addPl">＋ <span class="l-en">Add contestant</span><span class="l-tl">Magdagdag ng contestant</span></button> <button class="btn sm alt hide" id="resetRes">↺ <span class="l-en">Clear results</span><span class="l-tl">Burahin ang results</span></button></p>
+      <p style="margin:8px 0 0"><button class="btn sm alt" id="addPl">＋ <span class="l-en">Add contestant</span><span class="l-tl">Magdagdag ng contestant</span></button></p>
     </li>
     <li class="step done" id="st2">
       <div class="sh"><span class="sn">2</span><h2><span class="l-en">Questions</span><span class="l-tl">Mga tanong</span></h2><span class="scount" id="st2count"></span></div>
@@ -252,6 +253,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
       <div class="sh"><span class="sn">3</span><h2><span class="l-en">Play!</span><span class="l-tl">Maglaro!</span></h2></div>
       <p class="hint" id="st3hint"></p>
       <button class="btn big" id="startBtn">▶ <span class="l-en">Start climbing</span><span class="l-tl">Simulan ang pag-akyat</span></button>
+      <p class="more2"><button class="btn sm alt" id="resetRes">↺ <span class="l-en">New game (clear results)</span><span class="l-tl">Bagong laro (burahin ang results)</span></button></p>
       <details class="opts">
         <summary>⚙ <span class="l-en">Settings: lifelines and the ladder</span><span class="l-tl">Settings: lifelines at ang hagdan</span></summary>
         <h3><span class="l-en">Lifelines</span><span class="l-tl">Lifelines</span></h3>
@@ -722,19 +724,20 @@ function renderHome() {
 function homeSteps() {
   var nc = A.custom.length, nb = AK_BANK.length, any = A.players.some(function (p) { return p.pts != null; });
   var nxt = nextPlayer(), np = A.players.length;
-  $('resetRes').classList.toggle('hide', !any);
   $('myBox').classList.toggle('hide', !nc);
   $('saveSetBtn').classList.toggle('hide', !nc);
   $('st2count').innerHTML = '✓ ' + (A.mode === 'mine' && nc ? T(nc + ' of your questions', nc + ' sariling tanong') : T(nb + ' ready-made' + (nc ? ' + ' + nc + ' of yours' : ''), nb + ' ready-made' + (nc ? ' + ' + nc + ' sarili' : '')));
   $('st2hint').innerHTML = T('Ready! The game picks a new Bible question for each step, questions not played yet first. 🆕 New questions are added every month, so come back for a fresh climb. Just choose the language on the board:',
     'Handa na! Pipili ang laro ng bagong Bible question sa bawat hakbang, uunahin ang hindi pa nalalaro. 🆕 May bagong tanong na idinadagdag bawat buwan, kaya bumalik para sa bagong pag-akyat. Piliin lang ang wika sa board:');
-  $('st3hint').innerHTML = A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock') ? T('A climb is in progress. Press the button to go back to it.', 'May umaakyat pa. Pindutin ang button para bumalik dito.')
+  var climbing = A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock');
+  $('startBtn').innerHTML = '▶ ' + (climbing ? T('Continue climbing', 'Ituloy ang pag-akyat') : T('Start climbing', 'Simulan ang pag-akyat'));
+  $('st3hint').innerHTML = climbing ? T('A climb is in progress. Press Continue to go back to it, or New game to start over.', 'May umaakyat pa. Pindutin ang Ituloy para bumalik dito, o Bagong laro para magsimula ulit.')
     : nxt < 0 ? T('Everyone has climbed. Press Start to play again, or add a contestant.', 'Nakaakyat na ang lahat. Pindutin ang Start para maglaro ulit, o magdagdag ng contestant.')
     : T('Everything is ready. Press Start, then show the screen to everyone. First up: ', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat. Unang aakyat: ') + '<b>' + esc(pname(nxt)) + '</b>' + (np > 1 ? ' (' + T(np + ' contestants', np + ' contestants') + ')' : '');
 }
 $('goSaved').onclick = function () { $('savedH').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 $('addPl').onclick = function () { if (A.players.length < 20) { A.players.push({ name: '', pts: null }); commit(); renderHome(); } };
-$('resetRes').onclick = function () { if (!confirm(L('Clear all results and start over?', 'Burahin lahat ng results at magsimula ulit?'))) return; A.players.forEach(function (p) { p.pts = null; p.how = null; }); A.climb = null; A.usedToday = {}; commit(); renderHome(); };
+$('resetRes').onclick = function () { if (!confirm(L('Start a new game? All results are cleared and new questions will be picked.', 'Magsimula ng bagong laro? Buburahin lahat ng results at bagong tanong ang pipiliin.'))) return; A.players.forEach(function (p) { p.pts = null; p.how = null; }); A.climb = null; A.scores = false; commit(); renderHome(); toast(L('New game ready. Press Start!', 'Handa na ang bagong laro. Pindutin ang Start!')); };
 $('startBtn').onclick = function () { if (A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock')) { openBoard(); return; } A.climb = null; if (nextPlayer() < 0) { if (!confirm(L('Everyone has played. Clear the results and play again?', 'Nakapaglaro na ang lahat. Burahin ang results at maglaro ulit?'))) { openBoard(); return; } A.players.forEach(function (p) { p.pts = null; p.how = null; }); } openBoard(); };
 document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { location.hash = b.dataset.go; }; });
 
