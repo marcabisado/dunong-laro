@@ -258,7 +258,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <li class="step" id="st2">
       <div class="sh"><span class="sn">2</span><h2><span class="l-en">Choose the questions</span><span class="l-tl">Pumili ng mga tanong</span></h2><span class="scount" id="st2count"></span></div>
       <div id="quickBox">
-        <p class="hint"><span class="l-en">Fastest way: let the game make a whole quiz for you from the ready-made Bible questions: 5 Easy, 5 Average, 5 Difficult, 5 Sword Drill verses and 2 tie-breakers (about 45 minutes of play).</span><span class="l-tl">Pinakamabilis: hayaang gumawa ang laro ng buong quiz mula sa ready-made Bible questions: 5 Easy, 5 Average, 5 Difficult, 5 Sword Drill verses at 2 tie-breaker (mga 45 minutong laro).</span></p>
+        <p class="hint" id="quickHint"></p>
+        <div class="chips sizes" id="qSize" style="margin:0 0 10px"></div>
         <div class="quick"><button class="btn big" id="quickBtn">🎲 <span class="l-en">Make a quiz for me</span><span class="l-tl">Gawan ako ng quiz</span></button></div>
       </div>
       <div class="chips" id="qlang" style="margin:12px 0 10px"></div>
@@ -269,7 +270,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
           <summary>⚔️ Sword Drill: <span id="drillSum"></span></summary>
           <div id="drillBox" style="margin-top:10px"></div>
         </details>
-        <p id="roundTools" style="margin:12px 0 0"><button class="btn sm alt" id="reQuick">🎲 <span class="l-en">Replace with a new random quiz</span><span class="l-tl">Palitan ng bagong random na quiz</span></button> <button class="btn sm danger" id="clearBtn">✕ <span class="l-en">Remove all</span><span class="l-tl">Alisin lahat</span></button></p>
+        <div class="chips sizes" id="qSize2" style="margin:14px 0 6px"></div>
+        <p id="roundTools" style="margin:6px 0 0"><button class="btn sm alt" id="reQuick">🎲 <span class="l-en">Replace with a new random quiz</span><span class="l-tl">Palitan ng bagong random na quiz</span></button> <button class="btn sm danger" id="clearBtn">✕ <span class="l-en">Remove all</span><span class="l-tl">Alisin lahat</span></button></p>
       </div>
       <p class="or" id="waysLbl"><span class="l-en">Or choose them yourself:</span><span class="l-tl">O ikaw ang pumili:</span></p>
       <div class="ways">
@@ -779,23 +781,38 @@ function homeSteps() {
   $('quickBox').classList.toggle('hide', !!any); $('qWrap').classList.toggle('hide', !any);
   $('waysLbl').innerHTML = any ? T('Add more questions:', 'Magdagdag pa ng tanong:') : T('Or choose them yourself:', 'O ikaw ang pumili:');
   $('drillSum').innerHTML = drillSummary();
+  renderSizes();
   $('startBtn').classList.toggle('off', !n);
   $('st3hint').innerHTML = n ? T('Everything is ready. Press Start, then show the screen to everyone.', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat.')
     : any ? T('Only tie-breaker questions so far. Add Easy, Average or Difficult questions, or Sword Drill verses, in step 2.', 'Tie-breaker pa lang ang may tanong. Magdagdag ng Easy, Average o Difficult, o Sword Drill verses, sa step 2.')
     : T('Choose the questions in step 2 first, or press Start and the game will make a quiz for you.', 'Pumili muna ng tanong sa step 2, o pindutin ang Start at ang laro na ang gagawa ng quiz para sa iyo.');
 }
 /* A whole ready-made quiz: 5 per level, 2 clinchers, 5 Sword Drill items; questions not played yet first */
+/* Quiz sizes for "Make a quiz for me": questions per level, Sword Drill items, clinchers, rough minutes */
+var QSIZES = { short: { easy: 3, average: 3, difficult: 2, drill: 3, clincher: 1, min: 20 }, regular: { easy: 5, average: 5, difficult: 5, drill: 5, clincher: 2, min: 45 }, long: { easy: 8, average: 8, difficult: 8, drill: 8, clincher: 3, min: 70 } };
+function qsize() { return QSIZES[Q.qsize] ? Q.qsize : 'regular'; }
+function renderSizes() {
+  var cur = qsize(), names = { short: [T('Short', 'Maikli'), T('about 20 min', 'mga 20 min')], regular: [T('Regular', 'Karaniwan'), T('about 45 min', 'mga 45 min')], long: [T('Long', 'Mahaba'), T('about 70 min', 'mga 70 min')] };
+  ['qSize', 'qSize2'].forEach(function (id) {
+    $(id).innerHTML = '<span style="font-weight:600;margin-right:4px">' + T('Quiz length:', 'Haba ng quiz:') + '</span>' + ['short', 'regular', 'long'].map(function (k) { return '<button class="chip" data-qs="' + k + '" aria-pressed="' + (k === cur) + '">' + names[k][0] + ' <small style="font-weight:400;opacity:.75">' + names[k][1] + '</small></button>'; }).join('');
+    $(id).querySelectorAll('[data-qs]').forEach(function (b) { b.onclick = function () { Q.qsize = b.dataset.qs; commit(); renderSizes(); }; });
+  });
+  var z = QSIZES[cur], dw = Q.drill.mode === 'book' ? T('books', 'aklat') : T('verses', 'talata');
+  $('quickHint').innerHTML = T('Fastest way: let the game make a whole quiz for you from the ready-made Bible questions. ', 'Pinakamabilis: hayaang gumawa ang laro ng buong quiz mula sa ready-made Bible questions. ') + '<b>' +
+    T(z.easy + ' Easy, ' + z.average + ' Average, ' + z.difficult + ' Difficult, ' + z.drill + ' Sword Drill ' + dw + ' and ' + z.clincher + ' tie-breaker' + (z.clincher > 1 ? 's' : ''), z.easy + ' Easy, ' + z.average + ' Average, ' + z.difficult + ' Difficult, ' + z.drill + ' Sword Drill ' + dw + ' at ' + z.clincher + ' tie-breaker') + '</b> (' + T('about ' + z.min + ' minutes', 'mga ' + z.min + ' minuto') + ').';
+}
 function quickQuiz() {
+  var z = QSIZES[qsize()];
   Q.qs = []; Q.drill.items = []; Q.drill.on = true;
-  ['easy', 'average', 'difficult'].forEach(function (r) { Q.qs = Q.qs.concat(randomInto(r, 5)); });
-  Q.qs = Q.qs.concat(randomInto('clincher', 2));
+  ['easy', 'average', 'difficult'].forEach(function (r) { Q.qs = Q.qs.concat(randomInto(r, z[r])); });
+  Q.qs = Q.qs.concat(randomInto('clincher', z.clincher));
   var pool = Q.drill.mode === 'book' ? QB_BOOKS.map(function (b, i) { return bookName(i); }) : QB_VERSES.filter(function (v) { return !v[2]; }).map(verseRef);
-  Q.drill.items = shuffleFresh(pool.map(function (x) { return { v: x }; }), function (o) { return dkey(o.v); }).slice(0, 5).map(function (o) { return o.v; });
+  Q.drill.items = shuffleFresh(pool.map(function (x) { return { v: x }; }), function (o) { return dkey(o.v); }).slice(0, z.drill).map(function (o) { return o.v; });
   Q.aw = {}; Q.clinch = null; Q.started = false; Q.scores = false; Q.setId = null; Q.setName = ''; goStep(0);
   commit(); renderHome();
 }
 $('quickBtn').onclick = function () { quickQuiz(); toast(L('Your quiz is ready. Press Start when you are ready!', 'Handa na ang quiz mo. Pindutin ang Start kapag handa na!')); };
-$('reQuick').onclick = function () { if (!confirm(L('Replace all questions and Sword Drill verses with a new random quiz?', 'Papalitan lahat ng tanong at Sword Drill verses ng bagong random na quiz?'))) return; quickQuiz(); };
+$('reQuick').onclick = function () { if (!confirm(L('Replace all questions and Sword Drill items with a new random quiz of this length?', 'Papalitan lahat ng tanong at Sword Drill items ng bagong random na quiz na ganito kahaba?'))) return; quickQuiz(); };
 $('goSaved').onclick = function () { $('savedH').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 $('goDrill').onclick = function () { $('qWrap').classList.remove('hide'); $('drillFold').open = true; $('drillFold').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 $('startBtn').onclick = function () {
