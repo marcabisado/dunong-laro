@@ -91,6 +91,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .pk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
 .pk input{width:22px;height:22px;margin-top:2px;flex:none}
 .pk small{display:block;color:var(--soft)}
+.pk .anshid{font-style:italic}
+.ansbtn{border:0;background:none;color:#2f6f3e;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:2px 0;font-style:normal}
+.anssw{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:6px 0 10px}.anssw label{font-weight:600;display:flex;gap:6px;align-items:center}.anssw input{width:18px;height:18px}.anssw small{color:var(--soft);flex-basis:100%}
 .sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 8px}
 .ans{display:grid;grid-template-columns:28px 1fr 90px 36px;gap:8px;align-items:center;margin:6px 0}
 .ans b{text-align:center;color:var(--soft)}
@@ -372,6 +375,7 @@ body.svmode #packList .pk small{display:none}
   </div>
   <p class="fresh" id="freshPacks"></p>
   <div class="qlang" id="packLang"></div>
+  <p class="anssw gameonly" id="ansSw"></p>
   <p class="played gameonly" id="packPlayed"></p>
   <div class="card gameonly" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>🎲 <span class="l-en">Random rounds</span><span class="l-tl">Random na rounds</span></b>
     <select id="prN" aria-label="How many"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
@@ -962,6 +966,7 @@ function fmFromValue(v) {
   if (v.indexOf('p:') === 0) { var it = packItem(v.slice(2)); if (!it) return null; var x = packRound(it); return { q: x.q, answers: x.answers }; }
   return null;
 }
+var fmAns = {}; // Fast Money answers hidden on the setup page unless the host taps Show
 function drawFast() {
   var f = fmS();
   $('fmTeamSel').innerHTML = [0, 1].map(function (i) { return '<option value="' + i + '"' + (f.team === i ? ' selected' : '') + '>' + esc(teamName(i)) + '</option>'; }).join('');
@@ -973,11 +978,12 @@ function drawFast() {
   $('fmSlots').innerHTML = f.qs.slice(0, 5).map(function (q, s) {
     return '<div class="fmslot"><span class="n">' + (s + 1) + '</span><div class="b"><select data-fs="' + s + '" aria-label="Question ' + (s + 1) + '">' +
       (q ? '<option value="keep" selected>' + esc(q.q) + '</option>' : '<option value="" selected>' + esc(L('— Choose a question —', '— Pumili ng tanong —')) + '</option>') + choices + '</select>' +
-      (q ? '<small>' + (playedAt(q.q) ? '<span class="badge warn">✓ ' + T('played before', 'nalaro na') + '</span> ' : '') + q.answers.map(function (a) { return esc(a.t) + ' ' + a.p; }).join(' · ') + '</small>' : '') + '</div>' +
+      (q ? '<small>' + (playedAt(q.q) ? '<span class="badge warn">✓ ' + T('played before', 'nalaro na') + '</span> ' : '') + (fmAns[s] ? q.answers.map(function (a) { return esc(a.t) + ' ' + a.p; }).join(' · ') + ' <button type="button" class="ansbtn" data-fans="' + s + '">' + T('Hide', 'Itago') + '</button>' : '<i>' + T(q.answers.length + ' answers hidden', q.answers.length + ' sagot, nakatago') + '</i> · <button type="button" class="ansbtn" data-fans="' + s + '">👁 ' + T('Show answers', 'Ipakita ang sagot') + '</button>') + '</small>' : '') + '</div>' +
       '<button class="roll" data-roll="' + s + '" title="' + esc(L('Random question', 'Random na tanong')) + '" aria-label="Random question">🎲</button>' +
       (q ? '<button class="ico" data-fx="' + s + '" aria-label="Remove">✕</button>' : '') + '</div>';
   }).join('');
   $('fmSlots').querySelectorAll('[data-fs]').forEach(function (sel) { sel.onchange = function () { var x = fmFromValue(sel.value); if (x) { fmS().qs[+sel.dataset.fs] = x; commit(); } drawFast(); }; });
+  $('fmSlots').querySelectorAll('[data-fans]').forEach(function (x) { x.onclick = function () { var k = +x.dataset.fans; if (fmAns[k]) delete fmAns[k]; else fmAns[k] = 1; drawFast(); }; });
   $('fmSlots').querySelectorAll('[data-roll]').forEach(function (b) { b.onclick = function () { fmRandom([+b.dataset.roll]); }; });
   var src = fmSrc(), packsAll = FEUD_PACKS.map(function (p) { return '<option value="' + p.id + '"' + (src === p.id ? ' selected' : '') + '>' + esc(pli(p.name)) + '</option>'; }).join('');
   $('fmPlayed').innerHTML = '✓ ' + playedInfo(fmPool(src).map(function (x) { return x.q; }));
@@ -1186,11 +1192,14 @@ function packRandom(n, src) {
   var take = pool.slice(0, n); take.forEach(function (it) { G.rounds.push(packRound(it)); });
   return take.length;
 }
+var ansAll = false, ansShown = {}; // answers hidden by default on the Ready-made list (the host may also be a player)
 function renderPacks() {
   var srcSel = $('prSrc'), cur = srcSel.value || load('dunongFeudPrSrc', 'all');
   srcSel.innerHTML = '<option value="all">' + esc(L('All ready-made questions', 'Lahat ng ready-made questions')) + '</option>' + FEUD_PACKS.map(function (p) { return '<option value="' + p.id + '">' + esc(pli(p.name)) + '</option>'; }).join('');
   srcSel.value = [].some.call(srcSel.options, function (o) { return o.value === cur; }) ? cur : 'all';
   packLangBox('packLang', renderPacks);
+  $('ansSw').innerHTML = '<label><input type="checkbox" id="ansAllCb"' + (ansAll ? ' checked' : '') + '> ' + T('Show all answers', 'Ipakita lahat ng sagot') + '</label> <small>' + T('Answers are hidden so the host can also play without seeing them. The host needs the answers during the game (on the laptop screen or the printed sheet).', 'Nakatago ang mga sagot para makapaglaro rin ang host nang hindi nakikita ang mga ito. Kailangan ng host ang mga sagot habang naglalaro (sa laptop o sa naka-print na sheet).') + '</small>';
+  $('ansAllCb').onchange = function () { ansAll = this.checked; if (!ansAll) ansShown = {}; renderPacks(); };
   $('freshPacks').innerHTML = freshNotice();
   var allQ = []; FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it) { allQ.push(it.q[0]); }); });
   $('packPlayed').innerHTML = '✓ ' + playedInfo(allQ); var pr = $('packPlayed').querySelector('[data-preset]'); if (pr) pr.onclick = resetPlayed;
@@ -1199,9 +1208,10 @@ function renderPacks() {
     var pn = p.items.filter(isNewQ).length;
     return '<div class="pack"><h3>' + esc(pli(p.name)) + (pn ? ' <span class="badge new">🆕 ' + T(pn + ' new', pn + ' bago') + '</span>' : '') + ' <button class="btn sm alt" data-all="' + p.id + '">' + (all ? T('Untick all', 'Alisin lahat') : T('Tick all', 'I-tsek lahat')) + ' (' + p.items.length + ')</button></h3>' + p.items.map(function (it, j) {
       var id = p.id + ':' + j;
-      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(pli(it.q)) + (isNewQ(it) ? '<span class="badge new">🆕 ' + T('New', 'Bago') + '</span>' : '') + (playedAt(it.q[0]) ? '<span class="badge warn">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b><small>' + it.a.map(function (a) { return esc(plang() === 'en' ? a[0] : a[1]); }).join(' · ') + '</small></span></label>';
+      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(pli(it.q)) + (isNewQ(it) ? '<span class="badge new">🆕 ' + T('New', 'Bago') + '</span>' : '') + (playedAt(it.q[0]) ? '<span class="badge warn">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b>' + (ansAll || ansShown[id] ? '<small>' + it.a.map(function (a) { return esc(plang() === 'en' ? a[0] : a[1]); }).join(' · ') + (ansAll ? '' : ' <button type="button" class="ansbtn" data-ans="' + id + '">' + T('Hide', 'Itago') + '</button>') + '</small>' : '<small class="anshid">' + T(it.a.length + ' answers hidden', it.a.length + ' sagot, nakatago') + ' · <button type="button" class="ansbtn" data-ans="' + id + '">👁 ' + T('Show answers', 'Ipakita ang sagot') + '</button></small>') + '</span></label>';
     }).join('') + '</div>';
   }).join('');
+  $('packList').querySelectorAll('[data-ans]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var k = b.dataset.ans; if (ansShown[k]) delete ansShown[k]; else ansShown[k] = 1; renderPacks(); }; });
   $('packList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) picked[c.dataset.id] = 1; else delete picked[c.dataset.id]; renderPacks(); }; });
   $('packList').querySelectorAll('[data-all]').forEach(function (b) { b.onclick = function () {
     var p = FEUD_PACKS.filter(function (q) { return q.id === b.dataset.all; })[0], all = p.items.every(function (it, j) { return picked[p.id + ':' + j]; });
@@ -1660,7 +1670,7 @@ function route() {
   document.body.classList.toggle('svmode', svMode);
   var v = h.indexOf('#edit/') === 0 ? 'edit' : h.indexOf('#survey/') === 0 ? 'survey' : h === '#survey-pick' ? 'packs' : h === '#survey-ideas' ? 'suggest' : h.slice(1);
   $('packBack').setAttribute('href', svMode ? '#new-survey' : '#home'); $('ideaBack').setAttribute('href', svMode ? '#new-survey' : '#home');
-  if (v === 'packs') picked = {};
+  if (v === 'packs') { picked = {}; ansAll = false; ansShown = {}; }
   if (v === 'suggest') ideaPick = {};
   if (!$('v-' + v)) v = 'home';
   document.querySelectorAll('.view').forEach(function (x) { x.classList.toggle('hide', x.id !== 'v-' + v); });
