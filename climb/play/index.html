@@ -67,6 +67,28 @@ input[type=text],textarea{width:100%}
 input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-offset:0;border-color:var(--mat)}
 .empty{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--soft)}
 .note{background:#fff8e1;border:1px solid #f5d77a;border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
+.steps{list-style:none;padding:0;margin:8px 0 10px}
+.step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px}
+.step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.step .sh h2{margin:0;font-size:21px;flex:1}
+.step .sn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--night);color:var(--em);display:grid;place-items:center;font-weight:800;font-size:19px}
+.step.done .sn{background:#2f9e55;color:#fff;font-size:0}.step.done .sn::after{content:"✓";font-size:20px}
+.step.now{border-color:var(--em);box-shadow:0 10px 26px -18px rgba(184,134,11,.9)}
+.step.now .sn{background:var(--em);color:#2a0a10;font-size:19px}.step.now .sn::after{content:none}
+.step .scount{font-weight:700;color:#2f7a45;font-size:15px}
+.step .hint{color:var(--soft);margin:0 0 10px;text-align:left;padding:0;font-size:16px;background:none;border:0}
+.step,.step p{text-align:left}
+#v-home .titleimg{width:min(100%,420px)}
+.step .or{margin:14px 0 8px;font-weight:600}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+@media(max-width:560px){#plList .pl .res{min-width:0;font-size:14px}#plList .pl input{flex:1 1 auto}.ways{grid-template-columns:1fr 1fr}.way small{display:none}.step{padding:14px 12px 16px}}
+.way{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:#fbfdf8;border-radius:12px;padding:10px 12px;color:inherit;cursor:pointer;min-height:44px;font:inherit}
+.way:hover{border-color:var(--em)}
+.way .ic{font-size:20px;line-height:1}
+.way b{font-size:15px}.way small{color:var(--soft);font-size:13px}
+.opts{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fbfdf8}
+.opts summary{cursor:pointer;font-weight:700;min-height:28px}
+.opts h3{font-size:17px;margin:14px 0 8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
 .chip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--em)}
@@ -197,40 +219,53 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 <main class="page view" id="v-home">
   <img class="titleimg" src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720">
   <h1>Bible Climb</h1>
-  <p class="lead"><span class="l-en">A Millionaire-style Bible quiz. One contestant at a time climbs 15 steps of harder and harder questions, with lifelines and safe steps. Play it on a projector at youth night, family day or a church party.</span><span class="l-tl">Millionaire-style na Bible quiz. Isa-isang contestant ang aakyat sa 15 hakbang ng palalim na palalim na tanong, may lifelines at safe steps. Laruin sa projector sa youth night, family day o church party.</span></p>
+  <p class="lead"><span class="l-en">A Millionaire-style Bible quiz: climb 15 steps of harder and harder questions, with lifelines and safe steps. Ready to play in 3 steps.</span><span class="l-tl">Millionaire-style na Bible quiz: aakyat sa 15 hakbang ng palalim na palalim na tanong, may lifelines at safe steps. Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-climb/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
   <p id="curSet" class="hide" style="margin:0 0 6px"></p>
+
+  <ol class="steps">
+    <li class="step done" id="st1">
+      <div class="sh"><span class="sn">1</span><h2><span class="l-en">Who will climb?</span><span class="l-tl">Sino ang aakyat?</span></h2></div>
+      <p class="hint"><span class="l-en">Type the names (optional). A contestant can be one person or a team. They climb one at a time.</span><span class="l-tl">I-type ang pangalan (optional). Puwedeng isang tao o isang team ang contestant. Isa-isa silang aakyat.</span></p>
+      <div class="players" id="plList"></div>
+      <p style="margin:8px 0 0"><button class="btn sm alt" id="addPl">＋ <span class="l-en">Add contestant</span><span class="l-tl">Magdagdag ng contestant</span></button> <button class="btn sm alt hide" id="resetRes">↺ <span class="l-en">Clear results</span><span class="l-tl">Burahin ang results</span></button></p>
+    </li>
+    <li class="step done" id="st2">
+      <div class="sh"><span class="sn">2</span><h2><span class="l-en">Questions</span><span class="l-tl">Mga tanong</span></h2><span class="scount" id="st2count"></span></div>
+      <p class="hint" id="st2hint"></p>
+      <div class="chips" id="qlang" style="margin:0 0 10px"></div>
+      <p class="played" id="qPlayed"></p>
+      <div id="myBox" class="hide">
+        <div class="chips" id="qmode" style="margin:0 0 10px"></div>
+        <div id="myQs"></div>
+      </div>
+      <p class="or" id="waysLbl"><span class="l-en">Want your own questions too? (optional)</span><span class="l-tl">Gusto ng sariling tanong? (optional)</span></p>
+      <div class="ways">
+        <button class="way" data-go="#edit/new"><span class="ic">✏️</span><b><span class="l-en">Type your own</span><span class="l-tl">Mag-type ng sarili</span></b><small><span class="l-en">Question, 4 choices, answer</span><span class="l-tl">Tanong, 4 choices, sagot</span></small></button>
+        <button class="way" data-go="#library"><span class="ic">🌐</span><b><span class="l-en">Library</span><span class="l-tl">Library</span></b><small><span class="l-en">Sets other churches shared</span><span class="l-tl">Sets na ibinahagi ng churches</span></small></button>
+        <button class="way" id="goSaved"><span class="ic">💾</span><b><span class="l-en">My saved sets</span><span class="l-tl">Naka-save kong sets</span></b><small><span class="l-en">Open a set you saved</span><span class="l-tl">Buksan ang na-save mo</span></small></button>
+        <button class="way" data-go="#bank"><span class="ic">📚</span><b><span class="l-en">See the question bank</span><span class="l-tl">Tingnan ang question bank</span></b><small><span class="l-en">All ready-made questions</span><span class="l-tl">Lahat ng ready-made</span></small></button>
+      </div>
+    </li>
+    <li class="step now" id="st3">
+      <div class="sh"><span class="sn">3</span><h2><span class="l-en">Play!</span><span class="l-tl">Maglaro!</span></h2></div>
+      <p class="hint" id="st3hint"></p>
+      <button class="btn big" id="startBtn">▶ <span class="l-en">Start climbing</span><span class="l-tl">Simulan ang pag-akyat</span></button>
+      <details class="opts">
+        <summary>⚙ <span class="l-en">Settings: lifelines and the ladder</span><span class="l-tl">Settings: lifelines at ang hagdan</span></summary>
+        <h3><span class="l-en">Lifelines</span><span class="l-tl">Lifelines</span></h3>
+        <div class="card" id="lifeBox"></div>
+        <h3><span class="l-en">The ladder</span><span class="l-tl">Ang hagdan</span></h3>
+        <div class="ladderprev" id="ladderPrev"></div>
+        <p style="color:var(--soft);font-size:15px;margin:8px 0 0"><span class="l-en">Steps 1–5 are Easy, 6–10 Average, 11–15 Difficult. 🛡 Safe steps: a wrong answer after them still keeps those points.</span><span class="l-tl">Easy ang hakbang 1–5, Average ang 6–10, Difficult ang 11–15. 🛡 Safe steps: kahit magkamali pagkatapos nito, mananatili ang points na iyon.</span></p>
+      </details>
+      <div class="note"><span class="l-en"><b>Using a projector or TV?</b> After you start, press <b>🖥 Two screens</b>: the TV shows only the board, and your laptop shows the right answer so only you can see it. Keys: A–D choose, Enter = final answer, Space = next, W = walk away, 5–8 = lifelines.</span><span class="l-tl"><b>May projector o TV?</b> Pagkasimula, pindutin ang <b>🖥 Two screens</b>: board lang ang nasa TV, at nasa laptop mo ang tamang sagot para ikaw lang ang makakita. Keys: A–D pumili, Enter = final answer, Space = susunod, W = walk away, 5–8 = lifelines.</span></div>
+    </li>
+  </ol>
+
+  <h2 id="savedH"><span class="l-en">Account and saved question sets</span><span class="l-tl">Account at naka-save na question sets</span></h2>
   <div class="church" id="churchBox"></div>
-
-  <h2><span class="l-en">1. Contestants</span><span class="l-tl">1. Contestants</span></h2>
-  <div class="players" id="plList"></div>
-  <p><button class="btn sm alt" id="addPl">＋ <span class="l-en">Contestant</span><span class="l-tl">Contestant</span></button> <button class="btn sm alt" id="resetRes">↺ <span class="l-en">Clear results</span><span class="l-tl">Burahin ang results</span></button> <small style="color:var(--soft)"><span class="l-en">A contestant can be one person or a team.</span><span class="l-tl">Puwedeng isang tao o isang team ang contestant.</span></small></p>
-
-  <h2><span class="l-en">2. Questions</span><span class="l-tl">2. Mga tanong</span></h2>
-  <div class="chips" id="qlang" style="margin:0 0 10px"></div>
-  <div class="chips" id="qmode" style="margin:0 0 10px"></div>
-  <p class="played" id="qPlayed"></p>
-  <p style="margin:0 0 8px">
-    <button class="btn sm" data-go="#bank">📚 <span class="l-en">See the question bank</span><span class="l-tl">Tingnan ang question bank</span></button>
-    <button class="btn sm alt" data-go="#edit/new">✏️ <span class="l-en">Type our own question</span><span class="l-tl">Mag-type ng sariling tanong</span></button>
-    <button class="btn sm alt" data-go="#library">🌐 <span class="l-en">Library from other churches</span><span class="l-tl">Library ng ibang churches</span></button>
-  </p>
-  <div id="myQs"></div>
-
-  <h2><span class="l-en">3. Lifelines</span><span class="l-tl">3. Lifelines</span></h2>
-  <div class="card" id="lifeBox"></div>
-
-  <h2><span class="l-en">4. The ladder</span><span class="l-tl">4. Ang hagdan</span></h2>
-  <div class="ladderprev" id="ladderPrev"></div>
-  <p style="color:var(--soft);font-size:15px;margin:8px 0 0"><span class="l-en">Steps 1–5 are Easy, 6–10 Average, 11–15 Difficult. 🛡 Safe steps: a wrong answer after them still keeps those points.</span><span class="l-tl">Easy ang hakbang 1–5, Average ang 6–10, Difficult ang 11–15. 🛡 Safe steps: kahit magkamali pagkatapos nito, mananatili ang points na iyon.</span></p>
-
-  <p style="margin-top:20px">
-    <button class="btn big" id="startBtn">▶ <span class="l-en">Start climbing</span><span class="l-tl">Simulan ang pag-akyat</span></button>
-    <button class="btn alt" id="saveSetBtn">💾 <span class="l-en">Save our questions</span><span class="l-tl">I-save ang sariling tanong</span></button>
-  </p>
-  <div class="note"><span class="l-en"><b>Projector tip:</b> on the game screen press <b>🖥 Two screens</b>. The TV window shows the board; your laptop shows the right answer only to you. Keys: A–D choose, Enter = final answer, Space = next, W = walk away, 5–8 = lifelines.</span><span class="l-tl"><b>Tip sa projector:</b> sa game screen, pindutin ang <b>🖥 Two screens</b>. Board lang ang nasa TV window; sa laptop mo lang makikita ang tamang sagot. Keys: A–D pumili, Enter = final answer, Space = susunod, W = walk away, 5–8 = lifelines.</span></div>
-
-  <h2><span class="l-en">Our saved question sets</span><span class="l-tl">Naka-save na question sets namin</span></h2>
+  <p style="margin:0 0 8px"><button class="btn sm alt hide" id="saveSetBtn">💾 <span class="l-en">Save our questions as a set</span><span class="l-tl">I-save ang sariling tanong bilang set</span></button></p>
   <div id="mySets"></div>
 </main>
 
@@ -655,7 +690,7 @@ function renderHome() {
   $('plList').innerHTML = A.players.map(function (p, i) {
     return '<div class="pl"><b>' + (i + 1) + '</b><input type="text" maxlength="30" data-pn="' + i + '" value="' + esc(p.name) + '" placeholder="' + esc(L('Contestant ', 'Contestant ') + (i + 1)) + '"><span class="res">' + (p.pts == null ? '—' : fmt(p.pts) + ' pts' + (p.how === 'won' ? ' 🏆' : p.how === 'walk' ? ' 🚶' : '')) + '</span><button class="ico" data-pgo="' + i + '" title="' + esc(L('Climb now', 'Umakyat na')) + '">▶</button><button class="ico" data-px="' + i + '" aria-label="Remove">✕</button></div>';
   }).join('');
-  $('plList').querySelectorAll('[data-pn]').forEach(function (x) { x.oninput = function () { A.players[+x.dataset.pn].name = x.value.trim().slice(0, 30); commit(); }; });
+  $('plList').querySelectorAll('[data-pn]').forEach(function (x) { x.oninput = function () { A.players[+x.dataset.pn].name = x.value.trim().slice(0, 30); commit(); homeSteps(); }; });
   $('plList').querySelectorAll('[data-px]').forEach(function (x) { x.onclick = function () { if (A.players.length <= 1) return; A.players.splice(+x.dataset.px, 1); A.climb = null; commit(); renderHome(); }; });
   $('plList').querySelectorAll('[data-pgo]').forEach(function (x) { x.onclick = function () { if (A.climb && !confirm(L('Stop the current climb and start this contestant?', 'Itigil ang kasalukuyang pag-akyat at simulan ang contestant na ito?'))) return; if (startClimb(+x.dataset.pgo)) { commit(); openBoard(); } }; });
   $('addPl').disabled = A.players.length >= 20;
@@ -680,7 +715,23 @@ function renderHome() {
   $('lifeBox').innerHTML = Object.keys(LIFE).map(function (k, i) { return '<label class="pk" style="margin:4px 0"><input type="checkbox" data-life="' + k + '"' + (A.life[k] ? ' checked' : '') + '><span><b>' + LIFE[k][2] + ' ' + esc(L(LIFE[k][0], LIFE[k][1])) + '</b><small>' + [T('Removes two wrong answers.', 'Tinatanggal ang dalawang maling sagot.'), T('The audience raises hands for A, B, C or D; you tap to count them.', 'Itataas ng audience ang kamay para sa A, B, C o D; i-tap mo para bilangin.'), T('The contestant may ask one friend for 30 seconds.', 'Puwedeng magtanong ang contestant sa isang kaibigan sa loob ng 30 segundo.'), T('The contestant may search the Bible for 60 seconds.', 'Puwedeng maghanap sa Biblia ang contestant sa loob ng 60 segundo.')][i] + ' · ' + T('key ', 'key ') + (i + 5) + '</small></span></label>'; }).join('');
   $('lifeBox').querySelectorAll('[data-life]').forEach(function (x) { x.onchange = function () { A.life[x.dataset.life] = x.checked; commit(); }; });
   $('ladderPrev').innerHTML = LADDER.map(function (v, i) { return '<span class="' + (SAFE.indexOf(i) >= 0 ? 'safe' : '') + '"><b>' + (i + 1) + '</b>' + (SAFE.indexOf(i) >= 0 ? '🛡 ' : '') + fmt(v) + '</span>'; }).join('');
+  homeSteps();
 }
+/* ---- 3-step setup: ready-made questions are always ready, so Start works right away ---- */
+function homeSteps() {
+  var nc = A.custom.length, nb = AK_BANK.length, any = A.players.some(function (p) { return p.pts != null; });
+  var nxt = nextPlayer(), np = A.players.length;
+  $('resetRes').classList.toggle('hide', !any);
+  $('myBox').classList.toggle('hide', !nc);
+  $('saveSetBtn').classList.toggle('hide', !nc);
+  $('st2count').innerHTML = '✓ ' + (A.mode === 'mine' && nc ? T(nc + ' of your questions', nc + ' sariling tanong') : T(nb + ' ready-made' + (nc ? ' + ' + nc + ' of yours' : ''), nb + ' ready-made' + (nc ? ' + ' + nc + ' sarili' : '')));
+  $('st2hint').innerHTML = T('Ready! The game picks a new Bible question for each step, questions not played yet first. Nothing else to do here. Just choose the language on the board:',
+    'Handa na! Pipili ang laro ng bagong Bible question sa bawat hakbang, uunahin ang hindi pa nalalaro. Wala ka nang kailangang gawin dito. Piliin lang ang wika sa board:');
+  $('st3hint').innerHTML = A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock') ? T('A climb is in progress. Press the button to go back to it.', 'May umaakyat pa. Pindutin ang button para bumalik dito.')
+    : nxt < 0 ? T('Everyone has climbed. Press Start to play again, or add a contestant.', 'Nakaakyat na ang lahat. Pindutin ang Start para maglaro ulit, o magdagdag ng contestant.')
+    : T('Everything is ready. Press Start, then show the screen to everyone. First up: ', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat. Unang aakyat: ') + '<b>' + esc(pname(nxt)) + '</b>' + (np > 1 ? ' (' + T(np + ' contestants', np + ' contestants') + ')' : '');
+}
+$('goSaved').onclick = function () { $('savedH').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 $('addPl').onclick = function () { if (A.players.length < 20) { A.players.push({ name: '', pts: null }); commit(); renderHome(); } };
 $('resetRes').onclick = function () { if (!confirm(L('Clear all results and start over?', 'Burahin lahat ng results at magsimula ulit?'))) return; A.players.forEach(function (p) { p.pts = null; p.how = null; }); A.climb = null; A.usedToday = {}; commit(); renderHome(); };
 $('startBtn').onclick = function () { if (A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock')) { openBoard(); return; } A.climb = null; if (nextPlayer() < 0) { if (!confirm(L('Everyone has played. Clear the results and play again?', 'Nakapaglaro na ang lahat. Burahin ang results at maglaro ulit?'))) { openBoard(); return; } A.players.forEach(function (p) { p.pts = null; p.how = null; }); } openBoard(); };
