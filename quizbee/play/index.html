@@ -202,6 +202,12 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .fresh{display:block;background:#eaf7ee;border:1px solid #bfe3c9;color:#1f5f35;border-radius:12px;padding:8px 12px;font-size:15px;margin:12px 0 4px}
 .fresh b{color:#17492a}
 .pbadge.new{background:#2f9e55;color:#fff;border-color:#2f9e55}
+.rv{cursor:pointer;border-radius:8px;outline-offset:2px}
+.rv:not(.open) .qshow{display:none}.rv.open .qhid{display:none}
+.rows .q .qhid b{color:var(--soft);font-weight:700}
+.rv.open{background:#fff8e6}
+.hidebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#f3f0ff;border:1px solid #d9d0ff;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:15px}
+.hidebar .chip{padding:4px 10px;font-size:14px}.hidebar .btn{margin:0}
 .steps{list-style:none;padding:0;margin:8px 0 10px}
 .step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px;position:relative}
 .step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
@@ -268,6 +274,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
       <div class="chips" id="qlang" style="margin:12px 0 10px"></div>
       <div id="qWrap" class="hide">
         <p class="played" id="qPlayed"></p>
+        <div class="hidebar" id="hideBar"></div>
         <div id="qList"></div>
         <details class="opts" id="drillFold">
           <summary>⚔️ Sword Drill: <span id="drillSum"></span></summary>
@@ -695,6 +702,26 @@ document.addEventListener('keydown', function (e) {
 setInterval(function () { if (!AUD && !$('board').classList.contains('hide')) { var was = $('hostTag').classList.contains('hide'); if (was === audienceOpen()) renderBoard(); } }, 2000);
 
 /* ---------- home ---------- */
+/* ---- hidden questions on the setup page: the host may also be a player ---- */
+var REV = {}, REVT = {};
+function rvOpen(k, cls) { return '<span class="rv' + (cls ? ' ' + cls : '') + (REV[k] ? ' open' : '') + '" data-rv="' + esc(k) + '" role="button" tabindex="0" aria-expanded="' + !!REV[k] + '">'; }
+function rvSet(k, on) {
+  if (on) REV[k] = 1; else delete REV[k];
+  clearTimeout(REVT[k]); delete REVT[k];
+  if (on && Q.autoHide !== 0) REVT[k] = setTimeout(function () { rvSet(k, false); }, (Q.autoHide || 10) * 1000);
+  document.querySelectorAll('[data-rv]').forEach(function (el) { if (el.dataset.rv === k) { el.classList.toggle('open', !!on); el.setAttribute('aria-expanded', !!on); } });
+}
+function rvAll(on) { document.querySelectorAll('#v-home [data-rv]').forEach(function (el) { rvSet(el.dataset.rv, on); }); }
+document.addEventListener('click', function (e) { var el = e.target.closest && e.target.closest('#v-home [data-rv]'); if (el) rvSet(el.dataset.rv, !REV[el.dataset.rv]); });
+document.addEventListener('keydown', function (e) { var el = e.target.closest && e.target.closest('#v-home [data-rv]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rvSet(el.dataset.rv, !REV[el.dataset.rv]); } });
+function renderHideBar() {
+  var ah = Q.autoHide === 0 ? 0 : 10;
+  $('hideBar').innerHTML = '<span>🔒 ' + T('Questions are hidden so you can play too. Tap one to show it.', 'Nakatago ang mga tanong para makapaglaro ka rin. I-tap para makita.') + '</span>' +
+    '<span style="font-weight:600">' + T('Hide again:', 'Itago ulit:') + '</span><button class="chip" data-ah="10" aria-pressed="' + (ah === 10) + '">' + T('after 10 seconds', 'pagkalipas ng 10 segundo') + '</button><button class="chip" data-ah="0" aria-pressed="' + (ah === 0) + '">' + T('when I tap it', 'kapag in-tap ko') + '</button>' +
+    '<button class="btn sm alt" id="rvShowAll">👁 ' + T('Show all', 'Ipakita lahat') + '</button><button class="btn sm alt" id="rvHideAll">🔒 ' + T('Hide all', 'Itago lahat') + '</button>';
+  $('hideBar').querySelectorAll('[data-ah]').forEach(function (b) { b.onclick = function () { Q.autoHide = +b.dataset.ah; commit(); Object.keys(REV).forEach(function (k) { rvSet(k, true); }); renderHideBar(); }; });
+  $('rvShowAll').onclick = function () { rvAll(true); }; $('rvHideAll').onclick = function () { rvAll(false); };
+}
 function renderHome() {
   renderChurch(); if (CH && !SETS) loadSets(); else renderSets();
   $('curSet').classList.toggle('hide', !Q.setName); $('curSet').innerHTML = Q.setName ? '📂 Set: <b>' + esc(Q.setName) + '</b>' : '';
@@ -708,7 +735,7 @@ function renderHome() {
   ['easy', 'average', 'difficult', 'clincher'].forEach(function (r) {
     var l = qsOf(r);
     h += '<div class="round-h"><h3><span class="pill ' + PILL[r] + '">' + esc(rn(r)) + '</span></h3><small style="color:var(--soft)">' + l.length + ' ' + (l.length === 1 ? T('question', 'tanong') : T('questions', 'tanong')) + ' · ' + pts(r) + ' pt · ' + secs(r) + 's</small><button class="btn sm alt" data-addr="' + r + '" title="' + esc(L('Type a question', 'Mag-type ng tanong')) + '">＋</button><button class="btn sm alt" data-rnd="' + r + '" title="' + esc(L('Add 5 random questions', 'Magdagdag ng 5 random na tanong')) + '">🎲 +5</button></div>';
-    h += l.length ? '<ul class="rows">' + l.map(function (i, j) { var q = Q.qs[i]; return '<li><span class="n">' + (j + 1) + '</span><span class="q">' + esc(uiQ(q)) + (q.qt ? ' <span class="pill s">EN/TL</span>' : '') + '<small>' + ({ mc: L('Multiple choice', 'Multiple choice'), tf: L('True or false', 'Tama o mali'), id: L('Identification', 'Identification') })[q.type] + ' · ' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + (q.ref ? ' · ' + esc(q.ref) : '') + (playedAt(qkey(q.q)) ? ' <span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</small></span><button class="ico" data-up="' + i + '" aria-label="Move up">↑</button><button class="ico" data-rr="' + i + '" title="' + esc(L('Change to another random question', 'Palitan ng ibang random na tanong')) + '" aria-label="Random">🎲</button><button class="ico" data-ed="' + i + '" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" aria-label="Remove">✕</button></li>'; }).join('') + '</ul>' : '<div class="empty">' + (r === 'clincher' ? T('Optional: questions for breaking a tie at the end.', 'Optional: mga tanong para sa tie-breaker sa dulo.') : T('No questions yet.', 'Wala pang tanong.')) + '</div>';
+    h += l.length ? '<ul class="rows">' + l.map(function (i, j) { var q = Q.qs[i]; return '<li><span class="n">' + (j + 1) + '</span>' + rvOpen('q:' + qkey(q.q), 'q') + '<span class="qhid"><b>🔒 ' + T('Hidden question', 'Nakatagong tanong') + '</b><small>' + ({ mc: L('Multiple choice', 'Multiple choice'), tf: L('True or false', 'Tama o mali'), id: L('Identification', 'Identification') })[q.type] + ' · ' + T('tap to show', 'i-tap para makita') + (playedAt(qkey(q.q)) ? ' <span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</small></span><span class="qshow">' + esc(uiQ(q)) + (q.qt ? ' <span class="pill s">EN/TL</span>' : '') + '<small>' + ({ mc: L('Multiple choice', 'Multiple choice'), tf: L('True or false', 'Tama o mali'), id: L('Identification', 'Identification') })[q.type] + ' · ' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + (q.ref ? ' · ' + esc(q.ref) : '') + (playedAt(qkey(q.q)) ? ' <span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + ' · ' + T('tap to hide', 'i-tap para itago') + '</small></span></span><button class="ico" data-up="' + i + '" aria-label="Move up">↑</button><button class="ico" data-rr="' + i + '" title="' + esc(L('Change to another random question', 'Palitan ng ibang random na tanong')) + '" aria-label="Random">🎲</button><button class="ico" data-ed="' + i + '" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" aria-label="Remove">✕</button></li>'; }).join('') + '</ul>' : '<div class="empty">' + (r === 'clincher' ? T('Optional: questions for breaking a tie at the end.', 'Optional: mga tanong para sa tie-breaker sa dulo.') : T('No questions yet.', 'Wala pang tanong.')) + '</div>';
   });
   $('qList').innerHTML = h;
   $('qList').querySelectorAll('[data-addr]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/new-' + b.dataset.addr; }; });
@@ -728,7 +755,7 @@ function renderHome() {
   var m = ql();
   $('qlang').innerHTML = '<span style="font-weight:600;margin-right:4px">' + T('Board language:', 'Wika sa board:') + '</span>' + [['en', 'English'], ['tl', 'Tagalog'], ['both', 'English + Tagalog']].map(function (x) { return '<button class="chip" data-ql="' + x[0] + '" aria-pressed="' + (m === x[0]) + '">' + x[1] + '</button>'; }).join('');
   $('qlang').querySelectorAll('[data-ql]').forEach(function (b) { b.onclick = function () { Q.qlang = b.dataset.ql; commit(); renderHome(); }; });
-  renderDrill(); renderSettings(); homeSteps();
+  renderDrill(); renderSettings(); renderHideBar(); homeSteps();
 }
 function ansText(q) { var tl = lang() === 'tl'; return q.type === 'mc' ? LET[q.ai] + '. ' + ((tl && q.ct && q.ct[q.ai]) || q.choices[q.ai] || '') : q.type === 'tf' ? (q.ai === 1 ? L('True', 'Tama') : L('False', 'Mali')) : (tl && q.at) || q.a; }
 $('addTeam').onclick = function () { if (Q.teams.length < 10) { Q.teams.push({ name: '' }); commit(); renderHome(); } };
@@ -737,7 +764,7 @@ function renderDrill() {
   $('drillBox').innerHTML = '<label class="pk" style="margin-top:0"><input type="checkbox" id="dOn"' + (d.on ? ' checked' : '') + '><span><b>' + T('Include a Sword Drill round', 'Isama ang Sword Drill round') + '</b><small>' + T('Players race to find a Bible verse (or book) in their own Bibles. Commands: Attention, Draw swords, Charge!', 'Mag-uunahan ang players sa paghanap ng Bible verse (o aklat) sa sarili nilang Biblia. Commands: Attention, Draw swords, Charge!') + '</small></span></label>' +
     '<div class="chips" style="margin:8px 0"><button class="chip" data-mode="verse" aria-pressed="' + (d.mode === 'verse') + '">' + T('Find the verse', 'Hanapin ang talata') + '</button><button class="chip" data-mode="book" aria-pressed="' + (d.mode === 'book') + '">' + T('Find the book (for kids)', 'Hanapin ang aklat (para sa bata)') + '</button>' +
     '<select id="dPos" aria-label="When"><option value="0"' + (pos === 0 ? ' selected' : '') + '>' + L('First round', 'Unang round') + '</option><option value="1"' + (pos === 1 ? ' selected' : '') + '>' + L('After Easy', 'Pagkatapos ng Easy') + '</option><option value="2"' + (pos === 2 ? ' selected' : '') + '>' + L('After Average', 'Pagkatapos ng Average') + '</option><option value="3"' + (pos === 3 ? ' selected' : '') + '>' + L('Last round', 'Huling round') + '</option></select></div>' +
-    '<div class="chips" id="dItems" style="margin:8px 0">' + (d.items.length ? d.items.map(function (x, i) { return '<span class="chip">' + (i + 1) + '. ' + esc(x) + (playedAt(dkey(x)) ? ' <span class="pbadge" style="margin:0">✓</span>' : '') + '<button data-dx="' + i + '" aria-label="Remove">✕</button></span>'; }).join('') : '<span style="color:var(--soft)">' + T('No ' + (d.mode === 'book' ? 'books' : 'verses') + ' yet.', 'Wala pang ' + (d.mode === 'book' ? 'aklat' : 'talata') + '.') + '</span>') + '</div>' +
+    '<div class="chips" id="dItems" style="margin:8px 0">' + (d.items.length ? d.items.map(function (x, i) { return '<span class="chip">' + rvOpen('d:' + dkey(x), '') + (i + 1) + '. <span class="qhid">🔒</span><span class="qshow">' + esc(x) + '</span></span>' + (playedAt(dkey(x)) ? ' <span class="pbadge" style="margin:0">✓</span>' : '') + '<button data-dx="' + i + '" aria-label="Remove">✕</button></span>'; }).join('') : '<span style="color:var(--soft)">' + T('No ' + (d.mode === 'book' ? 'books' : 'verses') + ' yet.', 'Wala pang ' + (d.mode === 'book' ? 'aklat' : 'talata') + '.') + '</span>') + '</div>' +
     '<p style="margin:6px 0"><button class="btn sm" id="dRand">🎲 ' + T('Add 5 random', 'Magdagdag ng 5 random') + '</button>' + (d.mode === 'verse' ? '<label style="font-size:14px;margin-right:8px"><input type="checkbox" id="dHard"> ' + T('include harder books', 'isama ang mas mahirap na aklat') + '</label>' : '') + '<button class="btn sm alt" id="dType">✏️ ' + T('Type one', 'Mag-type') + '</button>' + (d.items.length ? '<button class="btn sm alt" id="dClear">🗑 ' + T('Clear', 'Burahin lahat') + '</button>' : '') + '</p>' +
     '<p style="margin:6px 0;font-size:15px">' + T('Points:', 'Points:') + ' 🥇 <input type="number" min="0" max="100" data-dp="0" value="' + d.pts[0] + '" style="width:70px"> 🥈 <input type="number" min="0" max="100" data-dp="1" value="' + d.pts[1] + '" style="width:70px"> 🥉 <input type="number" min="0" max="100" data-dp="2" value="' + d.pts[2] + '" style="width:70px"></p>';
   $('dOn').onchange = function () { Q.drill.on = this.checked; commit(); homeSteps(); };
