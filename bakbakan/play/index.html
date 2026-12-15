@@ -59,6 +59,27 @@ h2{font-size:22px;margin:26px 0 10px}
 .rounds select{border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff}
 .ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:36px;font-size:16px;color:var(--ink)}
 .teams{display:flex;gap:12px;flex-wrap:wrap}
+.steps{list-style:none;padding:0;margin:8px 0 10px;counter-reset:none}
+.step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px;position:relative}
+.step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.step .sh h2{margin:0;font-size:21px;flex:1}
+.step .sn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:19px}
+.step.done .sn{background:#2f9e55;color:#fff;font-size:0}.step.done .sn::after{content:"✓";font-size:20px}
+.step.now{border-color:var(--gold);box-shadow:0 10px 26px -18px rgba(168,119,15,.9)}
+.step .scount{font-weight:700;color:#2f7a45;font-size:15px}
+.step .hint{color:var(--soft);margin:0 0 10px}
+.step .quick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.step .quick .btn{margin:0}
+.step .or{margin:14px 0 8px;font-weight:600}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+@media(max-width:560px){.ways{grid-template-columns:1fr 1fr}.way small{display:none}.step{padding:14px 12px 16px}}
+.way{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:#fffdf7;border-radius:12px;padding:10px 12px;color:inherit;cursor:pointer;min-height:44px}
+.way:hover{border-color:var(--gold)}
+.way .ic{font-size:20px;line-height:1}
+.way b{font-size:15px}.way small{color:var(--soft);font-size:13px}
+.step .rounds{margin:0 0 10px}
+.btn.start.off{background:#d9d4c7;color:#5b5446;box-shadow:none}
+.step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
 .teams label{flex:1 1 220px;font-weight:600;font-size:14px;color:var(--soft)}
 input[type=text],textarea,input[type=number]{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font-size:17px}
 input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-offset:0;border-color:var(--mat)}
@@ -277,39 +298,55 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <!-- HOME / SETUP -->
 <main class="page view" id="v-home">
-  <img src="/bakbakan/title-640.jpg" srcset="/bakbakan/title-640.jpg 640w, /bakbakan/title.jpg 1280w" sizes="(max-width:700px) 100vw, 460px" alt="" width="640" height="360" style="width:min(100%,460px);height:auto;border-radius:14px;display:block;margin:0 0 10px;box-shadow:0 12px 30px -18px rgba(0,0,0,.6)">
+  <img src="/bakbakan/title-640.jpg" srcset="/bakbakan/title-640.jpg 640w, /bakbakan/title.jpg 1280w" sizes="(max-width:700px) 100vw, 460px" alt="" width="640" height="360" style="width:min(100%,380px);height:auto;border-radius:14px;display:block;margin:0 0 10px;box-shadow:0 12px 30px -18px rgba(0,0,0,.6)">
   <h1>Bible Bakbakan</h1>
   <p style="margin:-4px 0 8px;font-weight:800;color:#a8770f;font-size:19px"><span class="l-en">Guess the top answers!</span><span class="l-tl">Hulaan ang top sagot!</span></p>
+  <p class="lead"><span class="l-en">A Family Feud-style game for church groups. Set it up in 3 steps.</span><span class="l-tl">Family Feud-style na laro para sa church groups. I-set up sa 3 hakbang.</span></p>
   <p id="curSet" class="hide" style="margin:0 0 6px"></p>
-  <p class="lead"><span class="l-en">A Family Feud-style game for church groups. Two teams guess the most popular answers. Pick ready-made Bible questions, type your own, or survey your church first for real answers.</span><span class="l-tl">Family Feud-style na laro para sa church groups. Huhulaan ng dalawang team ang pinakasikat na sagot. Pumili ng ready-made Bible questions, mag-type ng sarili, o mag-survey muna sa church para totoong sagot ang lumabas.</span></p>
 
+  <ol class="steps">
+    <li class="step done" id="st1">
+      <div class="sh"><span class="sn">1</span><h2><span class="l-en">Name the two teams</span><span class="l-tl">Pangalanan ang dalawang team</span></h2></div>
+      <div class="teams">
+        <label><span class="l-en">Team 1</span><span class="l-tl">Team 1</span><input type="text" id="teamA" maxlength="24"></label>
+        <label><span class="l-en">Team 2</span><span class="l-tl">Team 2</span><input type="text" id="teamB" maxlength="24"></label>
+      </div>
+    </li>
+    <li class="step" id="st2">
+      <div class="sh"><span class="sn">2</span><h2><span class="l-en">Choose the questions</span><span class="l-tl">Pumili ng mga tanong</span></h2><span class="scount" id="st2count"></span></div>
+      <div id="quickBox">
+        <p class="hint"><span class="l-en">Fastest way: let the game pick 5 ready-made Bible and church questions for you (about 20–30 minutes of play). The last round is worth double.</span><span class="l-tl">Pinakamabilis: hayaang pumili ang laro ng 5 ready-made Bible at church questions (mga 20–30 minutong laro). Doble ang points sa huling round.</span></p>
+        <div class="quick"><button class="btn big" id="quickBtn">🎲 <span class="l-en">Pick 5 questions for me</span><span class="l-tl">Pumili ng 5 tanong para sa akin</span></button><div class="qlang" id="homeLang"></div></div>
+        <p class="or"><span class="l-en">Or choose them yourself:</span><span class="l-tl">O ikaw ang pumili:</span></p>
+      </div>
+      <ul class="rounds" id="roundList"></ul>
+      <p class="or hide" id="waysLbl"><span class="l-en">Add more questions:</span><span class="l-tl">Magdagdag pa ng tanong:</span></p>
+      <div class="ways">
+        <button class="way" data-go="#packs"><span class="ic">📖</span><b><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></b><small><span class="l-en">Pick from 90+ questions</span><span class="l-tl">Pumili sa 90+ tanong</span></small></button>
+        <button class="way" data-go="#edit/new"><span class="ic">✏️</span><b><span class="l-en">Type your own</span><span class="l-tl">Mag-type ng sarili</span></b><small><span class="l-en">Question, answers, points</span><span class="l-tl">Tanong, sagot, points</span></small></button>
+        <button class="way" data-go="#new-survey"><span class="ic">📱</span><b><span class="l-en">Survey your church</span><span class="l-tl">Mag-survey sa church</span></b><small><span class="l-en">Real answers from phones</span><span class="l-tl">Totoong sagot mula sa phones</span></small></button>
+        <button class="way" data-go="#library"><span class="ic">📚</span><b><span class="l-en">Library</span><span class="l-tl">Library</span></b><small><span class="l-en">Sets other churches shared</span><span class="l-tl">Sets na ibinahagi ng churches</span></small></button>
+        <button class="way" data-go="#suggest"><span class="ic">💡</span><b><span class="l-en">Question ideas</span><span class="l-tl">Question ideas</span></b><small><span class="l-en">For surveys or your own</span><span class="l-tl">Para sa survey o sarili</span></small></button>
+        <button class="way" id="goSaved"><span class="ic">💾</span><b><span class="l-en">My saved sets</span><span class="l-tl">Naka-save kong sets</span></b><small><span class="l-en">Open a set you saved</span><span class="l-tl">Buksan ang na-save mo</span></small></button>
+      </div>
+      <p id="roundTools" class="hide"><button class="btn sm alt" id="reQuick">🎲 <span class="l-en">Replace with 5 random questions</span><span class="l-tl">Palitan ng 5 random na tanong</span></button> <button class="btn sm alt" id="clearRounds">✕ <span class="l-en">Remove all</span><span class="l-tl">Alisin lahat</span></button> <small style="color:var(--soft)">(<span class="l-en">×2 and ×3 multiply the points</span><span class="l-tl">dino-doble o tini-triple ng ×2 at ×3 ang points</span>)</small></p>
+    </li>
+    <li class="step" id="st3">
+      <div class="sh"><span class="sn">3</span><h2><span class="l-en">Play!</span><span class="l-tl">Maglaro!</span></h2></div>
+      <p class="hint" id="st3hint"></p>
+      <button class="btn big start" id="startBtn">▶ <span class="l-en">Start game</span><span class="l-tl">Simulan ang laro</span></button>
+      <p class="more2">
+        <button class="btn sm alt" id="sheetBtn">🖨 <span class="l-en">Print host answer sheet</span><span class="l-tl">I-print ang answer sheet</span></button>
+        <button class="btn sm alt" id="saveSetBtn">💾 <span class="l-en">Save as a set</span><span class="l-tl">I-save bilang set</span></button>
+        <button class="btn sm alt" id="resetScores">↺ <span class="l-en">New game (scores to 0)</span><span class="l-tl">Bagong laro (scores sa 0)</span></button>
+      </p>
+      <div class="note"><span class="l-en"><b>Using a projector or TV?</b> After you start, press <b>🖥 Two screens</b>: the TV shows only the board, and your laptop shows the answers so only you can see them.</span><span class="l-tl"><b>May projector o TV?</b> Pagkasimula, pindutin ang <b>🖥 Two screens</b>: board lang ang nasa TV, at nasa laptop mo ang mga sagot para ikaw lang ang makakita.</span></div>
+      <div class="card fmcard" id="fmCard"></div>
+    </li>
+  </ol>
+
+  <h2 id="savedH"><span class="l-en">Account and saved sets</span><span class="l-tl">Account at naka-save na sets</span></h2>
   <div class="church" id="churchBox"></div>
-  <div class="grid">
-    <button class="choice" data-go="#packs"><span class="ic">📖</span><b><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></b><span><span class="l-en">Bible stories, youth, kids, family, Christmas and Easter, in English or Tagalog.</span><span class="l-tl">Bible stories, youth, kids, pamilya, Pasko at Easter, sa English o Tagalog.</span></span></button>
-    <button class="choice" data-go="#new-survey"><span class="ic">📱</span><b><span class="l-en">Make a survey</span><span class="l-tl">Gumawa ng survey</span></b><span><span class="l-en">People answer on their phones. Their top answers go on the board.</span><span class="l-tl">Sasagot ang mga tao sa phone nila. Ang top answers nila ang ilalagay sa board.</span></span></button>
-    <button class="choice" data-go="#edit/new"><span class="ic">✏️</span><b><span class="l-en">Type your own round</span><span class="l-tl">Mag-type ng sariling round</span></b><span><span class="l-en">Write a question with answers and points.</span><span class="l-tl">Isulat ang tanong, mga sagot at points.</span></span></button>
-    <button class="choice" data-go="#library"><span class="ic">📚</span><b><span class="l-en">Library from other churches</span><span class="l-tl">Library ng ibang churches</span></b><span><span class="l-en">Question sets that churches shared for everyone.</span><span class="l-tl">Question sets na ibinahagi ng churches para sa lahat.</span></span></button>
-    <button class="choice" data-go="#suggest"><span class="ic">💡</span><b><span class="l-en">Question ideas</span><span class="l-tl">Question ideas</span></b><span><span class="l-en">Over 80 ideas by topic. Use them in a survey or add your own answers.</span><span class="l-tl">Mahigit 80 ideas ayon sa topic. Gamitin sa survey o lagyan ng sariling sagot.</span></span></button>
-  </div>
-
-  <h2><span class="l-en">Your game</span><span class="l-tl">Ang laro mo</span></h2>
-  <div class="teams">
-    <label><span class="l-en">Team 1 name</span><span class="l-tl">Pangalan ng Team 1</span><input type="text" id="teamA" maxlength="24"></label>
-    <label><span class="l-en">Team 2 name</span><span class="l-tl">Pangalan ng Team 2</span><input type="text" id="teamB" maxlength="24"></label>
-  </div>
-  <p style="margin:16px 0 8px;font-weight:600"><span class="l-en">Rounds</span><span class="l-tl">Rounds</span> <small style="color:var(--soft);font-weight:400">(<span class="l-en">×2 and ×3 multiply the points</span><span class="l-tl">dino-doble o tini-triple ng ×2 at ×3 ang points</span>)</small></p>
-  <ul class="rounds" id="roundList"></ul>
-  <div class="empty hide" id="noRounds"><span class="l-en">No rounds yet. Add ready-made questions, survey results or your own round above.</span><span class="l-tl">Wala pang round. Magdagdag ng ready-made questions, survey results o sariling round sa itaas.</span></div>
-  <p style="margin-top:16px">
-    <button class="btn big" id="startBtn">▶ <span class="l-en">Start game</span><span class="l-tl">Simulan ang laro</span></button>
-    <button class="btn alt" id="saveSetBtn">💾 <span class="l-en">Save as a set</span><span class="l-tl">I-save bilang set</span></button>
-    <button class="btn alt" id="sheetBtn">🖨 <span class="l-en">Host answer sheet</span><span class="l-tl">Answer sheet ng host</span></button>
-    <button class="btn alt" id="resetScores">↺ <span class="l-en">New game (scores to 0)</span><span class="l-tl">Bagong laro (scores sa 0)</span></button>
-  </p>
-  <div class="card fmcard" id="fmCard"></div>
-  <div class="note"><span class="l-en"><b>Tip for projectors:</b> on the game screen press <b>🖥 Two screens</b>. One window (for the TV) shows the board; the window on your laptop shows the answers so only you can see them.</span><span class="l-tl"><b>Tip sa projector:</b> sa game screen, pindutin ang <b>🖥 Two screens</b>. Ang isang window (para sa TV) ay board lang; ang window sa laptop mo ay may makikitang sagot, ikaw lang ang makakakita.</span></div>
-
-  <h2><span class="l-en">Saved sets</span><span class="l-tl">Naka-save na sets</span></h2>
   <div id="mySets"></div>
 
   <h2><span class="l-en">My surveys</span><span class="l-tl">Surveys ko</span></h2>
@@ -1034,7 +1071,7 @@ function renderHome() {
       '<select data-m="' + i + '" aria-label="Points multiplier">' + [1, 2, 3].map(function (m) { return '<option value="' + m + '"' + (mult(r) === m ? ' selected' : '') + '>×' + m + '</option>'; }).join('') + '</select>' +
       '<button class="ico" data-up="' + i + '" title="Move up" aria-label="Move up">↑</button><button class="ico" data-ed="' + i + '" title="Edit" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" title="Remove" aria-label="Remove">✕</button></li>';
   }).join('');
-  $('noRounds').classList.toggle('hide', G.rounds.length > 0);
+  homeSteps();
   ul.querySelectorAll('[data-m]').forEach(function (s) { s.onchange = function () { G.rounds[+s.dataset.m].mult = +s.value; commit(); }; });
   ul.querySelectorAll('[data-up]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.up; if (!i) return; var t = G.rounds[i]; G.rounds[i] = G.rounds[i - 1]; G.rounds[i - 1] = t; commit(); renderHome(); }; });
   ul.querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/' + b.dataset.ed; }; });
@@ -1045,7 +1082,50 @@ function renderHome() {
   }).join('') + '</div>' : '<div class="empty">' + T('No surveys yet.', 'Wala pang survey.') + '</div>';
 }
 ['teamA', 'teamB'].forEach(function (id, i) { $(id).oninput = function () { G.teams[i].name = $(id).value.trim().slice(0, 24); commit(); }; });
-$('startBtn').onclick = function () { if (G.fm && G.fm.on) { G.fm.on = false; commit(); } openBoard(); };
+/* ---- 3-step setup: state of each step, quick pick, and a Start button that always leads somewhere ---- */
+function roundsReady() { return G.rounds.length > 0 && G.rounds.every(function (r) { return r.answers.length; }); }
+function homeSteps() {
+  var n = G.rounds.length, ok = roundsReady();
+  $('st2').classList.toggle('done', ok); $('st2').classList.toggle('now', !ok);
+  $('st3').classList.toggle('now', ok);
+  $('st2count').innerHTML = n ? T(n + ' round' + (n > 1 ? 's' : '') + ' ready', n + ' round ang handa') : '';
+  $('quickBox').classList.toggle('hide', n > 0);
+  $('roundTools').classList.toggle('hide', !n); $('waysLbl').classList.toggle('hide', !n);
+  packLangBox('homeLang', renderHome);
+  $('startBtn').classList.toggle('off', !ok);
+  $('st3hint').innerHTML = ok ? T('Everything is ready. Press Start, then show the screen to everyone.', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat.')
+    : n ? T('Some rounds still need answers (see step 2).', 'May round pang walang sagot (tingnan ang step 2).') : T('Choose the questions in step 2 first, or press Start and the game will pick them for you.', 'Pumili muna ng tanong sa step 2, o pindutin ang Start at ang laro na ang pipili para sa iyo.');
+}
+/* 5 ready-made questions: never-played first (per account/device), one per pack where possible, Quick Questions saved for Fast Money; last round ×2 */
+function quickRounds(n) {
+  var pool = [];
+  FEUD_PACKS.forEach(function (p) { if (p.id !== 'quick') p.items.forEach(function (it) { pool.push({ p: p.id, it: it }); }); });
+  for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  pool.forEach(function (x) { x.at = playedAt(x.it.q[0]); });
+  pool.sort(function (a, b) { return a.at - b.at; });
+  var out = [], used = {};
+  pool.forEach(function (x) { if (out.length < n && !used[x.p] && !x.at) { out.push(x); used[x.p] = 1; } });
+  pool.forEach(function (x) { if (out.length < n && out.indexOf(x) < 0) out.push(x); });
+  G.rounds = out.map(function (x, k) { var r = packRound(x.it); if (k === out.length - 1 && out.length > 2) r.mult = 2; return r; });
+  G.setId = null; G.setName = ''; G.teams.forEach(function (t) { t.score = 0; }); G.cur = 0; startRound(0); G.started = false; if (G.fm) G.fm.on = false;
+  commit(); renderHome();
+}
+$('quickBtn').onclick = function () { quickRounds(5); toast(L('5 questions picked. Press Start when you are ready!', 'Nakapili ng 5 tanong. Pindutin ang Start kapag handa na!')); };
+$('reQuick').onclick = function () { if (!confirm(L('Replace your rounds with 5 random ready-made questions?', 'Papalitan ang rounds mo ng 5 random na ready-made questions?'))) return; quickRounds(5); };
+$('clearRounds').onclick = function () { if (!confirm(L('Remove all rounds?', 'Alisin ang lahat ng round?'))) return; G.rounds = []; G.cur = 0; G.setId = null; G.setName = ''; G.started = false; commit(); renderHome(); };
+$('goSaved').onclick = function () { $('savedH').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('startBtn').onclick = function () {
+  if (G.fm && G.fm.on) { G.fm.on = false; commit(); }
+  if (!G.rounds.length) {
+    modal('<h2>' + T('No questions yet', 'Wala pang tanong') + '</h2><p>' + T('Let the game pick 5 ready-made questions and start now?', 'Hayaang pumili ang laro ng 5 ready-made questions at magsimula na?') + '</p>' +
+      '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mQuickGo">🎲 ' + T('Pick 5 and start', 'Pumili ng 5 at magsimula') + '</button><button class="btn alt" id="mChoose">' + T('I will choose them', 'Ako ang pipili') + '</button></p>');
+    $('mQuickGo').onclick = function () { closeModal(); quickRounds(5); location.hash = '#play'; };
+    $('mChoose').onclick = function () { closeModal(); $('st2').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    return;
+  }
+  if (!roundsReady()) { $('st2').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  openBoard();
+};
 $('resetScores').onclick = function () { if (!confirm(L('Start a new game? Scores go back to 0 and the game starts at round 1.', 'Magsimula ng bagong laro? Babalik sa 0 ang scores at magsisimula sa round 1.'))) return; G.teams.forEach(function (t) { t.score = 0; }); startRound(0); G.started = false; if (G.fm) G.fm.on = false; commit(); toast(L('Scores reset.', 'Na-reset ang scores.')); };
 $('sheetBtn').onclick = function () {
   $('sheet').innerHTML = '<h1>Bible Bakbakan · ' + L('Host answer sheet', 'Answer sheet ng host') + '</h1>' + G.rounds.map(function (r, i) {
@@ -1353,7 +1433,7 @@ function langLabel(l) { return l === 'en' ? 'English' : l === 'tl' ? 'Tagalog' :
 function noAns(rs) { return rs.filter(function (r) { return !r.answers.length; }).length; }
 function renderSets() {
   var box = $('mySets'); if (!box) return;
-  if (!CH) { box.innerHTML = '<div class="empty">' + T('Sign in as a church to save question sets online.', 'Mag-sign in bilang church para mag-save ng question sets online.') + '</div>'; return; }
+  if (!CH) { box.innerHTML = '<div class="empty">' + T('Sign in (church or personal account) to save question sets online.', 'Mag-sign in (church o personal na account) para mag-save ng question sets online.') + '</div>'; return; }
   if (!SETS) { box.innerHTML = '<p>' + T('Loading…', 'Naglo-load…') + '</p>'; return; }
   if (!SETS.length) { box.innerHTML = '<div class="empty">' + T('No sets yet. Build your rounds above, then press 💾 Save as a set.', 'Wala pang set. Buuin ang rounds sa itaas, tapos pindutin ang 💾 I-save bilang set.') + '</div>'; return; }
   box.innerHTML = '<div class="grid">' + SETS.map(function (x, i) {
