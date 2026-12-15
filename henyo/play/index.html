@@ -246,7 +246,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 <main class="page view hide" id="v-bank">
   <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
   <h1><span class="l-en">Word bank</span><span class="l-tl">Word bank</span></h1>
-  <p class="lead"><span class="l-en">Ready-made Bible words in English and Tagalog: people, places, things, animals and events. Each turn picks words at random, fresh ones first.</span><span class="l-tl">Ready-made na salita mula sa Biblia sa English at Tagalog: tao, lugar, bagay, hayop at pangyayari. Random na pumipili ang bawat turn, inuuna ang hindi pa nalalaro.</span></p>
+  <p class="lead"><span class="l-en">Ready-made Bible words in English and Tagalog: people, places, things, animals and events. Each turn picks words at random, fresh ones first. 🆕 New words are added every month.</span><span class="l-tl">Ready-made na salita mula sa Biblia sa English at Tagalog: tao, lugar, bagay, hayop at pangyayari. Random na pumipili ang bawat turn, inuuna ang hindi pa nalalaro. 🆕 May bagong salita na idinadagdag bawat buwan.</span></p>
   <div class="chips" id="bankTabs"></div>
   <p class="played" id="bankPlayed"></p>
   <div id="bankList"></div>
@@ -666,8 +666,8 @@ function homeSteps() {
   $('st2count').innerHTML = !np ? '✕ ' + T('0 words', '0 salita')
     : '✓ ' + (filtered ? T(np + ' words match', np + ' salita ang tugma') : T(nb + ' ready-made' + (nc ? ' + ' + nc + ' of yours' : ''), nb + ' ready-made' + (nc ? ' + ' + nc + ' sarili' : '')));
   $('st2hint').innerHTML = !np ? T('No words match your settings. Open ⚙ Settings in step 3 and turn on more levels or categories.', 'Walang tugmang salita sa settings mo. Buksan ang ⚙ Settings sa step 3 at mag-on ng mas maraming level o kategorya.')
-    : T('Ready! Each turn the game picks a new Bible word, words not played yet first. Nothing else to do here. Just choose the language of the word on the board:',
-      'Handa na! Bawat turn, pipili ang laro ng bagong salita mula sa Biblia, uunahin ang hindi pa nalalaro. Wala ka nang kailangang gawin dito. Piliin lang ang wika ng salita sa board:');
+    : T('Ready! Each turn the game picks a new Bible word, words not played yet first. <b>🆕 New words are added every month.</b> Nothing else to do here. Just choose the language of the word on the board:',
+      'Handa na! Bawat turn, pipili ang laro ng bagong salita mula sa Biblia, uunahin ang hindi pa nalalaro. <b>🆕 May bagong salita na idinadagdag bawat buwan.</b> Wala ka nang kailangang gawin dito. Piliin lang ang wika ng salita sa board:');
   var on = CATS.filter(function (c) { return A.cats[c]; });
   $('st3sum').innerHTML = (A.mode === 'rapid' ? T('Rapid', 'Rapid') : T('Classic', 'Classic')) + ' · ' + Math.floor(A.secs / 60) + ':' + ('0' + A.secs % 60).slice(-2) + ' ' + T('per turn', 'bawat turn') +
     ' · ' + T(A.rounds + (A.rounds > 1 ? ' turns' : ' turn') + ' per team', A.rounds + ' turn bawat team') +
