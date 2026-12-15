@@ -212,6 +212,19 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .anstime .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .anstime small{display:block;color:var(--soft);margin-top:6px;font-size:14px}
 .tchips{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:middle}.tchips .chip{padding:3px 9px;font-size:13px}
+.rfold{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 8px}
+.rfold>summary{list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;cursor:pointer;min-height:48px;border-radius:14px}
+.rfold>summary::-webkit-details-marker{display:none}
+.rfold>summary:hover{background:#fffbef}
+.rfold .rmeta{flex:1;color:var(--soft);font-size:15px}.rfold .rmeta b{color:var(--ink,#222)}
+.rfold .rshow{flex:none;font-weight:700;font-size:14px;background:var(--dark);color:var(--honey);border-radius:999px;padding:5px 12px}
+.rfold .rshow::after{content:" ▾"}.rfold[open] .rshow::after{content:" ▴"}
+.rfold .rshow .c,.rfold[open] .rshow .o{display:none}.rfold[open] .rshow .c{display:inline}
+.rfold .rbody{padding:0 12px 12px}
+.rfold .rtools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.rfold .rtools .btn{margin:0}
+@media(max-width:560px){.rfold>summary{gap:6px 10px}.rfold .rmeta{order:3;flex-basis:100%;font-size:14px}.rfold .rshow{margin-left:auto}.rfold .rbody{padding:0 8px 10px}}
+#qWrap:not(:has(.rfold[open])):not(:has(#drillFold[open])) .hidebar{display:none}
+@media(max-width:560px){#qList .rows li{flex-wrap:wrap;gap:6px 8px;padding:8px}#qList .rows .q{flex:1 1 calc(100% - 44px);min-width:0}#qList .rows li .ico:first-of-type{margin-left:38px}#qList .rows .q .qhid b{display:inline}}
 .steps{list-style:none;padding:0;margin:8px 0 10px}
 .step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px;position:relative}
 .step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
@@ -284,8 +297,11 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
           <summary>⚔️ Sword Drill: <span id="drillSum"></span></summary>
           <div id="drillBox" style="margin-top:10px"></div>
         </details>
-        <div class="chips sizes" id="qSize2" style="margin:14px 0 6px"></div>
+        <details class="opts" id="changeFold">
+          <summary>🎲 <span class="l-en">Change the quiz: new random questions, length, remove all</span><span class="l-tl">Baguhin ang quiz: bagong random na tanong, haba, alisin lahat</span></summary>
+        <div class="chips sizes" id="qSize2" style="margin:10px 0 6px"></div>
         <p id="roundTools" style="margin:6px 0 0"><button class="btn sm alt" id="reQuick">🎲 <span class="l-en">Replace with a new random quiz</span><span class="l-tl">Palitan ng bagong random na quiz</span></button> <button class="btn sm danger" id="clearBtn">✕ <span class="l-en">Remove all</span><span class="l-tl">Alisin lahat</span></button></p>
+        </details>
       </div>
       <p class="or" id="waysLbl"><span class="l-en">Or choose them yourself:</span><span class="l-tl">O ikaw ang pumili:</span></p>
       <div class="ways">
@@ -707,6 +723,9 @@ document.addEventListener('keydown', function (e) {
 setInterval(function () { if (!AUD && !$('board').classList.contains('hide')) { var was = $('hostTag').classList.contains('hide'); if (was === audienceOpen()) renderBoard(); } }, 2000);
 
 /* ---------- home ---------- */
+/* ---- question lists by level are folded (closed by default) so step 3 is easy to reach ---- */
+var ROPEN = {};
+document.addEventListener('toggle', function (e) { var d = e.target; if (d && d.dataset && d.dataset.rf) { if (d.open) ROPEN[d.dataset.rf] = 1; else delete ROPEN[d.dataset.rf]; } }, true);
 /* ---- hidden questions on the setup page: the host may also be a player ---- */
 var REV = {}, REVT = {};
 function rvOpen(k, cls) { return '<span class="rv' + (cls ? ' ' + cls : '') + (REV[k] ? ' open' : '') + '" data-rv="' + esc(k) + '" role="button" tabindex="0" aria-expanded="' + !!REV[k] + '">'; }
@@ -739,8 +758,11 @@ function renderHome() {
   var h = '';
   ['easy', 'average', 'difficult', 'clincher'].forEach(function (r) {
     var l = qsOf(r);
-    h += '<div class="round-h"><h3><span class="pill ' + PILL[r] + '">' + esc(rn(r)) + '</span></h3><small style="color:var(--soft)">' + l.length + ' ' + (l.length === 1 ? T('question', 'tanong') : T('questions', 'tanong')) + ' · ' + pts(r) + ' pt · ' + secs(r) + 's</small><button class="btn sm alt" data-addr="' + r + '" title="' + esc(L('Type a question', 'Mag-type ng tanong')) + '">＋</button><button class="btn sm alt" data-rnd="' + r + '" title="' + esc(L('Add 5 random questions', 'Magdagdag ng 5 random na tanong')) + '">🎲 +5</button></div>';
+    var cnt = l.length + ' ' + (l.length === 1 ? T('question', 'tanong') : T('questions', 'tanong'));
+    h += '<details class="rfold" data-rf="' + r + '"' + (ROPEN[r] ? ' open' : '') + '><summary><span class="pill ' + PILL[r] + '">' + esc(rn(r)) + '</span><span class="rmeta"><b>' + cnt + '</b> · ' + pts(r) + ' pt · ' + secs(r) + 's</span><span class="rshow"><span class="o">' + T('Show', 'Ipakita') + '</span><span class="c">' + T('Close', 'Isara') + '</span></span></summary><div class="rbody">' +
+      '<p class="rtools"><button class="btn sm alt" data-addr="' + r + '" title="' + esc(L('Type a question', 'Mag-type ng tanong')) + '">＋ ' + T('Type a question', 'Mag-type ng tanong') + '</button><button class="btn sm alt" data-rnd="' + r + '" title="' + esc(L('Add 5 random questions', 'Magdagdag ng 5 random na tanong')) + '">🎲 +5</button></p>';
     h += l.length ? '<ul class="rows">' + l.map(function (i, j) { var q = Q.qs[i]; return '<li><span class="n">' + (j + 1) + '</span>' + rvOpen('q:' + qkey(q.q), 'q') + '<span class="qhid"><b>🔒 ' + T('Hidden question', 'Nakatagong tanong') + '</b><small>' + ({ mc: L('Multiple choice', 'Multiple choice'), tf: L('True or false', 'Tama o mali'), id: L('Identification', 'Identification') })[q.type] + ' · ' + T('tap to show', 'i-tap para makita') + (playedAt(qkey(q.q)) ? ' <span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</small></span><span class="qshow">' + esc(uiQ(q)) + (q.qt ? ' <span class="pill s">EN/TL</span>' : '') + '<small>' + ({ mc: L('Multiple choice', 'Multiple choice'), tf: L('True or false', 'Tama o mali'), id: L('Identification', 'Identification') })[q.type] + ' · ' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + (q.ref ? ' · ' + esc(q.ref) : '') + (playedAt(qkey(q.q)) ? ' <span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + ' · ' + T('tap to hide', 'i-tap para itago') + '</small></span></span><button class="ico" data-up="' + i + '" aria-label="Move up">↑</button><button class="ico" data-rr="' + i + '" title="' + esc(L('Change to another random question', 'Palitan ng ibang random na tanong')) + '" aria-label="Random">🎲</button><button class="ico" data-ed="' + i + '" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" aria-label="Remove">✕</button></li>'; }).join('') + '</ul>' : '<div class="empty">' + (r === 'clincher' ? T('Optional: questions for breaking a tie at the end.', 'Optional: mga tanong para sa tie-breaker sa dulo.') : T('No questions yet.', 'Wala pang tanong.')) + '</div>';
+    h += '</div></details>';
   });
   $('qList').innerHTML = h;
   $('qList').querySelectorAll('[data-addr]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/new-' + b.dataset.addr; }; });
