@@ -208,6 +208,10 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .rv.open{background:#fff8e6}
 .hidebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#f3f0ff;border:1px solid #d9d0ff;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:15px}
 .hidebar .chip{padding:4px 10px;font-size:14px}.hidebar .btn{margin:0}
+.anstime{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.anstime .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.anstime small{display:block;color:var(--soft);margin-top:6px;font-size:14px}
+.tchips{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:middle}.tchips .chip{padding:3px 9px;font-size:13px}
 .steps{list-style:none;padding:0;margin:8px 0 10px}
 .step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px;position:relative}
 .step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
@@ -296,6 +300,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <li class="step" id="st3">
       <div class="sh"><span class="sn">3</span><h2><span class="l-en">Play!</span><span class="l-tl">Maglaro!</span></h2></div>
       <p class="hint" id="st3hint"></p>
+      <div class="anstime" id="ansTime"></div>
       <button class="btn big start" id="startBtn">▶ <span class="l-en">Start the quiz bee</span><span class="l-tl">Simulan ang quiz bee</span></button>
       <p class="more2">
         <button class="btn sm alt" id="sheetBtn">🖨 <span class="l-en">Print host answer sheet</span><span class="l-tl">I-print ang answer sheet</span></button>
@@ -303,7 +308,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
         <button class="btn sm alt" id="resetBtn">↺ <span class="l-en">New game (scores to 0)</span><span class="l-tl">Bagong laro (scores sa 0)</span></button>
       </p>
       <details class="opts">
-        <summary>⚙ <span class="l-en">Settings: points and time per round</span><span class="l-tl">Settings: points at oras bawat round</span></summary>
+        <summary>⚙ <span class="l-en">Settings: points and time for each round</span><span class="l-tl">Settings: points at oras bawat round</span></summary>
         <div style="overflow-x:auto;margin-top:10px"><table class="settings" id="setTable"></table></div>
         <p style="color:var(--soft);font-size:15px;margin:8px 0 0"><span class="l-en">Sword Drill points and when it is played are in step 2 (⚔️ Sword Drill).</span><span class="l-tl">Nasa step 2 (⚔️ Sword Drill) ang points ng Sword Drill at kung kailan ito lalaruin.</span></p>
       </details>
@@ -790,10 +795,22 @@ function renderDrill() {
 }
 function renderSettings() {
   $('setTable').innerHTML = '<tr><th>' + T('Round', 'Round') + '</th><th>' + T('Points per correct answer', 'Points bawat tamang sagot') + '</th><th>' + T('Seconds', 'Segundo') + '</th></tr>' + ['easy', 'average', 'difficult', 'clincher'].map(function (r) {
-    return '<tr><td><span class="pill ' + PILL[r] + '">' + esc(rn(r)) + '</span></td><td><input type="number" min="0" max="100" data-sp="' + r + '" value="' + pts(r) + '"></td><td><input type="number" min="5" max="600" data-st="' + r + '" value="' + secs(r) + '"></td></tr>';
+    return '<tr><td><span class="pill ' + PILL[r] + '">' + esc(rn(r)) + '</span></td><td><input type="number" min="0" max="100" data-sp="' + r + '" value="' + pts(r) + '"></td><td style="white-space:nowrap"><input type="number" min="5" max="600" data-st="' + r + '" value="' + secs(r) + '"><span class="tchips">' + [10, 15, 30, 60].map(function (t) { return '<button class="chip" data-tq="' + r + ':' + t + '" aria-pressed="' + (secs(r) === t) + '">' + t + 's</button>'; }).join('') + '</span></td></tr>';
   }).join('');
   document.querySelectorAll('[data-sp]').forEach(function (x) { x.oninput = function () { Q.set[x.dataset.sp].p = Math.max(0, Math.min(100, Math.round(+x.value || 0))); commit(); }; });
-  document.querySelectorAll('[data-st]').forEach(function (x) { x.onchange = function () { Q.set[x.dataset.st].t = Math.max(5, Math.min(600, Math.round(+x.value || 30))); commit(); }; });
+  document.querySelectorAll('[data-st]').forEach(function (x) { x.onchange = function () { Q.set[x.dataset.st].t = Math.max(5, Math.min(600, Math.round(+x.value || 30))); commit(); renderHome(); }; });
+  document.querySelectorAll('[data-tq]').forEach(function (b) { b.onclick = function () { var v = b.dataset.tq.split(':'); Q.set[v[0]].t = +v[1]; commit(); renderHome(); }; });
+  renderAnsTime();
+}
+/* Answer time presets in step 3: same seconds for every round, or the standard 15 / 30 / 60 */
+var TROUNDS = ['easy', 'average', 'difficult', 'clincher'], TSTD = { easy: 15, average: 30, difficult: 60, clincher: 30 };
+function renderAnsTime() {
+  var same = TROUNDS.every(function (r) { return secs(r) === secs('easy'); }) ? secs('easy') : 0, std = TROUNDS.every(function (r) { return secs(r) === TSTD[r]; });
+  $('ansTime').innerHTML = '<div class="chips"><b style="margin-right:4px">⏱ ' + T('Time to answer:', 'Oras sa pagsagot:') + '</b>' +
+    [10, 15, 30].map(function (t) { return '<button class="chip" data-tall="' + t + '" aria-pressed="' + (same === t) + '">' + T(t + ' seconds', t + ' segundo') + '</button>'; }).join('') +
+    '<button class="chip" data-tall="std" aria-pressed="' + std + '">' + T('Standard', 'Karaniwan') + ' <small style="display:inline;margin:0;font-size:13px">15 / 30 / 60</small></button></div>' +
+    '<small>' + TROUNDS.map(function (r) { return esc(rn(r)) + ' ' + secs(r) + 's'; }).join(' · ') + ' · ' + T('change each round in ⚙ Settings below', 'puwedeng baguhin bawat round sa ⚙ Settings sa ibaba') + '</small>';
+  $('ansTime').querySelectorAll('[data-tall]').forEach(function (b) { b.onclick = function () { var v = b.dataset.tall; TROUNDS.forEach(function (r) { Q.set[r].t = v === 'std' ? TSTD[r] : +v; }); commit(); renderHome(); toast(v === 'std' ? L('Standard time: Easy 15 s, Average 30 s, Difficult 60 s.', 'Karaniwang oras: Easy 15 s, Average 30 s, Difficult 60 s.') : L(v + ' seconds to answer in every round.', v + ' segundo sa pagsagot sa bawat round.')); }; });
 }
 /* ---- 3-step setup (same idea as Bible Bakbakan and Bible Climb) ---- */
 function quizCount() { return Q.qs.filter(function (q) { return q.round !== 'clincher'; }).length + (Q.drill.on ? Q.drill.items.length : 0); }
