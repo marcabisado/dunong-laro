@@ -59,6 +59,30 @@ input[type=text],textarea{width:100%}
 input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-offset:0;border-color:var(--mat)}
 .empty{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--soft)}
 .note{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
+.steps{list-style:none;padding:0;margin:8px 0 10px}
+.step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px}
+.step,.step p{text-align:left}
+.step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.step .sh h2{margin:0;font-size:21px;flex:1}
+.step .sn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--vio);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:19px}
+.step.done .sn{background:#2f9e55;color:#fff;font-size:0}.step.done .sn::after{content:"✓";font-size:20px}
+.step.now{border-color:var(--lime2);box-shadow:0 10px 26px -18px rgba(76,29,149,.9)}
+.step.now .sn{background:var(--lime);color:var(--vio);font-size:19px}.step.now .sn::after{content:none}
+.step.warn{border-color:var(--red)}.step.warn .sn{background:var(--red);color:#fff;font-size:19px}.step.warn .sn::after{content:none}
+.step .scount{font-weight:700;color:#2f7a45;font-size:15px}.step.warn .scount{color:#b91c1c}
+.step .shint{color:var(--soft);margin:0 0 10px;font-size:16px;padding:0;min-height:0;text-align:left}
+.step .sum{margin:0 0 12px;font-weight:700;color:var(--vio2)}
+.step .or{margin:14px 0 8px;font-weight:600}
+#v-home .titleimg{width:min(100%,420px)}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+.way{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:#fbfdf8;border-radius:12px;padding:10px 12px;color:inherit;cursor:pointer;min-height:44px;font:inherit}
+.way:hover{border-color:var(--lime2)}
+.way .ic{font-size:20px;line-height:1}
+.way b{font-size:15px}.way small{color:var(--soft);font-size:13px}
+.opts{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fbfdf8}
+.opts summary{cursor:pointer;font-weight:700;min-height:28px}
+.opts h3{font-size:17px;margin:14px 0 8px}
+@media(max-width:560px){.ways{grid-template-columns:1fr 1fr}.way small{display:none}.step{padding:14px 12px 16px}.teams .tm .res{min-width:0;font-size:14px}.teams .tm input{flex:1 1 auto;min-width:0}}
 .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .chips>b{margin-right:4px}
 .chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
@@ -166,41 +190,55 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 <main class="page view" id="v-home">
   <img class="titleimg" src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720">
   <h1>Bible Henyo</h1>
-  <p class="lead"><span class="l-en">A Pinoy Henyo-style Bible guessing game. One player guesses a hidden Bible word. Their partner sees it and may only answer “Oo”, “Hindi” or “Pwede”. Beat the clock! Play it on a projector with teams.</span><span class="l-tl">Pinoy Henyo-style na Bible guessing game. Huhulaan ng isang player ang nakatagong salita mula sa Biblia. Nakikita ito ng partner niya at “Oo”, “Hindi” o “Pwede” lang ang puwedeng isagot. Talunin ang oras! Laruin sa projector kasama ang teams.</span></p>
+  <p class="lead"><span class="l-en">A Pinoy Henyo-style Bible guessing game: the guesser finds the hidden Bible word, and the partner may only answer “Oo”, “Hindi” or “Pwede”. Ready to play in 3 steps.</span><span class="l-tl">Pinoy Henyo-style na Bible guessing game: huhulaan ng manghuhula ang nakatagong salita mula sa Biblia, at “Oo”, “Hindi” o “Pwede” lang ang puwedeng isagot ng partner. Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-henyo/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
   <p id="curSet" class="hide" style="margin:0 0 6px"></p>
+
+  <ol class="steps">
+    <li class="step done" id="st1">
+      <div class="sh"><span class="sn">1</span><h2><span class="l-en">Name the teams</span><span class="l-tl">Pangalanan ang teams</span></h2></div>
+      <p class="shint"><span class="l-en">Type the team names (optional). Each turn, a team sends a pair: one guesser and one answerer.</span><span class="l-tl">I-type ang pangalan ng teams (optional). Bawat turn, magpapadala ang team ng pares: isang manghuhula at isang sasagot.</span></p>
+      <div class="teams" id="tmList"></div>
+      <p style="margin:8px 0 0"><button class="btn sm alt" id="addTm">＋ <span class="l-en">Add team</span><span class="l-tl">Magdagdag ng team</span></button> <button class="btn sm alt hide" id="resetSc">↺ <span class="l-en">Reset scores</span><span class="l-tl">I-reset ang scores</span></button></p>
+    </li>
+    <li class="step done" id="st2">
+      <div class="sh"><span class="sn">2</span><h2><span class="l-en">Words</span><span class="l-tl">Mga salita</span></h2><span class="scount" id="st2count"></span></div>
+      <p class="shint" id="st2hint"></p>
+      <div class="chips" id="cLang"></div>
+      <p class="played" id="qPlayed"></p>
+      <div id="myWs"></div>
+      <p class="or"><span class="l-en">Want your own words too? (optional)</span><span class="l-tl">Gusto ng sariling salita? (optional)</span></p>
+      <div class="ways">
+        <button class="way" data-go="#edit/new"><span class="ic">✏️</span><b><span class="l-en">Add your own word</span><span class="l-tl">Magdagdag ng sariling salita</span></b><small><span class="l-en">Word, category, reference</span><span class="l-tl">Salita, kategorya, reference</span></small></button>
+        <button class="way" data-go="#library"><span class="ic">🌐</span><b><span class="l-en">Library</span><span class="l-tl">Library</span></b><small><span class="l-en">Sets other churches shared</span><span class="l-tl">Sets na ibinahagi ng churches</span></small></button>
+        <button class="way" id="goSaved"><span class="ic">💾</span><b><span class="l-en">My saved sets</span><span class="l-tl">Naka-save kong sets</span></b><small><span class="l-en">Open a set you saved</span><span class="l-tl">Buksan ang na-save mo</span></small></button>
+        <button class="way" data-go="#bank"><span class="ic">📚</span><b><span class="l-en">See the word bank</span><span class="l-tl">Tingnan ang word bank</span></b><small><span class="l-en">All ready-made words</span><span class="l-tl">Lahat ng ready-made</span></small></button>
+      </div>
+    </li>
+    <li class="step now" id="st3">
+      <div class="sh"><span class="sn">3</span><h2><span class="l-en">Play!</span><span class="l-tl">Maglaro!</span></h2></div>
+      <p class="shint" id="st3hint"></p>
+      <p class="sum" id="st3sum"></p>
+      <button class="btn big" id="startBtn">▶ <span class="l-en">Start the game</span><span class="l-tl">Simulan ang laro</span></button>
+      <details class="opts" id="optsBox">
+        <summary>⚙ <span class="l-en">Settings: mode, time, turns, level and categories</span><span class="l-tl">Settings: mode, oras, turns, level at kategorya</span></summary>
+        <h3><span class="l-en">How to play</span><span class="l-tl">Paano maglaro</span></h3>
+        <div class="chips" id="cMode"></div>
+        <div class="chips" id="cSecs"></div>
+        <div class="chips" id="cRounds"></div>
+        <div class="chips" id="cPass"></div>
+        <h3><span class="l-en">Which words</span><span class="l-tl">Aling salita</span></h3>
+        <div class="chips" id="cLevel"></div>
+        <div class="chips" id="cCats"></div>
+        <div class="chips" id="cShow"></div>
+      </details>
+      <div class="note"><span class="l-en"><b>Using a projector or TV?</b> The guesser stands with their back to the screen; their partner and the audience face it. After you start, press <b>🖥 Two screens</b>: the TV keeps the word hidden until the timer starts, and your laptop shows it to you first. Keys: Space = start or pause, Enter = Nahulaan (got it), P = pass, N = next team.</span><span class="l-tl"><b>May projector o TV?</b> Nakatalikod sa screen ang manghuhula; nakaharap dito ang partner niya at ang audience. Pagkasimula, pindutin ang <b>🖥 Two screens</b>: nakatago sa TV ang salita hanggang magsimula ang oras, at sa laptop mo ito unang makikita. Keys: Space = simula o pause, Enter = Nahulaan, P = pass, N = susunod na team.</span></div>
+    </li>
+  </ol>
+
+  <h2 id="savedH"><span class="l-en">Account and saved word sets</span><span class="l-tl">Account at naka-save na word sets</span></h2>
   <div class="church" id="churchBox"></div>
-
-  <h2><span class="l-en">1. Teams</span><span class="l-tl">1. Teams</span></h2>
-  <div class="teams" id="tmList"></div>
-  <p><button class="btn sm alt" id="addTm">＋ Team</button> <button class="btn sm alt" id="resetSc">↺ <span class="l-en">Reset scores</span><span class="l-tl">I-reset ang scores</span></button> <small style="color:var(--soft)"><span class="l-en">Each team sends a pair: one guesser and one answerer.</span><span class="l-tl">Magpapadala ang bawat team ng pares: isang manghuhula at isang sasagot.</span></small></p>
-
-  <h2><span class="l-en">2. How to play</span><span class="l-tl">2. Paano maglaro</span></h2>
-  <div class="chips" id="cMode"></div>
-  <div class="chips" id="cSecs"></div>
-  <div class="chips" id="cRounds"></div>
-  <div class="chips" id="cPass"></div>
-
-  <h2><span class="l-en">3. Words</span><span class="l-tl">3. Mga salita</span></h2>
-  <div class="chips" id="cLevel"></div>
-  <div class="chips" id="cCats"></div>
-  <div class="chips" id="cLang"></div>
-  <div class="chips" id="cShow"></div>
-  <p class="played" id="qPlayed"></p>
-  <p style="margin:0 0 8px">
-    <button class="btn sm" data-go="#bank">📚 <span class="l-en">See the word bank</span><span class="l-tl">Tingnan ang word bank</span></button>
-    <button class="btn sm alt" data-go="#edit/new">✏️ <span class="l-en">Add our own word</span><span class="l-tl">Magdagdag ng sariling salita</span></button>
-    <button class="btn sm alt" data-go="#library">🌐 <span class="l-en">Library from other churches</span><span class="l-tl">Library ng ibang churches</span></button>
-  </p>
-  <div id="myWs"></div>
-
-  <p style="margin-top:20px">
-    <button class="btn big" id="startBtn">▶ <span class="l-en">Start the game</span><span class="l-tl">Simulan ang laro</span></button>
-    <button class="btn alt" id="saveSetBtn">💾 <span class="l-en">Save our words</span><span class="l-tl">I-save ang sariling salita</span></button>
-  </p>
-  <div class="note"><span class="l-en"><b>Set-up tip:</b> the guesser stands with their back to the screen; their partner and the audience face it. Press <b>🖥 Two screens</b> to put the board on the TV. Keys: Space = start or pause, Enter = Nahulaan (got it), P = pass, N = next team.</span><span class="l-tl"><b>Tip sa set-up:</b> nakatalikod sa screen ang manghuhula; nakaharap dito ang partner niya at ang audience. Pindutin ang <b>🖥 Two screens</b> para ilagay ang board sa TV. Keys: Space = simula o pause, Enter = Nahulaan, P = pass, N = susunod na team.</span></div>
-
-  <h2><span class="l-en">Our saved word sets</span><span class="l-tl">Naka-save na word sets namin</span></h2>
+  <p style="margin:0 0 8px"><button class="btn sm alt hide" id="saveSetBtn">💾 <span class="l-en">Save our words as a set</span><span class="l-tl">I-save ang sariling salita bilang set</span></button></p>
   <div id="mySets"></div>
 </main>
 
@@ -591,7 +629,7 @@ function renderHome() {
   $('tmList').innerHTML = A.teams.map(function (x, i) {
     return '<div class="tm"><b>' + (i + 1) + '</b><input type="text" maxlength="30" data-tn="' + i + '" value="' + esc(x.name) + '" placeholder="Team ' + (i + 1) + '"><span class="res">' + x.score + ' pts</span><button class="ico" data-tx="' + i + '" aria-label="Remove">✕</button></div>';
   }).join('');
-  $('tmList').querySelectorAll('[data-tn]').forEach(function (x) { x.oninput = function () { A.teams[+x.dataset.tn].name = x.value.trim().slice(0, 30); commit(); }; });
+  $('tmList').querySelectorAll('[data-tn]').forEach(function (x) { x.oninput = function () { A.teams[+x.dataset.tn].name = x.value.trim().slice(0, 30); commit(); homeSteps(); }; });
   $('tmList').querySelectorAll('[data-tx]').forEach(function (x) { x.onclick = function () { if (A.teams.length <= 1) return; A.teams.splice(+x.dataset.tx, 1); A.turn = null; A.turnNo = 0; commit(); renderHome(); }; });
   $('addTm').disabled = A.teams.length >= 10;
   chipRow('cMode', T('Mode:', 'Mode:'), [['classic', T('Classic: one word per turn', 'Classic: isang salita bawat turn')], ['rapid', T('Rapid: as many words as you can', 'Rapid: pinakamaraming salita')]], A.mode, function (v) { A.mode = v; });
@@ -615,7 +653,32 @@ function renderHome() {
   if ($('useMine')) $('useMine').onclick = function () { A.useMine = A.useMine === 'mine' ? 'mix' : 'mine'; commit(); renderHome(); };
   $('myWs').querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/' + b.dataset.ed; }; });
   $('myWs').querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (!confirm(L('Remove this word?', 'Tanggalin ang salitang ito?'))) return; A.custom.splice(+b.dataset.del, 1); commit(); renderHome(); }; });
+  homeSteps();
 }
+/* ---- 3-step setup: the ready-made words are always ready, so Start works right away ---- */
+function homeSteps() {
+  var nc = A.custom.length, np = pool().length, nb = HY_BANK.length, any = A.teams.some(function (x) { return x.score; });
+  var total = totalTurns(), over = A.turnNo >= total, going = !over && A.turn && (A.turnNo > 0 || A.turn.phase !== 'ready');
+  var filtered = A.level !== 'mix' || CATS.some(function (c) { return !A.cats[c]; }) || (A.useMine === 'mine' && nc);
+  $('resetSc').classList.toggle('hide', !any);
+  $('saveSetBtn').classList.toggle('hide', !nc);
+  $('st2').classList.toggle('done', np > 0); $('st2').classList.toggle('warn', !np);
+  $('st2count').innerHTML = !np ? '✕ ' + T('0 words', '0 salita')
+    : '✓ ' + (filtered ? T(np + ' words match', np + ' salita ang tugma') : T(nb + ' ready-made' + (nc ? ' + ' + nc + ' of yours' : ''), nb + ' ready-made' + (nc ? ' + ' + nc + ' sarili' : '')));
+  $('st2hint').innerHTML = !np ? T('No words match your settings. Open ⚙ Settings in step 3 and turn on more levels or categories.', 'Walang tugmang salita sa settings mo. Buksan ang ⚙ Settings sa step 3 at mag-on ng mas maraming level o kategorya.')
+    : T('Ready! Each turn the game picks a new Bible word, words not played yet first. Nothing else to do here. Just choose the language of the word on the board:',
+      'Handa na! Bawat turn, pipili ang laro ng bagong salita mula sa Biblia, uunahin ang hindi pa nalalaro. Wala ka nang kailangang gawin dito. Piliin lang ang wika ng salita sa board:');
+  var on = CATS.filter(function (c) { return A.cats[c]; });
+  $('st3sum').innerHTML = (A.mode === 'rapid' ? T('Rapid', 'Rapid') : T('Classic', 'Classic')) + ' · ' + Math.floor(A.secs / 60) + ':' + ('0' + A.secs % 60).slice(-2) + ' ' + T('per turn', 'bawat turn') +
+    ' · ' + T(A.rounds + (A.rounds > 1 ? ' turns' : ' turn') + ' per team', A.rounds + ' turn bawat team') +
+    ' · ' + (A.level === 'mix' ? T('All levels', 'Lahat ng level') : TN[A.level]) +
+    (on.length < CATS.length ? ' · ' + on.map(function (c) { return CN[c][2] + ' ' + esc(cn(c)); }).join(', ') : '') +
+    ' <small style="font-weight:400;color:var(--soft)">(' + T('change in ⚙ Settings', 'palitan sa ⚙ Settings') + ')</small>';
+  $('st3hint').innerHTML = going ? T('A game is in progress (turn ' + (A.turnNo + 1) + ' of ' + total + '). Press the button to go back to it.', 'May laro pang tuloy (turn ' + (A.turnNo + 1) + ' sa ' + total + '). Pindutin ang button para bumalik dito.')
+    : over && A.turnNo > 0 ? T('The game is over. Press Start to play again (scores go back to 0).', 'Tapos na ang laro. Pindutin ang Start para maglaro ulit (babalik sa 0 ang scores).')
+    : T('Everything is ready. Press Start, then show the screen to everyone. First up: ', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat. Unang maglalaro: ') + '<b>' + esc(tname(curTeam())) + '</b>' + (A.teams.length > 1 ? ' (' + T(A.teams.length + ' teams', A.teams.length + ' teams') + ')' : '');
+}
+$('goSaved').onclick = function () { $('savedH').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 $('addTm').onclick = function () { if (A.teams.length < 10) { A.teams.push({ name: '', score: 0 }); commit(); renderHome(); } };
 $('resetSc').onclick = function () { if (!confirm(L('Reset all scores and start over?', 'I-reset lahat ng scores at magsimula ulit?'))) return; A.teams.forEach(function (x) { x.score = 0; }); A.turn = null; A.turnNo = 0; A.usedToday = {}; A.scores = false; commit(); renderHome(); };
 $('startBtn').onclick = function () {
