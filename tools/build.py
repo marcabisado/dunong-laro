@@ -440,7 +440,7 @@ page('/bakbakan/', 'Bible Bakbakan: Free Family Feud-Style Bible Survey Game for
 # ---------- Bible Quiz Bee ----------
 QB_EN = """<h2>How it works</h2>
 <ol><li><b>Make teams.</b> 2 to 10 teams or contestants, each with its own color and number key.</li>
-<li><b>Choose questions.</b> Press <b>🎲 Make a quiz for me</b> (Short, Regular or Long), pick from the question bank (over 130 Bible questions with answers and Bible references, in English and Tagalog; <b>new questions are added every month</b>), type your own, or use a set another church shared.</li>
+<li><b>Choose questions.</b> Press <b>🎲 Make a quiz for me</b> (Short, Regular or Long), pick from the question bank (300 Bible questions with answers and Bible references, in English and Tagalog; <b>new questions are added every month</b>), type your own, or use a set another church shared.</li>
 <li><b>Play on a projector.</b> Read the question, start the timer, “Time’s up! Raise your boards!”, show the answer, then tap the teams that got it right.</li>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, show the reference, “Charge!” Players race to find the verse in their own Bibles; tap the teams in the order they stand and read: 1st, 2nd, 3rd.</li>
 <li><b>Tie?</b> The Clincher round breaks it: only the tied teams answer.</li></ol>
@@ -452,7 +452,7 @@ QB_EN = """<h2>How it works</h2>
 <div class="verse">“For the word of God is quick, and powerful, and sharper than any twoedged sword.” (Hebrews 4:12)</div>"""
 QB_TL = """<h2>Paano ito gumagana</h2>
 <ol><li><b>Gumawa ng teams.</b> 2 hanggang 10 teams o contestants, bawat isa may sariling kulay at number key.</li>
-<li><b>Pumili ng tanong.</b> Pindutin ang <b>🎲 Gawan ako ng quiz</b> (Maikli, Karaniwan o Mahaba), pumili mula sa question bank (mahigit 130 Bible questions na may sagot at Bible reference, sa English at Tagalog; <b>may bagong tanong na idinadagdag bawat buwan</b>), mag-type ng sarili, o gamitin ang set na ibinahagi ng ibang church.</li>
+<li><b>Pumili ng tanong.</b> Pindutin ang <b>🎲 Gawan ako ng quiz</b> (Maikli, Karaniwan o Mahaba), pumili mula sa question bank (300 Bible questions na may sagot at Bible reference, sa English at Tagalog; <b>may bagong tanong na idinadagdag bawat buwan</b>), mag-type ng sarili, o gamitin ang set na ibinahagi ng ibang church.</li>
 <li><b>Maglaro sa projector.</b> Basahin ang tanong, simulan ang timer, “Tapos na ang oras! Itaas ang boards!”, ipakita ang sagot, tapos i-tap ang teams na tama.</li>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, ipakita ang reference, “Charge!” Mag-uunahan ang players sa paghanap ng talata sa sarili nilang Biblia; i-tap ang teams ayon sa pagkakasunod ng pagtayo at pagbasa: 1st, 2nd, 3rd.</li>
 <li><b>Tabla?</b> Ang Clincher round ang magpapasya: ang tablang teams lang ang sasagot.</li></ol>
@@ -953,7 +953,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Prepare the questions</h2>
 <p>Open Bible Bakbakan and choose one of three ways:</p>
 <ol>
-<li><b>Ready-made questions.</b> Over 90 questions: Bible basics, Old Testament stories, Jesus and the New Testament, youth, kids, Pinoy family, church life, Christmas and Easter. Choose English or Tagalog for the questions. Their points are sample answers, good for a quick game. New questions are added on the 1st of every month, tagged “New”.</li>
+<li><b>Ready-made questions.</b> Over 90 questions: Bible basics, Old Testament stories, Jesus and the New Testament, youth, kids, Pinoy family, church life, Christmas and Easter. Choose English or Tagalog for the questions, and who is playing (<b>Kids</b>, <b>Youth</b> or <b>Adults</b>) so the game only picks questions that fit them. Each question is tagged, for example “All ages” or “Kids”. Their points are sample answers, good for a quick game. New questions are added on the 1st of every month, tagged “New”.</li>
 <li><b>Survey your church.</b> This is the most fun, because the answers come from your own people. Make a survey, show the QR code after the service or send the link to your group chat, and let people answer on their phones. After 20 or more answers, add the top 8 to your game.</li>
 <li><b>Type your own.</b> Write a question with answers and points.</li>
 <li><b>Use the library or question ideas.</b> Add a set another church shared, or pick from over 80 question ideas by topic.</li>
@@ -1008,7 +1008,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Ihanda ang mga tanong</h2>
 <p>Buksan ang Bible Bakbakan at pumili sa tatlong paraan:</p>
 <ol>
-<li><b>Ready-made questions.</b> Mahigit 90 tanong: Bible basics, kuwento sa Lumang Tipan, si Jesus at ang Bagong Tipan, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter. Piliin kung English o Tagalog ang mga tanong. Sample na sagot ang points nila, maganda para sa mabilisang laro. May bagong tanong tuwing ika-1 ng buwan, may tag na “Bago”.</li>
+<li><b>Ready-made questions.</b> Mahigit 90 tanong: Bible basics, kuwento sa Lumang Tipan, si Jesus at ang Bagong Tipan, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter. Piliin kung English o Tagalog ang mga tanong, at kung sino ang maglalaro (<b>Kids</b>, <b>Youth</b> o <b>Adults</b>) para ang mga bagay na tanong lang ang piliin ng laro. May tag ang bawat tanong, gaya ng “Lahat ng edad” o “Kids”. Sample na sagot ang points nila, maganda para sa mabilisang laro. May bagong tanong tuwing ika-1 ng buwan, may tag na “Bago”.</li>
 <li><b>I-survey ang church.</b> Ito ang pinakamasaya, kasi galing sa sarili ninyong members ang mga sagot. Gumawa ng survey, ipakita ang QR code pagkatapos ng service o ipadala ang link sa group chat, at hayaang sumagot ang mga tao sa phone nila. Kapag may 20 o higit pang sagot, idagdag ang top 8 sa laro.</li>
 <li><b>Mag-type ng sarili.</b> Isulat ang tanong, mga sagot at points.</li>
 <li><b>Gamitin ang library o question ideas.</b> Magdagdag ng set na ibinahagi ng ibang church, o pumili sa mahigit 80 question ideas ayon sa topic.</li>
@@ -1076,7 +1076,7 @@ G['paano-gumawa-ng-bible-quiz-bee'] = ('''
 <h2>English, Tagalog or both</h2>
 <p>Every ready-made question has an English and a Tagalog version. On the setup page, choose <b>Board language</b>: English, Tagalog, or English + Tagalog. When you type your own question, you can add a Tagalog version too.</p>
 <h2>Ready-made questions</h2>
-<p>The game has over 130 ready-made Bible questions with answers and Bible references, plus Sword Drill verses and all 66 books. <b>New questions are added every month</b>, tagged “New”, so your church can hold another quiz bee with fresh questions. The fastest way to start: on the setup page choose a quiz length (Short, about 20 minutes; Regular, about 45; Long, about 70) and press <b>🎲 Make a quiz for me</b>. It picks questions your church has not played yet first.</p>
+<p>The game has 300 ready-made Bible questions (100 Easy, 100 Average, 100 Difficult) with answers and Bible references, plus Sword Drill verses and all 66 books. <b>New questions are added every month</b>, tagged “New”, so your church can hold another quiz bee with fresh questions. The fastest way to start: on the setup page choose a quiz length (Short, about 20 minutes; Regular, about 45; Long, about 70) and press <b>🎲 Make a quiz for me</b>. It picks questions your church has not played yet first.</p>
 <h2>Sample program</h2>
 <ol><li>Opening prayer and a short Bible reading (5 minutes)</li><li>Easy round (10 minutes)</li><li>Sword Drill (10 minutes)</li><li>Average round (10 minutes)</li><li>Difficult round (10 minutes)</li><li>Clincher if needed, awarding and closing prayer (10 minutes)</li></ol>
 <h2>Save and share your questions</h2>
@@ -1107,7 +1107,7 @@ G['paano-gumawa-ng-bible-quiz-bee'] = ('''
 <h2>English, Tagalog o pareho</h2>
 <p>May English at Tagalog na bersyon ang bawat ready-made na tanong. Sa setup page, piliin ang <b>Wika sa board</b>: English, Tagalog, o English + Tagalog. Kapag nag-type ka ng sariling tanong, puwede ka ring maglagay ng Tagalog na bersyon.</p>
 <h2>Ready-made na tanong</h2>
-<p>May mahigit 130 ready-made na Bible questions ang laro na may sagot at Bible reference, pati Sword Drill verses at ang 66 na aklat. <b>May bagong tanong na idinadagdag bawat buwan</b>, may tag na “Bago”, kaya puwedeng mag-quiz bee ulit ang church ninyo na may sariwang tanong. Pinakamabilis na simula: sa setup page, pumili ng haba ng quiz (Maikli, mga 20 minuto; Karaniwan, mga 45; Mahaba, mga 70) at pindutin ang <b>🎲 Gawan ako ng quiz</b>. Inuuna nito ang tanong na hindi pa nalalaro ng church ninyo.</p>
+<p>May 300 ready-made na Bible questions (100 Easy, 100 Average, 100 Difficult) ang laro na may sagot at Bible reference, pati Sword Drill verses at ang 66 na aklat. <b>May bagong tanong na idinadagdag bawat buwan</b>, may tag na “Bago”, kaya puwedeng mag-quiz bee ulit ang church ninyo na may sariwang tanong. Pinakamabilis na simula: sa setup page, pumili ng haba ng quiz (Maikli, mga 20 minuto; Karaniwan, mga 45; Mahaba, mga 70) at pindutin ang <b>🎲 Gawan ako ng quiz</b>. Inuuna nito ang tanong na hindi pa nalalaro ng church ninyo.</p>
 <h2>Sample program</h2>
 <ol><li>Panimulang panalangin at maikling pagbasa ng Biblia (5 minuto)</li><li>Easy round (10 minuto)</li><li>Sword Drill (10 minuto)</li><li>Average round (10 minuto)</li><li>Difficult round (10 minuto)</li><li>Clincher kung kailangan, awarding at pangwakas na panalangin (10 minuto)</li></ol>
 <h2>I-save at ibahagi ang mga tanong</h2>

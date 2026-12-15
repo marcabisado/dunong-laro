@@ -88,6 +88,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:99;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw}
 .pack h3{margin:20px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pack h3 .btn{margin:0;font-size:13px}
 .qlang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;font-weight:600}
+.qlang .whorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-basis:100%}
+.agetag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;background:#e7eefc;color:#1e3a8a;white-space:nowrap}
+.agetag.k{background:#ffedd5;color:#9a3412}.agetag.all{background:#dcfce7;color:#166534}
 .pk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
 .pk input{width:22px;height:22px;margin-top:2px;flex:none}
 .pk small{display:block;color:var(--soft)}
@@ -974,7 +977,7 @@ function drawFast() {
   packLangBox('fmLang', drawFast);
   var packs = FEUD_PACKS.filter(function (p) { return p.id === 'quick'; }).concat(FEUD_PACKS.filter(function (p) { return p.id !== 'quick'; }));
   var choices = (G.rounds.some(function (r) { return r.answers.length; }) ? '<optgroup label="' + esc(L('Your rounds', 'Rounds mo')) + '">' + G.rounds.map(function (r, i) { return r.answers.length ? '<option value="r:' + i + '">' + esc(r.q) + '</option>' : ''; }).join('') + '</optgroup>' : '') +
-    packs.map(function (p) { return '<optgroup label="' + esc(pli(p.name)) + '">' + p.items.map(function (it, j) { return '<option value="p:' + p.id + ':' + j + '">' + esc(pli(it.q)) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+    packs.map(function (p) { var o = p.items.map(function (it, j) { return whoOk(it) ? '<option value="p:' + p.id + ':' + j + '">' + esc(pli(it.q)) + '</option>' : ''; }).join(''); return o ? '<optgroup label="' + esc(pli(p.name)) + '">' + o + '</optgroup>' : ''; }).join('');
   $('fmSlots').innerHTML = f.qs.slice(0, 5).map(function (q, s) {
     return '<div class="fmslot"><span class="n">' + (s + 1) + '</span><div class="b"><select data-fs="' + s + '" aria-label="Question ' + (s + 1) + '">' +
       (q ? '<option value="keep" selected>' + esc(q.q) + '</option>' : '<option value="" selected>' + esc(L('— Choose a question —', '— Pumili ng tanong —')) + '</option>') + choices + '</select>' +
@@ -1000,7 +1003,7 @@ function fmSrc() { var v = load('dunongFeudFmSrc', 'quick') || 'quick'; if ((v =
 function fmPool(src) {
   var out = [];
   if (src === 'rounds' || src === 'mine+all') G.rounds.forEach(function (r) { if (r.answers.length) out.push({ q: r.q, answers: r.answers.slice(0, 8).map(function (a) { return { t: a.t, p: a.p }; }) }); });
-  if (src !== 'rounds') FEUD_PACKS.forEach(function (p) { if (src === 'all' || src === 'mine+all' || src === p.id) p.items.forEach(function (it) { var x = packRound(it); out.push({ q: x.q, answers: x.answers }); }); });
+  if (src !== 'rounds') FEUD_PACKS.forEach(function (p) { if (src === 'all' || src === 'mine+all' || src === p.id) p.items.forEach(function (it) { if (!whoOk(it)) return; var x = packRound(it); out.push({ q: x.q, answers: x.answers }); }); });
   return out;
 }
 /* Put random questions in the given slots (no repeats, and not a question already used as a regular round unless the source is your rounds). */
@@ -1121,7 +1124,7 @@ function homeSteps() {
 /* 5 ready-made questions: never-played first (per account/device), one per pack where possible, Quick Questions saved for Fast Money; last round ×2 */
 function quickRounds(n) {
   var pool = [];
-  FEUD_PACKS.forEach(function (p) { if (p.id !== 'quick') p.items.forEach(function (it) { pool.push({ p: p.id, it: it }); }); });
+  FEUD_PACKS.forEach(function (p) { if (p.id !== 'quick') p.items.forEach(function (it) { if (whoOk(it)) pool.push({ p: p.id, it: it }); }); });
   for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
   pool.forEach(function (x) { x.at = playedAt(x.it.q[0]); });
   pool.sort(function (a, b) { return a.at - b.at; });
@@ -1170,6 +1173,21 @@ function packLangBox(id, redraw) {
   el.innerHTML = '<span>' + T('Question language:', 'Wika ng mga tanong:') + '</span><div class="lang" role="group" aria-label="Question language">' +
     ['en', 'tl'].map(function (l) { return '<button type="button" data-pl="' + l + '" aria-pressed="' + (plang() === l) + '">' + (l === 'en' ? 'English' : 'Tagalog') + '</button>'; }).join('') + '</div>';
   el.querySelectorAll('[data-pl]').forEach(function (b) { b.onclick = function () { PL = b.dataset.pl; save('dunongFeudPackLang', PL); redraw(); }; });
+  var row = document.createElement('div'); row.className = 'whorow';
+  row.innerHTML = '<span>' + T('Who is playing?', 'Sino ang maglalaro?') + '</span><div class="lang" role="group" aria-label="Who is playing">' +
+    WHOS.map(function (a) { return '<button type="button" data-who="' + a[0] + '" aria-pressed="' + (WHO === a[0]) + '">' + a[1] + ' ' + T(a[2], a[3]) + '</button>'; }).join('') + '</div>' +
+    (WHO !== 'all' ? '<small style="font-weight:400">' + T(whoCount() + ' questions fit', whoCount() + ' tanong ang bagay') + '</small>' : '');
+  el.appendChild(row);
+  row.querySelectorAll('[data-who]').forEach(function (b) { b.onclick = function () { WHO = b.dataset.who; save('dunongFeudWho', WHO); redraw(); }; });
+}
+/* Who is playing: k = kids, y = youth, a = adults ('all' = no filter). Questions carry g = e.g. 'kya'. */
+var WHOS = [['all', '👥', 'Everyone', 'Lahat'], ['k', '🧒', 'Kids', 'Kids'], ['y', '🧑', 'Youth', 'Youth'], ['a', '🧓', 'Adults', 'Adults']];
+var WHO = load('dunongFeudWho', 'all'); if (!WHOS.some(function (a) { return a[0] === WHO; })) WHO = 'all';
+function whoOk(it) { return WHO === 'all' || !it.g || it.g.indexOf(WHO) >= 0; }
+function whoCount() { var n = 0; FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it) { if (whoOk(it)) n++; }); }); return n; }
+function whoTag(it) {
+  var g = it.g || 'kya'; if (g.length === 3) return '<span class="agetag all">' + T('All ages', 'Lahat ng edad') + '</span>';
+  return g.split('').map(function (c) { var a = WHOS.filter(function (x) { return x[0] === c; })[0]; return a ? '<span class="agetag ' + c + '">' + a[1] + ' ' + T(a[2], a[3]) + '</span>' : ''; }).join('');
 }
 /* "new questions every month" notice and New tags (n = 'YYYY-MM' on questions added that month) */
 function ymNow() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
@@ -1186,7 +1204,7 @@ function packRound(it) { return { q: pli(it.q), answers: it.a.map(function (a) {
 function packRandom(n, src) {
   var have = {}; G.rounds.forEach(function (r) { have[qkey(r.q)] = 1; });
   var pool = [];
-  FEUD_PACKS.forEach(function (p) { if (src === 'all' || src === p.id) p.items.forEach(function (it) { if (!have[qkey(it.q[0])]) pool.push(it); }); });
+  FEUD_PACKS.forEach(function (p) { if (src === 'all' || src === p.id) p.items.forEach(function (it) { if (!have[qkey(it.q[0])] && whoOk(it)) pool.push(it); }); });
   for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
   pool.sort(function (a, b) { return playedAt(a.q[0]) - playedAt(b.q[0]); }); // fresh first, then played longest ago
   var take = pool.slice(0, n); take.forEach(function (it) { G.rounds.push(packRound(it)); });
@@ -1201,25 +1219,28 @@ function renderPacks() {
   $('ansSw').innerHTML = '<label><input type="checkbox" id="ansAllCb"' + (ansAll ? ' checked' : '') + '> ' + T('Show all answers', 'Ipakita lahat ng sagot') + '</label> <small>' + T('Answers are hidden so the host can also play without seeing them. The host needs the answers during the game (on the laptop screen or the printed sheet).', 'Nakatago ang mga sagot para makapaglaro rin ang host nang hindi nakikita ang mga ito. Kailangan ng host ang mga sagot habang naglalaro (sa laptop o sa naka-print na sheet).') + '</small>';
   $('ansAllCb').onchange = function () { ansAll = this.checked; if (!ansAll) ansShown = {}; renderPacks(); };
   $('freshPacks').innerHTML = freshNotice();
-  var allQ = []; FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it) { allQ.push(it.q[0]); }); });
+  var allQ = []; FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it) { if (whoOk(it)) allQ.push(it.q[0]); }); });
   $('packPlayed').innerHTML = '✓ ' + playedInfo(allQ); var pr = $('packPlayed').querySelector('[data-preset]'); if (pr) pr.onclick = resetPlayed;
   $('packList').innerHTML = FEUD_PACKS.map(function (p) {
-    var all = p.items.every(function (it, j) { return picked[p.id + ':' + j]; });
-    var pn = p.items.filter(isNewQ).length;
-    return '<div class="pack"><h3>' + esc(pli(p.name)) + (pn ? ' <span class="badge new">🆕 ' + T(pn + ' new', pn + ' bago') + '</span>' : '') + ' <button class="btn sm alt" data-all="' + p.id + '">' + (all ? T('Untick all', 'Alisin lahat') : T('Tick all', 'I-tsek lahat')) + ' (' + p.items.length + ')</button></h3>' + p.items.map(function (it, j) {
+    var vis = p.items.map(function (it, j) { return whoOk(it) ? j : -1; }).filter(function (j) { return j >= 0; });
+    if (!vis.length) return '';
+    var all = vis.every(function (j) { return picked[p.id + ':' + j]; });
+    var pn = p.items.filter(function (it) { return isNewQ(it) && whoOk(it); }).length;
+    return '<div class="pack"><h3>' + esc(pli(p.name)) + (pn ? ' <span class="badge new">🆕 ' + T(pn + ' new', pn + ' bago') + '</span>' : '') + ' <button class="btn sm alt" data-all="' + p.id + '">' + (all ? T('Untick all', 'Alisin lahat') : T('Tick all', 'I-tsek lahat')) + ' (' + vis.length + ')</button></h3>' + p.items.map(function (it, j) {
+      if (!whoOk(it)) return '';
       var id = p.id + ':' + j;
-      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(pli(it.q)) + (isNewQ(it) ? '<span class="badge new">🆕 ' + T('New', 'Bago') + '</span>' : '') + (playedAt(it.q[0]) ? '<span class="badge warn">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b>' + (ansAll || ansShown[id] ? '<small>' + it.a.map(function (a) { return esc(plang() === 'en' ? a[0] : a[1]); }).join(' · ') + (ansAll ? '' : ' <button type="button" class="ansbtn" data-ans="' + id + '">' + T('Hide', 'Itago') + '</button>') + '</small>' : '<small class="anshid">' + T(it.a.length + ' answers hidden', it.a.length + ' sagot, nakatago') + ' · <button type="button" class="ansbtn" data-ans="' + id + '">👁 ' + T('Show answers', 'Ipakita ang sagot') + '</button></small>') + '</span></label>';
+      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(pli(it.q)) + whoTag(it) + (isNewQ(it) ? '<span class="badge new">🆕 ' + T('New', 'Bago') + '</span>' : '') + (playedAt(it.q[0]) ? '<span class="badge warn">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b>' + (ansAll || ansShown[id] ? '<small>' + it.a.map(function (a) { return esc(plang() === 'en' ? a[0] : a[1]); }).join(' · ') + (ansAll ? '' : ' <button type="button" class="ansbtn" data-ans="' + id + '">' + T('Hide', 'Itago') + '</button>') + '</small>' : '<small class="anshid">' + T(it.a.length + ' answers hidden', it.a.length + ' sagot, nakatago') + ' · <button type="button" class="ansbtn" data-ans="' + id + '">👁 ' + T('Show answers', 'Ipakita ang sagot') + '</button></small>') + '</span></label>';
     }).join('') + '</div>';
   }).join('');
   $('packList').querySelectorAll('[data-ans]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var k = b.dataset.ans; if (ansShown[k]) delete ansShown[k]; else ansShown[k] = 1; renderPacks(); }; });
   $('packList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) picked[c.dataset.id] = 1; else delete picked[c.dataset.id]; renderPacks(); }; });
   $('packList').querySelectorAll('[data-all]').forEach(function (b) { b.onclick = function () {
-    var p = FEUD_PACKS.filter(function (q) { return q.id === b.dataset.all; })[0], all = p.items.every(function (it, j) { return picked[p.id + ':' + j]; });
-    p.items.forEach(function (it, j) { if (all) delete picked[p.id + ':' + j]; else picked[p.id + ':' + j] = 1; }); renderPacks();
+    var p = FEUD_PACKS.filter(function (q) { return q.id === b.dataset.all; })[0], vis = p.items.filter(whoOk), all = p.items.every(function (it, j) { return !whoOk(it) || picked[p.id + ':' + j]; });
+    p.items.forEach(function (it, j) { if (!whoOk(it)) return; if (all) delete picked[p.id + ':' + j]; else picked[p.id + ':' + j] = 1; }); renderPacks();
   }; });
   document.querySelectorAll('.packN').forEach(function (e) { e.textContent = Object.keys(picked).length; });
 }
-function pickedItems() { return Object.keys(picked).map(packItem).filter(Boolean); }
+function pickedItems() { return Object.keys(picked).map(packItem).filter(function (it) { return it && whoOk(it); }); }
 $('prSrc').onchange = function () { save('dunongFeudPrSrc', $('prSrc').value); };
 $('prGo').onclick = function () {
   var n = packRandom(+$('prN').value, $('prSrc').value);
