@@ -199,6 +199,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .titlescr>span{position:absolute;bottom:12vh;background:rgba(91,44,160,.9);border-color:#fff;color:#fff}
 .hosttag{background:#5b2ca0;color:#fff}
 .titlecard{background:#f9c33a url(/quizbee/title-640.jpg) center/cover no-repeat;aspect-ratio:16/9;max-width:420px;padding:0}
+.fresh{display:block;background:#eaf7ee;border:1px solid #bfe3c9;color:#1f5f35;border-radius:12px;padding:8px 12px;font-size:15px;margin:12px 0 4px}
+.fresh b{color:#17492a}
+.pbadge.new{background:#2f9e55;color:#fff;border-color:#2f9e55}
 .steps{list-style:none;padding:0;margin:8px 0 10px}
 .step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px;position:relative}
 .step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
@@ -281,6 +284,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
         <button class="way" id="goSaved"><span class="ic">💾</span><b><span class="l-en">My saved sets</span><span class="l-tl">Naka-save kong sets</span></b><small><span class="l-en">Open a set you saved</span><span class="l-tl">Buksan ang na-save mo</span></small></button>
         <button class="way" id="goDrill"><span class="ic">⚔️</span><b>Sword Drill</b><small><span class="l-en">Verses or books to find</span><span class="l-tl">Talata o aklat na hahanapin</span></small></button>
       </div>
+      <p class="fresh" id="freshHome"></p>
     </li>
     <li class="step" id="st3">
       <div class="sh"><span class="sn">3</span><h2><span class="l-en">Play!</span><span class="l-tl">Maglaro!</span></h2></div>
@@ -310,6 +314,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
   <h1><span class="l-en">Question bank</span><span class="l-tl">Question bank</span></h1>
   <p class="lead"><span class="l-en">Bible questions with answers and Bible references, in English and Tagalog. Tick the ones you want. They go to the round of their level; you can move them later.</span><span class="l-tl">Bible questions na may sagot at Bible reference, sa English at Tagalog. I-tsek ang gusto mo. Mapupunta sila sa round ng kanilang level; puwede mong ilipat mamaya.</span></p>
+  <p class="fresh" id="freshBank"></p>
   <div class="chips" id="bankTabs" style="margin-bottom:10px"></div>
   <p class="played" id="bankPlayed"></p>
   <div class="card randbar"><b>🎲 <span class="l-en">Random questions</span><span class="l-tl">Random na tanong</span></b>
@@ -781,6 +786,7 @@ function homeSteps() {
   $('quickBox').classList.toggle('hide', !!any); $('qWrap').classList.toggle('hide', !any);
   $('waysLbl').innerHTML = any ? T('Add more questions:', 'Magdagdag pa ng tanong:') : T('Or choose them yourself:', 'O ikaw ang pumili:');
   $('drillSum').innerHTML = drillSummary();
+  $('freshHome').innerHTML = freshNotice();
   renderSizes();
   $('startBtn').classList.toggle('off', !n);
   $('st3hint').innerHTML = n ? T('Everything is ready. Press Start, then show the screen to everyone.', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat.')
@@ -911,8 +917,19 @@ function bankToQ(b) {
   else { o.a = b.a[0]; o.at = b.a[1]; }
   return o;
 }
+/* "new questions every month" notice and New tags (n = 'YYYY-MM' on questions added that month) */
+function ymNow() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function isNewQ(b) { return !!(b && b.n && b.n === ymNow()); }
+function newCount(lv) { return QB_BANK.filter(function (b) { return isNewQ(b) && (!lv || b.lv === lv); }).length; }
+function freshNotice() {
+  var d = window.QB_UPDATED ? new Date(window.QB_UPDATED + 'T12:00:00') : null, n = newCount();
+  var de = d ? d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '', dt = d ? d.toLocaleDateString('fil-PH', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+  return '🆕 ' + T('<b>New questions every month.</b> We add new ready-made questions on the 1st of each month.', '<b>May bagong tanong buwan-buwan.</b> Nagdadagdag kami ng bagong ready-made questions tuwing ika-1 ng buwan.') +
+    (d ? ' ' + T('Last added: ' + de + (n ? ' (' + n + ' new, tagged “New”)' : '') + '.', 'Huling dagdag: ' + dt + (n ? ' (' + n + ' bago, may tag na “Bago”)' : '') + '.') : '');
+}
 function renderBank() {
-  $('bankTabs').innerHTML = ['easy', 'average', 'difficult'].map(function (r) { return '<button class="chip" data-lv="' + r + '" aria-pressed="' + (r === bankLv) + '">' + esc(rn(r)) + ' (' + QB_BANK.filter(function (b) { return b.lv === r; }).length + ')</button>'; }).join('');
+  $('bankTabs').innerHTML = ['easy', 'average', 'difficult'].map(function (r) { return '<button class="chip" data-lv="' + r + '" aria-pressed="' + (r === bankLv) + '">' + esc(rn(r)) + ' (' + QB_BANK.filter(function (b) { return b.lv === r; }).length + ')' + (newCount(r) ? ' <span class="pbadge new" style="margin:0">🆕 ' + newCount(r) + '</span>' : '') + '</button>'; }).join('');
+  $('freshBank').innerHTML = freshNotice();
   $('bankTabs').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { bankLv = c.dataset.lv; renderBank(); }; });
   var have = inQuiz();
   $('bankPlayed').innerHTML = playedInfo(QB_BANK.filter(function (b) { return b.lv === bankLv; }).map(function (b) { return qkey(b.q[0]); })); wirePreset($('bankPlayed'));
@@ -920,7 +937,7 @@ function renderBank() {
   $('bankList').innerHTML = QB_BANK.map(function (b, i) {
     if (b.lv !== bankLv) return '';
     var q = bankToQ(b), dup = have[qkey(b.q[0])], pl = playedAt(qkey(b.q[0]));
-    return '<label class="pk"' + (dup ? ' style="opacity:.55"' : '') + '><input type="checkbox" data-b="' + i + '"' + (bankPick[i] ? ' checked' : '') + '><span><b>' + esc(uiQ(q)) + (pl ? '<span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b><small>' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + ' · ' + esc(b.r) + (dup ? ' · ' + T('already in your quiz', 'nasa quiz mo na') : '') + '</small></span></label>';
+    return '<label class="pk"' + (dup ? ' style="opacity:.55"' : '') + '><input type="checkbox" data-b="' + i + '"' + (bankPick[i] ? ' checked' : '') + '><span><b>' + esc(uiQ(q)) + (isNewQ(b) ? '<span class="pbadge new">🆕 ' + T('New', 'Bago') + '</span>' : '') + (pl ? '<span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b><small>' + T('Answer: ', 'Sagot: ') + esc(ansText(q)) + ' · ' + esc(b.r) + (dup ? ' · ' + T('already in your quiz', 'nasa quiz mo na') : '') + '</small></span></label>';
   }).join('');
   $('bankList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) bankPick[c.dataset.b] = 1; else delete bankPick[c.dataset.b]; $('bankN').textContent = Object.keys(bankPick).length; }; });
   $('bankN').textContent = Object.keys(bankPick).length;

@@ -185,7 +185,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/tactics/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h2>Bible Bakbakan</h2>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h2>Bible Quiz Bee</h2>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h2>Bible Quiz Bee</h2>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker. New questions every month.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h2>Bible Climb</h2>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard. New questions every month.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/henyo/"><img src="/henyo/title-640.jpg" alt="Bible Henyo title art" loading="lazy"><h2>Bible Henyo</h2>{B('A Pinoy Henyo-style guessing game: one player guesses a hidden Bible word while the partner may only answer Oo, Hindi or Pwede. Teams, timer and scores. New words every month.', 'Pinoy Henyo-style na hulaan: huhulaan ng isang player ang nakatagong salita mula sa Biblia habang Oo, Hindi o Pwede lang ang sagot ng partner. May teams, timer at scores. May bagong salita bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
@@ -418,7 +418,7 @@ page('/bakbakan/', 'Bible Bakbakan: Free Family Feud-Style Bible Survey Game for
 # ---------- Bible Quiz Bee ----------
 QB_EN = """<h2>How it works</h2>
 <ol><li><b>Make teams.</b> 2 to 10 teams or contestants, each with its own color and number key.</li>
-<li><b>Choose questions.</b> Pick from the question bank (over 130 Bible questions with answers and Bible references, in English and Tagalog), type your own, or use a set another church shared.</li>
+<li><b>Choose questions.</b> Press <b>🎲 Make a quiz for me</b> (Short, Regular or Long), pick from the question bank (over 130 Bible questions with answers and Bible references, in English and Tagalog; <b>new questions are added every month</b>), type your own, or use a set another church shared.</li>
 <li><b>Play on a projector.</b> Read the question, start the timer, “Time’s up! Raise your boards!”, show the answer, then tap the teams that got it right.</li>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, show the reference, “Charge!” Players race to find the verse in their own Bibles; tap the teams in the order they stand and read: 1st, 2nd, 3rd.</li>
 <li><b>Tie?</b> The Clincher round breaks it: only the tied teams answer.</li></ol>
@@ -430,7 +430,7 @@ QB_EN = """<h2>How it works</h2>
 <div class="verse">“For the word of God is quick, and powerful, and sharper than any twoedged sword.” (Hebrews 4:12)</div>"""
 QB_TL = """<h2>Paano ito gumagana</h2>
 <ol><li><b>Gumawa ng teams.</b> 2 hanggang 10 teams o contestants, bawat isa may sariling kulay at number key.</li>
-<li><b>Pumili ng tanong.</b> Mula sa question bank (mahigit 130 Bible questions na may sagot at Bible reference, sa English at Tagalog), mag-type ng sarili, o gamitin ang set na ibinahagi ng ibang church.</li>
+<li><b>Pumili ng tanong.</b> Pindutin ang <b>🎲 Gawan ako ng quiz</b> (Maikli, Karaniwan o Mahaba), pumili mula sa question bank (mahigit 130 Bible questions na may sagot at Bible reference, sa English at Tagalog; <b>may bagong tanong na idinadagdag bawat buwan</b>), mag-type ng sarili, o gamitin ang set na ibinahagi ng ibang church.</li>
 <li><b>Maglaro sa projector.</b> Basahin ang tanong, simulan ang timer, “Tapos na ang oras! Itaas ang boards!”, ipakita ang sagot, tapos i-tap ang teams na tama.</li>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, ipakita ang reference, “Charge!” Mag-uunahan ang players sa paghanap ng talata sa sarili nilang Biblia; i-tap ang teams ayon sa pagkakasunod ng pagtayo at pagbasa: 1st, 2nd, 3rd.</li>
 <li><b>Tabla?</b> Ang Clincher round ang magpapasya: ang tablang teams lang ang sasagot.</li></ol>
@@ -448,8 +448,8 @@ page('/quizbee/', 'Bible Quiz Bee with Sword Drill: Free Projector Quiz for Chur
 {B(QB_EN, QB_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
      hero=hero('Bible Quiz Bee', 'Bible Quiz Bee',
-               'Easy, Average and Difficult rounds, a Sword Drill round and a tie-breaker, ready for your church projector.',
-               'Easy, Average at Difficult rounds, Sword Drill round at tie-breaker, handa para sa projector ng church ninyo.'),
+               'Easy, Average and Difficult rounds, a Sword Drill round and a tie-breaker, ready for your church projector. New questions every month.',
+               'Easy, Average at Difficult rounds, Sword Drill round at tie-breaker, handa para sa projector ng church ninyo. May bagong tanong bawat buwan.'),
      ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Quiz Bee", "url": SITE + "/quizbee/",
          "genre": ["Quiz", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
          "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2},
@@ -1005,6 +1005,8 @@ G['paano-gumawa-ng-bible-quiz-bee'] = ('''
 <p>Tip: decide your rules before the game. For example, spelling mistakes are fine if the answer is clear, but the answer must be written before time is up.</p>
 <h2>English, Tagalog or both</h2>
 <p>Every ready-made question has an English and a Tagalog version. On the setup page, choose <b>Board language</b>: English, Tagalog, or English + Tagalog. When you type your own question, you can add a Tagalog version too.</p>
+<h2>Ready-made questions</h2>
+<p>The game has over 130 ready-made Bible questions with answers and Bible references, plus Sword Drill verses and all 66 books. <b>New questions are added every month</b>, tagged “New”, so your church can hold another quiz bee with fresh questions. The fastest way to start: on the setup page choose a quiz length (Short, about 20 minutes; Regular, about 45; Long, about 70) and press <b>🎲 Make a quiz for me</b>. It picks questions your church has not played yet first.</p>
 <h2>Sample program</h2>
 <ol><li>Opening prayer and a short Bible reading (5 minutes)</li><li>Easy round (10 minutes)</li><li>Sword Drill (10 minutes)</li><li>Average round (10 minutes)</li><li>Difficult round (10 minutes)</li><li>Clincher if needed, awarding and closing prayer (10 minutes)</li></ol>
 <h2>Save and share your questions</h2>
@@ -1034,6 +1036,8 @@ G['paano-gumawa-ng-bible-quiz-bee'] = ('''
 <p>Tip: pagkasunduan ang rules bago magsimula. Halimbawa, ayos lang ang maling spelling kung malinaw ang sagot, pero dapat nakasulat ang sagot bago maubos ang oras.</p>
 <h2>English, Tagalog o pareho</h2>
 <p>May English at Tagalog na bersyon ang bawat ready-made na tanong. Sa setup page, piliin ang <b>Wika sa board</b>: English, Tagalog, o English + Tagalog. Kapag nag-type ka ng sariling tanong, puwede ka ring maglagay ng Tagalog na bersyon.</p>
+<h2>Ready-made na tanong</h2>
+<p>May mahigit 130 ready-made na Bible questions ang laro na may sagot at Bible reference, pati Sword Drill verses at ang 66 na aklat. <b>May bagong tanong na idinadagdag bawat buwan</b>, may tag na “Bago”, kaya puwedeng mag-quiz bee ulit ang church ninyo na may sariwang tanong. Pinakamabilis na simula: sa setup page, pumili ng haba ng quiz (Maikli, mga 20 minuto; Karaniwan, mga 45; Mahaba, mga 70) at pindutin ang <b>🎲 Gawan ako ng quiz</b>. Inuuna nito ang tanong na hindi pa nalalaro ng church ninyo.</p>
 <h2>Sample program</h2>
 <ol><li>Panimulang panalangin at maikling pagbasa ng Biblia (5 minuto)</li><li>Easy round (10 minuto)</li><li>Sword Drill (10 minuto)</li><li>Average round (10 minuto)</li><li>Difficult round (10 minuto)</li><li>Clincher kung kailangan, awarding at pangwakas na panalangin (10 minuto)</li></ol>
 <h2>I-save at ibahagi ang mga tanong</h2>

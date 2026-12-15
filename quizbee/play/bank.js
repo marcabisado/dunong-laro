@@ -1,6 +1,9 @@
 /* Bible Quiz Bee: ready-made questions and Sword Drill references.
    Each question: lv = easy | average | difficult; t = mc (multiple choice) | tf (true/false) | id (identification)
-   q = [English, Tagalog]; c = choices [[en, tl], ...] (mc only); a = answer ([en, tl], or index for mc, or true/false for tf); r = Bible reference. */
+   q = [English, Tagalog]; c = choices [[en, tl], ...] (mc only); a = answer ([en, tl], or index for mc, or true/false for tf); r = Bible reference.
+   n = 'YYYY-MM' marks a question added that month (shown with a "New" tag during that month).
+   New questions are added every month (scheduled task on the 1st); QB_UPDATED is the date of the last update. */
+window.QB_UPDATED = '2026-12-12';
 window.QB_BANK = [
   // ---------- EASY ----------
   { lv: 'easy', t: 'mc', q: ['Who built the ark?', 'Sino ang gumawa ng arko?'], c: [['Noah', 'Noe'], ['Moses', 'Moises'], ['David', 'David'], ['Abraham', 'Abraham']], a: 0, r: 'Genesis 6:14' },
