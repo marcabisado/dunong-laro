@@ -41,6 +41,15 @@ a.card:focus-visible{outline:3px solid var(--acd);outline-offset:3px}
 .card .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--acd)}
 .card.soon{box-shadow:none;border-style:dashed;background:transparent}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#1d1408}
+.cluster{background:linear-gradient(180deg,#fff6d6,#fffdf4);border:2px solid var(--gold);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 40px -24px rgba(120,80,0,.55)}
+.cl-head{margin:0 0 18px}
+.cl-tag{display:inline-block;background:var(--gold);color:#2b1d0e;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.cl-head h2{font-size:clamp(26px,4vw,34px);margin:10px 0 6px;line-height:1.15}
+.cl-head p{margin:0;color:var(--soft);font-size:17px;max-width:44em}
+.cluster .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.cluster .card{padding:16px}
+.cluster .card h3{font-size:20px}
+.cluster .card p{font-size:15px}
 .sec{margin-top:44px}
 .sec>h2{font-size:26px;margin:0 0 14px}
 .btn{display:inline-block;background:var(--gold);color:#2b1d0e;font-weight:700;font-size:18px;padding:12px 22px;border-radius:12px;text-decoration:none;box-shadow:0 5px 0 #a8770f;margin:6px 8px 6px 0}

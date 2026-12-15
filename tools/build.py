@@ -38,6 +38,15 @@ a.card:focus-visible{outline:3px solid var(--acd);outline-offset:3px}
 .card .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--acd)}
 .card.soon{box-shadow:none;border-style:dashed;background:transparent}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#1d1408}
+.cluster{background:linear-gradient(180deg,#fff6d6,#fffdf4);border:2px solid var(--gold);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 40px -24px rgba(120,80,0,.55)}
+.cl-head{margin:0 0 18px}
+.cl-tag{display:inline-block;background:var(--gold);color:#2b1d0e;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.cl-head h2{font-size:clamp(26px,4vw,34px);margin:10px 0 6px;line-height:1.15}
+.cl-head p{margin:0;color:var(--soft);font-size:17px;max-width:44em}
+.cluster .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.cluster .card{padding:16px}
+.cluster .card h3{font-size:20px}
+.cluster .card p{font-size:15px}
 .sec{margin-top:44px}
 .sec>h2{font-size:26px;margin:0 0 14px}
 .btn{display:inline-block;background:var(--gold);color:#2b1d0e;font-weight:700;font-size:18px;padding:12px 22px;border-radius:12px;text-decoration:none;box-shadow:0 5px 0 #a8770f;margin:6px 8px 6px 0}
@@ -179,17 +188,25 @@ def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong 
 
 # ---------- home ----------
 page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games for Kids',
-     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids and youth on phone, tablet or computer, no sign-up. Start with Shepherd Squad: Road to Zion.',
-     f'''<div class="grid">
+     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids, youth and church groups: Bible group games for the projector (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo) and Shepherd Squad games for kids. No sign-up.',
+     f'''<section class="cluster">
+<div class="cl-head"><span class="cl-tag">{T('👥 For church groups', '👥 Para sa church groups')}</span>{B('Bible group games', 'Bible group games', 'h2')}{B('Play together on a projector or TV, for church groups, youth, kids and families. Free, with ready-made questions and new ones every month.', 'Sabay-sabay na laro sa projector o TV para sa church groups, kabataan, bata at pamilya. Libre, may ready-made na tanong at may bago bawat buwan.', 'p')}</div>
+<div class="grid">
+<!-- Bible group games: add new group games here -->
+<a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h3>Bible Bakbakan</h3>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h3>Bible Quiz Bee</h3>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker. New questions every month.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h3>Bible Climb</h3>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard. New questions every month.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/henyo/"><img src="/henyo/title-640.jpg" alt="Bible Henyo title art" loading="lazy"><h3>Bible Henyo</h3>{B('A Pinoy Henyo-style guessing game: one player guesses a hidden Bible word while the partner may only answer Oo, Hindi or Pwede. Teams, timer and scores. New words every month.', 'Pinoy Henyo-style na hulaan: huhulaan ng isang player ang nakatagong salita mula sa Biblia habang Oo, Hindi o Pwede lang ang sagot ng partner. May teams, timer at scores. May bagong salita bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+</div>
+</section>
+<section class="sec">{B('Shepherd Squad games for kids', 'Shepherd Squad games para sa mga bata', 'h2')}
+<div class="grid">
 <a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/og.png" alt="Shepherd Squad: Road to Zion game screen" loading="lazy"><h2>Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/tactics/"><img src="/tactics/og.png" alt="Shepherd Squad: Tactics game screen" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h2>Bible Bakbakan</h2>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h2>Bible Quiz Bee</h2>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker. New questions every month.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h2>Bible Climb</h2>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard. New questions every month.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/henyo/"><img src="/henyo/title-640.jpg" alt="Bible Henyo title art" loading="lazy"><h2>Bible Henyo</h2>{B('A Pinoy Henyo-style guessing game: one player guesses a hidden Bible word while the partner may only answer Oo, Hindi or Pwede. Teams, timer and scores. New words every month.', 'Pinoy Henyo-style na hulaan: huhulaan ng isang player ang nakatagong salita mula sa Biblia habang Oo, Hindi o Pwede lang ang sagot ng partner. May teams, timer at scores. May bagong salita bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
+</section>
 <section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
      hero=hero('Free Bible games for children and youth', 'Libreng Bible games para sa mga bata at kabataan',
                'Games that teach lessons from the Bible. Works on phone, tablet and computer. No sign-up, no account, no password to remember.',
