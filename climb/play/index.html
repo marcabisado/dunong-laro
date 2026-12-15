@@ -725,8 +725,8 @@ function homeSteps() {
   $('myBox').classList.toggle('hide', !nc);
   $('saveSetBtn').classList.toggle('hide', !nc);
   $('st2count').innerHTML = '✓ ' + (A.mode === 'mine' && nc ? T(nc + ' of your questions', nc + ' sariling tanong') : T(nb + ' ready-made' + (nc ? ' + ' + nc + ' of yours' : ''), nb + ' ready-made' + (nc ? ' + ' + nc + ' sarili' : '')));
-  $('st2hint').innerHTML = T('Ready! The game picks a new Bible question for each step, questions not played yet first. Nothing else to do here. Just choose the language on the board:',
-    'Handa na! Pipili ang laro ng bagong Bible question sa bawat hakbang, uunahin ang hindi pa nalalaro. Wala ka nang kailangang gawin dito. Piliin lang ang wika sa board:');
+  $('st2hint').innerHTML = T('Ready! The game picks a new Bible question for each step, questions not played yet first. 🆕 New questions are added every month, so come back for a fresh climb. Just choose the language on the board:',
+    'Handa na! Pipili ang laro ng bagong Bible question sa bawat hakbang, uunahin ang hindi pa nalalaro. 🆕 May bagong tanong na idinadagdag bawat buwan, kaya bumalik para sa bagong pag-akyat. Piliin lang ang wika sa board:');
   $('st3hint').innerHTML = A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock') ? T('A climb is in progress. Press the button to go back to it.', 'May umaakyat pa. Pindutin ang button para bumalik dito.')
     : nxt < 0 ? T('Everyone has climbed. Press Start to play again, or add a contestant.', 'Nakaakyat na ang lahat. Pindutin ang Start para maglaro ulit, o magdagdag ng contestant.')
     : T('Everything is ready. Press Start, then show the screen to everyone. First up: ', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat. Unang aakyat: ') + '<b>' + esc(pname(nxt)) + '</b>' + (np > 1 ? ' (' + T(np + ' contestants', np + ' contestants') + ')' : '');
