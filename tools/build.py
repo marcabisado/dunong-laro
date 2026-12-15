@@ -366,6 +366,7 @@ FEUD_EN = """<h2>How it works</h2>
 <h2>Made for a church projector</h2>
 <ul><li><b>Two screens:</b> open the board in a second window on the TV or projector, while your laptop shows the answers only to you.</li>
 <li><b>One screen:</b> print the host answer sheet.</li>
+<li><b>🆕 New questions every month:</b> on the 1st of each month we add new ready-made questions (with seasonal themes like Christmas, Easter and Mother's Day) and refresh some answers. New ones are tagged “New”.</li>
 <li><b>⚡ Fast Money:</b> a bonus round for the winning team. Two players answer 5 quick questions against the clock (20 and 25 seconds) and try to reach 200 points together.</li>
 <li>Double and triple rounds, a buzzer for face-offs (Z and M keys), sounds, undo and full screen.</li>
 <li>English and Tagalog. Works on a laptop, tablet or phone.</li></ul>
@@ -386,6 +387,7 @@ FEUD_TL = """<h2>Paano ito gumagana</h2>
 <h2>Ginawa para sa projector ng church</h2>
 <ul><li><b>Two screens:</b> buksan ang board sa pangalawang window sa TV o projector, habang sa laptop mo lang makikita ang mga sagot.</li>
 <li><b>Isang screen:</b> i-print ang answer sheet ng host.</li>
+<li><b>🆕 May bagong tanong buwan-buwan:</b> tuwing ika-1 ng buwan, nagdadagdag kami ng bagong ready-made questions (may seasonal themes gaya ng Pasko, Easter at Mother's Day) at nire-refresh ang ilang sagot. May tag na “Bago” ang mga bagong tanong.</li>
 <li><b>⚡ Fast Money:</b> bonus round para sa nanalong team. Dalawang player ang sasagot sa 5 mabibilis na tanong habang tumatakbo ang oras (20 at 25 segundo), at susubukang umabot sa 200 points nang magkasama.</li>
 <li>May doble at triple rounds, buzzer para sa face-off (Z at M keys), sounds, undo at full screen.</li>
 <li>English at Tagalog. Gumagana sa laptop, tablet o phone.</li></ul>
@@ -881,7 +883,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Prepare the questions</h2>
 <p>Open Bible Bakbakan and choose one of three ways:</p>
 <ol>
-<li><b>Ready-made questions.</b> Over 90 questions: Bible basics, Old Testament stories, Jesus and the New Testament, youth, kids, Pinoy family, church life, Christmas and Easter. Choose English or Tagalog for the questions. Their points are sample answers, good for a quick game.</li>
+<li><b>Ready-made questions.</b> Over 90 questions: Bible basics, Old Testament stories, Jesus and the New Testament, youth, kids, Pinoy family, church life, Christmas and Easter. Choose English or Tagalog for the questions. Their points are sample answers, good for a quick game. New questions are added on the 1st of every month, tagged “New”.</li>
 <li><b>Survey your church.</b> This is the most fun, because the answers come from your own people. Make a survey, show the QR code after the service or send the link to your group chat, and let people answer on their phones. After 20 or more answers, add the top 8 to your game.</li>
 <li><b>Type your own.</b> Write a question with answers and points.</li>
 <li><b>Use the library or question ideas.</b> Add a set another church shared, or pick from over 80 question ideas by topic.</li>
@@ -936,7 +938,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 <h2>Step 1: Ihanda ang mga tanong</h2>
 <p>Buksan ang Bible Bakbakan at pumili sa tatlong paraan:</p>
 <ol>
-<li><b>Ready-made questions.</b> Mahigit 90 tanong: Bible basics, kuwento sa Lumang Tipan, si Jesus at ang Bagong Tipan, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter. Piliin kung English o Tagalog ang mga tanong. Sample na sagot ang points nila, maganda para sa mabilisang laro.</li>
+<li><b>Ready-made questions.</b> Mahigit 90 tanong: Bible basics, kuwento sa Lumang Tipan, si Jesus at ang Bagong Tipan, kabataan, mga bata, pamilyang Pinoy, buhay simbahan, Pasko at Easter. Piliin kung English o Tagalog ang mga tanong. Sample na sagot ang points nila, maganda para sa mabilisang laro. May bagong tanong tuwing ika-1 ng buwan, may tag na “Bago”.</li>
 <li><b>I-survey ang church.</b> Ito ang pinakamasaya, kasi galing sa sarili ninyong members ang mga sagot. Gumawa ng survey, ipakita ang QR code pagkatapos ng service o ipadala ang link sa group chat, at hayaang sumagot ang mga tao sa phone nila. Kapag may 20 o higit pang sagot, idagdag ang top 8 sa laro.</li>
 <li><b>Mag-type ng sarili.</b> Isulat ang tanong, mga sagot at points.</li>
 <li><b>Gamitin ang library o question ideas.</b> Magdagdag ng set na ibinahagi ng ibang church, o pumili sa mahigit 80 question ideas ayon sa topic.</li>

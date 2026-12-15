@@ -104,6 +104,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .church .who small{color:var(--soft)}
 .kindpick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kindpick label{flex:1 1 130px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;cursor:pointer;background:#fff}.kindpick label:has(input:checked){border-color:var(--gold);background:#fff8e6}.kindpick input{width:18px;height:18px}
 #newChurch .k-person{display:none}#newChurch.person .k-person{display:inline}#newChurch.person .k-church{display:none}
+.fresh{display:block;background:#eaf7ee;border:1px solid #bfe3c9;color:#1f5f35;border-radius:12px;padding:8px 12px;font-size:15px;margin:12px 0 4px}
+.fresh b{color:#17492a}
+.badge.new{background:#2f9e55;color:#fff}
 .played{color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.played .btn{margin:0}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef6e4;color:var(--acd);margin-left:6px;vertical-align:middle}
 .badge.pub{background:#fff3d6;color:#8a5a00}
@@ -317,6 +320,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
       <div id="quickBox">
         <p class="hint"><span class="l-en">Fastest way: let the game pick 5 ready-made Bible and church questions for you (about 20–30 minutes of play). The last round is worth double.</span><span class="l-tl">Pinakamabilis: hayaang pumili ang laro ng 5 ready-made Bible at church questions (mga 20–30 minutong laro). Doble ang points sa huling round.</span></p>
         <div class="quick"><button class="btn big" id="quickBtn">🎲 <span class="l-en">Pick 5 questions for me</span><span class="l-tl">Pumili ng 5 tanong para sa akin</span></button><div class="qlang" id="homeLang"></div></div>
+        <p class="fresh" id="freshHome"></p>
         <p class="or"><span class="l-en">Or choose them yourself:</span><span class="l-tl">O ikaw ang pumili:</span></p>
       </div>
       <ul class="rounds" id="roundList"></ul>
@@ -358,6 +362,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
   <h1><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></h1>
   <p class="lead"><span class="l-en">Tick the questions you want. The points are sample answers made by Dunong, not from a real survey. For real answers from your own church, use them as survey questions.</span><span class="l-tl">I-tsek ang mga tanong na gusto mo. Sample na sagot ang points na ginawa ng Dunong, hindi mula sa totoong survey. Para sa totoong sagot ng sarili ninyong church, gamitin ang mga ito bilang survey questions.</span></p>
+  <p class="fresh" id="freshPacks"></p>
   <div class="qlang" id="packLang"></div>
   <p class="played" id="packPlayed"></p>
   <div class="card" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>🎲 <span class="l-en">Random rounds</span><span class="l-tl">Random na rounds</span></b>
@@ -1092,6 +1097,7 @@ function homeSteps() {
   $('quickBox').classList.toggle('hide', n > 0);
   $('roundTools').classList.toggle('hide', !n); $('waysLbl').classList.toggle('hide', !n);
   packLangBox('homeLang', renderHome);
+  $('freshHome').innerHTML = freshNotice();
   $('startBtn').classList.toggle('off', !ok);
   $('st3hint').innerHTML = ok ? T('Everything is ready. Press Start, then show the screen to everyone.', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat.')
     : n ? T('Some rounds still need answers (see step 2).', 'May round pang walang sagot (tingnan ang step 2).') : T('Choose the questions in step 2 first, or press Start and the game will pick them for you.', 'Pumili muna ng tanong sa step 2, o pindutin ang Start at ang laro na ang pipili para sa iyo.');
@@ -1149,6 +1155,16 @@ function packLangBox(id, redraw) {
     ['en', 'tl'].map(function (l) { return '<button type="button" data-pl="' + l + '" aria-pressed="' + (plang() === l) + '">' + (l === 'en' ? 'English' : 'Tagalog') + '</button>'; }).join('') + '</div>';
   el.querySelectorAll('[data-pl]').forEach(function (b) { b.onclick = function () { PL = b.dataset.pl; save('dunongFeudPackLang', PL); redraw(); }; });
 }
+/* "new questions every month" notice and New tags (n = 'YYYY-MM' on questions added that month) */
+function ymNow() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function isNewQ(it) { return !!(it && it.n && it.n === ymNow()); }
+function newCount() { var n = 0; FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it) { if (isNewQ(it)) n++; }); }); return n; }
+function freshNotice() {
+  var d = window.FEUD_PACKS_UPDATED ? new Date(window.FEUD_PACKS_UPDATED + 'T12:00:00') : null, n = newCount();
+  var de = d ? d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '', dt = d ? d.toLocaleDateString('fil-PH', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+  return '🆕 ' + T('<b>New questions every month.</b> We add new ready-made questions on the 1st of each month.', '<b>May bagong tanong buwan-buwan.</b> Nagdadagdag kami ng bagong ready-made questions tuwing ika-1 ng buwan.') +
+    (d ? ' ' + T('Last added: ' + de + (n ? ' (' + n + ' new, tagged “New”)' : '') + '.', 'Huling dagdag: ' + dt + (n ? ' (' + n + ' bago, may tag na “Bago”)' : '') + '.') : '');
+}
 function packItem(id) { var x = id.split(':'), p = FEUD_PACKS.filter(function (q) { return q.id === x[0]; })[0]; return p && p.items[+x[1]]; }
 function packRound(it) { return { q: pli(it.q), answers: it.a.map(function (a) { return { t: plang() === 'en' ? a[0] : a[1], p: a[2] }; }), mult: 1, src: L('sample answers', 'sample na sagot') }; }
 function packRandom(n, src) {
@@ -1165,13 +1181,15 @@ function renderPacks() {
   srcSel.innerHTML = '<option value="all">' + esc(L('All ready-made questions', 'Lahat ng ready-made questions')) + '</option>' + FEUD_PACKS.map(function (p) { return '<option value="' + p.id + '">' + esc(pli(p.name)) + '</option>'; }).join('');
   srcSel.value = [].some.call(srcSel.options, function (o) { return o.value === cur; }) ? cur : 'all';
   packLangBox('packLang', renderPacks);
+  $('freshPacks').innerHTML = freshNotice();
   var allQ = []; FEUD_PACKS.forEach(function (p) { p.items.forEach(function (it) { allQ.push(it.q[0]); }); });
   $('packPlayed').innerHTML = '✓ ' + playedInfo(allQ); var pr = $('packPlayed').querySelector('[data-preset]'); if (pr) pr.onclick = resetPlayed;
   $('packList').innerHTML = FEUD_PACKS.map(function (p) {
     var all = p.items.every(function (it, j) { return picked[p.id + ':' + j]; });
-    return '<div class="pack"><h3>' + esc(pli(p.name)) + ' <button class="btn sm alt" data-all="' + p.id + '">' + (all ? T('Untick all', 'Alisin lahat') : T('Tick all', 'I-tsek lahat')) + ' (' + p.items.length + ')</button></h3>' + p.items.map(function (it, j) {
+    var pn = p.items.filter(isNewQ).length;
+    return '<div class="pack"><h3>' + esc(pli(p.name)) + (pn ? ' <span class="badge new">🆕 ' + T(pn + ' new', pn + ' bago') + '</span>' : '') + ' <button class="btn sm alt" data-all="' + p.id + '">' + (all ? T('Untick all', 'Alisin lahat') : T('Tick all', 'I-tsek lahat')) + ' (' + p.items.length + ')</button></h3>' + p.items.map(function (it, j) {
       var id = p.id + ':' + j;
-      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(pli(it.q)) + (playedAt(it.q[0]) ? '<span class="badge warn">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b><small>' + it.a.map(function (a) { return esc(plang() === 'en' ? a[0] : a[1]); }).join(' · ') + '</small></span></label>';
+      return '<label class="pk"><input type="checkbox" data-id="' + id + '"' + (picked[id] ? ' checked' : '') + '><span><b>' + esc(pli(it.q)) + (isNewQ(it) ? '<span class="badge new">🆕 ' + T('New', 'Bago') + '</span>' : '') + (playedAt(it.q[0]) ? '<span class="badge warn">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '</b><small>' + it.a.map(function (a) { return esc(plang() === 'en' ? a[0] : a[1]); }).join(' · ') + '</small></span></label>';
     }).join('') + '</div>';
   }).join('');
   $('packList').querySelectorAll('input').forEach(function (c) { c.onchange = function () { if (c.checked) picked[c.dataset.id] = 1; else delete picked[c.dataset.id]; renderPacks(); }; });
