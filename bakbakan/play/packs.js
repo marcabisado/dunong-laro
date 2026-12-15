@@ -46,7 +46,7 @@ window.FEUD_PACKS = [
     { q: ['Name a gift the wise men brought, or another thing in the manger scene.', 'Magbigay ng regalo ng mga pantas, o ibang bagay sa belen.'],
       a: [['Gold', 'Ginto', 28], ['Star', 'Bituin', 20], ['Frankincense', 'Kamanyang', 16], ['Myrrh', 'Mira', 14], ['Manger', 'Sabsaban', 10], ['Sheep', 'Tupa', 6], ['Donkey', 'Asno', 4]] },
     { q: ['Name something Filipinos do at Christmas.', 'Magbigay ng ginagawa ng mga Pinoy tuwing Pasko.'],
-      a: [['Noche Buena', 'Noche Buena', 28], ['Simbang Gabi', 'Simbang Gabi', 22], ['Exchange gifts', 'Exchange gift', 16], ['Christmas party', 'Christmas party', 12], ['Put up a parol', 'Magsabit ng parol', 10], ['Caroling', 'Mangaroling', 8]] },
+      a: [['Noche Buena', 'Noche Buena', 28], ['Christmas program at church', 'Christmas program sa church', 22], ['Exchange gifts', 'Exchange gift', 16], ['Christmas party', 'Christmas party', 12], ['Put up a parol', 'Magsabit ng parol', 10], ['Caroling', 'Mangaroling', 8]] },
     { q: ['Name a Christmas song.', 'Magbigay ng Christmas song.'],
       a: [['Silent Night', 'Silent Night', 30], ['Joy to the World', 'Joy to the World', 22], ['Ang Pasko ay Sumapit', 'Ang Pasko ay Sumapit', 18], ['Jingle Bells', 'Jingle Bells', 14], ['O Holy Night', 'O Holy Night', 10], ['Away in a Manger', 'Away in a Manger', 6]] },
     { q: ['Name a Christmas decoration.', 'Magbigay ng Christmas decoration.'],
@@ -70,7 +70,7 @@ window.FEUD_PACKS = [
     { q: ['Name a son of Jacob (a tribe of Israel).', 'Magbigay ng anak ni Jacob (lipi ng Israel).'],
       a: [['Joseph', 'Jose', 32], ['Judah', 'Juda', 18], ['Benjamin', 'Benjamin', 16], ['Levi', 'Levi', 12], ['Reuben', 'Ruben', 8], ['Simeon', 'Simeon', 6], ['Dan', 'Dan', 4]] },
     { q: ['Name one of the Ten Commandments.', 'Magbigay ng isa sa Sampung Utos.'],
-      a: [['Do not kill', 'Huwag kang papatay', 26], ['Honor your father and mother', 'Igalang mo ang iyong ama at ina', 22], ['Do not steal', 'Huwag kang magnanakaw', 18], ['Do not lie', 'Huwag kang magsinungaling', 12], ['No other gods', 'Walang ibang diyos', 10], ['Keep the Sabbath holy', 'Ingatang banal ang Sabbath', 6], ['Do not covet', 'Huwag kang mag-imbot', 4]] },
+      a: [['Do not kill', 'Huwag kang papatay', 26], ['Honor your father and mother', 'Igalang mo ang iyong ama at ina', 22], ['Do not steal', 'Huwag kang magnanakaw', 18], ['Do not lie', 'Huwag kang magsinungaling', 12], ['No other gods', 'Walang ibang diyos', 10], ['Keep the Sabbath holy', 'Ingatang banal ang Sabbath', 6], ['Do not covet', 'Huwag kang mag-imbot', 4], ['Do not make idols', 'Huwag kang gagawa ng diyus-diyosan', 2]] },
   ] },
   { id: 'nt', name: ['Jesus and the New Testament', 'Si Jesus at ang Bagong Tipan'], items: [
     { q: ['Name a parable Jesus told.', 'Magbigay ng talinghagang ikinuwento ni Jesus.'],

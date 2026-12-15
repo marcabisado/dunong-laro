@@ -2,6 +2,17 @@
 
 Free Bible games for children and youth, live at https://laro.dunong.org. Served by GitHub Pages from the `main` branch (`CNAME` = laro.dunong.org).
 
+## Doctrine rule for all Bible games (owner's standing rule, Dec 2026)
+
+Every Bible game here, now and in the future (questions, answers, words, stories, verses, guide pages), follows and affirms **Protestant, Evangelical and Full Gospel (Born Again)** teaching, not Catholic traditions, unless Born Again churches also hold them. In practice:
+
+- The Bible is the 66-book Protestant canon (39 OT + 27 NT). No apocryphal/deuterocanonical books (Tobit, Judith, Maccabees, Sirach, Wisdom, Baruch) or additions.
+- Ten Commandments use Protestant numbering ("Do not make idols" is the 2nd; "Do not covet" is one commandment).
+- No Catholic-only doctrines or practices presented as true or as normal church life: praying to or through saints or Mary, Marian doctrines (immaculate conception, perpetual virginity, assumption, Queen of Heaven), the Mass or Simbang Gabi, rosary, novena, purgatory, confession to a priest, holy water, images/statues in worship, saints' feasts and fiestas, Peter as the first pope.
+- Mary is presented as the Bible presents her (the mother of Jesus, a godly believer), nothing more.
+- Salvation is by grace through faith in Jesus Christ alone; baptism is by immersion of believers; the Holy Spirit, His gifts and Spirit baptism are presented in line with Full Gospel teaching.
+- Plain Bible events (Christmas, Holy Week, Easter, Pentecost) are fine.
+
 ## Pages
 
 `tools/build.py` writes the home page, `shepherd-squad/index.html`, `tactics/index.html` (game landing page with the game in a frame), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.

@@ -101,6 +101,6 @@ window.FEUD_IDEAS = [
     ['Name a rainy-season must-have.', 'Magbigay ng kailangan tuwing tag-ulan.'],
     ['Name a Filipino street game.', 'Magbigay ng larong kalye ng Pinoy.'],
     ['Name something you bring to the beach.', 'Magbigay ng dinadala sa beach.'],
-    ['Name a Filipino fiesta food.', 'Magbigay ng pagkain sa fiesta.'],
+    ['Name a food at a Filipino handaan (party).', 'Magbigay ng pagkain sa handaan.'],
   ] },
 ];
