@@ -107,6 +107,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .fresh{display:block;background:#eaf7ee;border:1px solid #bfe3c9;color:#1f5f35;border-radius:12px;padding:8px 12px;font-size:15px;margin:12px 0 4px}
 .fresh b{color:#17492a}
 .badge.new{background:#2f9e55;color:#fff}
+body:not(.svmode) .svonly{display:none!important}body.svmode .gameonly{display:none!important}
+body.svmode #packList .pk small{display:none}
 .played{color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.played .btn{margin:0}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef6e4;color:var(--acd);margin-left:6px;vertical-align:middle}
 .badge.pub{background:#fff3d6;color:#8a5a00}
@@ -359,21 +361,28 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <!-- READY-MADE PACKS -->
 <main class="page view hide" id="v-packs">
-  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <p><a href="#home" id="packBack">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <div class="gameonly">
   <h1><span class="l-en">Ready-made questions</span><span class="l-tl">Ready-made questions</span></h1>
   <p class="lead"><span class="l-en">Tick the questions you want. The points are sample answers made by Dunong, not from a real survey. For real answers from your own church, use them as survey questions.</span><span class="l-tl">I-tsek ang mga tanong na gusto mo. Sample na sagot ang points na ginawa ng Dunong, hindi mula sa totoong survey. Para sa totoong sagot ng sarili ninyong church, gamitin ang mga ito bilang survey questions.</span></p>
+  </div>
+  <div class="svonly">
+  <h1><span class="l-en">Pick survey questions</span><span class="l-tl">Pumili ng survey questions</span></h1>
+  <p class="lead"><span class="l-en">Tick the questions you want to ask in your survey. Only the question is used: the answers will come from your own people when they answer on their phones.</span><span class="l-tl">I-tsek ang mga tanong na gusto mong itanong sa survey. Tanong lang ang gagamitin: manggagaling ang mga sagot sa mga tao ninyo kapag sumagot sila sa phone.</span></p>
+  </div>
   <p class="fresh" id="freshPacks"></p>
   <div class="qlang" id="packLang"></div>
-  <p class="played" id="packPlayed"></p>
-  <div class="card" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>🎲 <span class="l-en">Random rounds</span><span class="l-tl">Random na rounds</span></b>
+  <p class="played gameonly" id="packPlayed"></p>
+  <div class="card gameonly" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>🎲 <span class="l-en">Random rounds</span><span class="l-tl">Random na rounds</span></b>
     <select id="prN" aria-label="How many"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
     <select id="prSrc" aria-label="From"></select>
     <button class="btn sm" id="prGo">🎲 <span class="l-en">Add to game</span><span class="l-tl">Idagdag sa laro</span></button>
     <small style="color:var(--soft);flex-basis:100%"><span class="l-en">Questions not played yet come first, then the ones played longest ago. Questions already in your game are skipped.</span><span class="l-tl">Uunahin ang mga tanong na hindi pa nalalaro, tapos ang pinakamatagal nang nalaro. Hindi isasama ang tanong na nasa laro mo na.</span></small></div>
   <div id="packList"></div>
   <div class="sticky">
-    <button class="btn" id="packAdd">＋ <span class="l-en">Add to game</span><span class="l-tl">Idagdag sa laro</span> (<span id="packN">0</span>)</button>
-    <button class="btn alt" id="packSurvey">📱 <span class="l-en">Use as survey questions</span><span class="l-tl">Gawing survey questions</span></button>
+    <button class="btn gameonly" id="packAdd">＋ <span class="l-en">Add to game</span><span class="l-tl">Idagdag sa laro</span> (<span class="packN">0</span>)</button>
+    <button class="btn svonly" id="packSurvey">📱 <span class="l-en">Add to survey</span><span class="l-tl">Idagdag sa survey</span> (<span class="packN">0</span>)</button>
+    <a class="btn alt svonly" href="#new-survey"><span class="l-en">Cancel</span><span class="l-tl">Kanselahin</span></a>
   </div>
 </main>
 
@@ -443,14 +452,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <!-- QUESTION IDEAS -->
 <main class="page view hide" id="v-suggest">
-  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <p><a href="#home" id="ideaBack">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
   <h1><span class="l-en">Question ideas</span><span class="l-tl">Question ideas</span></h1>
   <p class="lead"><span class="l-en">Pick a topic and tick the questions you like. The best way to use them: make a survey, so the answers come from your own church.</span><span class="l-tl">Pumili ng topic at i-tsek ang mga tanong na gusto mo. Pinakamagandang gamit: gumawa ng survey, para galing sa sarili ninyong church ang mga sagot.</span></p>
   <div class="chips" id="ideaTopics"></div>
   <div id="ideaList"></div>
   <div class="sticky">
     <button class="btn" id="ideaSurvey">📱 <span class="l-en">Use in a survey</span><span class="l-tl">Gamitin sa survey</span> (<span id="ideaN">0</span>)</button>
-    <button class="btn alt" id="ideaRound">✏️ <span class="l-en">Add as rounds (I'll type the answers)</span><span class="l-tl">Gawing rounds (ako ang magta-type ng sagot)</span></button>
+    <button class="btn alt gameonly" id="ideaRound">✏️ <span class="l-en">Add as rounds (I'll type the answers)</span><span class="l-tl">Gawing rounds (ako ang magta-type ng sagot)</span></button>
+    <a class="btn alt svonly" href="#new-survey"><span class="l-en">Cancel</span><span class="l-tl">Kanselahin</span></a>
   </div>
 </main>
 
@@ -475,7 +485,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <label style="font-weight:600"><span class="l-en">Survey title (shown to people)</span><span class="l-tl">Title ng survey (makikita ng sasagot)</span><input type="text" id="svTitle" maxlength="80"></label>
   <p style="margin:14px 0 4px;font-weight:600"><span class="l-en">Questions (up to 20)</span><span class="l-tl">Mga tanong (hanggang 20)</span></p>
   <div id="svQs"></div>
-  <p><button class="btn sm alt" id="svAdd">＋ <span class="l-en">Question</span><span class="l-tl">Tanong</span></button> <button class="btn sm alt" data-go="#packs">📖 <span class="l-en">Pick from ready-made</span><span class="l-tl">Pumili sa ready-made</span></button></p>
+  <p><button class="btn sm alt" id="svAdd">＋ <span class="l-en">Question</span><span class="l-tl">Tanong</span></button> <button class="btn sm alt" data-go="#survey-pick">📖 <span class="l-en">Pick from ready-made questions</span><span class="l-tl">Pumili sa ready-made questions</span></button> <button class="btn sm alt" data-go="#survey-ideas">💡 <span class="l-en">Pick from question ideas</span><span class="l-tl">Pumili sa question ideas</span></button></p>
   <div class="note"><span class="l-en">Surveys and answers are erased after 90 days. Answers are anonymous; only you (with this device or your host link) can see them.</span><span class="l-tl">Buburahin ang survey at mga sagot pagkalipas ng 90 araw. Anonymous ang mga sagot; ikaw lang (sa device na ito o gamit ang host link mo) ang makakakita.</span></div>
   <p><button class="btn big" id="svCreate">📱 <span class="l-en">Create survey</span><span class="l-tl">Gawin ang survey</span></button></p>
 </main>
@@ -1197,7 +1207,7 @@ function renderPacks() {
     var p = FEUD_PACKS.filter(function (q) { return q.id === b.dataset.all; })[0], all = p.items.every(function (it, j) { return picked[p.id + ':' + j]; });
     p.items.forEach(function (it, j) { if (all) delete picked[p.id + ':' + j]; else picked[p.id + ':' + j] = 1; }); renderPacks();
   }; });
-  $('packN').textContent = Object.keys(picked).length;
+  document.querySelectorAll('.packN').forEach(function (e) { e.textContent = Object.keys(picked).length; });
 }
 function pickedItems() { return Object.keys(picked).map(packItem).filter(Boolean); }
 $('prSrc').onchange = function () { save('dunongFeudPrSrc', $('prSrc').value); };
@@ -1646,7 +1656,12 @@ function route() {
   if (h === '#play') { openBoard(); return; }
   $('board').classList.add('hide'); $('topbar').classList.remove('hide'); $('joinScreen').classList.add('hide');
   if (h.indexOf('#survey/') !== 0) { clearInterval(svTimer); SV = null; }
-  var v = h.indexOf('#edit/') === 0 ? 'edit' : h.indexOf('#survey/') === 0 ? 'survey' : h.slice(1);
+  var svMode = h === '#survey-pick' || h === '#survey-ideas';
+  document.body.classList.toggle('svmode', svMode);
+  var v = h.indexOf('#edit/') === 0 ? 'edit' : h.indexOf('#survey/') === 0 ? 'survey' : h === '#survey-pick' ? 'packs' : h === '#survey-ideas' ? 'suggest' : h.slice(1);
+  $('packBack').setAttribute('href', svMode ? '#new-survey' : '#home'); $('ideaBack').setAttribute('href', svMode ? '#new-survey' : '#home');
+  if (v === 'packs') picked = {};
+  if (v === 'suggest') ideaPick = {};
   if (!$('v-' + v)) v = 'home';
   document.querySelectorAll('.view').forEach(function (x) { x.classList.toggle('hide', x.id !== 'v-' + v); });
   if (v === 'home') renderHome();
@@ -1664,7 +1679,7 @@ function route() {
 function renderAll() {
   var h = location.hash || '#home';
   if (!$('board').classList.contains('hide')) renderBoard();
-  else if (h === '#packs') renderPacks(); else if (h.indexOf('#survey/') === 0) drawResults(); else if (h === '#home' || h === '') renderHome(); else if (h === '#new-survey') drawSv(); else if (h === '#library') drawLib(); else if (h === '#suggest') drawIdeas(); else if (h === '#fast') drawFast();
+  else if (h === '#packs' || h === '#survey-pick') renderPacks(); else if (h.indexOf('#survey/') === 0) drawResults(); else if (h === '#home' || h === '') renderHome(); else if (h === '#new-survey') drawSv(); else if (h === '#library') drawLib(); else if (h === '#suggest' || h === '#survey-ideas') drawIdeas(); else if (h === '#fast') drawFast();
 }
 window.addEventListener('hashchange', route);
 if (AUD) { document.title = 'Bible Bakbakan · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
