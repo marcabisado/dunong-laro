@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="fil" data-lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
+<title>Bible Climb: Millionaire-Style Bible Quiz | Dunong Laro</title>
+<meta name="description" content="Bible Climb: a free Millionaire-style Bible quiz for church groups. Climb 15 steps of harder questions with lifelines, safe steps and a leaderboard, on a projector. Play in Group Mode or Solo Mode on a phone, tablet or laptop.">
+<link rel="canonical" href="https://laro.dunong.org/climb/">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl">
+<meta name="theme-color" content="#14060a">
+<meta property="og:image" content="https://laro.dunong.org/climb/og.jpg"><meta property="og:title" content="Bible Climb"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14060a;--night2:#4a0f1a;--em:#f5c542;--em2:#b8860b;--silver:#cbd5e1;--amber:#fde68a;--red:#ef4444;--ink:#1f2a14;--soft:#5a6b4a;--line:#dcecc9;--mat:#8fcf6a;--acd:#2f6b12;--bg:#f6faf1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 Lexend,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--acd)}
+.hide{display:none!important}
+.disp{font-family:Righteous,Lexend,sans-serif;font-weight:400;letter-spacing:.02em}
+/* ---------- setup pages (same layout as the other Dunong Laro games) ---------- */
+.top{display:flex;gap:12px;align-items:center;padding:10px max(4vw,14px);background:#fff;border-bottom:1px solid var(--line);font-weight:600;flex-wrap:wrap}
+.top a.home{text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px}
+.top img{width:28px;height:28px;border-radius:8px}
+.brand{font-size:20px;display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal;font-family:Righteous,sans-serif;background:linear-gradient(135deg,var(--night),var(--night2));color:var(--em);border-radius:8px;padding:2px 10px;letter-spacing:.04em}
+.top .sp{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink);padding:6px 12px;min-height:36px;font-weight:600;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.page{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 80px}
+h1{font-family:Righteous,Lexend,sans-serif;font-weight:400;font-size:clamp(30px,5.4vw,44px);line-height:1.1;margin:6px 0 4px}
+h2{font-size:22px;margin:28px 0 10px}
+h3{margin:14px 0 6px;font-size:18px}
+.lead{color:var(--soft);margin:0 0 16px;max-width:44em}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--em);color:#2a0a10;font-weight:700;padding:11px 18px;border-radius:12px;box-shadow:0 4px 0 var(--em2);margin:4px 6px 4px 0;text-decoration:none;min-height:44px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--em2)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.big{font-size:20px;padding:14px 26px}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px;border-radius:10px}
+.btn.danger{background:#fff;color:#a12a1c;border:2px solid #f2c9c3;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 10px 26px -20px rgba(31,42,20,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.titleimg{width:100%;height:auto;border-radius:18px;display:block;margin:4px 0 14px;box-shadow:0 18px 40px -20px rgba(20,6,10,.7)}
+.hero{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/7;max-height:300px;width:100%;margin:4px 0 14px;background:radial-gradient(ellipse at 70% 10%,#7a1a26 0%,var(--night2) 40%,var(--night) 80%);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 5%}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 25%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 80% 45%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 15%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 85%,#fff 50%,transparent 51%);opacity:.7}
+.hero svg{position:absolute;right:0;bottom:0;height:100%;width:auto;opacity:.95}
+.hero b{position:relative;font-family:Righteous,sans-serif;font-weight:400;font-size:clamp(30px,6vw,60px);line-height:1;color:#fff;text-shadow:0 0 18px rgba(245,197,66,.6)}
+.hero b em{font-style:normal;color:var(--em)}
+.hero span{position:relative;margin-top:8px;font-size:clamp(14px,2vw,20px);color:var(--silver)}
+.church{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:6px 0 10px}
+.church .ic{font-size:28px}.church .who{flex:1 1 220px}.church .who b{display:block;font-size:18px}.church .who small{color:var(--soft)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rows li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.rows .n{flex:none;min-width:30px;height:30px;border-radius:15px;background:var(--night);color:var(--em);display:grid;place-items:center;font-weight:800;font-size:14px;padding:0 6px}
+.rows .q{flex:1;font-weight:600}
+.rows .q small{display:block;color:var(--soft);font-weight:400}
+.ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:36px;font-size:16px;color:var(--ink);flex:none}
+input[type=text],input[type=number],textarea,select{border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);font-size:16px}
+input[type=text],textarea{width:100%}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-offset:0;border-color:var(--mat)}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--soft)}
+.note{background:#fff8e1;border:1px solid #f5d77a;border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
+.steps{list-style:none;padding:0;margin:8px 0 10px}
+.step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px 18px;margin:0 0 14px}
+.step .sh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.step .sh h2{margin:0;font-size:21px;flex:1}
+.step .sn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--night);color:var(--em);display:grid;place-items:center;font-weight:800;font-size:19px}
+.step.done .sn{background:#2f9e55;color:#fff;font-size:0}.step.done .sn::after{content:"✓";font-size:20px}
+.step.now{border-color:var(--em);box-shadow:0 10px 26px -18px rgba(184,134,11,.9)}
+.step.now .sn{background:var(--em);color:#2a0a10;font-size:19px}.step.now .sn::after{content:none}
+.step .scount{font-weight:700;color:#2f7a45;font-size:15px}
+.step .hint{color:var(--soft);margin:0 0 10px;text-align:left;padding:0;font-size:16px;background:none;border:0}
+.step,.step p{text-align:left}
+#v-home .titleimg{width:min(100%,420px)}
+.step .or{margin:14px 0 8px;font-weight:600}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+@media(max-width:560px){#plList .pl .res{min-width:0;font-size:14px}#plList .pl input{flex:1 1 auto}.ways{grid-template-columns:1fr 1fr}.way small{display:none}.step{padding:14px 12px 16px}}
+.way{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:#fbfdf8;border-radius:12px;padding:10px 12px;color:inherit;cursor:pointer;min-height:44px;font:inherit}
+.way:hover{border-color:var(--em)}
+.way .ic{font-size:20px;line-height:1}
+.way b{font-size:15px}.way small{color:var(--soft);font-size:13px}
+.opts{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fbfdf8}
+.opts summary{cursor:pointer;font-weight:700;min-height:28px}
+.opts h3{font-size:17px;margin:14px 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--em)}
+.pk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.pk input{width:22px;height:22px;margin-top:2px;flex:none}
+.pk small{display:block;color:var(--soft)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+.pill.easy{background:#e6f6dc;color:#2f6b12}.pill.average{background:#fff3d6;color:#8a5a00}.pill.difficult{background:#fde4e1;color:#a12a1c}
+.pbadge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#fdecea;color:#8a2418;margin-left:6px;vertical-align:middle}
+.played{color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}.played .btn{margin:0}
+.players{display:grid;gap:8px}
+.players .pl{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.players .pl b{flex:none;width:28px;text-align:center;color:var(--soft)}
+.players .pl .res{flex:none;min-width:110px;text-align:right;font-weight:700;color:var(--em2)}
+.ladderprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;font-size:14px}
+.ladderprev span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;display:flex;justify-content:space-between}
+.ladderprev span.safe{border-color:var(--em);background:#fff8e1;font-weight:700}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:99;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(15,25,10,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#fff;border-radius:18px;padding:20px;max-width:480px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal h2{margin:0 0 10px}
+.modal label{display:block;font-weight:600;margin:10px 0 0}
+.modal .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}
+.modal .chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.bigcode{font-size:40px;font-weight:900;letter-spacing:.14em;color:var(--night);text-align:center;background:#fff8e1;border-radius:12px;padding:8px;margin:8px 0}
+.set{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.set h3{margin:0 0 2px;font-size:18px}.set small{color:var(--soft)}
+.set .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.set ol{margin:8px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.ed label{display:block;font-weight:600;margin:12px 0 4px}
+.ed .ch{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;align-items:center;margin:6px 0}
+.ed .ch input[type=radio]{width:22px;height:22px}
+.kindpick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kindpick label{flex:1 1 130px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;cursor:pointer;background:#fff}.kindpick label:has(input:checked){border-color:var(--em);background:#fff8e1}.kindpick input{width:18px;height:18px}
+#newChurch .k-person{display:none}#newChurch.person .k-person{display:inline}#newChurch.person .k-church{display:none}
+/* ---------- the board: night climb ---------- */
+#board{position:fixed;inset:0;z-index:40;color:#fff;overflow:hidden;user-select:none;display:grid;grid-template-columns:1fr minmax(200px,24vw);grid-template-rows:auto 1fr auto;
+  background:radial-gradient(ellipse at 75% 0%,#7a1a26 0%,var(--night2) 38%,var(--night) 78%)}
+#board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(2px 2px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 35% 8%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 48% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 62% 14%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 42%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 15% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 5% 50%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 55% 55%,#fff 50%,transparent 51%)}
+#board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32vh;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V200l180-90 140 60 220-150 160 110 140-60 260 140 200-120 300 130v80z' fill='%232a0a12'/%3E%3Cpath d='M0 300v-60l260-70 200 70 260-110 220 120 240-80 420 120v10z' fill='%23180509'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.btop{grid-column:1;position:relative;z-index:2;display:flex;align-items:center;gap:1.4vw;padding:2vh 2.4vw 0;flex-wrap:wrap}
+.bwho{font-family:Righteous,sans-serif;font-size:clamp(16px,3.4vh,34px);color:#fff;text-shadow:0 0 1.2vh rgba(245,197,66,.6)}
+.bwho small{display:block;font-family:Lexend,sans-serif;font-size:.5em;color:var(--silver);font-weight:600;text-shadow:none}
+.btop .sp{flex:1}
+.life{display:flex;gap:1vw}
+.lf{position:relative;width:8vh;height:8vh;min-width:44px;min-height:44px;border-radius:50%;border:.35vh solid var(--em);background:radial-gradient(circle,#1f8a5b,#0f4d32);color:#fff;font-size:clamp(14px,3vh,28px);font-weight:800;display:grid;place-items:center;box-shadow:0 0 1.6vh rgba(245,197,66,.35)}
+.lf small{position:absolute;bottom:-2.4vh;left:50%;transform:translateX(-50%);font-size:clamp(9px,1.4vh,13px);white-space:nowrap;color:var(--silver);font-weight:600}
+.lf.used{opacity:.3;border-color:#64748b;box-shadow:none}
+.lf.used::after{content:"";position:absolute;inset:-.4vh;border-radius:50%;background:linear-gradient(45deg,transparent 46%,var(--red) 47%,var(--red) 53%,transparent 54%)}
+.lf.off{display:none}
+.mid{grid-column:1;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:2.2vh;padding:1vh 2.4vw 5vh;min-height:0}
+.qbox{position:relative;background:linear-gradient(180deg,rgba(74,15,26,.95),rgba(20,6,10,.95));border:.4vh solid var(--silver);border-radius:3vh;padding:2.6vh 3vw;text-align:center;font-size:clamp(18px,4.6vh,50px);font-weight:700;line-height:1.2;text-wrap:balance;box-shadow:0 0 3vh rgba(245,197,66,.25)}
+.qbox .alt{display:block;font-size:.62em;font-weight:500;color:var(--silver);margin-top:.6vh}
+.qbox .stepnum{position:absolute;top:-1.8vh;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f5c542,#d4a017);color:#2a0a10;font-family:Righteous,sans-serif;font-size:clamp(12px,2.2vh,22px);border-radius:999px;padding:.2vh 1.6vw;white-space:nowrap}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:1.8vh 1.6vw}
+.ans{position:relative;display:flex;align-items:center;gap:1.2vw;text-align:left;background:linear-gradient(180deg,rgba(74,15,26,.92),rgba(20,6,10,.92));border:.35vh solid var(--silver);border-radius:999px;padding:1.4vh 2vw;color:#fff;font-size:clamp(15px,3.4vh,36px);font-weight:600;min-height:9vh;transition:background .3s,border-color .3s,opacity .3s}
+.ans i{font-style:normal;font-family:Righteous,sans-serif;color:var(--amber);font-size:1.1em;flex:none}
+.ans .alt{display:block;font-size:.66em;font-weight:500;color:var(--silver)}
+.ans.gone{visibility:hidden}
+.ans.lock{background:linear-gradient(180deg,#f59e0b,#b45309);border-color:#fde68a;color:#fff}.ans.lock i,.ans.lock .alt{color:#fff}
+.ans.right{background:linear-gradient(180deg,#10b981,#047857);border-color:#f5d77a}.ans.right i,.ans.right .alt{color:#fff}
+.ans.blink{animation:blink .35s 5 alternate}
+.ans.wrong{background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fecaca}
+.ans.peek{outline:.4vh dashed rgba(245,197,66,.85);outline-offset:.4vh}
+@keyframes blink{to{filter:brightness(1.6)}}
+.ans:hover{border-color:#fff}
+.ladder{grid-column:2;grid-row:1/3;position:relative;z-index:2;margin:2vh 2vh 2vh 0;background:rgba(20,6,10,.75);border:.3vh solid rgba(203,213,225,.35);border-radius:2vh;padding:1.2vh 1vw;display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:.3vh}
+.rung{display:flex;justify-content:space-between;align-items:center;padding:.35vh 1vw;border-radius:999px;font-size:clamp(11px,2.3vh,22px);font-weight:700;color:var(--amber);font-variant-numeric:tabular-nums}
+.rung b{color:var(--silver);font-weight:600;width:3.2em}
+.rung.safe{color:#fff}.rung.safe b{color:#fff}
+.rung.done{color:rgba(251,191,36,.45)}.rung.done b{color:rgba(203,213,225,.45)}
+.rung.now{background:linear-gradient(90deg,#1f8a5b,#0f5c3a)}.rung.now,.rung.now b{color:#fff!important}.x{;color:#2a0a10}.rung.now b{color:#2a0a10}
+.rung.lost{background:rgba(239,68,68,.35)}
+.rung .sh{font-size:.8em}
+.hint{grid-column:1/3;position:relative;z-index:2;text-align:center;font-size:clamp(11px,2vh,18px);color:var(--silver);padding:0 2vw .8vh;min-height:1.4em}
+.ctrl{grid-column:1/3;position:relative;z-index:9;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 10px 10px;background:rgba(12,3,6,.92)}
+.ctrl button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:7px 11px;font-weight:600;font-size:14px;min-height:40px}
+.ctrl button:hover{background:rgba(255,255,255,.18)}
+.ctrl button.main{background:var(--em);color:#2a0a10;border-color:var(--em);font-weight:800}
+.ctrl button.on{background:#fff;color:var(--night)}
+.ctrl kbd{font:inherit;font-size:11px;opacity:.7;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:0 4px;margin-left:4px}
+.ctrl button.main kbd{border-color:rgba(0,0,0,.35)}
+#board.audience .ctrl,#board.noctrl .ctrl{display:none}
+.hosttag{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--em);color:#2a0a10;font-weight:800;font-size:12px;border-radius:0 0 8px 8px;padding:2px 10px;z-index:11}
+.ov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:rgba(12,3,6,.88);text-align:center;padding:3vh}
+.ov h2{font-family:Righteous,sans-serif;font-weight:400;font-size:clamp(26px,8vh,86px);margin:0;color:var(--em);text-shadow:0 0 2vh rgba(245,197,66,.6)}
+.ov p{font-size:clamp(16px,3.4vh,34px);margin:0;color:#fff}
+.ov .big{font-family:Righteous,sans-serif;font-size:clamp(40px,14vh,150px);color:var(--amber);line-height:1}
+.ov .bars{display:flex;gap:3vw;align-items:flex-end;height:38vh}
+.ov .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:8vw;min-width:46px}
+.ov .bar i{display:block;width:100%;background:linear-gradient(180deg,var(--em),var(--em2));border-radius:1vh 1vh 0 0;transition:height .4s}
+.ov .bar b{font-family:Righteous,sans-serif;font-size:clamp(18px,4vh,40px);color:var(--amber);margin-top:.6vh}
+.ov .bar span{font-weight:700;font-size:clamp(13px,2.4vh,24px)}
+.ov .vote{display:flex;gap:1vw;flex-wrap:wrap;justify-content:center}
+.ov .vote button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px}
+#board.audience .ov .vote,#board.audience .ov .hostonly{display:none}
+.ov.title{background:#14060a url(/climb/title.jpg) center/contain no-repeat;cursor:pointer;z-index:10}
+.ov.title p{position:absolute;left:3vw;top:4vh;background:rgba(20,6,10,.75);border-radius:999px;padding:.6vh 2vw}
+.ov.title .go{position:absolute;right:3vw;bottom:4vh}
+@media(max-aspect-ratio:1/1){.ov.title .go{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
+.ov.title b{font-family:Righteous,sans-serif;font-weight:400;font-size:clamp(44px,15vh,170px);line-height:.95;text-shadow:0 0 4vh rgba(245,197,66,.7)}
+.ov.title b em{font-style:normal;color:var(--em)}
+.ov.title .tag{color:var(--silver);font-size:clamp(16px,3.6vh,36px)}
+.ov.title .go{background:rgba(20,6,10,.8);border:.3vh solid var(--em);color:var(--em);border-radius:999px;padding:1vh 2.4vw;font-weight:700;font-size:clamp(14px,3vh,28px);animation:pulse2 1.6s infinite}
+@keyframes pulse2{50%{opacity:.5}}
+.ov .lb{display:grid;gap:1vh;width:min(800px,90vw)}
+.ov .lb div{display:flex;gap:2vw;align-items:center;background:rgba(255,255,255,.07);border-radius:1.2vh;padding:1vh 2vw;font-size:clamp(15px,3.4vh,34px);font-weight:700}
+.ov .lb div .p{color:var(--amber);width:2.4em}.ov .lb div .nm{flex:1;text-align:left}.ov .lb div.first{background:rgba(245,197,66,.25)}
+.ov .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#board.audience .ov .btns{display:none}
+.conf{position:absolute;width:12px;height:18px;top:-20px;z-index:12;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-aspect-ratio:1/1){#board{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto auto}.ladder{grid-column:1;grid-row:2;flex-direction:row-reverse;flex-wrap:wrap;margin:1vh 2vw;padding:.6vh}.rung{padding:.2vh .8vw;font-size:12px}.rung:not(.now):not(.safe){display:none}.mid{grid-row:3;justify-content:flex-start;overflow:auto;padding-top:3vh}.qbox{font-size:clamp(18px,6vw,30px)}.ans{font-size:clamp(15px,4.6vw,22px);min-height:52px}.btop{padding-top:12px}.lf small{display:none}.answers{grid-template-columns:1fr}.hint,.ctrl{grid-column:1}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.ladder{margin:1vh 1vh 1vh 0;padding:.8vh .8vw;gap:0;justify-content:center}.rung{font-size:10px;line-height:1.3;padding:.1vh .8vw}.life{gap:clamp(14px,4vw,40px)}.lf small{font-size:8px;bottom:-12px}}
+@media(prefers-reduced-motion:reduce){.ans.blink,.ov.title .go{animation:none}}
+#sheet{display:none}
+@media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:12pt/1.4 Lexend,sans-serif;color:#000}#sheet h2{font-size:14pt;margin:14px 0 4px}}
+.step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
+/* ---------- phone, tablet and laptop fit (group board) ---------- */
+@media(max-width:760px),(max-height:520px){
+#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
+#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#board .ctrl::-webkit-scrollbar{display:none}
+#board .ctrl>*{flex:none;white-space:nowrap}
+#board .ctrl button{padding:6px 10px;font-size:13px;min-height:42px}
+#board .ctrl kbd{display:none}
+#board .hint{font-size:12px;line-height:1.35}
+}
+@media(max-width:760px),(max-height:520px){
+.ctrl .main{order:-1}
+.mid{min-height:auto;overflow:visible;justify-content:flex-start;gap:14px;padding:22px 14px 14px}
+.qbox{font-size:clamp(17px,min(5.4vw,6vh),30px);padding:16px 14px 14px;border-width:3px;border-radius:18px}
+.qbox .stepnum{top:-12px;font-size:13px;padding:2px 12px}
+.answers{gap:8px}
+.ans{font-size:clamp(15px,min(4.4vw,4.8vh),22px);min-height:48px;padding:8px 14px;gap:10px;border-width:2px}
+.btop{padding:12px 14px 0;gap:10px}
+.bwho{font-size:clamp(15px,min(4.6vw,5vh),24px)}
+.lf{width:46px;height:46px;min-width:46px;min-height:46px;font-size:17px;border-width:2px}
+.lf small{display:none}
+.life{gap:8px}
+.ov{position:fixed;justify-content:flex-start;overflow-y:auto;padding:24px 14px 84px;gap:12px}
+.ov h2{font-size:clamp(24px,min(8vw,9vh),46px)}
+.ov p{font-size:clamp(15px,min(4.4vw,5vh),20px)}
+.ov .big{font-size:clamp(36px,min(13vw,15vh),80px)}
+.ov .bars{height:min(30vh,200px)}
+.ov .lb{width:100%;max-width:600px}
+.ov .lb div{font-size:clamp(15px,min(4.4vw,5vh),22px);padding:8px 12px;gap:10px}
+.ov.title{justify-content:center;padding:0}
+.ov.title p{left:50%;top:14px;transform:translateX(-50%);max-width:92vw;font-size:14px;padding:6px 14px;white-space:normal}
+.ov.title .go{right:auto;left:50%;transform:translateX(-50%);bottom:5vh;white-space:normal;max-width:92vw;font-size:14px;padding:8px 16px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#board{grid-template-rows:auto auto auto auto}.ladder{grid-row:1/3;max-height:calc(100vh - 80px);overflow:hidden}.mid{padding-bottom:10px}}
+/* ---------- Solo Mode ---------- */
+.solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
+@media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}
+.solo-mode{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:44px}
+.solo-mode:hover{border-color:var(--em)}
+.solo-mode .solo-mic{font-size:28px;line-height:1;flex:none}
+.solo-mode b{display:block;font-size:17px}
+.solo-mode small{display:block;color:var(--soft);font-size:14px;line-height:1.4}
+.solo-mode.on{border-color:var(--em);background:#fff8e1;box-shadow:0 8px 22px -16px rgba(184,134,11,.9)}
+.solo-mode.on b::after{content:" ✓";color:var(--em2)}
+#v-solo{max-width:768px}
+#v-solo .solo-tag{display:inline-block;vertical-align:middle;font-family:Lexend,sans-serif;font-size:15px;font-weight:700;background:var(--night);color:var(--em);border-radius:999px;padding:3px 12px}
+#v-solo .solo-card{margin:0 0 14px}
+#v-solo .solo-field{display:block;font-weight:600;margin:12px 0 6px}
+#v-solo .solo-card .solo-field:first-child{margin-top:0}
+#v-solo .solo-small{color:var(--soft);font-size:14px;margin:12px 0 0}
+#v-solo .solo-best{background:#fff8e1;border:1px solid #f5d77a;border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 6px}
+#v-solo .solo-h2{margin:0 0 8px;font-size:19px}
+#v-solo .solo-rules{margin:0 0 12px;padding:0 0 0 2px;list-style:none;display:grid;gap:8px;font-size:15px}
+#v-solo .solo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font-size:clamp(15px,4vw,17px)}
+#v-solo .solo-pts{font-weight:700;color:var(--em2)}
+#v-solo .solo-sp{flex:1}
+#v-solo .solo-tbtn{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;min-width:40px;padding:4px 10px;font-weight:700;font-size:14px;color:var(--ink)}
+#v-solo .solo-ladder{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin:0 0 6px}
+#v-solo .solo-rung{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:28px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--soft);line-height:1.15;padding:2px 0;font-variant-numeric:tabular-nums;overflow:hidden}
+#v-solo .solo-rung small{display:none;font-size:10px;font-weight:600}
+@media(min-width:560px){#v-solo .solo-rung{font-size:13px;min-height:40px}#v-solo .solo-rung small{display:block}}
+#v-solo .solo-rung.safe{border:2px solid var(--em);background:#fff8e1;color:#8a5a00}
+#v-solo .solo-rung.done{background:#e6f6dc;border-color:#9fd383;color:#2f6b12}
+#v-solo .solo-rung.now{background:var(--night);border-color:var(--em);color:var(--em)}
+#v-solo .solo-rung.lost{background:#fde4e1;border-color:#e8a49b;color:#a12a1c}
+#v-solo .solo-safe{margin:0 0 10px;font-size:14px;color:var(--soft)}
+#v-solo .solo-timer{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:700}
+#v-solo .solo-track{flex:1;height:10px;border-radius:999px;background:#fff;border:1px solid var(--line);overflow:hidden}
+#v-solo .solo-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--mat),#5fae3c);transition:width .2s linear}
+#v-solo .solo-timer.low .solo-track i{background:linear-gradient(90deg,#f59e0b,var(--red))}
+#v-solo .solo-timer.low b{color:#a12a1c}
+#v-solo .solo-timer b{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
+#v-solo .solo-q{background:linear-gradient(180deg,var(--night2),var(--night));color:#fff;border:3px solid var(--silver);border-radius:18px;padding:14px 16px 16px;margin:0 0 10px}
+#v-solo .solo-qtag{display:inline-block;background:linear-gradient(90deg,#f5c542,#d4a017);color:#2a0a10;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin:0 0 8px}
+#v-solo .solo-qtext{font-size:clamp(19px,4.8vw,26px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#v-solo .solo-alt{display:block;font-size:.8em;font-weight:500;color:var(--soft);margin-top:3px}
+#v-solo .solo-q .solo-alt{color:var(--silver)}
+#v-solo .solo-hint{margin:10px 0 0;background:rgba(245,197,66,.16);border-radius:10px;padding:6px 10px;color:var(--amber);font-weight:600;font-size:15px}
+#v-solo .solo-life{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#v-solo .solo-lf{display:inline-flex;align-items:center;gap:6px;border:2px solid #1f8a5b;background:#e9f7ef;color:#0f4d32;border-radius:999px;padding:5px 12px;min-height:40px;font-weight:700;font-size:14px}
+#v-solo .solo-lf:disabled{opacity:.45;cursor:not-allowed}
+#v-solo .solo-lf.used{text-decoration:line-through}
+#v-solo .solo-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+@media(min-width:600px){#v-solo .solo-choices{grid-template-columns:1fr 1fr}}
+#v-solo .solo-ch{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:52px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);font-size:clamp(16px,4.2vw,19px);font-weight:600;line-height:1.3}
+#v-solo .solo-ch i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--night);color:var(--em);display:grid;place-items:center;font-family:Righteous,sans-serif;font-size:17px}
+#v-solo .solo-ch span{flex:1;overflow-wrap:anywhere}
+#v-solo .solo-ch:hover:not(:disabled){border-color:var(--em)}
+#v-solo .solo-ch:disabled{cursor:default}
+#v-solo .solo-ch.sel{border-color:#f59e0b;background:#fff3d6}
+#v-solo .solo-ch.lock{background:linear-gradient(180deg,#f59e0b,#b45309);border-color:#fde68a;color:#fff}
+#v-solo .solo-ch.right{background:linear-gradient(180deg,#10b981,#047857);border-color:#f5d77a;color:#fff}
+#v-solo .solo-ch.wrong{background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fecaca;color:#fff}
+#v-solo .solo-ch.lock .solo-alt,#v-solo .solo-ch.right .solo-alt,#v-solo .solo-ch.wrong .solo-alt{color:rgba(255,255,255,.88)}
+#v-solo .solo-ch.gone{opacity:.35;text-decoration:line-through}
+#v-solo .solo-form{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 6px}
+#v-solo .solo-form label{flex:1 0 100%;font-weight:600;font-size:15px}
+#v-solo .solo-form input{flex:1 1 170px;width:auto;font-size:18px;min-height:48px}
+#v-solo .solo-form .btn{margin:0;min-height:48px;flex:none}
+#v-solo .solo-msg{min-height:1.5em;margin:0 0 8px;font-weight:600;font-size:15px}
+#v-solo .solo-msg.warn{color:#a12a1c}
+#v-solo .solo-fb{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;overflow-wrap:anywhere}
+#v-solo .solo-fb.ok{border-color:#7cc59a;background:#effaf3}
+#v-solo .solo-fb.bad{border-color:#f2c9c3;background:#fff5f4}
+#v-solo .solo-fb h3{margin:0 0 6px;font-size:clamp(20px,5vw,24px)}
+#v-solo .solo-fb p{margin:4px 0}
+#v-solo .solo-fb .btn{margin:10px 0 0}
+#v-solo .solo-walkrow{margin:4px 0 0}
+#v-solo .solo-walkrow .btn{margin:0}
+#v-solo .solo-score{text-align:center;margin:0 0 14px}
+#v-solo .solo-score p{margin:6px 0}
+#v-solo .solo-hi{font-weight:700;font-size:18px}
+#v-solo .solo-big{font-family:Righteous,sans-serif;font-size:clamp(36px,10vw,56px);color:var(--em2);line-height:1.1;overflow-wrap:anywhere}
+#v-solo .solo-newbest{display:inline-block;background:#fff3d6;color:#8a5a00;border-radius:999px;padding:3px 12px;font-weight:800}
+#v-solo .solo-sub{color:var(--soft)}
+#v-solo .solo-log{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+#v-solo .solo-log li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}
+#v-solo .solo-log small{color:var(--soft)}
+#v-solo .solo-log .solo-lq{display:block;font-size:16px;margin:2px 0 4px}
+#v-solo .solo-log p{margin:2px 0}
+#v-solo .solo-endbtns{display:flex;flex-wrap:wrap;gap:8px}
+#v-solo .solo-endbtns .btn{margin:0}
+.solo-conf{position:fixed;z-index:95}
+</style>
+</head>
+<body>
+<header class="top" id="topbar">
+  <a class="home" href="/"><img src="/favicon.svg?v=dl" alt="" width="28" height="28"><span>Dunong Laro</span></a>
+  <span class="brand">› <i>BIBLE CLIMB</i></span>
+  <span class="sp"></span>
+  <a href="/climb/"><span class="l-en">About</span><span class="l-tl">Tungkol</span></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+</header>
+
+<main class="page view" id="v-home">
+  <img class="titleimg" src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720">
+  <h1>Bible Climb</h1>
+  <p class="lead"><span class="l-en">A Millionaire-style Bible quiz: climb 15 steps of harder and harder questions, with lifelines and safe steps. Ready to play in 3 steps.</span><span class="l-tl">Millionaire-style na Bible quiz: aakyat sa 15 hakbang ng palalim na palalim na tanong, may lifelines at safe steps. Handa nang laruin sa 3 hakbang.</span></p>
+  <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-climb/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
+  <nav class="solo-modes" aria-label="Game mode">
+    <a class="solo-mode on" href="#home" aria-current="page"><span class="solo-mic">👥</span><span><b>Group Mode</b><small><span class="l-en">For a group, on a projector, TV or one screen. Teams and scores.</span><span class="l-tl">Para sa grupo, sa projector, TV o iisang screen. May teams at scores.</span></small></span></a>
+    <a class="solo-mode" href="#solo"><span class="solo-mic">🙋</span><span><b>Solo Mode</b><small><span class="l-en">Play by yourself on your phone, tablet or laptop. Type your answers.</span><span class="l-tl">Maglaro mag-isa sa phone, tablet o laptop. I-type ang sagot mo.</span></small></span></a>
+  </nav>
+  <p id="curSet" class="hide" style="margin:0 0 6px"></p>
+
+  <ol class="steps">
+    <li class="step done" id="st1">
+      <div class="sh"><span class="sn">1</span><h2><span class="l-en">Who will climb?</span><span class="l-tl">Sino ang aakyat?</span></h2></div>
+      <p class="hint"><span class="l-en">Type the names (optional). A contestant can be one person or a team. They climb one at a time.</span><span class="l-tl">I-type ang pangalan (optional). Puwedeng isang tao o isang team ang contestant. Isa-isa silang aakyat.</span></p>
+      <div class="players" id="plList"></div>
+      <p style="margin:8px 0 0"><button class="btn sm alt" id="addPl">＋ <span class="l-en">Add contestant</span><span class="l-tl">Magdagdag ng contestant</span></button></p>
+    </li>
+    <li class="step done" id="st2">
+      <div class="sh"><span class="sn">2</span><h2><span class="l-en">Questions</span><span class="l-tl">Mga tanong</span></h2><span class="scount" id="st2count"></span></div>
+      <p class="hint" id="st2hint"></p>
+      <div class="chips" id="qlang" style="margin:0 0 10px"></div>
+      <p class="played" id="qPlayed"></p>
+      <div id="myBox" class="hide">
+        <div class="chips" id="qmode" style="margin:0 0 10px"></div>
+        <div id="myQs"></div>
+      </div>
+      <p class="or" id="waysLbl"><span class="l-en">Want your own questions too? (optional)</span><span class="l-tl">Gusto ng sariling tanong? (optional)</span></p>
+      <div class="ways">
+        <button class="way" data-go="#edit/new"><span class="ic">✏️</span><b><span class="l-en">Type your own</span><span class="l-tl">Mag-type ng sarili</span></b><small><span class="l-en">Question, 4 choices, answer</span><span class="l-tl">Tanong, 4 choices, sagot</span></small></button>
+        <button class="way" data-go="#library"><span class="ic">🌐</span><b><span class="l-en">Library</span><span class="l-tl">Library</span></b><small><span class="l-en">Sets other churches shared</span><span class="l-tl">Sets na ibinahagi ng churches</span></small></button>
+        <button class="way" id="goSaved"><span class="ic">💾</span><b><span class="l-en">My saved sets</span><span class="l-tl">Naka-save kong sets</span></b><small><span class="l-en">Open a set you saved</span><span class="l-tl">Buksan ang na-save mo</span></small></button>
+        <button class="way" data-go="#bank"><span class="ic">📚</span><b><span class="l-en">See the question bank</span><span class="l-tl">Tingnan ang question bank</span></b><small><span class="l-en">All ready-made questions</span><span class="l-tl">Lahat ng ready-made</span></small></button>
+      </div>
+    </li>
+    <li class="step now" id="st3">
+      <div class="sh"><span class="sn">3</span><h2><span class="l-en">Play!</span><span class="l-tl">Maglaro!</span></h2></div>
+      <p class="hint" id="st3hint"></p>
+      <button class="btn big" id="startBtn">▶ <span class="l-en">Start climbing</span><span class="l-tl">Simulan ang pag-akyat</span></button>
+      <p class="more2"><button class="btn sm alt" id="resetRes">↺ <span class="l-en">New game (clear results)</span><span class="l-tl">Bagong laro (burahin ang results)</span></button></p>
+      <details class="opts">
+        <summary>⚙ <span class="l-en">Settings: lifelines and the ladder</span><span class="l-tl">Settings: lifelines at ang hagdan</span></summary>
+        <h3><span class="l-en">Lifelines</span><span class="l-tl">Lifelines</span></h3>
+        <div class="card" id="lifeBox"></div>
+        <h3><span class="l-en">The ladder</span><span class="l-tl">Ang hagdan</span></h3>
+        <div class="ladderprev" id="ladderPrev"></div>
+        <p style="color:var(--soft);font-size:15px;margin:8px 0 0"><span class="l-en">Steps 1–5 are Easy, 6–10 Average, 11–15 Difficult. 🛡 Safe steps: a wrong answer after them still keeps those points.</span><span class="l-tl">Easy ang hakbang 1–5, Average ang 6–10, Difficult ang 11–15. 🛡 Safe steps: kahit magkamali pagkatapos nito, mananatili ang points na iyon.</span></p>
+      </details>
+      <div class="note"><span class="l-en"><b>Using a projector or TV?</b> After you start, press <b>🖥 Two screens</b>: the TV shows only the board, and your laptop shows the right answer so only you can see it. Keys: A–D choose, Enter = final answer, Space = next, W = walk away, 5–8 = lifelines.</span><span class="l-tl"><b>May projector o TV?</b> Pagkasimula, pindutin ang <b>🖥 Two screens</b>: board lang ang nasa TV, at nasa laptop mo ang tamang sagot para ikaw lang ang makakita. Keys: A–D pumili, Enter = final answer, Space = susunod, W = walk away, 5–8 = lifelines.</span></div>
+    </li>
+  </ol>
+
+  <h2 id="savedH"><span class="l-en">Account and saved question sets</span><span class="l-tl">Account at naka-save na question sets</span></h2>
+  <div class="church" id="churchBox"></div>
+  <p style="margin:0 0 8px"><button class="btn sm alt hide" id="saveSetBtn">💾 <span class="l-en">Save our questions as a set</span><span class="l-tl">I-save ang sariling tanong bilang set</span></button></p>
+  <div id="mySets"></div>
+</main>
+
+<!-- QUESTION BANK -->
+<main class="page view hide" id="v-bank">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1><span class="l-en">Question bank</span><span class="l-tl">Question bank</span></h1>
+  <p class="lead"><span class="l-en">Ready-made multiple-choice Bible questions in English and Tagalog. Each climb picks questions at random, fresh ones first. You don't need to pick them yourself.</span><span class="l-tl">Ready-made na multiple-choice Bible questions sa English at Tagalog. Random na pumipili ng tanong ang bawat pag-akyat, inuuna ang hindi pa nalalaro. Hindi mo na kailangang pumili.</span></p>
+  <div class="chips" id="bankTabs" style="margin-bottom:10px"></div>
+  <p class="played" id="bankPlayed"></p>
+  <div id="bankList"></div>
+</main>
+
+<!-- QUESTION EDITOR -->
+<main class="page view hide ed" id="v-edit">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1><span class="l-en">Our question</span><span class="l-tl">Sariling tanong</span></h1>
+  <label><span class="l-en">Level</span><span class="l-tl">Level</span><select id="edTier" style="width:100%"></select></label>
+  <label><span class="l-en">Question (English, or your main language)</span><span class="l-tl">Tanong (English, o ang pangunahing wika mo)</span><textarea id="edQ" rows="3" maxlength="300"></textarea></label>
+  <label><span class="l-en">Tagalog version (optional)</span><span class="l-tl">Tagalog na bersyon (optional)</span><textarea id="edQt" rows="2" maxlength="300"></textarea></label>
+  <label><span class="l-en">Four choices (tick the right one). Tagalog version is optional.</span><span class="l-tl">Apat na pagpipilian (i-tsek ang tama). Optional ang Tagalog na bersyon.</span></label>
+  <div id="edChoices"></div>
+  <label><span class="l-en">Bible reference (optional)</span><span class="l-tl">Bible reference (optional)</span><input type="text" id="edRef" maxlength="40" placeholder="John 3:16"></label>
+  <p><button class="btn" id="edSave">✓ <span class="l-en">Save question</span><span class="l-tl">I-save ang tanong</span></button></p>
+</main>
+
+<!-- ACCOUNT -->
+<main class="page view hide" id="v-church">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1><span class="l-en">Your questions, saved online</span><span class="l-tl">Mga tanong ninyo, naka-save online</span></h1>
+  <p class="lead"><span class="l-en">Make an account for your church or group, or a personal one just for you. It's the same account as Bible Bakbakan and Bible Quiz Bee: one code and PIN. No email, no password.</span><span class="l-tl">Gumawa ng account para sa church o grupo ninyo, o personal na account para sa iyo lang. Ito rin ang account sa Bible Bakbakan at Bible Quiz Bee: iisang code at PIN. Walang email, walang password.</span></p>
+  <div class="grid">
+    <form class="card" id="newChurch" autocomplete="off">
+      <h2 style="margin-top:0"><span class="l-en">New account</span><span class="l-tl">Bagong account</span></h2>
+      <div class="kindpick" role="radiogroup" aria-label="Account type"><label><input type="radio" name="ncKind" value="church" checked> ⛪ <span class="l-en">Church or group</span><span class="l-tl">Church o grupo</span></label><label><input type="radio" name="ncKind" value="person"> 🙋 <span class="l-en">Individual</span><span class="l-tl">Personal</span></label></div>
+      <label style="font-weight:600"><span class="k-church"><span class="l-en">Church or group name</span><span class="l-tl">Pangalan ng church o grupo</span></span><span class="k-person"><span class="l-en">Your name (e.g. Ptr. Juan, Teacher Ana)</span><span class="l-tl">Pangalan mo (hal. Ptr. Juan, Teacher Ana)</span></span><input type="text" id="ncName" maxlength="80" required></label>
+      <label style="display:block;margin-top:10px;font-weight:600"><span class="l-en">Choose a PIN (4 to 8 numbers)</span><span class="l-tl">Pumili ng PIN (4 hanggang 8 numero)</span><input type="password" inputmode="numeric" id="ncPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
+      <label style="display:block;margin-top:10px;font-weight:600"><span class="l-en">Type the PIN again</span><span class="l-tl">I-type ulit ang PIN</span><input type="password" inputmode="numeric" id="ncPin2" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
+      <p><button class="btn" type="submit">⛪ <span class="l-en">Create</span><span class="l-tl">Gumawa</span></button></p>
+    </form>
+    <form class="card" id="loginChurch" autocomplete="off">
+      <h2 style="margin-top:0"><span class="l-en">Sign in</span><span class="l-tl">Mag-sign in</span></h2>
+      <label style="font-weight:600"><span class="l-en">Church or account code</span><span class="l-tl">Church o account code</span><input type="text" id="lgCode" maxlength="8" style="text-transform:uppercase;letter-spacing:.1em" required></label>
+      <label style="display:block;margin-top:10px;font-weight:600">PIN<input type="password" inputmode="numeric" id="lgPin" maxlength="8" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px"></label>
+      <p><button class="btn" type="submit">🔓 <span class="l-en">Sign in</span><span class="l-tl">Mag-sign in</span></button></p>
+      <p style="margin:4px 0 0"><a class="btn sm alt" href="/bakbakan/play/#church">🆘 <span class="l-en">Forgot the PIN? Ask for a reset</span><span class="l-tl">Nakalimutan ang PIN? Mag-request ng reset</span></a></p>
+    </form>
+  </div>
+</main>
+
+<!-- LIBRARY -->
+<main class="page view hide" id="v-library">
+  <p><a href="#home">← <span class="l-en">Back</span><span class="l-tl">Bumalik</span></a></p>
+  <h1>Library</h1>
+  <p class="lead"><span class="l-en">Question sets shared by churches. Add one to your questions, or save a copy and change it.</span><span class="l-tl">Question sets na ibinahagi ng churches. Idagdag sa mga tanong mo, o mag-save ng kopya at baguhin ito.</span></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><input type="text" id="libQ" placeholder="Search…" style="flex:1 1 240px"><select id="libLang"><option value="">All languages</option><option value="en">English</option><option value="tl">Tagalog</option><option value="mix">Taglish</option></select><select id="libSort"><option value="top">Most used</option><option value="new">Newest</option></select></div>
+  <div id="libList" class="grid"></div>
+</main>
+
+<!-- SOLO MODE -->
+<main class="page view hide" id="v-solo">
+  <nav class="solo-modes" id="soloPicker" aria-label="Game mode">
+    <a class="solo-mode" href="#home"><span class="solo-mic">👥</span><span><b>Group Mode</b><small><span class="l-en">For a group, on a projector, TV or one screen. Teams and scores.</span><span class="l-tl">Para sa grupo, sa projector, TV o iisang screen. May teams at scores.</span></small></span></a>
+    <a class="solo-mode on" href="#solo" aria-current="page"><span class="solo-mic">🙋</span><span><b>Solo Mode</b><small><span class="l-en">Play by yourself on your phone, tablet or laptop. Type your answers.</span><span class="l-tl">Maglaro mag-isa sa phone, tablet o laptop. I-type ang sagot mo.</span></small></span></a>
+  </nav>
+
+  <section id="soloSetup" class="solo-setup">
+    <h1>Bible Climb <span class="solo-tag">Solo Mode</span></h1>
+    <p class="lead"><span class="l-en">Climb the 15-step ladder by yourself. Tap A–D or type your answer.</span><span class="l-tl">Umakyat sa 15 hakbang nang mag-isa. I-tap ang A–D o i-type ang sagot mo.</span></p>
+    <div class="card solo-card">
+      <label class="solo-field" for="soloName"><span class="l-en">Your name (optional)</span><span class="l-tl">Pangalan mo (optional)</span></label>
+      <input type="text" id="soloName" maxlength="30" autocomplete="off" autocapitalize="words">
+      <p class="solo-field"><span class="l-en">Question language</span><span class="l-tl">Wika ng tanong</span></p>
+      <div class="chips" id="soloQl"></div>
+      <p class="solo-field"><span class="l-en">Timer</span><span class="l-tl">Timer</span></p>
+      <div class="chips" id="soloTm"></div>
+      <p class="solo-small"><span class="l-en">You can type answers in English or Tagalog, whichever language is shown. With the timer on, running out of time counts as a wrong answer.</span><span class="l-tl">Puwedeng i-type ang sagot sa English o Tagalog, kahit alin ang nakikita. Kapag naka-on ang timer, parang maling sagot ang pagkaubos ng oras.</span></p>
+    </div>
+    <p class="solo-best" id="soloBest"></p>
+    <p><button class="btn big" type="button" id="soloGo">▶ <span class="l-en">Start climbing</span><span class="l-tl">Simulan ang pag-akyat</span></button></p>
+    <div class="card solo-card">
+      <h2 class="solo-h2"><span class="l-en">How it works</span><span class="l-tl">Paano ito</span></h2>
+      <ul class="solo-rules">
+        <li>🧗 <span class="l-en">Answer 15 questions, one step at a time. Steps 1–5 are Easy, 6–10 Average, 11–15 Difficult.</span><span class="l-tl">Sagutin ang 15 tanong, isang hakbang bawat isa. Easy ang hakbang 1–5, Average ang 6–10, Difficult ang 11–15.</span></li>
+        <li>⌨️ <span class="l-en">Tap A–D, or type the letter or the answer itself, then press ✓ Answer (or Enter).</span><span class="l-tl">I-tap ang A–D, o i-type ang letra o ang mismong sagot, tapos pindutin ang ✓ Sagot (o Enter).</span></li>
+        <li>🛡 <span class="l-en">Safe steps: step 5 (1,000 pts) and step 10 (32,000 pts). A wrong answer ends the climb, but you keep the points of the last safe step you passed.</span><span class="l-tl">Safe steps: hakbang 5 (1,000 pts) at hakbang 10 (32,000 pts). Kapag nagkamali, tapos na ang pag-akyat, pero iuuwi mo ang points ng huling safe step na nalampasan mo.</span></li>
+        <li>🚶 <span class="l-en">Stop and keep: you may stop anytime and take home the points you already have.</span><span class="l-tl">Tumigil at iuwi: puwede kang tumigil anumang oras at iuwi ang points na hawak mo na.</span></li>
+        <li>✨ <span class="l-en">Lifelines, once each: ½ 50:50 removes two wrong answers · 📖 Bible hint shows where in the Bible to find the answer (+60 seconds if the timer is on) · 🔁 Switch question gives you another question of the same level.</span><span class="l-tl">Lifelines, tig-isang beses: ½ 50:50 tinatanggal ang dalawang maling sagot · 📖 Bible hint ipinapakita kung saan sa Biblia makikita ang sagot (+60 segundo kung naka-on ang timer) · 🔁 Ibang tanong papalitan ang tanong ng iba sa parehong level.</span></li>
+      </ul>
+      <div class="solo-ladder" id="soloLadPrev" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="soloPlay" class="solo-play hide" aria-label="Bible Climb Solo">
+    <div class="solo-bar">
+      <b id="soloProg"></b><span id="soloPts" class="solo-pts"></span><span class="solo-sp"></span>
+      <button type="button" class="solo-tbtn" id="soloSnd" aria-label="Sound"></button>
+      <button type="button" class="solo-tbtn" id="soloQuit">✕ <span class="l-en">Quit</span><span class="l-tl">Ihinto</span></button>
+    </div>
+    <div class="solo-ladder" id="soloLadder" aria-hidden="true"></div>
+    <p class="solo-safe" id="soloSafe"></p>
+    <div class="solo-timer hide" id="soloTimer">⏱ <span class="solo-track"><i id="soloTimerBar"></i></span><b id="soloTimerN"></b></div>
+    <div class="solo-q" id="soloQ" aria-live="polite"></div>
+    <div class="solo-life" id="soloLife"></div>
+    <div class="solo-choices" id="soloChoices"></div>
+    <form class="solo-form" id="soloForm" autocomplete="off">
+      <label for="soloIn"><span class="l-en">Your answer (A–D or the answer itself)</span><span class="l-tl">Sagot mo (A–D o ang mismong sagot)</span></label>
+      <input type="text" id="soloIn" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120">
+      <button class="btn" type="submit" id="soloSubmit">✓ <span class="l-en">Answer</span><span class="l-tl">Sagot</span></button>
+    </form>
+    <p class="solo-msg" id="soloMsg" role="status" aria-live="polite"></p>
+    <div class="solo-fb hide" id="soloFb"></div>
+    <p class="solo-walkrow" id="soloWalkRow"><button type="button" class="btn alt" id="soloWalk"></button></p>
+  </section>
+
+  <section id="soloEnd" class="solo-end hide"></section>
+</main>
+
+<div class="modal hide" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+
+<!-- BOARD -->
+<div id="board" class="hide" role="application" aria-label="Bible Climb board">
+  <div class="hosttag hide" id="hostTag"><span class="l-en">HOST SCREEN · the right answer is marked for you only</span><span class="l-tl">HOST SCREEN · ikaw lang ang nakakakita ng tamang sagot</span></div>
+  <div class="btop"><div class="bwho" id="who"></div><span class="sp"></span><div class="life" id="life"></div></div>
+  <div class="mid" id="main"></div>
+  <div class="ladder" id="ladder"></div>
+  <div class="hint" id="hint"></div>
+  <div class="ctrl" id="ctrl">
+    <button class="main" id="cMain"></button>
+    <button id="cCancel"><span class="l-en">Change answer</span><span class="l-tl">Palitan ang sagot</span> <kbd>Esc</kbd></button>
+    <button id="cWalk">🚶 Walk away <kbd>W</kbd></button>
+    <button id="cSwap" title="Replace this question (no penalty)">🔁 <span class="l-en">Other question</span><span class="l-tl">Ibang tanong</span></button>
+    <button id="cScores">🏆 <kbd>S</kbd></button>
+    <button id="cUndo">↶ <kbd>U</kbd></button>
+    <button id="cTwo">🖥 Two screens</button>
+    <button id="cSound">🔊</button>
+    <button id="cFull">⛶ <kbd>F</kbd></button>
+    <button id="cMenu">☰ Menu</button>
+  </div>
+</div>
+<div id="sheet"></div>
+
+<script src="/climb/play/bank.js"></script>
+<script>
+(function () {
+'use strict';
+var API = (/^(localhost|127\.)/.test(location.hostname) ? 'http://127.0.0.1:8787' : 'https://api.dunong.org') + '/v1/laro/feud';
+var R = document.documentElement, $ = function (id) { return document.getElementById(id); };
+var lang = function () { return R.getAttribute('data-lang') === 'en' ? 'en' : 'tl'; };
+var L = function (en, tl) { return lang() === 'en' ? en : tl; };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function T(en, tl) { return '<span class="l-en">' + en + '</span><span class="l-tl">' + tl + '</span>'; }
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+var toastT;
+function toast(m) { var t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.add('hide'); }, 3000); }
+function setLang(l, user) { R.setAttribute('data-lang', l); if (user && typeof A !== 'undefined' && A && A.qlang !== 'both' && A.qlang !== l) { A.qlang = l; save(KEY, A); if (chan) chan.postMessage({ type: 'state', state: A, fx: null }); } try { localStorage.setItem('dunongLaroLang', l); } catch (e) {} document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); }); renderAll(); }
+document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
+
+var LADDER = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
+var SAFE = [4, 9];
+var TIERS = ['easy', 'average', 'difficult'];
+var TN = { easy: ['Easy', 'Easy'], average: ['Average', 'Average'], difficult: ['Difficult', 'Difficult'] };
+var LET = ['A', 'B', 'C', 'D'];
+var LIFE = { fifty: ['50:50', '50:50', '½', '50:50', '50:50'], aud: ['Ask the church', 'Tanong sa kongregasyon', '👥', 'Church', 'Kongregasyon'], call: ['Call a friend (30s)', 'Tawag sa kaibigan (30s)', '📞', 'Friend', 'Kaibigan'], bible: ['Open the Bible (60s)', 'Buklatin ang Biblia (60s)', '📖', 'Bible', 'Biblia'] };
+function tn(t) { return L(TN[t][0], TN[t][1]); }
+function fmt(n) { return Number(n).toLocaleString('en-US'); }
+function tierOf(step) { return step < 5 ? 'easy' : step < 10 ? 'average' : 'difficult'; }
+function safeAt(step) { var s = 0; SAFE.forEach(function (i) { if (step > i) s = LADDER[i]; }); return s; }
+
+/* ---------- state ---------- */
+var KEY = 'dunongAkyatan';
+function fresh() {
+  return { players: [{ name: '', pts: null }, { name: '', pts: null }], qlang: (localStorage.getItem('dunongLaroLang') === 'en' ? 'en' : 'tl'), mode: 'mix',
+    life: { fifty: true, aud: true, call: true, bible: true }, custom: [], climb: null, title: false, scores: false, usedToday: {}, v: 0 };
+}
+var A = load(KEY, null) || fresh();
+if (!A.players || !A.life) A = fresh();
+var AUD = new URLSearchParams(location.search).get('view') === 'audience';
+var chan = 'BroadcastChannel' in window ? new BroadcastChannel('dunong-akyatan') : null;
+var undoStack = [], lastPing = 0, sound = load('dunongAkyatanSound', true), lastFx = null;
+function pname(i) { return (A.players[i] && A.players[i].name) || L('Contestant ', 'Contestant ') + (i + 1); }
+function audienceOpen() { return !AUD && Date.now() - lastPing < 5000; }
+function commit(fx) { A.v = (A.v || 0) + 1; save(KEY, A); if (chan) chan.postMessage({ type: 'state', state: A, fx: fx || null }); if (fx && (AUD || !audienceOpen())) play(fx); renderBoard(fx); }
+function act(fn, fx) { undoStack.push(JSON.stringify(A)); if (undoStack.length > 80) undoStack.shift(); fn(); commit(fx); }
+if (chan) chan.onmessage = function (e) {
+  var m = e.data || {};
+  if (m.type === 'state' && m.state) { A = m.state; if (AUD && m.fx) play(m.fx); if (AUD || !$('board').classList.contains('hide')) renderBoard(m.fx); else renderHome(); }
+  else if (m.type === 'ping' && !AUD) lastPing = Date.now();
+  else if (m.type === 'hello' && !AUD) { lastPing = Date.now(); chan.postMessage({ type: 'state', state: A }); }
+};
+
+/* ---------- sounds ---------- */
+var AC;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, t0, d, type, vol, f2) { var a = ac(); if (!a) return; var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .25, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); }
+function play(fx) {
+  if (!sound || !fx) return; var k = String(fx).split(':')[0];
+  if (k === 'q') { tone(330, 0, .5, 'sine', .15, 660); tone(990, .35, .4, 'triangle', .12); }
+  else if (k === 'lock') { tone(196, 0, 1.6, 'sawtooth', .07); tone(247, 0, 1.6, 'sine', .1); for (var i = 0; i < 8; i++) tone(110, i * .2, .12, 'square', .06); }
+  else if (k === 'right') { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * .1, .45, 'triangle', .25); }); }
+  else if (k === 'wrong') { tone(180, 0, 1, 'sawtooth', .3, 90); }
+  else if (k === 'life') { tone(440, 0, .35, 'sine', .2, 1320); }
+  else if (k === 'tick') tone(1200, 0, .06, 'square', .08);
+  else if (k === 'end') { tone(330, 0, .7, 'sawtooth', .2); tone(247, .3, .9, 'sawtooth', .2); }
+  else if (k === 'walk') { tone(523, 0, .3, 'triangle', .2); tone(392, .25, .5, 'triangle', .2); }
+  else if (k === 'win') { [523, 659, 784, 1047, 784, 1047, 1319, 1568].forEach(function (f, i) { tone(f, i * .13, .45, 'triangle', .25); }); }
+  else if (k === 'start') { tone(220, 0, .8, 'sine', .15, 880); tone(1320, .7, .6, 'triangle', .2); }
+}
+
+/* ---------- question text (English, Tagalog or both) ---------- */
+function ql() { return A.qlang || 'both'; }
+function pick(en, tl) { var m = ql(); if (!tl || tl === en) return esc(en); if (!en) return esc(tl); return m === 'en' ? esc(en) : m === 'tl' ? esc(tl) : esc(en) + '<span class="alt">' + esc(tl) + '</span>'; }
+function uiQ(q) { return lang() === 'tl' && q.qt ? q.qt : q.q; }
+
+/* ---------- played questions (same idea as Bible Bakbakan and Bible Quiz Bee) ---------- */
+var CH = load('dunongFeudChurch', null), SETS = null, LIB = [];
+var PLAYED = {}, playedFor = null, playedSent = {}, playedQ = [], playedT = null;
+function nrm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+var BK = null;
+function qkey(text) { if (!BK) { BK = {}; AK_BANK.forEach(function (b) { BK[nrm(b.q[0])] = BK[nrm(b.q[1])] = ('q:' + nrm(b.q[0])).slice(0, 120); }); } var n = nrm(text); return BK[n] || ('q:' + n).slice(0, 120); }
+function playedKey() { return 'dunongAkyatanPlayed' + (CH ? ':' + CH.code : ''); }
+function played() { var k = playedKey(); if (playedFor !== k) { PLAYED = load(k, {}) || {}; playedFor = k; playedSent = {}; } return PLAYED; }
+function playedAt(k) { return played()[k] || 0; }
+function markPlayed(k) {
+  var P = played(); if (!k || playedSent[k]) return; playedSent[k] = 1; P[k] = Date.now(); save(playedFor, P);
+  if (CH) { playedQ.push(k); clearTimeout(playedT); playedT = setTimeout(flushPlayed, 800); }
+}
+function flushPlayed() { if (!CH || !playedQ.length) return; var ks = playedQ.splice(0, 60); api('/church', { body: { action: 'played-add', game: 'akyatan', keys: ks } }); if (playedQ.length) playedT = setTimeout(flushPlayed, 400); }
+function gotOnlinePlayed(list) {
+  if (!CH || !Array.isArray(list)) return;
+  var P = load(playedKey(), {}) || {};
+  list.forEach(function (x) { if (!P[x.k] || P[x.k] < x.at) P[x.k] = x.at; });
+  var anon = load('dunongAkyatanPlayed', {}) || {}, push = Object.keys(anon).filter(function (k) { return !P[k] || P[k] < anon[k]; });
+  push.forEach(function (k) { P[k] = anon[k]; });
+  if (push.length) { save('dunongAkyatanPlayed', {}); playedQ = playedQ.concat(push); flushPlayed(); }
+  PLAYED = P; playedFor = playedKey(); save(playedFor, P);
+}
+function resetPlayed() {
+  if (!confirm(L('Start the played list over? All questions will count as not played yet.', 'Uulitin ang listahan ng nalaro na? Ituturing na hindi pa nalalaro ang lahat ng tanong.'))) return;
+  played(); PLAYED = {}; playedSent = {}; playedQ = []; save(playedFor, {}); A.usedToday = {}; save(KEY, A);
+  if (CH) api('/church', { body: { action: 'played-reset', game: 'akyatan' } });
+  toast(L('Played list cleared.', 'Na-clear ang listahan ng nalaro na.')); renderAll();
+}
+function playedInfo(keys) {
+  var n = keys.filter(function (k) { return playedAt(k); }).length;
+  return '<span>✓ ' + T(n + ' of ' + keys.length + ' already played', n + ' sa ' + keys.length + ' ang nalaro na') + ' · ' + (CH ? T('remembered in your account', 'naaalala sa account mo') : T('remembered on this device', 'naaalala sa device na ito')) + '</span>' +
+    (n ? ' <button type="button" class="btn sm alt" data-preset>↺ ' + T('Reset played list', 'I-reset ang nalaro na') + '</button>' : '');
+}
+function wirePreset(el) { var b = el.querySelector('[data-preset]'); if (b) b.onclick = resetPlayed; }
+
+/* ---------- picking questions for a climb: random, fresh first ---------- */
+function bankQ(b) { return { tier: b.t, q: b.q[0], qt: b.q[1], choices: b.c.map(function (c) { return c[0]; }), ct: b.c.map(function (c) { return c[1]; }), ai: b.a, ref: b.r }; }
+function pool(tier) {
+  var mine = A.custom.filter(function (q) { return q.tier === tier; }), bank = AK_BANK.filter(function (b) { return b.t === tier; }).map(bankQ);
+  return A.mode === 'mine' ? mine : mine.concat(bank);
+}
+function pickOne(tier, avoid) {
+  var p = pool(tier); if (!p.length && A.mode === 'mine') p = AK_BANK.filter(function (b) { return b.t === tier; }).map(bankQ);
+  for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; }
+  p.forEach(function (q) { var k = qkey(q.q); q._s = (avoid[k] ? 2e13 : 0) + (A.usedToday[k] ? 1e13 : 0) + playedAt(k); });
+  p.sort(function (a, b) { return a._s - b._s; });
+  var q = p[0]; if (q) delete q._s; return q ? JSON.parse(JSON.stringify(q)) : null;
+}
+function buildClimb(pi) {
+  var qs = [], avoid = {};
+  for (var s = 0; s < 15; s++) { var q = pickOne(tierOf(s), avoid); if (!q) return null; avoid[qkey(q.q)] = 1; qs.push(q); }
+  return { p: pi, qs: qs, step: 0, phase: 'ask', pick: -1, hide: [], used: {}, ov: null, aud: [0, 0, 0, 0], tEnd: 0 };
+}
+
+/* ---------- game actions ---------- */
+function C() { return A.climb; }
+function curQ() { var c = C(); return c && c.qs[c.step]; }
+function choose(i) { var c = C(); if (!c || A.title || (c.phase !== 'ask' && c.phase !== 'lock') || c.hide.indexOf(i) >= 0 || c.ov) return; act(function () { c.pick = i; c.phase = 'lock'; }, null); }
+function finalAnswer() {
+  var c = C(); if (!c || c.phase !== 'lock') return;
+  act(function () { c.phase = 'judge'; c.tEnd = Date.now() + 1800; }, 'lock:' + Date.now());
+  if (!AUD) setTimeout(judge, 1850);
+}
+function judge() {
+  var c = C(); if (!c || c.phase !== 'judge') return;
+  var q = curQ(), ok = c.pick === q.ai;
+  if (ok) act(function () { c.phase = c.step === 14 ? 'won' : 'right'; if (c.step === 14) { record(c.p, LADDER[14], 'won'); } }, (c.step === 14 ? 'win:' : 'right:') + Date.now());
+  else act(function () { c.phase = 'wrong'; record(c.p, safeAt(c.step), 'wrong'); }, 'wrong:' + Date.now());
+}
+function record(p, pts, how) { A.players[p].pts = pts; A.players[p].how = how; A.players[p].step = A.climb.step; }
+function nextStep() {
+  var c = C(); if (!c) return;
+  if (c.phase === 'right') act(function () { c.step++; c.phase = 'ask'; c.pick = -1; c.hide = []; c.ov = null; }, 'q:' + Date.now());
+  else if (c.phase === 'wrong' || c.phase === 'walk' || c.phase === 'won') act(function () { A.climb = null; A.scores = true; }, null);
+}
+function walkAway() {
+  var c = C(); if (!c || (c.phase !== 'ask' && c.phase !== 'lock')) return;
+  if (!AUD && !confirm(L('Walk away with ' + fmt(c.step ? LADDER[c.step - 1] : 0) + ' points?', 'Aalis na at iuuwi ang ' + fmt(c.step ? LADDER[c.step - 1] : 0) + ' points?'))) return;
+  act(function () { c.phase = 'walk'; c.pick = -1; record(c.p, c.step ? LADDER[c.step - 1] : 0, 'walk'); }, 'walk:' + Date.now());
+}
+function cancelPick() { var c = C(); if (!c) return; if (c.ov) { act(function () { c.ov = null; c.tEnd = 0; }); return; } if (c.phase === 'lock') act(function () { c.phase = 'ask'; c.pick = -1; }); }
+function lifeline(k) {
+  var c = C(); if (!c || !A.life[k] || c.used[k] || (c.phase !== 'ask' && c.phase !== 'lock') || c.ov) return;
+  act(function () {
+    c.used[k] = 1;
+    if (k === 'fifty') { var q = curQ(), wrong = [0, 1, 2, 3].filter(function (i) { return i !== q.ai; }); wrong.sort(function () { return Math.random() - .5; }); c.hide = wrong.slice(0, 2); if (c.hide.indexOf(c.pick) >= 0) { c.pick = -1; c.phase = 'ask'; } }
+    else if (k === 'aud') { c.ov = 'aud'; c.aud = [0, 0, 0, 0]; }
+    else { c.ov = k; c.tEnd = Date.now() + (k === 'call' ? 30 : 60) * 1000; }
+  }, 'life:' + Date.now());
+}
+function swapQ() {
+  var c = C(); if (!c || (c.phase !== 'ask' && c.phase !== 'lock')) return;
+  var avoid = {}; c.qs.forEach(function (q) { avoid[qkey(q.q)] = 1; });
+  var n = pickOne(tierOf(c.step), avoid); if (!n) { toast(L('No other question available.', 'Walang ibang tanong.')); return; }
+  act(function () { c.qs[c.step] = n; c.pick = -1; c.phase = 'ask'; c.hide = []; }, 'q:' + Date.now());
+}
+function startClimb(pi) {
+  var c = buildClimb(pi);
+  if (!c) { toast(L('Not enough questions. Add questions or use the ready-made ones.', 'Kulang ang tanong. Magdagdag o gamitin ang ready-made.')); return false; }
+  A.climb = c; A.scores = false; A.title = true; A.players[pi].pts = null;
+  return true;
+}
+function nextPlayer() { for (var i = 0; i < A.players.length; i++) if (A.players[i].pts == null) return i; return -1; }
+function undo() { var s = undoStack.pop(); if (!s) { toast(L('Nothing to undo.', 'Walang ia-undo.')); return; } A = JSON.parse(s); commit(); }
+function mainAction() {
+  if (A.title) { act(function () { A.title = false; }, 'start:' + Date.now()); return; }
+  var c = C();
+  if (!c) { var n = nextPlayer(); if (n < 0) { act(function () { A.scores = !A.scores; }); return; } act(function () { startClimb(n); }, null); return; }
+  if (c.ov) { cancelPick(); return; }
+  if (c.phase === 'lock') finalAnswer();
+  else if (c.phase === 'ask') toast(L('The contestant chooses A, B, C or D first.', 'Pipili muna ang contestant ng A, B, C o D.'));
+  else nextStep();
+}
+
+/* timers for lifelines; reveal timing */
+var lastTick = -1;
+setInterval(function () {
+  if ($('board').classList.contains('hide')) return;
+  var c = C(); if (!c) return;
+  if ((c.ov === 'call' || c.ov === 'bible') && c.tEnd) {
+    var left = Math.max(0, (c.tEnd - Date.now()) / 1000), s = Math.ceil(left), el = $('ovT');
+    if (el) el.textContent = s;
+    if (s <= 5 && s > 0 && s !== lastTick && (AUD || !audienceOpen())) { lastTick = s; play('tick'); }
+    if (left <= 0 && !AUD) { act(function () { c.ov = null; c.tEnd = 0; }, 'end:' + Date.now()); }
+  }
+  if (c.phase === 'judge' && !AUD && Date.now() > c.tEnd + 400) judge();
+}, 200);
+
+/* ---------- board render ---------- */
+function renderBoard(fx) {
+  if ($('board').classList.contains('hide')) return;
+  var c = C(), peek = !AUD && audienceOpen();
+  $('hostTag').classList.toggle('hide', !peek);
+  ['ovl', 'ovt', 'ovs'].forEach(function (id) { var e = $(id); if (e) e.remove(); });
+  // title screen
+  if (A.title) {
+    var t = document.createElement('div'); t.className = 'ov title'; t.id = 'ovt'; t.onclick = mainAction;
+    t.innerHTML = (c ? '<p>🧗 ' + esc(pname(c.p)) + '</p>' : '') + '<div class="go">' + T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula') + '</div>';
+    $('board').appendChild(t);
+  }
+  // ladder
+  var step = c ? c.step : -1;
+  $('ladder').innerHTML = LADDER.map(function (v, i) {
+    var cls = 'rung' + (SAFE.indexOf(i) >= 0 ? ' safe' : '') + (c && i < step ? ' done' : '') + (c && i === step && c.phase !== 'wrong' ? ' now' : '') + (c && i === step && c.phase === 'wrong' ? ' lost' : '');
+    return '<div class="' + cls + '"><b>' + (i + 1) + '</b><span>' + (SAFE.indexOf(i) >= 0 ? '<span class="sh">🛡</span> ' : '') + fmt(v) + '</span></div>';
+  }).join('');
+  if (!c) {
+    $('who').innerHTML = 'Bible Climb';
+    $('life').innerHTML = ''; $('main').innerHTML = ''; $('hint').innerHTML = '';
+    var n = nextPlayer();
+    $('cMain').innerHTML = (n >= 0 ? '🧗 ' + esc(L('Start: ', 'Simulan: ') + pname(n)) : '🏆 ' + T('Results', 'Results')) + ' <kbd>Space</kbd>';
+    showScores(true, n);
+    btns(null); return;
+  }
+  var q = curQ(), tier = tierOf(c.step);
+  $('who').innerHTML = '🧗 ' + esc(pname(c.p)) + '<small>' + T('Safe: ', 'Ligtas: ') + fmt(safeAt(c.step)) + ' · ' + T('Now: ', 'Ngayon: ') + fmt(c.step ? LADDER[c.step - 1] : 0) + ' pts</small>';
+  $('life').innerHTML = Object.keys(LIFE).map(function (k, i) { return '<button class="lf' + (A.life[k] ? '' : ' off') + (c.used[k] ? ' used' : '') + '" data-lf="' + k + '" title="' + esc(L(LIFE[k][0], LIFE[k][1])) + ' (' + (i + 5) + ')">' + LIFE[k][2] + '<small>' + esc(L(LIFE[k][3], LIFE[k][4])) + '</small></button>'; }).join('');
+  $('life').querySelectorAll('[data-lf]').forEach(function (b) { b.onclick = function () { lifeline(b.dataset.lf); }; });
+  var showRight = c.phase === 'right' || c.phase === 'wrong' || c.phase === 'walk' || c.phase === 'won';
+  var h = '<div class="qbox"><span class="stepnum">' + T('Step ', 'Hakbang ') + (c.step + 1) + ' · ' + fmt(LADDER[c.step]) + ' pts · ' + esc(tn(tier)) + '</span>' + pick(q.q, q.qt) + '</div><div class="answers">';
+  for (var j = 0; j < 4; j++) {
+    var cls = 'ans' + (c.hide.indexOf(j) >= 0 ? ' gone' : '');
+    if (c.pick === j && (c.phase === 'lock' || c.phase === 'judge')) cls += ' lock';
+    if (showRight && j === q.ai) cls += ' right' + (c.phase === 'wrong' || c.phase === 'walk' ? ' blink' : '');
+    if (c.phase === 'wrong' && j === c.pick) cls += ' wrong';
+    if (peek && !showRight && j === q.ai) cls += ' peek';
+    h += '<button class="' + cls + '" data-a="' + j + '"><i>' + LET[j] + ':</i><span>' + pick(q.choices[j], q.ct && q.ct[j]) + '</span></button>';
+  }
+  h += '</div>';
+  $('main').innerHTML = h;
+  $('main').querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { choose(+b.dataset.a); }; });
+  if (c.phase === 'ask') markPlayed(qkey(q.q)), (A.usedToday[qkey(q.q)] = 1);
+  // hint + main button
+  var hint = '', main = '';
+  if (c.phase === 'ask') { hint = T('The contestant chooses an answer (A–D), or uses a lifeline (5–8).', 'Pipili ng sagot ang contestant (A–D), o gagamit ng lifeline (5–8).'); main = T('Choose A–D', 'Pumili ng A–D'); }
+  else if (c.phase === 'lock') { hint = '“' + T('Is that your final answer?', 'Final answer mo na ba iyan?') + '”'; main = '✓ ' + T('Final answer', 'Final answer'); }
+  else if (c.phase === 'judge') { hint = '…'; main = '…'; }
+  else if (c.phase === 'right') { hint = '✓ ' + T('Correct! ', 'Tama! ') + fmt(LADDER[c.step]) + ' pts' + (q.ref ? ' · 📖 ' + esc(q.ref) : ''); main = T('Next step', 'Susunod na hakbang') + ' ▶'; }
+  else if (c.phase === 'wrong') { hint = '✗ ' + T('Wrong. ', 'Mali. ') + esc(pname(c.p)) + ' ' + T('keeps ', 'ay mag-uuwi ng ') + fmt(safeAt(c.step)) + ' pts' + (q.ref ? ' · 📖 ' + esc(q.ref) : ''); main = T('Results', 'Results') + ' ▶'; }
+  else if (c.phase === 'walk') { hint = '🚶 ' + esc(pname(c.p)) + ' ' + T('walks away with ', 'ay umalis dala ang ') + fmt(c.step ? LADDER[c.step - 1] : 0) + ' pts' + (q.ref ? ' · 📖 ' + esc(q.ref) : ''); main = T('Results', 'Results') + ' ▶'; }
+  else if (c.phase === 'won') { hint = '🏆 ' + T('Top of the ladder!', 'Naabot ang tuktok!'); main = T('Results', 'Results') + ' ▶'; }
+  $('hint').innerHTML = hint;
+  $('cMain').innerHTML = main + ' <kbd>' + (c.phase === 'lock' ? 'Enter' : 'Space') + '</kbd>';
+  btns(c);
+  // overlays: lifelines and win
+  if (c.ov === 'aud') {
+    var tot = c.aud.reduce(function (a, b) { return a + b; }, 0) || 1, o = document.createElement('div'); o.className = 'ov'; o.id = 'ovl';
+    o.innerHTML = '<h2>👥 ' + T('Ask the church', 'Tanong sa kongregasyon') + '</h2><p>' + T('Raise your hand for the answer you think is right!', 'Itaas ang kamay para sa sagot na sa tingin mo ay tama!') + '</p><div class="bars">' + LET.map(function (l, j) { var pc = Math.round(c.aud[j] / tot * 100); return '<div class="bar"><b>' + (c.aud.some(Boolean) ? pc + '%' : '') + '</b><i style="height:' + (c.aud.some(Boolean) ? Math.max(2, pc) : 2) + '%"></i><span>' + l + '</span></div>'; }).join('') + '</div>' +
+      '<div class="vote">' + LET.map(function (l, j) { return '<button data-v="' + j + '">' + l + ' +1</button><button data-v5="' + j + '">' + l + ' +5</button>'; }).join('') + '<button data-vr>↺</button></div><div class="btns"><button class="btn" id="ovClose">✓ ' + T('Done', 'Tapos') + '</button></div>';
+    $('board').appendChild(o);
+    o.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { act(function () { c.aud[+b.dataset.v]++; }); }; });
+    o.querySelectorAll('[data-v5]').forEach(function (b) { b.onclick = function () { act(function () { c.aud[+b.dataset.v5] += 5; }); }; });
+    o.querySelector('[data-vr]').onclick = function () { act(function () { c.aud = [0, 0, 0, 0]; }); };
+    $('ovClose').onclick = cancelPick;
+  } else if (c.ov === 'call' || c.ov === 'bible') {
+    var o2 = document.createElement('div'); o2.className = 'ov'; o2.id = 'ovl';
+    o2.innerHTML = '<h2>' + (c.ov === 'call' ? '📞 ' + T('Call a friend', 'Tawag sa kaibigan') : '📖 ' + T('Open the Bible', 'Buklatin ang Biblia')) + '</h2><p>' + (c.ov === 'call' ? T('Ask one friend for help. 30 seconds!', 'Humingi ng tulong sa isang kaibigan. 30 segundo!') : T('Look for the answer in the Bible. 60 seconds!', 'Hanapin ang sagot sa Biblia. 60 segundo!')) + '</p><div class="big" id="ovT">' + Math.ceil(Math.max(0, (c.tEnd - Date.now()) / 1000)) + '</div><div class="btns"><button class="btn" id="ovClose">✓ ' + T('Done', 'Tapos') + '</button></div>';
+    $('board').appendChild(o2); $('ovClose').onclick = cancelPick;
+  }
+  if (fx && fx !== lastFx) {
+    lastFx = fx; var k = String(fx).split(':')[0];
+    if (k === 'win') confetti();
+  }
+}
+function btns(c) {
+  var active = c && (c.phase === 'ask' || c.phase === 'lock');
+  $('cCancel').classList.toggle('hide', !(c && (c.phase === 'lock' || c.ov)));
+  $('cWalk').classList.toggle('hide', !active); $('cSwap').classList.toggle('hide', !active);
+  $('cSound').textContent = sound ? '🔊' : '🔇';
+  var two = audienceOpen(); $('cTwo').classList.toggle('on', two); $('cTwo').textContent = two ? '🖥 ' + L('TV window open', 'Bukas ang TV window') : '🖥 Two screens';
+}
+function showScores(force, next) {
+  if (!(A.scores || force)) return;
+  var rk = A.players.map(function (p, i) { return { i: i, p: p }; }).filter(function (x) { return x.p.pts != null; }).sort(function (a, b) { return b.p.pts - a.p.pts; });
+  var o = document.createElement('div'); o.className = 'ov'; o.id = 'ovs';
+  o.innerHTML = '<h2>🏆 ' + T('Results', 'Results') + '</h2>' + (rk.length ? '<div class="lb">' + rk.map(function (x, j) { return '<div class="' + (j === 0 ? 'first' : '') + '"><span class="p">' + (j + 1) + '</span><span class="nm">' + esc(pname(x.i)) + '</span><span>' + fmt(x.p.pts) + ' pts' + (x.p.how === 'won' ? ' 🏆' : x.p.how === 'walk' ? ' 🚶' : '') + '</span></div>'; }).join('') + '</div>' : '<p>' + T('No climbs yet.', 'Wala pang umakyat.') + '</p>') +
+    (next >= 0 ? '<p>' + T('Next contestant: ', 'Susunod na contestant: ') + '<b>' + esc(pname(next)) + '</b></p>' : (rk.length ? '<p>' + T('Everyone has climbed. Thank you for playing!', 'Nakaakyat na ang lahat. Salamat sa paglalaro!') + '</p>' : '')) +
+    '<div class="btns">' + (next < 0 && rk.length ? '<button class="btn" id="ovAgain">↺ ' + T('Play again', 'Maglaro ulit') + '</button>' : '') + (next >= 0 ? '<button class="btn" id="ovNext">🧗 ' + T('Start: ', 'Simulan: ') + esc(pname(next)) + '</button>' : '') + '<button class="btn alt" id="ovMenu">☰ Menu</button></div>';
+  $('board').appendChild(o);
+  if ($('ovNext')) $('ovNext').onclick = mainAction;
+  $('ovMenu').onclick = closeBoard;
+  if ($('ovAgain')) $('ovAgain').onclick = function () { if (!AUD && !confirm(L('Clear the results and play again? Fresh questions will be picked.', 'Burahin ang results at maglaro ulit? Bagong tanong ang pipiliin.'))) return; act(function () { A.players.forEach(function (p) { p.pts = null; p.how = null; }); A.scores = false; startClimb(0); }, null); };
+}
+function confetti() { var cs = ['#34d399', '#fbbf24', '#cbd5e1', '#a78bfa', '#fff']; for (var i = 0; i < 100; i++) { var c = document.createElement('div'); c.className = 'conf'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cs[i % cs.length]; c.style.animationDuration = (2.4 + Math.random() * 2.4) + 's'; c.style.animationDelay = Math.random() * 1.2 + 's'; $('board').appendChild(c); setTimeout(c.remove.bind(c), 6000); } }
+
+function openBoard() {
+  if (!A.players.length) { toast(L('Add a contestant first.', 'Magdagdag muna ng contestant.')); return; }
+  document.querySelectorAll('.view').forEach(function (v) { v.classList.add('hide'); });
+  $('topbar').classList.add('hide'); $('board').classList.remove('hide');
+  if (!A.climb) { var n = nextPlayer(); if (n >= 0) startClimb(n); }
+  commit();
+  if (location.hash !== '#play') history.replaceState(null, '', '#play');
+}
+function closeBoard() { $('board').classList.add('hide'); $('topbar').classList.remove('hide'); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); location.hash = '#home'; }
+function fullscreen() { var el = document.documentElement; if (!document.fullscreenElement) { (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(function () { toast(L('Full screen is not available here.', 'Hindi puwede ang full screen dito.')); }); } else document.exitFullscreen(); }
+$('cMain').onclick = mainAction; $('cCancel').onclick = cancelPick; $('cWalk').onclick = walkAway; $('cSwap').onclick = swapQ;
+$('cScores').onclick = function () { act(function () { A.scores = !A.scores; }); };
+$('cUndo').onclick = undo; $('cFull').onclick = fullscreen; $('cMenu').onclick = closeBoard;
+$('cSound').onclick = function () { sound = !sound; save('dunongAkyatanSound', sound); renderBoard(); };
+$('cTwo').onclick = function () { var w = window.open(location.pathname + '?view=audience#play', 'dunongAkyatanTV', 'width=1280,height=720'); toast(w ? L('Drag the new window to the TV or projector, then press F there for full screen.', 'I-drag ang bagong window sa TV o projector, tapos pindutin ang F doon para full screen.') : L('Allow pop-ups to open the TV window.', 'I-allow ang pop-ups para mabuksan ang TV window.')); };
+document.addEventListener('keydown', function (e) {
+  if ($('board').classList.contains('hide') || e.ctrlKey || e.metaKey || e.altKey || !$('modal').classList.contains('hide')) return;
+  var k = e.key.toLowerCase();
+  if (A.title && k !== 'f' && k !== 'escape') { mainAction(); e.preventDefault(); return; }
+  if (k === 'a' || k === '1') choose(0); else if (k === 'b' || k === '2') choose(1); else if (k === 'c' || k === '3') choose(2); else if (k === 'd' || k === '4') choose(3);
+  else if (k === 'enter') { var c = C(); if (c && c.phase === 'lock') finalAnswer(); else mainAction(); }
+  else if (k === ' ') mainAction();
+  else if (k === '5') lifeline('fifty'); else if (k === '6') lifeline('aud'); else if (k === '7') lifeline('call'); else if (k === '8') lifeline('bible');
+  else if (k === 'w') walkAway();
+  else if (k === 's') act(function () { A.scores = !A.scores; });
+  else if (k === 'u') undo();
+  else if (k === 'f') fullscreen();
+  else if (k === 'h' && !AUD) $('board').classList.toggle('noctrl');
+  else if (k === 'escape') { var c2 = C(); if (c2 && (c2.ov || c2.phase === 'lock')) cancelPick(); else if (!AUD && !document.fullscreenElement) closeBoard(); }
+  else return;
+  e.preventDefault();
+});
+setInterval(function () { if (!AUD && !$('board').classList.contains('hide')) { var was = $('hostTag').classList.contains('hide'); if (was === audienceOpen()) renderBoard(); } }, 2000);
+var _rb = renderBoard; renderBoard = function (fx) { _rb(fx); if (!$('board').classList.contains('hide') && A.climb && A.scores) showScores(true, -1); };
+
+/* ---------- setup page ---------- */
+function renderHome() {
+  renderChurch(); if (CH && !SETS) loadSets(); else renderSets();
+  $('curSet').classList.toggle('hide', !A.setName); $('curSet').innerHTML = A.setName ? '📂 Set: <b>' + esc(A.setName) + '</b>' : '';
+  $('plList').innerHTML = A.players.map(function (p, i) {
+    return '<div class="pl"><b>' + (i + 1) + '</b><input type="text" maxlength="30" data-pn="' + i + '" value="' + esc(p.name) + '" placeholder="' + esc(L('Contestant ', 'Contestant ') + (i + 1)) + '"><span class="res">' + (p.pts == null ? '—' : fmt(p.pts) + ' pts' + (p.how === 'won' ? ' 🏆' : p.how === 'walk' ? ' 🚶' : '')) + '</span><button class="ico" data-pgo="' + i + '" title="' + esc(L('Climb now', 'Umakyat na')) + '">▶</button><button class="ico" data-px="' + i + '" aria-label="Remove">✕</button></div>';
+  }).join('');
+  $('plList').querySelectorAll('[data-pn]').forEach(function (x) { x.oninput = function () { A.players[+x.dataset.pn].name = x.value.trim().slice(0, 30); commit(); homeSteps(); }; });
+  $('plList').querySelectorAll('[data-px]').forEach(function (x) { x.onclick = function () { if (A.players.length <= 1) return; A.players.splice(+x.dataset.px, 1); A.climb = null; commit(); renderHome(); }; });
+  $('plList').querySelectorAll('[data-pgo]').forEach(function (x) { x.onclick = function () { if (A.climb && !confirm(L('Stop the current climb and start this contestant?', 'Itigil ang kasalukuyang pag-akyat at simulan ang contestant na ito?'))) return; if (startClimb(+x.dataset.pgo)) { commit(); openBoard(); } }; });
+  $('addPl').disabled = A.players.length >= 20;
+  var m = ql();
+  $('qlang').innerHTML = '<span style="font-weight:600;margin-right:4px">' + T('Board language:', 'Wika sa board:') + '</span>' + [['en', 'English'], ['tl', 'Tagalog'], ['both', 'English + Tagalog']].map(function (x) { return '<button class="chip" data-ql="' + x[0] + '" aria-pressed="' + (m === x[0]) + '">' + x[1] + '</button>'; }).join('');
+  $('qlang').querySelectorAll('[data-ql]').forEach(function (b) { b.onclick = function () { A.qlang = b.dataset.ql; commit(); renderHome(); }; });
+  $('qmode').innerHTML = '<span style="font-weight:600;margin-right:4px">' + T('Use:', 'Gamitin:') + '</span><button class="chip" data-qm="mix" aria-pressed="' + (A.mode !== 'mine') + '">' + T('Ready-made + our questions', 'Ready-made + sariling tanong') + '</button><button class="chip" data-qm="mine" aria-pressed="' + (A.mode === 'mine') + '">' + T('Only our questions', 'Sariling tanong lang') + '</button>';
+  $('qmode').querySelectorAll('[data-qm]').forEach(function (b) { b.onclick = function () { A.mode = b.dataset.qm; commit(); renderHome(); }; });
+  var keys = AK_BANK.map(function (b) { return qkey(b.q[0]); }).concat(A.custom.map(function (q) { return qkey(q.q); }));
+  $('qPlayed').innerHTML = playedInfo(keys); wirePreset($('qPlayed'));
+  var h = '';
+  if (A.mode === 'mine') { var short = TIERS.filter(function (t) { return A.custom.filter(function (q) { return q.tier === t; }).length < 5; }); if (short.length) h += '<div class="note">' + T('A full climb needs 5 of your questions per level. Missing ones will come from the ready-made questions: ', 'Kailangan ng 5 sariling tanong bawat level para sa buong pag-akyat. Kukunin sa ready-made ang kulang: ') + short.map(tn).join(', ') + '</div>'; }
+  TIERS.forEach(function (t) {
+    var l = []; A.custom.forEach(function (q, i) { if (q.tier === t) l.push(i); });
+    h += '<h3><span class="pill ' + t + '">' + esc(tn(t)) + '</span> <small style="color:var(--soft);font-weight:400">' + l.length + ' ' + T('of our questions', 'sariling tanong') + ' · ' + AK_BANK.filter(function (b) { return b.t === t; }).length + ' ready-made</small> <button class="btn sm alt" data-addt="' + t + '">＋</button></h3>';
+    if (l.length) h += '<ul class="rows">' + l.map(function (i, j) { var q = A.custom[i]; return '<li><span class="n">' + (j + 1) + '</span><span class="q">' + esc(uiQ(q)) + (playedAt(qkey(q.q)) ? '<span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '<small>' + T('Answer: ', 'Sagot: ') + LET[q.ai] + '. ' + esc(q.choices[q.ai]) + (q.ref ? ' · ' + esc(q.ref) : '') + '</small></span><button class="ico" data-ed="' + i + '" aria-label="Edit">✏️</button><button class="ico" data-del="' + i + '" aria-label="Remove">✕</button></li>'; }).join('') + '</ul>';
+  });
+  $('myQs').innerHTML = h;
+  $('myQs').querySelectorAll('[data-addt]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/new-' + b.dataset.addt; }; });
+  $('myQs').querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { location.hash = '#edit/' + b.dataset.ed; }; });
+  $('myQs').querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (!confirm(L('Remove this question?', 'Tanggalin ang tanong na ito?'))) return; A.custom.splice(+b.dataset.del, 1); commit(); renderHome(); }; });
+  $('lifeBox').innerHTML = Object.keys(LIFE).map(function (k, i) { return '<label class="pk" style="margin:4px 0"><input type="checkbox" data-life="' + k + '"' + (A.life[k] ? ' checked' : '') + '><span><b>' + LIFE[k][2] + ' ' + esc(L(LIFE[k][0], LIFE[k][1])) + '</b><small>' + [T('Removes two wrong answers.', 'Tinatanggal ang dalawang maling sagot.'), T('The audience raises hands for A, B, C or D; you tap to count them.', 'Itataas ng audience ang kamay para sa A, B, C o D; i-tap mo para bilangin.'), T('The contestant may ask one friend for 30 seconds.', 'Puwedeng magtanong ang contestant sa isang kaibigan sa loob ng 30 segundo.'), T('The contestant may search the Bible for 60 seconds.', 'Puwedeng maghanap sa Biblia ang contestant sa loob ng 60 segundo.')][i] + ' · ' + T('key ', 'key ') + (i + 5) + '</small></span></label>'; }).join('');
+  $('lifeBox').querySelectorAll('[data-life]').forEach(function (x) { x.onchange = function () { A.life[x.dataset.life] = x.checked; commit(); }; });
+  $('ladderPrev').innerHTML = LADDER.map(function (v, i) { return '<span class="' + (SAFE.indexOf(i) >= 0 ? 'safe' : '') + '"><b>' + (i + 1) + '</b>' + (SAFE.indexOf(i) >= 0 ? '🛡 ' : '') + fmt(v) + '</span>'; }).join('');
+  homeSteps();
+}
+/* ---- 3-step setup: ready-made questions are always ready, so Start works right away ---- */
+function homeSteps() {
+  var nc = A.custom.length, nb = AK_BANK.length, any = A.players.some(function (p) { return p.pts != null; });
+  var nxt = nextPlayer(), np = A.players.length;
+  $('myBox').classList.toggle('hide', !nc);
+  $('saveSetBtn').classList.toggle('hide', !nc);
+  $('st2count').innerHTML = '✓ ' + (A.mode === 'mine' && nc ? T(nc + ' of your questions', nc + ' sariling tanong') : T(nb + ' ready-made' + (nc ? ' + ' + nc + ' of yours' : ''), nb + ' ready-made' + (nc ? ' + ' + nc + ' sarili' : '')));
+  $('st2hint').innerHTML = T('Ready! The game picks a new Bible question for each step, questions not played yet first. 🆕 New questions are added every month, so come back for a fresh climb. Just choose the language on the board:',
+    'Handa na! Pipili ang laro ng bagong Bible question sa bawat hakbang, uunahin ang hindi pa nalalaro. 🆕 May bagong tanong na idinadagdag bawat buwan, kaya bumalik para sa bagong pag-akyat. Piliin lang ang wika sa board:');
+  var climbing = A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock');
+  $('startBtn').innerHTML = '▶ ' + (climbing ? T('Continue climbing', 'Ituloy ang pag-akyat') : T('Start climbing', 'Simulan ang pag-akyat'));
+  $('st3hint').innerHTML = climbing ? T('A climb is in progress. Press Continue to go back to it, or New game to start over.', 'May umaakyat pa. Pindutin ang Ituloy para bumalik dito, o Bagong laro para magsimula ulit.')
+    : nxt < 0 ? T('Everyone has climbed. Press Start to play again, or add a contestant.', 'Nakaakyat na ang lahat. Pindutin ang Start para maglaro ulit, o magdagdag ng contestant.')
+    : T('Everything is ready. Press Start, then show the screen to everyone. First up: ', 'Handa na lahat. Pindutin ang Start, tapos ipakita ang screen sa lahat. Unang aakyat: ') + '<b>' + esc(pname(nxt)) + '</b>' + (np > 1 ? ' (' + T(np + ' contestants', np + ' contestants') + ')' : '');
+}
+$('goSaved').onclick = function () { $('savedH').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('addPl').onclick = function () { if (A.players.length < 20) { A.players.push({ name: '', pts: null }); commit(); renderHome(); } };
+$('resetRes').onclick = function () { if (!confirm(L('Start a new game? All results are cleared and new questions will be picked.', 'Magsimula ng bagong laro? Buburahin lahat ng results at bagong tanong ang pipiliin.'))) return; A.players.forEach(function (p) { p.pts = null; p.how = null; }); A.climb = null; A.scores = false; commit(); renderHome(); toast(L('New game ready. Press Start!', 'Handa na ang bagong laro. Pindutin ang Start!')); };
+$('startBtn').onclick = function () { if (A.climb && (A.climb.phase === 'ask' || A.climb.phase === 'lock')) { openBoard(); return; } A.climb = null; if (nextPlayer() < 0) { if (!confirm(L('Everyone has played. Clear the results and play again?', 'Nakapaglaro na ang lahat. Burahin ang results at maglaro ulit?'))) { openBoard(); return; } A.players.forEach(function (p) { p.pts = null; p.how = null; }); } openBoard(); };
+document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { location.hash = b.dataset.go; }; });
+
+/* ---------- bank view ---------- */
+var bankT = 'easy';
+function renderBank() {
+  $('bankTabs').innerHTML = TIERS.map(function (t) { return '<button class="chip" data-t="' + t + '" aria-pressed="' + (t === bankT) + '">' + esc(tn(t)) + ' (' + AK_BANK.filter(function (b) { return b.t === t; }).length + ')</button>'; }).join('');
+  $('bankTabs').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { bankT = c.dataset.t; renderBank(); }; });
+  var list = AK_BANK.filter(function (b) { return b.t === bankT; });
+  $('bankPlayed').innerHTML = playedInfo(list.map(function (b) { return qkey(b.q[0]); })); wirePreset($('bankPlayed'));
+  $('bankList').innerHTML = '<ul class="rows">' + list.map(function (b, i) { var q = bankQ(b); return '<li><span class="n">' + (i + 1) + '</span><span class="q">' + esc(uiQ(q)) + (playedAt(qkey(b.q[0])) ? '<span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '<small>' + T('Answer: ', 'Sagot: ') + LET[b.a] + '. ' + esc(lang() === 'tl' ? b.c[b.a][1] : b.c[b.a][0]) + ' · ' + esc(b.r) + '</small></span></li>'; }).join('') + '</ul>';
+}
+
+/* ---------- editor ---------- */
+var edIdx = -1;
+function openEditor(arg) {
+  var isNew = arg.indexOf('new') === 0; edIdx = isNew ? -1 : +arg;
+  var q = isNew ? { tier: arg.split('-')[1] || 'easy', q: '', qt: '', choices: ['', '', '', ''], ct: ['', '', '', ''], ai: 0, ref: '' } : A.custom[edIdx];
+  if (!q) { location.hash = '#home'; return; }
+  $('edTier').innerHTML = TIERS.map(function (t) { return '<option value="' + t + '"' + (q.tier === t ? ' selected' : '') + '>' + esc(tn(t)) + ' (' + T('steps ', 'hakbang ') + ({ easy: '1–5', average: '6–10', difficult: '11–15' })[t] + ')</option>'; }).join('');
+  $('edQ').value = q.q; $('edQt').value = q.qt || ''; $('edRef').value = q.ref || '';
+  $('edChoices').innerHTML = [0, 1, 2, 3].map(function (j) { return '<div class="ch"><input type="radio" name="edAi" value="' + j + '"' + (q.ai === j ? ' checked' : '') + ' aria-label="Right answer ' + LET[j] + '"><input type="text" maxlength="120" data-c="' + j + '" value="' + esc(q.choices[j] || '') + '" placeholder="' + LET[j] + '"><input type="text" maxlength="120" data-ct="' + j + '" value="' + esc((q.ct || [])[j] || '') + '" placeholder="' + LET[j] + ' (Tagalog)"></div>'; }).join('');
+}
+$('edSave').onclick = function () {
+  var o = { tier: $('edTier').value, q: $('edQ').value.trim().slice(0, 300), qt: $('edQt').value.trim().slice(0, 300), ref: $('edRef').value.trim().slice(0, 40),
+    choices: [].map.call(document.querySelectorAll('[data-c]'), function (x) { return x.value.trim().slice(0, 120); }),
+    ct: [].map.call(document.querySelectorAll('[data-ct]'), function (x) { return x.value.trim().slice(0, 120); }) };
+  var r = document.querySelector('[name=edAi]:checked'); o.ai = r ? +r.value : 0;
+  if (!o.q) { toast(L('Type the question.', 'I-type ang tanong.')); $('edQ').focus(); return; }
+  if (o.choices.some(function (c) { return !c; })) { toast(L('Type all four choices.', 'I-type ang apat na pagpipilian.')); return; }
+  if (!o.ct.some(Boolean)) delete o.ct;
+  if (edIdx >= 0) A.custom[edIdx] = o; else A.custom.push(o);
+  commit(); toast(L('Question saved.', 'Na-save ang tanong.')); location.hash = '#home';
+};
+
+/* ---------- account, saved sets and library (same account as the other games) ---------- */
+function api(path, opt) {
+  opt = opt || {}; var h = { 'Content-Type': 'application/json' };
+  if (opt.auth !== false && CH && CH.token) h.Authorization = 'Bearer ' + CH.token;
+  return fetch(API + path, { method: opt.body ? 'POST' : 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined })
+    .then(function (r) { return r.json().then(function (d) { d._s = r.status; return d; }); })
+    .then(function (d) { if (d._s === 401 && opt.auth !== false && CH) { CH = null; save('dunongFeudChurch', null); SETS = null; renderChurch(); } return d; })
+    .catch(function () { return { ok: false, error: L('No internet connection. Please try again.', 'Walang internet. Pakisubukan ulit.') }; });
+}
+function closeModal() { $('modal').classList.add('hide'); }
+function modal(h) { $('modalBox').innerHTML = h; $('modal').classList.remove('hide'); var f = $('modalBox').querySelector('input,select,button'); if (f) f.focus(); }
+$('modal').onclick = function (e) { if (e.target === $('modal')) closeModal(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('modal').classList.contains('hide')) closeModal(); });
+function renderChurch() {
+  var b = $('churchBox'), me = CH && CH.kind === 'person';
+  if (CH) b.innerHTML = '<span class="ic">' + (me ? '🙋' : '⛪') + '</span><div class="who"><b>' + esc(CH.name) + '</b><small>' + (me ? T('Account code', 'Account code') : T('Church code', 'Church code')) + ' <b style="display:inline;font-size:inherit;letter-spacing:.08em">' + esc(CH.code) + '</b> · ' + T('same account as Bible Bakbakan and Quiz Bee', 'parehong account sa Bible Bakbakan at Quiz Bee') + '</small></div><button class="btn sm alt" id="chOut">' + T('Sign out', 'Sign out') + '</button>';
+  else b.innerHTML = '<span class="ic">⛪</span><div class="who"><b>' + T('Save your questions online', 'I-save online ang mga tanong ninyo') + '</b><small>' + T('Use a church or personal account, the same code and PIN as Bible Bakbakan and Quiz Bee. No email needed.', 'Gumamit ng church o personal na account, parehong code at PIN sa Bible Bakbakan at Quiz Bee. Walang email.') + '</small></div><button class="btn sm" id="chIn">' + T('Create or sign in', 'Gumawa o mag-sign in') + '</button>';
+  if ($('chIn')) $('chIn').onclick = function () { location.hash = '#church'; };
+  if ($('chOut')) $('chOut').onclick = function () { if (!confirm(L('Sign out on this device? Your sets stay saved online.', 'Mag-sign out sa device na ito? Mananatiling naka-save online ang sets ninyo.'))) return; CH = null; SETS = null; save('dunongFeudChurch', null); renderHome(); };
+}
+function loadSets() { if (!CH) { SETS = null; renderSets(); return; } api('/church?played=akyatan').then(function (d) { if (d.ok) { SETS = d.sets.filter(function (x) { return x.game === 'akyatan'; }); CH.name = d.name; CH.kind = d.kind || CH.kind || 'church'; save('dunongFeudChurch', CH); gotOnlinePlayed(d.played); renderHome(); } renderSets(); }); }
+function langLabel(l) { return l === 'en' ? 'English' : l === 'tl' ? 'Tagalog' : 'Taglish'; }
+function renderSets() {
+  var box = $('mySets');
+  if (!CH) { box.innerHTML = '<div class="empty">' + T('Sign in to save your own questions online.', 'Mag-sign in para ma-save online ang sariling tanong.') + '</div>'; return; }
+  if (!SETS) { box.innerHTML = '<p>' + T('Loading…', 'Naglo-load…') + '</p>'; return; }
+  if (!SETS.length) { box.innerHTML = '<div class="empty">' + T('No sets yet. Type your own questions above, then press 💾 Save our questions.', 'Wala pang set. Mag-type ng sariling tanong sa itaas, tapos pindutin ang 💾 I-save ang sariling tanong.') + '</div>'; return; }
+  box.innerHTML = '<div class="grid">' + SETS.map(function (x, i) {
+    return '<div class="set"><h3>' + esc(x.name) + (x.public ? ' <span class="pill easy">' + T('In library', 'Nasa library') + '</span>' : '') + '</h3><small>' + x.data.qs.length + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + '</small><div class="row"><button class="btn sm" data-open="' + i + '">▶ ' + T('Open', 'Buksan') + '</button><button class="btn sm alt" data-pub="' + i + '">' + (x.public ? T('Remove from library', 'Alisin sa library') : '📚 ' + T('Share in library', 'Ibahagi sa library')) + '</button><button class="ico" data-delset="' + i + '" aria-label="Delete">🗑</button></div></div>';
+  }).join('') + '</div>';
+  box.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { var x = SETS[+b.dataset.open]; if (A.custom.length && !confirm(L('Replace your own questions with “' + x.name + '”?', 'Palitan ang sariling tanong ng “' + x.name + '”?'))) return; A.custom = JSON.parse(JSON.stringify(x.data.qs)); A.setId = x.id; A.setName = x.name; commit(); renderHome(); toast(L('Opened “' + x.name + '”.', 'Nabuksan ang “' + x.name + '”.')); }; });
+  box.querySelectorAll('[data-pub]').forEach(function (b) { b.onclick = function () { var x = SETS[+b.dataset.pub]; if (!x.public && !confirm(L('Share “' + x.name + '” in the public library? Others will see it with your name.', 'Ibahagi ang “' + x.name + '” sa public library? Makikita ito ng iba kasama ang pangalan ninyo.'))) return; api('/church', { body: { action: 'save', game: 'akyatan', id: x.id, name: x.name, data: x.data, lang: x.lang, public: !x.public } }).then(function (d) { if (d.ok) loadSets(); else toast(d.error); }); }; });
+  box.querySelectorAll('[data-delset]').forEach(function (b) { b.onclick = function () { var x = SETS[+b.dataset.delset]; if (!confirm(L('Delete the set “' + x.name + '”? This cannot be undone.', 'Burahin ang set na “' + x.name + '”? Hindi na ito maibabalik.'))) return; api('/church', { body: { action: 'delete', id: x.id } }).then(function (d) { if (d.ok) { if (A.setId === x.id) { A.setId = null; A.setName = ''; commit(); } loadSets(); } else toast(d.error); }); }; });
+}
+$('saveSetBtn').onclick = function () {
+  if (!A.custom.length) { toast(L('Type some of your own questions first.', 'Mag-type muna ng sariling tanong.')); return; }
+  if (!CH) { toast(L('Create or sign in to your account first.', 'Gumawa o mag-sign in muna sa account.')); location.hash = '#church'; return; }
+  var mine = SETS && SETS.filter(function (x) { return x.id === A.setId; })[0];
+  modal('<h2>💾 ' + T('Save our questions', 'I-save ang sariling tanong') + '</h2><label>' + T('Set name', 'Pangalan ng set') + '<input type="text" id="mName" maxlength="80" value="' + esc(mine ? mine.name : A.setName || '') + '"></label>' +
+    '<label>' + T('Language', 'Wika') + '<select id="mLang" style="width:100%">' + ['en', 'tl', 'mix'].map(function (l) { return '<option value="' + l + '"' + (l === (mine ? mine.lang : lang()) ? ' selected' : '') + '>' + langLabel(l) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="chk"><input type="checkbox" id="mPub"' + (mine && mine.public ? ' checked' : '') + '><span>' + T('Share in the public library so others can use it (your name is shown).', 'Ibahagi sa public library para magamit ng iba (makikita ang pangalan ninyo).') + '</span></label>' +
+    '<p>' + (mine ? '<button class="btn" id="mUpd">✓ ' + T('Save changes', 'I-save ang changes') + '</button><button class="btn alt" id="mNew">＋ ' + T('Save as new set', 'I-save bilang bagong set') + '</button>' : '<button class="btn" id="mNew">✓ ' + T('Save', 'I-save') + '</button>') + '<button class="btn alt" id="mNo">' + T('Cancel', 'Kanselahin') + '</button></p>');
+  $('mNo').onclick = closeModal;
+  var go = function (id) { var name = $('mName').value.trim(); if (!name) { toast(L('Give the set a name.', 'Bigyan ng pangalan ang set.')); return; } api('/church', { body: { action: 'save', game: 'akyatan', id: id || undefined, name: name, data: { qs: A.custom }, lang: $('mLang').value, public: $('mPub').checked } }).then(function (d) { if (!d.ok) { toast(d.error); return; } A.setId = d.id; A.setName = name; commit(); closeModal(); toast(L('Saved online.', 'Naka-save online.')); loadSets(); renderHome(); }); };
+  if ($('mUpd')) $('mUpd').onclick = function () { go(mine.id); };
+  $('mNew').onclick = function () { go(null); };
+};
+$('newChurch').onsubmit = function (e) {
+  e.preventDefault(); var pin = $('ncPin').value.trim();
+  if (!/^\d{4,8}$/.test(pin)) { toast(L('The PIN must be 4 to 8 numbers.', 'Dapat 4 hanggang 8 numero ang PIN.')); return; }
+  if (pin !== $('ncPin2').value.trim()) { toast(L('The two PINs are not the same.', 'Hindi magkapareho ang dalawang PIN.')); return; }
+  var kind = (document.querySelector('[name=ncKind]:checked') || {}).value === 'person' ? 'person' : 'church';
+  api('/church/new', { auth: false, body: { name: $('ncName').value.trim(), pin: pin, kind: kind } }).then(function (d) {
+    if (!d.ok) { toast(d.error); return; }
+    CH = { code: d.code, name: d.name, token: d.token, kind: d.kind || kind }; save('dunongFeudChurch', CH); SETS = null; loadSets();
+    modal('<h2>' + (CH.kind === 'person' ? '🙋 ' : '⛪ ') + esc(d.name) + '</h2><p>' + T('Your code is:', 'Ang code ninyo ay:') + '</p><div class="bigcode">' + esc(d.code) + '</div><p class="note"><b>' + T('Write down or take a screenshot of the code and your PIN.', 'Isulat o i-screenshot ang code at ang PIN.') + '</b> ' + T('It works for Bible Bakbakan and Quiz Bee too.', 'Gumagana rin ito sa Bible Bakbakan at Quiz Bee.') + '</p><p><button class="btn" id="mOk">✓ ' + T('Got it', 'Sige') + '</button></p>');
+    $('mOk').onclick = function () { closeModal(); location.hash = '#home'; };
+  });
+};
+document.querySelectorAll('[name=ncKind]').forEach(function (r) { r.onchange = function () { $('newChurch').classList.toggle('person', r.value === 'person' && r.checked); }; });
+$('loginChurch').onsubmit = function (e) {
+  e.preventDefault();
+  api('/church/login', { auth: false, body: { code: $('lgCode').value, pin: $('lgPin').value } }).then(function (d) {
+    if (!d.ok) { toast(d._s === 401 ? L('The code or PIN is not right.', 'Mali ang code o PIN.') : d.error); return; }
+    CH = { code: d.code, name: d.name, token: d.token, kind: d.kind || 'church' }; save('dunongFeudChurch', CH); SETS = null; $('lgPin').value = ''; location.hash = '#home';
+  });
+};
+var libTimer;
+function loadLib() {
+  $('libList').innerHTML = '<p>' + T('Loading…', 'Naglo-load…') + '</p>';
+  api('/library?game=akyatan&q=' + encodeURIComponent($('libQ').value.trim()) + '&lang=' + $('libLang').value + '&sort=' + $('libSort').value, { auth: false }).then(function (d) {
+    if (!d.ok) { $('libList').innerHTML = '<div class="empty">' + esc(d.error || 'Error') + '</div>'; return; }
+    LIB = d.sets;
+    if (!LIB.length) { $('libList').innerHTML = '<div class="empty" style="grid-column:1/-1">' + T('No sets shared yet. Be the first: save your questions and tick “Share in the public library.”', 'Wala pang naibahaging set. Ikaw na ang mauna: i-save ang sariling tanong at i-tsek ang “Ibahagi sa public library.”') + '</div>'; return; }
+    $('libList').innerHTML = LIB.map(function (x, i) { return '<div class="set"><h3>' + esc(x.name) + '</h3><small>' + T('by', 'mula sa') + ' ' + esc(x.church) + ' · ' + x.data.qs.length + ' ' + T('questions', 'tanong') + ' · ' + langLabel(x.lang) + ' · ' + x.uses + ' ' + (x.uses === 1 ? T('use', 'gumamit') : T('uses', 'gumamit')) + '</small><ol>' + x.data.qs.slice(0, 3).map(function (q) { return '<li>' + esc(uiQ(q)) + '</li>'; }).join('') + '</ol><div class="row"><button class="btn sm" data-ladd="' + i + '">＋ ' + T('Add to our questions', 'Idagdag sa sariling tanong') + '</button><button class="btn sm alt" data-lrep="' + i + '" title="Report">⚑</button></div></div>'; }).join('');
+    $('libList').querySelectorAll('[data-ladd]').forEach(function (b) { b.onclick = function () { var x = LIB[+b.dataset.ladd]; A.custom = A.custom.concat(JSON.parse(JSON.stringify(x.data.qs))); commit(); api('/library', { auth: false, body: { action: 'use', id: x.id } }); toast(L('Added to your questions.', 'Naidagdag sa sariling tanong.')); }; });
+    $('libList').querySelectorAll('[data-lrep]').forEach(function (b) { b.onclick = function () { var x = LIB[+b.dataset.lrep]; if (!confirm(L('Report “' + x.name + '” as wrong or not suitable for church?', 'I-report ang “' + x.name + '” bilang mali o hindi angkop sa church?'))) return; api('/library', { auth: false, body: { action: 'report', id: x.id } }).then(function () { toast(L('Thank you. We will check it.', 'Salamat. Titingnan namin ito.')); }); }; });
+  });
+}
+$('libQ').oninput = function () { clearTimeout(libTimer); libTimer = setTimeout(loadLib, 350); };
+$('libLang').onchange = $('libSort').onchange = loadLib;
+
+/* ---------- Solo Mode: one player on a phone, tablet or laptop; tap A–D or type the answer ---------- */
+var SOLO_KEY = 'dunongSolo:climb', SOLO_SECS = 30, SOLO_BIBLE_SECS = 60;
+var SOLO_LIFE = { fifty: ['50:50', '50:50', '½'], hint: ['Bible hint', 'Bible hint', '📖'], swap: ['Switch question', 'Ibang tanong', '🔁'] };
+var SOLO_NUM = (function () {
+  var m = {}, en = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),
+    tl = ['isa', 'dalawa', 'tatlo', 'apat', 'lima', 'anim', 'pito', 'walo', 'siyam', 'sampu', 'labing isa', 'labindalawa', 'labintatlo', 'labing apat', 'labinlima', 'labing anim', 'labimpito', 'labingwalo', 'labinsiyam', 'dalawampu'];
+  en.forEach(function (w, i) { m[w] = String(i + 1); m[tl[i]] = String(i + 1); }); return m;
+})();
+function soloNorm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[’'`´]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ')
+  .replace(/\b(the|a|an|si|sina|ang|ng|mga|ni|nina|kay|kina|sa)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
+function soloLev(a, b) { if (a === b) return 0; var m = a.length, n = b.length; if (!m) return n; if (!n) return m; var p = [], c, i, j; for (j = 0; j <= n; j++) p[j] = j;
+  for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function soloMatch(guess, answers) { var g = soloNorm(guess); if (!g) return false;
+  return answers.some(function (a) { if (a == null || a === '') return false; var forms = [a].concat(String(a).split(/\s*[,(\/]|\bor\b|\bo\b\s*/i));
+    return forms.some(function (f) { var n = soloNorm(f); if (!n) return false; if (g === n) return true;
+      var tol = n.length >= 9 ? 2 : (n.length >= 5 ? 1 : 0); return soloLev(g, n) <= tol; }); }); }
+/* which choice did they type? {i} = a choice, {gone} = a choice removed by 50:50, {amb} = fits more than one, {} = none */
+function soloResolve(v, q, hide) {
+  var m = /^\s*\(?([abcd])\s*[.):]?\s*$/i.exec(v); if (m) return { i: 'abcd'.indexOf(m[1].toLowerCase()) };
+  var g = soloNorm(v), gNum = SOLO_NUM[g] || '', exact = [], near = [];
+  if (!g) return {};
+  for (var j = 0; j < 4; j++) {
+    var forms = [q.choices[j], q.ct && q.ct[j]].filter(Boolean), full = forms.map(soloNorm);
+    full.slice().forEach(function (f) { if (SOLO_NUM[f]) full.push(SOLO_NUM[f]); });
+    if (full.indexOf(g) >= 0 || (gNum && full.indexOf(gNum) >= 0)) exact.push(j);
+    else if (soloMatch(v, forms) || (gNum && soloMatch(gNum, forms))) near.push(j);
+  }
+  var best = exact.length ? exact : near, vis = best.filter(function (k) { return hide.indexOf(k) < 0; });
+  if (vis.length === 1) return { i: vis[0] };
+  if (vis.length > 1) return { amb: true };
+  if (best.length) return { gone: true };
+  return {};
+}
+var SO = null, soloTLast = 0, soloTick = -1;
+function soloData() { var d = load(SOLO_KEY, null); return d && typeof d === 'object' ? d : {}; }
+function soloPut(o) { var d = soloData(); Object.keys(o).forEach(function (k) { d[k] = o[k]; }); save(SOLO_KEY, d); return d; }
+function soloOpts() { var d = soloData(); return { name: String(d.name || '').slice(0, 30), ql: ['en', 'tl', 'both'].indexOf(d.ql) >= 0 ? d.ql : lang(), timer: !!d.timer }; }
+function soloFine() { return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches); }
+function soloTxt(en, tl, m) { if (!tl || tl === en) return esc(en); if (!en) return esc(tl); return m === 'en' ? esc(en) : m === 'tl' ? esc(tl) : esc(en) + '<small class="solo-alt">' + esc(tl) + '</small>'; }
+function soloBoth(en, tl) { return !tl || tl === en ? esc(en) : esc(en) + ' / ' + esc(tl); }
+function soloChoice(q, i, m) { return LET[i] + '. ' + (m === 'both' ? soloBoth(q.choices[i], q.ct && q.ct[i]) : soloTxt(q.choices[i], q.ct && q.ct[i], m)); }
+function soloShort(v) { return v >= 1000000 ? v / 1000000 + 'M' : v >= 1000 ? v / 1000 + 'K' : String(v); }
+function soloLadderHtml(done, now, lost) {
+  return LADDER.map(function (v, i) {
+    var cls = 'solo-rung' + (SAFE.indexOf(i) >= 0 ? ' safe' : '') + (i < done ? ' done' : '') + (i === now ? ' now' : '') + (i === lost ? ' lost' : '');
+    return '<span class="' + cls + '" title="' + (i + 1) + ' · ' + fmt(v) + ' pts' + (SAFE.indexOf(i) >= 0 ? ' 🛡' : '') + '">' + (i + 1) + '<small>' + soloShort(v) + '</small></span>';
+  }).join('');
+}
+function soloPickOne(tier, avoid) {
+  var p = A.custom.filter(function (q) { return q && q.tier === tier && q.q && q.choices && q.choices.length === 4 && q.ai >= 0 && q.ai < 4; })
+    .concat(AK_BANK.filter(function (b) { return b.t === tier; }).map(bankQ))
+    .map(function (q) { var k = qkey(q.q); return { q: q, s: (avoid[k] ? 2e13 : 0) + playedAt(k) + Math.random() }; });
+  p.sort(function (a, b) { return a.s - b.s; });
+  return p.length ? JSON.parse(JSON.stringify(p[0].q)) : null;
+}
+function soloMsg(h, warn) { $('soloMsg').innerHTML = h || ''; $('soloMsg').classList.toggle('warn', !!warn); }
+function soloShow(w) {
+  if (SO) SO.screen = w;
+  $('soloSetup').classList.toggle('hide', w !== 'setup'); $('soloPlay').classList.toggle('hide', w !== 'play'); $('soloEnd').classList.toggle('hide', w !== 'end');
+  $('soloPicker').classList.toggle('hide', w === 'play');
+  if (w === 'setup') soloRenderSetup(); else if (w === 'play') soloRenderPlay(); else soloRenderEnd();
+}
+function soloEnter() { soloShow(SO && SO.screen ? SO.screen : 'setup'); }
+function soloRender() { soloEnter(); }
+
+/* setup */
+function soloRenderSetup() {
+  var o = soloOpts(), d = soloData();
+  if (document.activeElement !== $('soloName')) $('soloName').value = o.name;
+  $('soloName').placeholder = L('e.g. Ana', 'hal. Ana');
+  $('soloQl').innerHTML = [['en', 'English'], ['tl', 'Tagalog'], ['both', 'English + Tagalog']].map(function (x) { return '<button type="button" class="chip" data-sql="' + x[0] + '" aria-pressed="' + (o.ql === x[0]) + '">' + x[1] + '</button>'; }).join('');
+  $('soloQl').querySelectorAll('[data-sql]').forEach(function (b) { b.onclick = function () { soloPut({ ql: b.dataset.sql }); soloRenderSetup(); }; });
+  $('soloTm').innerHTML = '<button type="button" class="chip" data-stm="0" aria-pressed="' + !o.timer + '">' + T('Off', 'Off') + '</button><button type="button" class="chip" data-stm="1" aria-pressed="' + o.timer + '">⏱ ' + T(SOLO_SECS + ' seconds per question', SOLO_SECS + ' segundo bawat tanong') + '</button>';
+  $('soloTm').querySelectorAll('[data-stm]').forEach(function (b) { b.onclick = function () { soloPut({ timer: b.dataset.stm === '1' }); soloRenderSetup(); }; });
+  $('soloBest').innerHTML = d.played
+    ? '🏆 ' + T('Your best: ', 'Best mo: ') + '<b>' + fmt(d.best || 0) + ' pts</b> (' + T('step ', 'hakbang ') + (d.bestStep || 0) + '/15) · ' + T('Last: ', 'Huli: ') + fmt(d.last || 0) + ' pts · ' + T(d.played + (d.played === 1 ? ' climb' : ' climbs'), d.played + ' beses nang umakyat')
+    : '🧗 ' + T('No solo climbs yet on this device. You can do it!', 'Wala pang solo climb sa device na ito. Kaya mo iyan!');
+  $('soloLadPrev').innerHTML = soloLadderHtml(0, -1, -1);
+}
+$('soloName').oninput = function () { soloPut({ name: this.value.trim().slice(0, 30) }); };
+$('soloGo').onclick = soloStart;
+
+/* play */
+function soloStart() {
+  var o = soloOpts(), qs = [], avoid = {};
+  for (var s = 0; s < 15; s++) { var q = soloPickOne(tierOf(s), avoid); if (!q) { toast(L('Not enough questions.', 'Kulang ang tanong.')); return; } avoid[qkey(q.q)] = 1; qs.push(q); }
+  SO = { name: o.name, ql: o.ql, timer: o.timer, qs: qs, step: 0, used: {}, log: [], screen: 'play' };
+  soloNewQ();
+}
+function soloNewQ() {
+  var c = SO; c.phase = 'ask'; c.sel = -1; c.hide = []; c.hint = false; c.tMax = c.tLeft = SOLO_SECS * 1000; soloTLast = 0; soloTick = -1;
+  $('soloIn').value = ''; soloMsg('');
+  markPlayed(qkey(c.qs[c.step].q));
+  soloShow('play'); play('q');
+  $('soloPlay').scrollIntoView({ block: 'start' });
+  if (soloFine()) $('soloIn').focus({ preventScroll: true });
+}
+function soloRenderPlay() {
+  var c = SO; if (!c) return;
+  var q = c.qs[c.step], over = c.phase === 'over', reveal = c.phase === 'right' || over, ask = c.phase === 'ask';
+  var have = over ? c.pts : c.phase === 'right' ? LADDER[c.step] : (c.step ? LADDER[c.step - 1] : 0);
+  $('soloProg').innerHTML = T('Step ', 'Hakbang ') + (c.step + 1) + '/15';
+  $('soloPts').innerHTML = '💰 ' + fmt(have) + ' pts';
+  $('soloSnd').textContent = sound ? '🔊' : '🔇';
+  var done = c.phase === 'right' || (over && c.how === 'won') ? c.step + 1 : c.step;
+  $('soloLadder').innerHTML = soloLadderHtml(done, over ? -1 : done, over && (c.how === 'wrong' || c.how === 'time') ? c.step : -1);
+  if (over) $('soloSafe').innerHTML = '';
+  else {
+    var at = c.phase === 'right' ? c.step + 1 : c.step, ns = SAFE.filter(function (i) { return i >= at; })[0];
+    $('soloSafe').innerHTML = '🛡 ' + T('Safe: ', 'Ligtas: ') + '<b>' + fmt(safeAt(at)) + ' pts</b> · ' +
+      (ns != null ? T('Next safe step: ', 'Susunod na safe step: ') + T('step ', 'hakbang ') + (ns + 1) + ' (' + fmt(LADDER[ns]) + ' pts)' : T('No more safe steps. Be careful!', 'Wala nang safe step. Ingat!'));
+  }
+  $('soloTimer').classList.toggle('hide', !(c.timer && (ask || c.phase === 'judge')));
+  if (c.timer) soloTimerUi();
+  $('soloQ').innerHTML = '<span class="solo-qtag">' + T('Step ', 'Hakbang ') + (c.step + 1) + ' · ' + fmt(LADDER[c.step]) + ' pts · ' + esc(tn(tierOf(c.step))) + '</span>' +
+    '<div class="solo-qtext">' + soloTxt(q.q, q.qt, c.ql) + '</div>' +
+    (c.hint && q.ref ? '<p class="solo-hint">📖 ' + T('Look in the Bible: ', 'Hanapin sa Biblia: ') + esc(q.ref) + '</p>' : '');
+  $('soloLife').classList.toggle('hide', reveal);
+  $('soloLife').innerHTML = Object.keys(SOLO_LIFE).map(function (k) { var x = SOLO_LIFE[k]; return '<button type="button" class="solo-lf' + (c.used[k] ? ' used' : '') + '" data-slf="' + k + '"' + (c.used[k] || !ask ? ' disabled' : '') + '><span aria-hidden="true">' + x[2] + '</span> ' + T(x[0], x[1]) + '</button>'; }).join('');
+  $('soloLife').querySelectorAll('[data-slf]').forEach(function (b) { b.onclick = function () { soloLife(b.dataset.slf); }; });
+  var h = '';
+  for (var j = 0; j < 4; j++) {
+    var gone = c.hide.indexOf(j) >= 0, cls = 'solo-ch' + (gone ? ' gone' : '');
+    if (c.sel === j && ask) cls += ' sel';
+    if (c.sel === j && c.phase === 'judge') cls += ' lock';
+    if (reveal && j === q.ai) cls += ' right';
+    if (reveal && j === c.sel && j !== q.ai && c.how === 'wrong') cls += ' wrong';
+    h += '<button type="button" class="' + cls + '" data-sch="' + j + '"' + (!ask || gone ? ' disabled' : '') + '><i>' + LET[j] + '</i><span>' + soloTxt(q.choices[j], q.ct && q.ct[j], c.ql) + '</span></button>';
+  }
+  $('soloChoices').innerHTML = h;
+  $('soloChoices').querySelectorAll('[data-sch]').forEach(function (b) { b.onclick = function () { soloTap(+b.dataset.sch); }; });
+  $('soloForm').classList.toggle('hide', reveal);
+  $('soloIn').disabled = !ask; $('soloSubmit').disabled = !ask;
+  $('soloIn').placeholder = L('Type A–D or the answer', 'I-type ang A–D o ang sagot');
+  if (reveal) soloMsg('');
+  $('soloWalkRow').classList.toggle('hide', !ask);
+  $('soloWalk').innerHTML = '🚶 ' + T('Stop and keep ' + fmt(c.step ? LADDER[c.step - 1] : 0) + ' pts', 'Tumigil at iuwi ang ' + fmt(c.step ? LADDER[c.step - 1] : 0) + ' pts');
+  var fb = $('soloFb'); fb.classList.toggle('hide', !reveal);
+  if (!reveal) { fb.innerHTML = ''; return; }
+  var ansLine = '<p>' + T('Right answer: ', 'Tamang sagot: ') + '<b>' + LET[q.ai] + '. ' + soloBoth(q.choices[q.ai], q.ct && q.ct[q.ai]) + '</b></p>' + (q.ref ? '<p>📖 ' + esc(q.ref) + '</p>' : '');
+  var yours = c.sel >= 0 ? '<p>' + T('Your answer: ', 'Sagot mo: ') + soloChoice(q, c.sel, c.ql) + '</p>' : '';
+  var good = c.phase === 'right' || c.how === 'won', f = '';
+  if (c.phase === 'right') {
+    f = '<h3>✅ ' + T('Correct!', 'Tama!') + '</h3><p>' + T('Step ' + (c.step + 1) + ' done. You now have ', 'Tapos ang hakbang ' + (c.step + 1) + '. Mayroon ka nang ') + '<b>' + fmt(LADDER[c.step]) + ' pts</b>.</p>' +
+      (SAFE.indexOf(c.step) >= 0 ? '<p>🛡 <b>' + T('Safe step!', 'Safe step!') + '</b> ' + T('These points are yours to keep even if you miss later.', 'Sa iyo na ang points na ito kahit magkamali ka mamaya.') + '</p>' : '') + ansLine +
+      '<p>' + T('Next: step ' + (c.step + 2) + ' · ' + fmt(LADDER[c.step + 1]) + ' pts', 'Susunod: hakbang ' + (c.step + 2) + ' · ' + fmt(LADDER[c.step + 1]) + ' pts') + '</p>' +
+      '<button type="button" class="btn" id="soloNext">' + T('Next step', 'Susunod na hakbang') + ' ▶</button>';
+  } else {
+    if (c.how === 'won') f = '<h3>🏆 ' + T('You reached the top!', 'Naabot mo ang tuktok!') + '</h3><p>' + T('All 15 steps correct: ', 'Tama lahat ng 15 hakbang: ') + '<b>' + fmt(c.pts) + ' pts</b></p>' + ansLine;
+    else if (c.how === 'walk') f = '<h3>🚶 ' + T('You stopped and kept your points.', 'Tumigil ka at iniuwi ang points mo.') + '</h3><p>' + T('You keep ', 'Iuuwi mo ang ') + '<b>' + fmt(c.pts) + ' pts</b>.</p>' + ansLine.replace(T('Right answer: ', 'Tamang sagot: '), T('The answer was: ', 'Ang sagot sana: '));
+    else f = '<h3>' + (c.how === 'time' ? '⏰ ' + T("Time's up.", 'Ubos na ang oras.') : '❌ ' + T('Wrong answer.', 'Mali ang sagot.')) + '</h3>' + yours + ansLine +
+      '<p>' + T('The climb ends. You keep ', 'Tapos na ang pag-akyat. Iuuwi mo ang ') + '<b>' + fmt(c.pts) + ' pts</b>' + (c.pts ? T(' (your last safe step).', ' (ang huling safe step mo).') : '.') + '</p>';
+    f += '<button type="button" class="btn" id="soloNext">🏆 ' + T('See results', 'Tingnan ang results') + ' ▶</button>';
+  }
+  fb.className = 'solo-fb ' + (good ? 'ok' : 'bad'); fb.innerHTML = f;
+  $('soloNext').onclick = c.phase === 'right' ? function () { c.step++; soloNewQ(); } : function () { soloShow('end'); window.scrollTo(0, 0); };
+}
+function soloFocusIn() { if (!$('soloIn').disabled) { $('soloIn').focus(); $('soloIn').select(); } }
+function soloTap(i) {
+  var c = SO; if (!c || c.phase !== 'ask' || c.hide.indexOf(i) >= 0) return;
+  if (c.sel === i) { soloFinal(i); return; }
+  c.sel = i; $('soloIn').value = LET[i];
+  soloMsg(T('Tap ' + LET[i] + ' again or press ✓ Answer for your final answer.', 'I-tap ulit ang ' + LET[i] + ' o pindutin ang ✓ Sagot para final answer.'));
+  soloRenderPlay();
+}
+function soloSubmit() {
+  var c = SO; if (!c || c.phase !== 'ask') return;
+  var v = $('soloIn').value.trim(), q = c.qs[c.step];
+  if (!v) { if (c.sel >= 0) { soloFinal(c.sel); return; } soloMsg(T('Type your answer or tap A–D.', 'I-type ang sagot mo o i-tap ang A–D.'), true); soloFocusIn(); return; }
+  var r = soloResolve(v, q, c.hide);
+  if (r.i >= 0 && c.hide.indexOf(r.i) >= 0) r = { gone: true };
+  if (r.i >= 0) { soloFinal(r.i); return; }
+  if (r.gone) soloMsg(T('That choice was removed by 50:50. Pick from the ones left.', 'Natanggal na iyan ng 50:50. Pumili sa natitira.'), true);
+  else if (r.amb) soloMsg(T('That fits more than one choice. Type more of the answer, or type its letter (A–D).', 'Tugma iyan sa higit sa isang pagpipilian. I-type nang mas buo, o i-type ang letra (A–D).'), true);
+  else soloMsg(T("That doesn't match any of the choices. Try again, or type its letter (A–D).", 'Hindi tugma sa kahit anong pagpipilian. Subukan ulit, o i-type ang letra (A–D).'), true);
+  soloFocusIn();
+}
+$('soloForm').onsubmit = function (e) { e.preventDefault(); soloSubmit(); };
+$('soloIn').addEventListener('focus', function () { if (!soloFine()) setTimeout(function () { $('soloIn').scrollIntoView({ block: 'center' }); }, 300); });
+function soloFinal(i) {
+  var c = SO; if (!c || c.phase !== 'ask') return;
+  c.sel = i; c.phase = 'judge'; soloMsg(''); $('soloIn').blur(); soloRenderPlay(); play('lock');
+  setTimeout(function () { if (SO === c && c.phase === 'judge') soloJudge(); }, 1300);
+}
+function soloJudge() {
+  var c = SO, q = c.qs[c.step], ok = c.sel === q.ai;
+  c.log.push({ q: q, pick: c.sel, ok: ok, step: c.step });
+  if (!ok) { soloEnd('wrong', safeAt(c.step)); return; }
+  if (c.step === 14) { soloEnd('won', LADDER[14]); return; }
+  c.phase = 'right'; play('right'); soloRenderPlay(); $('soloNext').focus();
+}
+function soloEnd(how, pts) {
+  var c = SO; c.phase = 'over'; c.how = how; c.pts = pts; c.reached = how === 'won' ? 15 : c.step;
+  var d = soloData(), nd = { played: (d.played || 0) + 1, last: pts, lastStep: c.reached, lastAt: Date.now() };
+  c.newBest = pts > (d.best || 0);
+  if (!d.played || c.newBest || (pts === (d.best || 0) && c.reached > (d.bestStep || 0))) { nd.best = pts; nd.bestStep = c.reached; }
+  soloPut(nd);
+  play(how === 'won' ? 'win' : how === 'walk' ? 'walk' : 'wrong');
+  soloRenderPlay(); $('soloNext').focus();
+  if (how === 'won') soloConfetti();
+}
+function soloTimeUp() { var c = SO; if (!c || c.phase !== 'ask') return; c.tLeft = 0; c.sel = -1; c.log.push({ q: c.qs[c.step], pick: -1, ok: false, step: c.step }); soloEnd('time', safeAt(c.step)); }
+function soloWalk() {
+  var c = SO; if (!c || c.phase !== 'ask') return; var pts = c.step ? LADDER[c.step - 1] : 0;
+  var yes = confirm(L('Stop now and keep ' + fmt(pts) + ' points?', 'Titigil na at iuuwi ang ' + fmt(pts) + ' points?')); soloTLast = 0;
+  if (!yes || SO !== c || c.phase !== 'ask') return;
+  c.sel = -1; c.log.push({ q: c.qs[c.step], pick: -2, ok: false, step: c.step }); soloEnd('walk', pts);
+}
+function soloLife(k) {
+  var c = SO; if (!c || c.phase !== 'ask' || c.used[k]) return; var q = c.qs[c.step];
+  if (k === 'hint' && !q.ref) { soloMsg(T('This question has no Bible reference.', 'Walang Bible reference ang tanong na ito.'), true); return; }
+  if (k === 'swap') {
+    var avoid = {}; c.qs.forEach(function (x) { avoid[qkey(x.q)] = 1; });
+    var n = soloPickOne(tierOf(c.step), avoid); if (!n || avoid[qkey(n.q)]) { soloMsg(T('No other question available.', 'Walang ibang tanong.'), true); return; }
+    c.used.swap = 1; c.qs[c.step] = n; c.sel = -1; c.hide = []; c.hint = false; c.tMax = c.tLeft = SOLO_SECS * 1000; soloTLast = 0; soloTick = -1;
+    $('soloIn').value = ''; markPlayed(qkey(n.q)); soloMsg('🔁 ' + T('Here is another question.', 'Heto ang ibang tanong.'));
+  } else if (k === 'fifty') {
+    c.used.fifty = 1; var wrong = [0, 1, 2, 3].filter(function (i) { return i !== q.ai; }); wrong.sort(function () { return Math.random() - 0.5; }); c.hide = wrong.slice(0, 2);
+    if (c.hide.indexOf(c.sel) >= 0) { c.sel = -1; $('soloIn').value = ''; } soloMsg('½ ' + T('Two wrong answers are gone.', 'Natanggal ang dalawang maling sagot.'));
+  } else {
+    c.used.hint = 1; c.hint = true; if (c.timer) { c.tLeft += SOLO_BIBLE_SECS * 1000; c.tMax += SOLO_BIBLE_SECS * 1000; }
+    soloMsg('📖 ' + T('Open your Bible to ' + q.ref + '.', 'Buklatin ang Biblia sa ' + q.ref + '.') + (c.timer ? ' +' + SOLO_BIBLE_SECS + 's' : ''));
+  }
+  play('life'); soloRenderPlay();
+}
+function soloTimerUi() { var c = SO; if (!c) return; var s = Math.max(0, Math.ceil(c.tLeft / 1000)); $('soloTimerN').textContent = s + 's'; $('soloTimerBar').style.width = Math.max(0, Math.min(100, c.tLeft / c.tMax * 100)) + '%'; $('soloTimer').classList.toggle('low', s <= 5); }
+setInterval(function () {
+  var c = SO; if (!c || !c.timer || c.phase !== 'ask' || $('v-solo').classList.contains('hide') || $('soloPlay').classList.contains('hide') || document.hidden) { soloTLast = 0; return; }
+  var t = Date.now(); if (soloTLast) c.tLeft -= t - soloTLast; soloTLast = t;
+  soloTimerUi();
+  var s = Math.ceil(c.tLeft / 1000); if (s <= 5 && s > 0 && s !== soloTick) { soloTick = s; play('tick'); }
+  if (c.tLeft <= 0) soloTimeUp();
+}, 200);
+$('soloWalk').onclick = soloWalk;
+$('soloSnd').onclick = function () { sound = !sound; save('dunongAkyatanSound', sound); $('soloSnd').textContent = sound ? '🔊' : '🔇'; };
+$('soloQuit').onclick = function () {
+  if (SO && SO.phase !== 'over') { var yes = confirm(L('Quit this climb? It will not be saved.', 'Ihihinto ang pag-akyat na ito? Hindi ito mase-save.')); soloTLast = 0; if (!yes) return; }
+  SO = null; soloShow('setup'); window.scrollTo(0, 0);
+};
+document.addEventListener('keydown', function (e) {
+  if (!SO || SO.phase !== 'ask' || $('v-solo').classList.contains('hide') || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || !$('modal').classList.contains('hide')) return;
+  var i = 'abcd'.indexOf(e.key.toLowerCase()); if (i < 0) return; e.preventDefault(); soloTap(i);
+});
+function soloConfetti() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cs = ['#34d399', '#fbbf24', '#cbd5e1', '#a78bfa', '#ef4444'];
+  for (var i = 0; i < 80; i++) { var d = document.createElement('div'); d.className = 'conf solo-conf'; d.style.left = Math.random() * 100 + 'vw'; d.style.background = cs[i % cs.length]; d.style.animationDuration = (2.4 + Math.random() * 2.4) + 's'; d.style.animationDelay = Math.random() * 1.2 + 's'; $('v-solo').appendChild(d); setTimeout(d.remove.bind(d), 6000); }
+}
+
+/* results */
+function soloRenderEnd() {
+  var c = SO; if (!c || c.phase !== 'over') { soloShow('setup'); return; }
+  var d = soloData();
+  var how = c.how === 'won' ? '🏆 ' + T('You reached the top of the ladder!', 'Naabot mo ang tuktok ng hagdan!')
+    : c.how === 'walk' ? '🚶 ' + T('You stopped on step ' + c.reached + ' and kept your points.', 'Tumigil ka sa hakbang ' + c.reached + ' at iniuwi ang points mo.')
+    : (c.how === 'time' ? '⏰ ' + T('Time ran out on step ' + (c.step + 1) + '.', 'Naubusan ng oras sa hakbang ' + (c.step + 1) + '.') : '❌ ' + T('Missed on step ' + (c.step + 1) + '.', 'Nagkamali sa hakbang ' + (c.step + 1) + '.')) + ' ' + T('You keep your last safe step.', 'Iuuwi mo ang huling safe step mo.');
+  var h = '<h1>' + (c.how === 'won' ? '🏆 ' : '🧗 ') + T('Results', 'Results') + '</h1>' +
+    '<div class="card solo-score">' + (c.name ? '<p class="solo-hi">' + (c.how === 'won' ? T('Amazing, ', 'Napakahusay, ') : T('Good climb, ', 'Magaling, ')) + esc(c.name) + '!</p>' : '') +
+    '<div class="solo-big">' + fmt(c.pts) + ' pts</div>' +
+    '<p>' + T('Highest step reached: ', 'Pinakamataas na naabot: ') + '<b>' + c.reached + '/15</b> · ' + T('Correct answers: ', 'Tamang sagot: ') + '<b>' + c.reached + '</b></p>' +
+    '<p>' + how + '</p>' +
+    (c.newBest ? '<p><span class="solo-newbest">🏆 ' + T('New best!', 'Bagong best!') + '</span></p>' : '<p class="solo-sub">🏆 ' + T('Your best: ', 'Best mo: ') + fmt(d.best || 0) + ' pts</p>') + '</div>' +
+    '<h2>' + T('Your answers', 'Mga sagot mo') + '</h2><ol class="solo-log">' + c.log.map(function (x) {
+      var q = x.q, mine = x.pick >= 0 ? (x.ok ? '✅ ' : '❌ ') + T('Your answer: ', 'Sagot mo: ') + soloChoice(q, x.pick, c.ql)
+        : x.pick === -1 ? '⏰ ' + T('No answer (time ran out)', 'Walang sagot (naubos ang oras)') : '🚶 ' + T('Not answered (you stopped)', 'Hindi sinagot (tumigil ka)');
+      return '<li><small>' + T('Step ', 'Hakbang ') + (x.step + 1) + ' · ' + fmt(LADDER[x.step]) + ' pts</small><b class="solo-lq">' + soloTxt(q.q, q.qt, c.ql) + '</b><p>' + mine + '</p>' +
+        (x.ok ? '' : '<p>' + T('Right answer: ', 'Tamang sagot: ') + '<b>' + LET[q.ai] + '. ' + soloBoth(q.choices[q.ai], q.ct && q.ct[q.ai]) + '</b></p>') + (q.ref ? '<p><small>📖 ' + esc(q.ref) + '</small></p>' : '') + '</li>';
+    }).join('') + '</ol>' +
+    '<div class="solo-endbtns"><button type="button" class="btn big" id="soloAgain">▶ ' + T('Play again', 'Maglaro ulit') + '</button><button type="button" class="btn alt" id="soloSettings">⚙ ' + T('Change settings', 'Baguhin ang settings') + '</button><a class="btn alt" href="#home">👥 Group Mode</a></div>';
+  $('soloEnd').innerHTML = h;
+  $('soloAgain').onclick = soloStart;
+  $('soloSettings').onclick = function () { SO = null; soloShow('setup'); window.scrollTo(0, 0); };
+}
+
+/* ---------- routing ---------- */
+function route() {
+  var h = location.hash || '#home';
+  if (AUD) { $('topbar').classList.add('hide'); $('board').classList.remove('hide'); $('board').classList.add('audience'); renderBoard(); return; }
+  if (h === '#play') { openBoard(); return; }
+  $('board').classList.add('hide'); $('topbar').classList.remove('hide');
+  var v = h.indexOf('#edit/') === 0 ? 'edit' : h.slice(1);
+  if (!$('v-' + v)) v = 'home';
+  if (v === 'church' && CH) { location.hash = '#home'; return; }
+  document.querySelectorAll('.view').forEach(function (x) { x.classList.toggle('hide', x.id !== 'v-' + v); });
+  if (v === 'home') renderHome(); if (v === 'bank') renderBank(); if (v === 'edit') openEditor(h.slice(6)); if (v === 'library') loadLib(); if (v === 'solo') soloEnter();
+  window.scrollTo(0, 0);
+}
+function renderAll() { if (!$('board').classList.contains('hide')) renderBoard(); else { var h = location.hash || '#home'; if (h === '#home' || h === '') renderHome(); else if (h === '#bank') renderBank(); else if (h === '#solo') soloRender(); } }
+window.addEventListener('hashchange', route);
+window.addEventListener('storage', function (e) { if (e.key === 'dunongLaroLang' && (e.newValue === 'en' || e.newValue === 'tl')) setLang(e.newValue); });
+if (AUD) { document.title = 'Bible Climb · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
+setLang(lang());
+route();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
