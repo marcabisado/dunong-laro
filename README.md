@@ -50,6 +50,8 @@ Group Mode has a **📱 Phone remote** button next to Two screens. The laptop sh
 - One phone only: the laptop keeps the first phone's token and answers others with "busy". The phone reconnects by itself; the laptop resumes after a reload (sessionStorage, 6 hours). The phone keeps its own copy of the game under `KEY + 'Remote'`.
 - Ending: "Ibalik sa laptop" on the laptop, or ✕ on the phone. Either way the laptop gets its controls back with the game as it was.
 
+Link: the phone and laptop start two links at once. A direct WebRTC link through PeerJS (0.peerjs.com), and a relay over free public MQTT brokers on secure WebSockets (broker.emqx.io:8084, broker.hivemq.com:8884, public.cloud.shiftr.io:443), topic `dunong-laro/r1/<code>/l` (to the laptop) and `/p` (to the phone). Every message goes through every connected broker and the receiver drops repeats by sequence number. The first link to answer is used; a direct link that opens later takes over. Add `?drdebug=1` on the laptop page to see which brokers connected.
+
 ## Shepherd Squad: Road to Zion
 
 `shepherd-squad/play/index.html` is the whole game, one hand-written page (canvas game, no build step). Progress and best scores stay on the device (`localStorage`). Its title page links back to Dunong Laro.
