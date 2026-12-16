@@ -1,14 +1,24 @@
 /* Dunong Laro · Phone remote for the Bible Games' Group Mode.
    The laptop shows the game on the TV or projector and a QR code. The host scans it with a phone,
    and the phone becomes the host screen: answers and host buttons show only there.
-   It rides on each game's "Two screens" messages (state / hello / ping), sent over a WebRTC link
-   made with PeerJS (free public server 0.peerjs.com, no account). Both devices need internet. */
+   It rides on each game's "Two screens" messages (state / hello / ping). Two free links, no account:
+   a direct WebRTC link made with PeerJS (public server 0.peerjs.com), and a relay through free public
+   MQTT servers over secure WebSockets, for networks where a direct link can't be made (mobile data,
+   school or church Wi-Fi). Both start at once; the first to answer is used, and a direct link that
+   opens later takes over. Both devices need internet. */
 (function () {
 'use strict';
 var GAMES = { bakbakan: 'B', quizbee: 'Q', climb: 'C', henyo: 'H', sinoako: 'S' };
 var PRE = GAMES[(location.pathname.match(/\/(bakbakan|quizbee|climb|henyo|sinoako)\//) || [])[1]] || 'X';
 var ABC = 'ACDEFHJKMNPRTUVWXY34679';
-var PEERJS = '/marcabisado/dunong-laro/remote-test/remote/peerjs.min.js', QRJS = '/marcabisado/dunong-laro/remote-test/remote/qrcode.min.js';
+var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/remote\.js(\?.*)?$/, '') || '/remote/';
+var PEERJS = BASE + 'peerjs.min.js', QRJS = BASE + 'qrcode.min.js';
+var DEBUG = /[?&]drdebug=1/.test(location.search);
+var BROKERS = [
+  { url: 'wss://broker.emqx.io:8084/mqtt' },
+  { url: 'wss://broker.hivemq.com:8884/mqtt' },
+  { url: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public' }
+];
 var qs = new URLSearchParams(location.search);
 var CODE = (qs.get('remote') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
 var PHONE = !!CODE && qs.get('view') !== 'audience';
@@ -24,12 +34,88 @@ function parse(d) { if (typeof d !== 'string') return d && typeof d === 'object'
 function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
 function loadScript(src, have) { return new Promise(function (ok, no) { if (have()) return ok(); var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-function libs(qr) { try { if (parent !== window && parent.__fakePeer) window.Peer = parent.__fakePeer; } catch (e) {} return Promise.all([loadScript(PEERJS, function () { return !!window.Peer; }), qr ? loadScript(QRJS, function () { return !!window.qrcode; }) : null]); }
+function libs(qr) { return Promise.all([loadScript(PEERJS, function () { return !!window.Peer; }), qr ? loadScript(QRJS, function () { return !!window.qrcode; }) : null]); }
+
+/* ---------- a tiny MQTT 3.1.1 client over WebSocket (QoS 0 only) ---------- */
+var ENC = window.TextEncoder ? new TextEncoder() : null, DEC = window.TextDecoder ? new TextDecoder() : null;
+function mqtt(b, sub, cb) {
+  var ws, up = false, dead = false, buf = new Uint8Array(0), kT = 0;
+  function vlen(n) { var o = []; do { var x = n % 128; n = Math.floor(n / 128); if (n > 0) x |= 128; o.push(x); } while (n > 0); return o; }
+  function ustr(t) { var a = ENC.encode(t); return [a.length >> 8, a.length & 255].concat(Array.prototype.slice.call(a)); }
+  function pkt(h, body) { var l = vlen(body.length), a = new Uint8Array(1 + l.length + body.length); a[0] = h; a.set(l, 1); a.set(body, 1 + l.length); return a; }
+  function out(a) { try { if (ws && ws.readyState === 1) ws.send(a); } catch (e) {} }
+  function die() { if (dead) return; dead = true; clearInterval(kT); try { ws.close(); } catch (e) {} cb.close(up); }
+  try { ws = new WebSocket(b.url, ['mqtt']); } catch (e) { setTimeout(function () { cb.close(false); }, 0); return null; }
+  ws.binaryType = 'arraybuffer';
+  var cT = setTimeout(function () { if (!up) die(); }, 9000);
+  ws.onopen = function () {
+    var body = ustr('MQTT').concat([4, 0x02 | (b.user ? 0xC0 : 0), 0, 60]).concat(ustr('dlr' + rnd(14, 'abcdefghijkmnpqrstuvwxyz23456789')));
+    if (b.user) body = body.concat(ustr(b.user)).concat(ustr(b.pass || ''));
+    out(pkt(0x10, body));
+  };
+  ws.onmessage = function (ev) {
+    var d = new Uint8Array(ev.data), nb = new Uint8Array(buf.length + d.length); nb.set(buf); nb.set(d, buf.length); buf = nb;
+    for (;;) {
+      if (buf.length < 2) break;
+      var rl = 0, m = 1, i = 1, x;
+      do { if (i >= buf.length) return; x = buf[i++]; rl += (x & 127) * m; m *= 128; } while (x & 128);
+      if (buf.length < i + rl) break;
+      var h = buf[0], body = buf.subarray(i, i + rl); buf = buf.slice(i + rl);
+      var type = h >> 4;
+      if (type === 2) {
+        if (body[1] !== 0) { die(); return; }
+        up = true; clearTimeout(cT);
+        out(pkt(0x82, [0, 1].concat(ustr(sub)).concat([0])));
+        kT = setInterval(function () { out(new Uint8Array([0xC0, 0])); }, 25000);
+        cb.open();
+      } else if (type === 3) {
+        var tl = (body[0] << 8) | body[1], p = 2 + tl; if ((h >> 1) & 3) p += 2;
+        try { cb.msg(DEC.decode(body.subarray(2, 2 + tl)), DEC.decode(body.subarray(p))); } catch (e) {}
+      }
+    }
+  };
+  ws.onclose = die; ws.onerror = die;
+  return {
+    pub: function (topic, text) { if (up) out(pkt(0x30, ustr(topic).concat(Array.prototype.slice.call(ENC.encode(text))))); },
+    end: function () { out(new Uint8Array([0xE0, 0])); dead = true; clearInterval(kT); clearTimeout(cT); try { ws.close(); } catch (e) {} }
+  };
+}
+/* every broker at once; each message goes through all of them, and the receiver drops repeats */
+function hub(sub, onmsg, onchange) {
+  var h = { n: 0, live: [], stop: false, ok: [] };
+  BROKERS.forEach(function (b, i) {
+    var wait = 0;
+    (function go() {
+      setTimeout(function () {
+        if (h.stop) return;
+        var m = mqtt(b, sub, {
+          open: function () { if (h.stop) { m && m.end(); return; } h.live[i] = m; h.ok[i] = 1; h.n++; wait = 0; onchange(); },
+          msg: onmsg,
+          close: function (was) { if (was && h.live[i]) { h.live[i] = null; h.n--; onchange(); } h.ok[i] = 0; if (!h.stop) { wait = was ? 1000 : Math.min(30000, (wait || 1500) * 2); go(); } }
+        });
+      }, wait);
+    })();
+  });
+  h.pub = function (topic, text) { h.live.forEach(function (m) { if (m) m.pub(topic, text); }); };
+  h.end = function () { h.stop = true; h.live.forEach(function (m) { if (m) m.end(); }); h.live = []; h.n = 0; };
+  return h;
+}
+function relayOK() { return !!(window.WebSocket && ENC && DEC); }
+function topic(c) { return 'dunong-laro/r1/' + c; }
+/* a link that looks like a PeerJS DataConnection: open, send, close, on('open'|'data'|'close') */
+function mkLink(kind) {
+  var L = { kind: kind, open: false, closed: false, _h: {} };
+  L.on = function (ev, fn) { (L._h[ev] = L._h[ev] || []).push(fn); };
+  L._emit = function (ev, a) { (L._h[ev] || []).slice().forEach(function (fn) { try { fn(a); } catch (e) {} }); };
+  L.close = function () { if (L.closed) return; L.closed = true; L.open = false; L._emit('close'); if (L._end) L._end(); };
+  return L;
+}
 
 var W = null, H = null;            // the game's channel wrapper, the game's hooks
 var role = PHONE ? 'phone' : null;  // 'laptop' (showing QR), 'tv' (laptop linked), 'phone'
 var peer = null, conn = null, linked = false, code = '', tok = '', lastIn = 0, ended = false;
 var pingT = 0, dogT = 0, dialT = 0, tries = 0, lostAt = 0;
+var rhub = null, rlinks = {}, attempt = 0, rl = null, p2pGone = false, slowT = 0;
 
 function send(o) { if (conn && conn.open) { try { conn.send(JSON.stringify(o)); return true; } catch (e) {} } return false; }
 
@@ -106,8 +192,8 @@ function laptopBox(state, err) {
       '<p>' + L('No QR scanner? On your phone, open <b>laro.dunong.org/r</b> and type this code:', 'Walang QR scanner? Sa phone, buksan ang <b>laro.dunong.org/r</b> at i-type ang code na ito:') + '</p>' +
       '<div class="dr-code">' + code + '</div>' +
       '<p class="dr-st" id="drSt">⏳ ' + L('Waiting for your phone…', 'Hinihintay ang phone mo…') + '</p>' +
-      '<small>' + L('Tip: scan before you show this screen on the TV, so only your phone links. Only one phone can link. The phone and the laptop both need internet (Wi-Fi or mobile data).',
-        'Tip: I-scan muna bago i-project sa TV, para phone mo lang ang maka-link. Isang phone lang ang puwedeng maka-link. Kailangan ng internet ang phone at laptop (Wi-Fi o mobile data).') + '</small>';
+      dbg() + '<small>' + L('Tip: scan before you show this screen on the TV, so only your phone links. Only one phone can link. The phone and the laptop both need internet (Wi-Fi or mobile data).',
+        'Tip: I-scan muna bago i-project sa TV, para phone mo lang ang maka-link. Isang phone lang ang puwedeng maka-link. Kailangan ng internet ang phone at laptop (Wi-Fi o mobile data).') + ' <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/" target="_blank" rel="noopener">' + L('Read the guide', 'Basahin ang gabay') + '</a></small>';
   } else if (state === 'wait') {
     h += '<div class="dr-spin"></div><p>' + L('Making your code…', 'Ginagawa ang code mo…') + '</p>';
   } else {
@@ -120,29 +206,55 @@ function laptopBox(state, err) {
 }
 function startLaptop() {
   if (role === 'tv') return;
-  stopLaptop(); role = 'laptop'; ended = false; tok = ''; code = '';
+  stopLaptop(); role = 'laptop'; ended = false; tok = ''; code = ''; shown = false;
   laptopBox('wait');
-  libs(true).then(function () { openLaptopPeer(PRE + rnd(5, ABC), 0); })
-    .catch(function () { laptopBox('err', L('The phone remote could not load. Check the internet, then try again.', 'Hindi ma-load ang phone remote. Tingnan ang internet, tapos subukan ulit.')); });
+  var c = PRE + rnd(5, ABC);
+  libs(true).then(function () {
+    if (role !== 'laptop') return;
+    code = c; openRelay(c); openLaptopPeer(c, 0);
+    clearTimeout(dogT);
+    dogT = setTimeout(function () { if (role === 'laptop' && !shown) laptopBox('err', L('Could not reach the phone remote service. Check the internet, then try again.', 'Hindi maabot ang serbisyo ng phone remote. Tingnan ang internet, tapos subukan ulit.')); }, 15000);
+  }).catch(function () { laptopBox('err', L('The phone remote could not load. Check the internet, then try again.', 'Hindi ma-load ang phone remote. Tingnan ang internet, tapos subukan ulit.')); });
+}
+var shown = false;
+function showQR() { if (role === 'laptop' && !shown) { shown = true; clearTimeout(dogT); laptopBox('qr'); } else if (role === 'laptop' && DEBUG) laptopBox('qr'); }
+function dbg() { return DEBUG ? '<small>relay ' + (rhub ? rhub.ok.join('') + ' (' + rhub.n + ')' : '-') + ' · direct ' + (peer && peer.open ? 'on' : 'off') + '</small>' : ''; }
+/* the laptop listens on the relay for any phone; each phone gets its own link */
+function openRelay(c) {
+  if (rhub) rhub.end(); rlinks = {};
+  if (!relayOK()) return;
+  var base = topic(c), seq = 0, last = {}, me = rhub = hub(base + '/l', function (t, text) {
+    if (me !== rhub) return;
+    var e = parse(text); if (!e || !e.f || typeof e.d !== 'string' || !(e.n > (last[e.f] || 0))) return;
+    last[e.f] = e.n;
+    var lk = rlinks[e.f];
+    if (!lk) {
+      lk = rlinks[e.f] = mkLink('relay'); lk.open = true;
+      (function (f, lk) { lk.send = function (d) { if (!lk.closed && me === rhub) me.pub(base + '/p', JSON.stringify({ f: 'L', to: f, n: ++seq, d: d })); }; })(e.f, lk);
+      onConn(lk);
+    }
+    if (!lk.closed) lk._emit('data', e.d);
+  }, function () { if (me !== rhub) return; if (me.n > 0) showQR(); else if (DEBUG && role === 'laptop') laptopBox('qr'); });
 }
 function openLaptopPeer(c, n) {
   code = c;
   var p = new window.Peer(pid(c), { debug: 0 }); peer = p;
-  p.on('open', function () { if (p !== peer) return; if (role === 'laptop') laptopBox('qr'); else chip(); });
+  p.on('open', function () { if (p !== peer) return; if (role === 'laptop') showQR(); else chip(); });
   p.on('connection', onConn);
   p.on('error', function (e) {
     if (p !== peer) return;
-    if (e.type === 'unavailable-id') { p.destroy(); if (role === 'tv' && n < 12) setTimeout(function () { openLaptopPeer(c, n + 1); }, 4000); else if (role === 'laptop') openLaptopPeer(PRE + rnd(5, ABC), n + 1); return; }
-    if (e.type === 'peer-unavailable') return;
-    if (role === 'laptop') laptopBox('err', L('Could not reach the phone remote service. Check the internet, then try again.', 'Hindi maabot ang serbisyo ng phone remote. Tingnan ang internet, tapos subukan ulit.'));
+    if (e.type === 'unavailable-id') { p.destroy(); if (n < 12) setTimeout(function () { if (p === peer && (role === 'tv' || role === 'laptop')) openLaptopPeer(c, n + 1); }, 4000); return; }
+    /* other errors: the relay may still work, so keep waiting; the 15-second check shows an error if nothing works */
   });
   p.on('disconnected', function () { if (p === peer && !p.destroyed) setTimeout(function () { if (p === peer && p.disconnected && !p.destroyed) try { p.reconnect(); } catch (e) {} }, 2000); });
 }
 function onConn(c) {
+  if (!c.kind) c.kind = 'p2p';
   c.on('data', function (d) {
     var o = parse(d); if (!o) return;
     if (o.t === 'hi') {
       if (tok && o.tok !== tok) { try { c.send(JSON.stringify({ t: 'busy' })); } catch (e) {} setTimeout(function () { try { c.close(); } catch (e) {} }, 1000); return; }
+      if (linked && conn && conn !== c && conn.open && conn.kind === 'p2p' && c.kind === 'relay') return; // keep the direct link while it works
       if (conn && conn !== c) try { conn.close(); } catch (e) {}
       conn = c; tok = String(o.tok || ''); linked = true; lastIn = realNow(); lostAt = 0;
       if (role === 'tv') ssSet(tvKey(), JSON.stringify({ code: code, tok: tok, at: realNow() }));
@@ -169,8 +281,8 @@ function becomeTV() {
 }
 function stopLaptop() {
   clearInterval(pingT); unclock(); linked = false;
-  var p = peer, c = conn; peer = null; conn = null;
-  setTimeout(function () { try { c && c.close(); } catch (e) {} try { p && p.destroy(); } catch (e) {} }, 600);
+  var p = peer, c = conn, h = rhub; peer = null; conn = null; rhub = null; rlinks = {}; clearTimeout(dogT);
+  setTimeout(function () { try { c && c.close(); } catch (e) {} try { p && p.destroy(); } catch (e) {} try { h && h.end(); } catch (e) {} }, 600);
   if (role !== 'phone') role = null;
   var ch = q('drChip'); if (ch) ch.remove();
 }
@@ -199,7 +311,8 @@ function resumeLaptop() {
   var s = parse(ssGet(tvKey())); if (!s || !s.code || !s.tok || realNow() - (s.at || 0) > 6 * 3600e3) { ssSet(tvKey(), null); return; }
   role = 'tv'; code = s.code; tok = s.tok; lastIn = realNow();
   H.tv(true); chip();
-  libs(false).then(function () { openLaptopPeer(code, 0); becomeTV(); }).catch(function () { tvLost(false); });
+  openRelay(code); becomeTV();
+  libs(false).then(function () { if (role === 'tv') openLaptopPeer(code, 0); }).catch(function () {});
 }
 
 /* ---------- phone: link to the laptop and host the game ---------- */
@@ -207,17 +320,29 @@ function phoneKey(k) { return 'dr-' + k + ':' + CODE; }
 function cover(html, btns) {
   overlay('<h2>📱 Phone remote</h2>' + html + (btns || ''));
 }
-function phoneWait() { cover('<div class="dr-spin"></div><p>' + L('Linking to the laptop…', 'Kumokonekta sa laptop…') + '</p><small>' + L('Code', 'Code') + ' <b>' + CODE + '</b></small>', '<div class="dr-btns"><button class="dr-btn" id="drQuit">' + L('Cancel', 'Kanselahin') + '</button></div>'); q('drQuit').onclick = phoneLeave; }
+function phoneWait() {
+  cover('<div class="dr-spin"></div><p id="drMsg">' + L('Linking to the laptop…', 'Kumokonekta sa laptop…') + '</p><small>' + L('Code', 'Code') + ' <b>' + CODE + '</b></small>',
+    '<div class="dr-btns"><button class="dr-btn go" id="drRe" hidden>' + L('Try again', 'Subukan ulit') + '</button><button class="dr-btn" id="drQuit">' + L('Cancel', 'Kanselahin') + '</button></div>');
+  q('drQuit').onclick = phoneLeave;
+  q('drRe').onclick = function () { tries = 0; lostAt = 0; phoneWait(); redial(0); };
+  clearTimeout(slowT);
+  slowT = setTimeout(function () {
+    var m = q('drMsg'), b = q('drRe'); if (!m || linked) return;
+    m.innerHTML = L('Still linking… This can take a few seconds on mobile data. Keep the QR code open on the laptop.', 'Kumokonekta pa rin… Puwedeng umabot ng ilang segundo sa mobile data. Panatilihing bukas ang QR code sa laptop.');
+    if (b) b.hidden = false;
+  }, 7000);
+}
 function phoneErr(msg) {
   cover('<p class="dr-st bad">' + msg + '</p>', '<div class="dr-btns"><button class="dr-btn go" id="drAgain">' + L('Try again', 'Subukan ulit') + '</button><button class="dr-btn" id="drQuit">' + L('Leave', 'Umalis') + '</button></div>');
   q('drAgain').onclick = function () { tries = 0; lostAt = 0; phoneWait(); redial(0); }; q('drQuit').onclick = phoneLeave;
 }
-function phoneLeave() { ended = true; ssSet(phoneKey('have'), null); ssSet(phoneKey('tok'), null); try { peer && peer.destroy(); } catch (e) {} location.replace(location.pathname + '#home'); }
+function phoneLeave() { ended = true; ssSet(phoneKey('have'), null); ssSet(phoneKey('tok'), null); try { peer && peer.destroy(); } catch (e) {} try { rl && rl.close(); } catch (e) {} location.replace(location.pathname + '#home'); }
 function startPhone() {
   css(); document.body.classList.add('dr-phone');
   tok = ssGet(phoneKey('tok')) || rnd(16, 'abcdefghijkmnpqrstuvwxyz23456789'); ssSet(phoneKey('tok'), tok);
   phoneWait();
-  libs(false).then(phonePeer).catch(function () { phoneErr(L('The phone remote could not load. Check your internet, then try again.', 'Hindi ma-load ang phone remote. Tingnan ang internet mo, tapos subukan ulit.')); });
+  dial(); // the relay starts right away
+  libs(false).then(phonePeer).catch(function () {}); // the direct link joins when PeerJS is ready
   setInterval(function () {
     if (ended) return;
     if (linked) { send({ t: 'hb' }); if (realNow() - lastIn > 9000) { linked = false; try { conn && conn.close(); } catch (e) {} pill(); redial(500); } }
@@ -225,13 +350,10 @@ function startPhone() {
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !ended) { wakeLock(); if (!linked) redial(0); } });
 }
 function phonePeer() {
-  if (!window.Peer) { phoneErr(L('The phone remote could not load.', 'Hindi ma-load ang phone remote.')); return; }
+  if (!window.Peer || ended) return;
   var p = new window.Peer({ debug: 0 }); peer = p;
-  p.on('open', function () { if (p === peer) dial(); });
-  p.on('error', function (e) {
-    if (p !== peer || ended) return;
-    if (e.type === 'peer-unavailable') fail('gone'); else fail('net');
-  });
+  p.on('open', function () { if (p === peer && !ended && (!linked || (conn && conn.kind === 'relay'))) dialP2P(attempt); });
+  p.on('error', function (e) { if (p !== peer || ended) return; if (e.type === 'peer-unavailable') p2pGone = true; });
   p.on('disconnected', function () { if (p === peer && !ended) setTimeout(function () { if (p === peer && p.disconnected && !p.destroyed && !ended) try { p.reconnect(); } catch (e) {} }, 1500); });
 }
 var redialT = 0;
@@ -239,42 +361,72 @@ function redial(ms) {
   clearTimeout(redialT);
   redialT = setTimeout(function () {
     if (ended || linked) return;
-    if (!peer || peer.destroyed) { phonePeer(); return; }
-    if (peer.disconnected) { try { peer.reconnect(); } catch (e) { phonePeer(); } return; }
+    if (window.Peer && (!peer || peer.destroyed)) phonePeer();
+    else if (peer && peer.disconnected) { try { peer.reconnect(); } catch (e) { phonePeer(); } }
     dial();
   }, ms);
 }
+/* the phone's relay link: it hears only messages addressed to it */
+function phoneRelay() {
+  var lk = mkLink('relay'); if (!relayOK()) return lk;
+  var base = topic(CODE), me = tok.slice(0, 6) + rnd(6, ABC), seq = 0, lastN = 0;
+  var h = hub(base + '/p', function (t, text) {
+    var e = parse(text); if (!e || e.to !== me || !(e.n > lastN) || typeof e.d !== 'string') return;
+    lastN = e.n; if (!lk.closed) lk._emit('data', e.d);
+  }, function () { var was = lk.open; lk.open = h.n > 0 && !lk.closed; if (lk.open && !was) lk._emit('open'); });
+  lk.send = function (d) { if (!lk.closed) h.pub(base + '/l', JSON.stringify({ f: me, n: ++seq, d: d })); };
+  lk._end = function () { h.end(); };
+  return lk;
+}
 function dial() {
-  if (ended || !peer) return;
-  clearTimeout(dialT);
-  var c = peer.connect(pid(CODE), { reliable: true }); conn = c;
-  dialT = setTimeout(function () { if (c === conn && !linked) { try { c.close(); } catch (e) {} fail('slow'); } }, 15000);
-  c.on('open', function () { if (c !== conn) return; send({ t: 'hi', tok: tok, have: ssGet(phoneKey('have')) === '1' }); });
+  if (ended) return;
+  clearTimeout(dialT); var a = ++attempt;
+  var old = rl; rl = null; if (old) try { old.close(); } catch (e) {}
+  if (conn) { try { conn.close(); } catch (e) {} conn = null; }
+  rl = phoneRelay(); wire(rl, a);
+  dialP2P(a);
+  dialT = setTimeout(function () { if (a === attempt && !linked) fail(p2pGone ? 'gone' : 'slow'); }, 15000);
+}
+function dialP2P(a) {
+  if (ended || !peer || !peer.open || a !== attempt) return;
+  var c; try { c = peer.connect(pid(CODE), { reliable: true }); } catch (e) { return; }
+  if (!c) return; c.kind = 'p2p'; wire(c, a);
+}
+function wire(c, a) {
+  var hiT = 0;
+  function hi() { try { c.send(JSON.stringify({ t: 'hi', tok: tok, have: ssGet(phoneKey('have')) === '1' })); } catch (e) {} }
+  c.on('open', function () {
+    if (a !== attempt || ended) return; hi();
+    if (c.kind === 'relay') { clearInterval(hiT); hiT = setInterval(function () { if (a !== attempt || c.closed || linked || ended) { clearInterval(hiT); return; } hi(); }, 2000); }
+  });
   c.on('data', function (d) {
-    if (c !== conn) return; var o = parse(d); if (!o) return;
+    if (a !== attempt || ended) return; var o = parse(d); if (!o) return;
     if (o.t === 'welcome') {
-      clearTimeout(dialT); linked = true; lastIn = realNow(); tries = 0; lostAt = 0;
+      if (linked && conn && conn !== c && !(conn.kind === 'relay' && c.kind === 'p2p')) return; // keep the link in use
+      var old = conn; conn = c; clearTimeout(dialT); clearTimeout(slowT); linked = true; lastIn = realNow(); tries = 0; lostAt = 0; p2pGone = false;
+      if (c.kind === 'p2p' && rl && rl !== c) { var r = rl; rl = null; setTimeout(function () { try { r.close(); } catch (e) {} }, 3000); } // the direct link took over
+      else if (old && old !== c) try { old.close(); } catch (e) {}
       if (ssGet(phoneKey('have')) !== '1' && o.state) { H.set(o.state); ssSet(phoneKey('have'), '1'); }
       closeOverlay(); H.host(); pill(); wakeLock(); return;
     }
-    if (o.t === 'busy') { ended = true; try { peer.destroy(); } catch (e) {} cover('<p class="dr-st bad">' + L('Another phone is already linked to this laptop. To use this phone, press "Back to laptop" on the laptop, then make a new code.', 'May ibang phone nang naka-link sa laptop na ito. Para itong phone ang gamitin, pindutin ang "Ibalik sa laptop" sa laptop, tapos gumawa ng bagong code.') + '</p>', '<div class="dr-btns"><button class="dr-btn" id="drQuit">' + L('OK', 'OK') + '</button></div>'); q('drQuit').onclick = phoneLeave; return; }
-    inbound(o);
+    if (o.t === 'busy') { ended = true; try { peer.destroy(); } catch (e) {} try { rl && rl.close(); } catch (e) {} cover('<p class="dr-st bad">' + L('Another phone is already linked to this laptop. To use this phone, press "Back to laptop" on the laptop, then make a new code.', 'May ibang phone nang naka-link sa laptop na ito. Para itong phone ang gamitin, pindutin ang "Ibalik sa laptop" sa laptop, tapos gumawa ng bagong code.') + '</p>', '<div class="dr-btns"><button class="dr-btn" id="drQuit">' + L('OK', 'OK') + '</button></div>'); q('drQuit').onclick = phoneLeave; return; }
+    if (c === conn) inbound(o);
   });
-  c.on('close', function () { if (c !== conn) return; clearTimeout(dialT); if (linked) { linked = false; pill(); } if (!ended) fail('drop'); });
-  c.on('error', function () { if (c === conn && !linked && !ended) fail('drop'); });
+  c.on('close', function () { clearInterval(hiT); if (c !== conn) return; conn = null; if (linked) { linked = false; pill(); } if (!ended) fail('drop'); });
+  c.on('error', function () { if (c === conn && linked && !ended) { conn = null; linked = false; pill(); fail('drop'); } });
 }
 function fail(kind) {
   if (ended) return;
   var had = ssGet(phoneKey('have')) === '1';
   tries++; if (!lostAt) lostAt = realNow();
   if (!had && kind === 'gone') { phoneErr(L('This laptop code was not found. Make sure the QR code is still open on the laptop, then try again.', 'Hindi makita ang laptop na may ganitong code. Siguraduhing bukas pa ang QR code sa laptop, tapos subukan ulit.')); return; }
-  if (!had && tries >= 3) { phoneErr(L('Could not link to the laptop. Check that both have internet, then try again.', 'Hindi maka-link sa laptop. Tingnan kung may internet ang dalawa, tapos subukan ulit.')); return; }
+  if (!had && tries >= 2) { phoneErr(L('Could not link to the laptop. Check that both have internet, then try again.', 'Hindi maka-link sa laptop. Tingnan kung may internet ang dalawa, tapos subukan ulit.')); return; }
   if (had && realNow() - lostAt > 90000) { phoneErr(L('The laptop can no longer be reached. It may have been closed or lost its internet. Make a new QR code on the laptop and scan it again.', 'Hindi na maabot ang laptop. Baka nasara o nawalan ng internet. Gumawa ulit ng QR code sa laptop at i-scan ulit.')); return; }
-  if (had) pill(); redial(Math.min(1000 * tries, 5000));
+  if (had) pill(); else phoneWait(); redial(Math.min(1000 * tries, 5000));
 }
 function phoneEnded() {
   ended = true; linked = false; ssSet(phoneKey('have'), null); ssSet(phoneKey('tok'), null);
-  try { peer && peer.destroy(); } catch (e) {}
+  try { peer && peer.destroy(); } catch (e) {} try { rl && rl.close(); } catch (e) {}
   var p = q('drPill'); if (p) p.remove();
   cover('<p>' + L('The laptop took back the controls. The phone remote has ended.', 'Kinuha ulit ng laptop ang kontrol. Tapos na ang phone remote.') + '</p>', '<div class="dr-btns"><button class="dr-btn go" id="drQuit">OK</button></div>');
   q('drQuit').onclick = phoneLeave;
