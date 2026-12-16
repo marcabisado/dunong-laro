@@ -21,6 +21,22 @@ Every Bible game here, now and in the future (questions, answers, words, stories
 
 Every page and the game have an English | Tagalog switch. Pages hold both texts (`class="l-en"` / `class="l-tl"`; in `build.py`, `T()` for inline text and `B()` for blocks) and CSS shows one. The choice is kept in `localStorage` as `dunongLaroLang` (default Tagalog) and shared between the pages and the game, even inside the frame. In the game, `TX(en, tl)` picks the text for instructions, buttons and messages; the story, lessons and Bible verses stay in English.
 
+## Bible Games: Group Mode and Solo Mode
+
+The five Bible games (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, Bible Sino Ako?) are listed on the home page as **Bible Games** (renamed from "Bible Group Games", Dec 2026; URLs unchanged). Each game page (`<game>/play/index.html`) opens with a mode picker:
+
+- **👥 Group Mode** (`#home`, then `#play`): the original game for a projector, TV or one shared screen, with teams and scores. Unchanged.
+- **🙋 Solo Mode** (`#solo`): one person plays on their own phone, tablet or laptop and types the answers. Each game uses its own ready-made questions and played list, so fresh questions come first. Best score and last game are kept on the device as `localStorage` `dunongSolo:<game>` (Bakbakan and Quiz Bee also keep the player's name as `dunongSoloName`; Henyo keeps its solo settings as `dunongHenyoSolo`).
+  - Bakbakan: guess the board answers for each question; 3 wrong guesses end a question; Sumuko shows the rest. Typed guesses are matched loosely (`soloFind`): English or Tagalog, small typos, Tagalog verb forms (`soloRoot`: "natutulog" finds "Matulog"), and one key word that only one answer on the board has ("donkey" finds "Jesus rode a donkey").
+  - Quiz Bee: Easy 1 pt, Average 3, Difficult 5; tap or type the answer (the letter works for multiple choice).
+  - Climb: 15 steps (Easy, Average, Difficult); tap A–D or type the letter or the answer; a wrong answer (or time's up with the timer on) ends the climb, keeping the points of the last safe step (5 or 10).
+  - Henyo: the word is shown as blanks with its category, and letters show up as time runs; type guesses in English or Tagalog; fewer hints, more points.
+  - Sino Ako?: clues come one at a time; an earlier correct guess scores more.
+
+### Phones, tablets and laptops
+
+Each play page has a "phone fit" CSS block just before the Solo Mode CSS, under `@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1)` (phones in either direction and tablets held upright). It lets the board scroll, keeps the button bar fixed at the bottom on one line (it scrolls sideways), sizes text with `clamp()`, and wraps the setup lists. Laptops and wider screens keep the original layout. Check new layout changes at about 375×667, 667×375, 768×1024 and 1366×768.
+
 ## Shepherd Squad: Road to Zion
 
 `shepherd-squad/play/index.html` is the whole game, one hand-written page (canvas game, no build step). Progress and best scores stay on the device (`localStorage`). Its title page links back to Dunong Laro.

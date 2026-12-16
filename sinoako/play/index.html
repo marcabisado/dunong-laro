@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
 <title>Bible Sino Ako? Bible Guessing Game with Clues | Dunong Laro</title>
-<meta name="description" content="Bible Sino Ako?: a free clue-by-clue Bible guessing game for church groups. Guess the hidden Bible person, thing or place from up to 5 clues. The earlier you guess, the more points. English and Tagalog.">
+<meta name="description" content="Bible Sino Ako?: a free clue-by-clue Bible guessing game for church groups. Guess the hidden Bible person, thing or place from up to 5 clues. The earlier you guess, the more points. Group Mode and Solo Mode. English and Tagalog.">
 <link rel="canonical" href="https://laro.dunong.org/sinoako/">
 <link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl">
 <meta name="theme-color" content="#042f2e">
@@ -199,6 +199,136 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media(max-aspect-ratio:1/1){#board{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto auto;overflow:auto}.side{grid-column:1;grid-row:2;margin:1vh 2vw;flex-direction:row;flex-wrap:wrap;padding:.8vh}.side h3,.side .rd{display:none}.side .t{flex:1 1 45%;font-size:14px}.stage{grid-row:3;justify-content:flex-start;overflow:auto}.clue{font-size:15px}.clue .cp{display:none}.answer{width:100%}.answer .aw{font-size:clamp(24px,8vw,44px)}.bwho{font-size:30px}.worth b{font-size:26px}.hint,.ctrl{grid-column:1}.ov.title .go{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.ov.title .go,.clue.in,.answer{animation:none}}
 .step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
+/* ---------- phone, tablet and laptop fit (group board) ---------- */
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
+#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
+#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#board .ctrl::-webkit-scrollbar{display:none}
+#board .ctrl>*{flex:none;white-space:nowrap}
+#board .ctrl button{padding:6px 10px;font-size:13px;min-height:42px}
+#board .ctrl kbd{display:none}
+#board .hint{font-size:12px;line-height:1.35}
+}
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
+.ctrl .go{order:-1}
+.btop{padding:12px 14px 0;gap:8px 12px}
+.bwho{font-size:clamp(22px,min(7vw,8vh),34px)}
+.qinfo{font-size:13px}
+.worth{min-width:0;padding:5px 10px;border-radius:12px;box-shadow:0 4px 0 #92400e}
+.worth b{font-size:clamp(22px,min(7vw,8vh),32px)}
+.worth small{font-size:10px}
+.stage{min-height:auto;overflow:visible;justify-content:flex-start;gap:8px;padding:12px 14px}
+.clue{font-size:clamp(14px,min(4.2vw,4.6vh),28px);padding:8px 10px;gap:10px;border-radius:12px}
+.clue .cn{width:30px;height:30px;min-width:30px;min-height:30px;font-size:15px}
+.clue .cp{display:none}
+.stage.rev .clue{padding:5px 10px;font-size:13px}.stage.rev .clue .cn{width:24px;height:24px;min-width:24px;min-height:24px;font-size:12px}
+.answer{width:100%;padding:14px 14px;border-radius:18px;box-shadow:0 0 0 5px var(--lime),0 14px 30px rgba(0,0,0,.45)}
+.answer .ak{font-size:12px}
+.answer .aw{font-size:clamp(22px,min(8vw,9vh),60px)}
+.answer .aw2{font-size:clamp(14px,4vw,20px)}
+.answer .ar{font-size:12px}
+.answer .res{font-size:14px;padding:3px 14px}
+.answer.peek .aw{font-size:clamp(17px,5vw,24px)}
+.side .t{font-size:14px;padding:5px 8px}
+.side .t .tb button{width:34px;height:34px;font-size:15px}
+.ctrl .lbl{font-size:13px}
+.ov{position:fixed;justify-content:flex-start;overflow-y:auto;padding:24px 14px 84px;gap:12px}
+.ov h2{font-size:clamp(24px,min(8vw,9vh),46px)}
+.ov p{font-size:clamp(15px,min(4.4vw,5vh),20px)}
+.ov .lb{width:100%;max-width:600px}
+.ov .lb div{font-size:clamp(15px,min(4.4vw,5vh),22px);padding:8px 12px;gap:10px}
+.ov.title{justify-content:center;padding:0}
+.ov.title p{left:50%;top:14px;transform:translateX(-50%);max-width:92vw;font-size:14px;padding:6px 14px}
+.ov.title .go{right:auto;left:50%;transform:translateX(-50%);bottom:5vh;white-space:normal;max-width:92vw;text-align:center;font-size:14px;padding:8px 16px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.side{margin:10px 10px 6px 0;padding:8px}.side h3{font-size:13px}}
+/* setup lists on phones: question text gets the full width, buttons go below */
+@media(max-width:560px){.rows li{flex-wrap:wrap;gap:6px 8px}.rows .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rows .q+*{margin-left:auto}}
+/* ---------- Solo Mode ---------- */
+.solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 16px}
+@media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}
+.solo-mode{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:44px;text-align:left}
+.solo-mode:hover{border-color:var(--lime2)}
+.solo-mode .ic{flex:none;font-size:30px;line-height:1}
+.solo-mode b{display:block;font-family:'Lilita One',Mulish,sans-serif;font-weight:400;font-size:20px;line-height:1.15;color:var(--vio)}
+.solo-mode small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:2px}
+.solo-mode.on{border-color:var(--vio2);background:#f0fdfa;box-shadow:0 0 0 2px var(--vio2) inset}
+#v-solo .solo-wrap{max-width:720px;margin:0 auto}
+#v-solo h1 .solo-sub{display:inline-block;vertical-align:middle;font-family:Mulish,system-ui,sans-serif;font-weight:900;font-size:.42em;background:var(--vio);color:var(--lime);border-radius:999px;padding:3px 12px;letter-spacing:.02em}
+#v-solo .solo-setup{padding:clamp(14px,3vw,22px)}
+#v-solo .solo-lbl{display:block;font-weight:800;margin:0 0 6px}
+#v-solo #soloName{margin:0 0 14px;font-size:17px;min-height:46px}
+#v-solo .solo-kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-solo .solo-kinds .kind{overflow-wrap:anywhere}
+#v-solo .chips{margin:0 0 12px}
+#v-solo .chip{min-height:40px}
+#v-solo .solo-best{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;margin:4px 0 12px;font-size:15px}
+#v-solo .solo-warn{color:#b91c1c;font-weight:700;margin:0 0 10px}
+#v-solo .solo-how{color:var(--soft);font-size:15px;margin:12px 0 0}
+#v-solo .solo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--deep);color:#ccfbf1;border-radius:14px;padding:6px 8px 6px 14px;margin:0 0 12px;font-weight:700;font-size:clamp(15px,2.2vw,18px)}
+#v-solo .solo-bar b{color:var(--lime)}
+#v-solo .solo-bar .sp{flex:1 1 0}
+#v-solo .solo-bar button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;min-height:40px;padding:6px 12px;font-weight:800;font-size:14px}
+#v-solo .solo-card{color:#fff;border-radius:18px;padding:clamp(12px,3vw,22px);background:radial-gradient(ellipse at 50% 0%,#115e59 0%,var(--vio) 55%,var(--deep) 100%);box-shadow:0 18px 40px -24px rgba(4,47,46,.9)}
+#v-solo .solo-qhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 12px}
+#v-solo .solo-who{font-family:'Lilita One',Mulish,sans-serif;font-size:clamp(24px,5.5vw,36px);line-height:1.1;color:var(--lime)}
+#v-solo .solo-lv{display:inline-block;vertical-align:middle;font-family:Mulish,system-ui,sans-serif;font-size:13px;font-weight:800;color:#ccfbf1;background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px}
+#v-solo .solo-worth{flex:none;text-align:center;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d00;border-radius:14px;padding:4px 14px;box-shadow:0 4px 0 #92400e;min-width:76px}
+#v-solo .solo-worth b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(24px,5vw,34px);line-height:1}
+#v-solo .solo-worth small{display:block;font-weight:900;font-size:11px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
+#v-solo .solo-clues{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#v-solo .solo-clue{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);font-size:clamp(17px,2.6vw,21px);font-weight:700;line-height:1.35}
+#v-solo .solo-clue .cn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:'Lilita One',sans-serif;font-size:17px;background:rgba(255,255,255,.14);color:#ccfbf1;margin-top:1px}
+#v-solo .solo-clue .ct{flex:1 1 auto;overflow-wrap:anywhere}
+#v-solo .solo-clue .ct .alt{display:block;font-size:.85em;font-weight:600;color:#a7f3d0;margin-top:3px}
+#v-solo .solo-clue .cp{flex:none;font-weight:900;font-size:13px;color:#99f6e4;opacity:.85;margin-top:6px;white-space:nowrap}
+#v-solo .solo-clue.now{background:linear-gradient(90deg,rgba(251,191,36,.32),rgba(251,191,36,.12));border-color:var(--lime)}
+#v-solo .solo-clue.now .cn{background:var(--lime);color:#3b1d00}
+#v-solo .solo-clue.later{opacity:.6;border-style:dashed}
+#v-solo .solo-clue.in{animation:soloIn .4s ease-out}
+@keyframes soloIn{from{transform:translateY(8px);opacity:0}}
+#v-solo .solo-msg{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:700;font-size:clamp(15px,2.2vw,17px);overflow-wrap:anywhere}
+#v-solo .solo-tries{margin:8px 0 0;font-size:14px;color:#ccfbf1;overflow-wrap:anywhere}
+#v-solo .solo-tries span{display:inline-block;background:rgba(239,68,68,.25);border-radius:999px;padding:1px 9px;margin:2px 2px 0 0}
+#v-solo .solo-form{display:flex;gap:8px;align-items:stretch;margin:14px 0 0}
+#v-solo .solo-form input{flex:1 1 auto;width:auto;min-width:0;font-size:clamp(17px,2.4vw,20px);min-height:52px;padding:10px 14px;border-radius:12px;border-color:#fff}
+#v-solo .solo-form .btn{flex:none;margin:0;white-space:nowrap;min-height:52px;font-size:17px}
+#v-solo .solo-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#v-solo .solo-acts .btn{flex:1 1 150px;justify-content:center;margin:0;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+#v-solo .solo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#v-solo .solo-res{margin:14px 0 0;background:#fff;border:2px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);text-align:center;animation:soloIn .35s ease-out}
+#v-solo .solo-verdict{display:inline-block;border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(16px,2.6vw,20px);background:#64748b;color:#fff;margin:0 0 10px}
+#v-solo .solo-verdict.ok{background:#16a34a}
+#v-solo .solo-ak{font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio2)}
+#v-solo .solo-aw{font-family:'Lilita One',Mulish,sans-serif;font-size:clamp(28px,7vw,44px);line-height:1.1;color:var(--deep);overflow-wrap:anywhere}
+#v-solo .solo-aw2{font-weight:800;font-size:clamp(18px,3.6vw,24px);color:var(--vio2);overflow-wrap:anywhere;margin-top:2px}
+#v-solo .solo-lg{display:inline-block;vertical-align:middle;font-family:Mulish,system-ui,sans-serif;font-size:11px;font-weight:900;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 5px;letter-spacing:.04em}
+#v-solo .solo-ref{font-weight:800;color:#6b7280;margin-top:6px}
+#v-solo .solo-yours{margin:8px 0 0;color:var(--soft);overflow-wrap:anywhere}
+#v-solo .solo-res .btn{margin:14px 0 0}
+#v-solo .solo-final{text-align:center;padding:clamp(16px,4vw,28px)}
+#v-solo .solo-trophy{font-size:clamp(44px,10vw,64px);line-height:1}
+#v-solo .solo-final h2{margin:8px 0 6px;font-size:clamp(22px,4.5vw,30px);overflow-wrap:anywhere}
+#v-solo .solo-total{font-size:clamp(18px,3vw,22px);font-weight:800;color:var(--soft)}
+#v-solo .solo-total b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(44px,10vw,64px);color:var(--vio);line-height:1}
+#v-solo .solo-sum{margin:6px 0 0;font-size:17px}
+#v-solo .solo-nb{color:#b45309}
+#v-solo .solo-note{color:var(--soft);margin:10px 0 0}
+#v-solo .solo-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
+#v-solo .solo-btns .btn{margin:0}
+#v-solo .solo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#v-solo .solo-list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid #94a3b8;border-radius:12px;padding:10px 12px}
+#v-solo .solo-list li.ok{border-left-color:#16a34a}
+#v-solo .solo-list .n{flex:none;min-width:28px;height:28px;border-radius:14px;background:var(--vio);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:14px}
+#v-solo .solo-list .q{flex:1 1 auto;overflow-wrap:anywhere}
+#v-solo .solo-list .q small{display:block;color:var(--soft);font-size:14px}
+#v-solo .solo-list .p{flex:none;font-family:'Lilita One',sans-serif;font-size:22px;color:var(--vio2)}
+@media(max-width:519px){#v-solo .solo-kinds .kind small{display:none}#v-solo .solo-kinds .kind{padding:10px;align-items:center;text-align:center}#v-solo .solo-kinds .kind b{font-size:16px}}
+@media(max-width:399px){#v-solo .solo-pw{display:none}}
+@media(max-width:339px){#v-solo .solo-kinds{grid-template-columns:1fr}}
+@media(max-height:480px) and (orientation:landscape){#v-solo .solo-clue{padding:7px 10px}#v-solo .solo-qhead{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){#v-solo .solo-clue.in,#v-solo .solo-res{animation:none}}
 </style>
 </head>
 <body>
@@ -215,6 +345,10 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <h1>Bible Sino Ako?</h1>
   <p class="lead"><span class="l-en">A clue-by-clue Bible guessing game. The board shows up to 5 clues about a hidden Bible person (or a thing, place or event). Guess early for more points! Ready to play in 3 steps.</span><span class="l-tl">Bible guessing game na clue-by-clue. Lalabas sa board ang hanggang 5 clue tungkol sa isang nakatagong tao sa Biblia (o bagay, lugar o pangyayari). Mas maagang hula, mas malaking points! Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-sino-ako/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
+  <div class="solo-modes" role="group" aria-label="Mode">
+    <a class="solo-mode on" href="#home" aria-current="page"><span class="ic">👥</span><span><b>Group Mode</b><small><span class="l-en">For a group, on a projector, TV or one screen. Teams and scores.</span><span class="l-tl">Para sa grupo, sa projector, TV o iisang screen. May teams at scores.</span></small></span></a>
+    <a class="solo-mode" href="#solo"><span class="ic">🙋</span><span><b>Solo Mode</b><small><span class="l-en">Play by yourself on your phone, tablet or laptop. Type your answers.</span><span class="l-tl">Maglaro mag-isa sa phone, tablet o laptop. I-type ang sagot mo.</span></small></span></a>
+  </div>
   <p id="curSet" class="hide" style="margin:0 0 6px"></p>
 
   <div class="rules" id="rulesBox">
@@ -328,6 +462,48 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <p class="lead"><span class="l-en">Question sets shared by churches. Add one to your questions.</span><span class="l-tl">Question sets na ibinahagi ng churches. Idagdag sa sariling tanong ninyo.</span></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><input type="text" id="libQ" placeholder="Search…" style="flex:1 1 240px"><select id="libLang"><option value="">All languages</option><option value="en">English</option><option value="tl">Tagalog</option><option value="mix">Taglish</option></select><select id="libSort"><option value="top">Most used</option><option value="new">Newest</option></select></div>
   <div id="libList" class="grid"></div>
+</main>
+
+<!-- SOLO MODE -->
+<main class="page view hide" id="v-solo">
+  <div class="solo-wrap">
+    <div id="soloHead">
+      <h1>Bible Sino Ako? <span class="solo-sub">Solo Mode</span></h1>
+      <div class="solo-modes" role="group" aria-label="Mode">
+        <a class="solo-mode" href="#home"><span class="ic">👥</span><span><b>Group Mode</b><small><span class="l-en">For a group, on a projector, TV or one screen. Teams and scores.</span><span class="l-tl">Para sa grupo, sa projector, TV o iisang screen. May teams at scores.</span></small></span></a>
+        <a class="solo-mode on" href="#solo" aria-current="page"><span class="ic">🙋</span><span><b>Solo Mode</b><small><span class="l-en">Play by yourself on your phone, tablet or laptop. Type your answers.</span><span class="l-tl">Maglaro mag-isa sa phone, tablet o laptop. I-type ang sagot mo.</span></small></span></a>
+      </div>
+    </div>
+    <section id="soloSetup"></section>
+    <section id="soloPlay" class="hide">
+      <div class="solo-bar">
+        <span id="soloProg"></span>
+        <span id="soloScore"></span>
+        <span class="sp"></span>
+        <button type="button" id="soloSnd" aria-label="Sound">🔊</button>
+        <button type="button" id="soloQuit">✕ <span class="l-en">Quit</span><span class="l-tl">Umalis</span></button>
+      </div>
+      <div class="solo-card">
+        <div class="solo-qhead"><div class="solo-who" id="soloKindTag"></div><div class="solo-worth" id="soloWorth"></div></div>
+        <ol class="solo-clues" id="soloClues"></ol>
+        <p class="solo-msg" id="soloMsg" role="status" aria-live="polite"></p>
+        <p class="solo-tries" id="soloTries"></p>
+        <div id="soloAsk">
+          <form class="solo-form" id="soloForm" autocomplete="off">
+            <label class="solo-sr" for="soloIn"><span class="l-en">Your guess</span><span class="l-tl">Hula mo</span></label>
+            <input type="text" id="soloIn" maxlength="60" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <button class="btn" type="submit" id="soloSend">✓ <span class="l-en">Answer</span><span class="l-tl">Sagot</span></button>
+          </form>
+          <div class="solo-acts">
+            <button type="button" class="btn alt" id="soloMore">➡ <span class="l-en">Next clue</span><span class="l-tl">Susunod na clue</span></button>
+            <button type="button" class="btn alt" id="soloGive">🏳 <span class="l-en">Give up</span><span class="l-tl">Sumuko</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="solo-res hide" id="soloRes"></div>
+    </section>
+    <section id="soloEnd" class="hide"></section>
+  </div>
 </main>
 
 <div class="modal hide" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
@@ -842,6 +1018,225 @@ function loadLib() {
 $('libQ').oninput = function () { clearTimeout(libTimer); libTimer = setTimeout(loadLib, 350); };
 $('libLang').onchange = $('libSort').onchange = loadLib;
 
+/* ---------- Solo Mode: one player, typed guesses, clue by clue ---------- */
+var SOLO_KEY = 'dunongSolo:sinoako';
+var SO = load(SOLO_KEY, null) || {};
+(function () {
+  var d = { best: 0, bestMax: 0, last: null, lastMax: 0, games: 0, name: '', kind: 'who', level: 'mix', n: 10, qlang: lang() };
+  for (var k in d) if (SO[k] == null) SO[k] = d[k];
+  if (['who', 'what', 'both'].indexOf(SO.kind) < 0) SO.kind = 'who';
+  if (['mix'].concat(TIERS).indexOf(SO.level) < 0) SO.level = 'mix';
+  SO.n = +SO.n; if ([5, 10, 15].indexOf(SO.n) < 0) SO.n = 10;
+  if (['en', 'tl', 'both'].indexOf(SO.qlang) < 0) SO.qlang = lang();
+})();
+function soloSave() { save(SOLO_KEY, SO); }
+var SG = null;
+function soloNorm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[’'`´]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ')
+  .replace(/\b(the|a|an|si|sina|ang|ng|mga|ni|nina|kay|kina|sa)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
+function soloLev(a, b) { if (a === b) return 0; var m = a.length, n = b.length; if (!m) return n; if (!n) return m; var p = [], c, i, j; for (j = 0; j <= n; j++) p[j] = j;
+  for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function soloMatch(guess, answers) { var g = soloNorm(guess); if (!g) return false;
+  return answers.some(function (a) { if (a == null || a === '') return false; var forms = [a].concat(String(a).split(/\s*[,(\/]|\bor\b|\bo\b\s*/i));
+    return forms.some(function (f) { var n = soloNorm(f); if (!n) return false; if (g === n) return true;
+      var tol = n.length >= 9 ? 2 : (n.length >= 5 ? 1 : 0); return soloLev(g, n) <= tol; }); }); }
+// Extra accepted forms for titled names of people (Sino Ako? only): "King Saul" also takes "Saul", "John the Baptist" takes "John", "Pontius Pilate" takes "Pilate".
+function soloAnswers(q) {
+  var out = [q.a, q.at];
+  if (q.m === 'what') return out;
+  [q.a, q.at].forEach(function (a) {
+    if (!a || /,/.test(a)) return;
+    var c = String(a).replace(/^\s*(king|queen|angel|prophet|apostle|haring|reyna|anghel|propeta|propetisang|apostol)\s+/i, '').split(/\s+(?:the|of|ng|na)\s+/i)[0].trim();
+    if (c && c !== a) out.push(c);
+    var w = c.split(/\s+/);
+    if (w.length === 2) w.forEach(function (x) { if (x.length >= 4) out.push(x); });
+  });
+  return out;
+}
+function soloTxt(en, tl) { var m = SO.qlang; if (!tl || tl === en || m === 'en') return esc(en || tl || ''); if (m === 'tl') return esc(tl); return esc(en) + '<span class="alt">' + esc(tl) + '</span>'; }
+function soloPtsT(p) { return T(p + (p === 1 ? ' point' : ' points'), p + ' points'); }
+function soloPoolFor(kind, level) {
+  var ok = function (q) { return q && q.a && (kind === 'both' || kind === (q.m || 'who')) && (level === 'mix' || level === q.tier); };
+  var seen = {}, out = [];
+  A.custom.filter(ok).concat(SA_BANK.map(bankQ).filter(ok)).forEach(function (q) { var k = qkey(q); if (!seen[k]) { seen[k] = 1; out.push(q); } });
+  return out;
+}
+function soloPick(n) {
+  var p = soloPoolFor(SO.kind, SO.level);
+  for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; }
+  p.forEach(function (q) { q._s = playedAt(qkey(q)); });
+  p.sort(function (a, b) { return a._s - b._s; });
+  return p.slice(0, n).map(function (q) { var x = JSON.parse(JSON.stringify(q)); delete x._s; return x; });
+}
+function soloChips(id, label, opts, cur, onPick) {
+  $(id).innerHTML = '<b>' + label + '</b>' + opts.map(function (o) { return '<button type="button" class="chip" data-v="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('');
+  $(id).querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { onPick(b.dataset.v); soloSave(); soloRenderSetup(); }; });
+}
+function soloRender() {
+  var play = SG && !SG.over, end = SG && SG.over;
+  $('soloHead').classList.toggle('hide', !!play);
+  $('soloSetup').classList.toggle('hide', !!SG); $('soloPlay').classList.toggle('hide', !play); $('soloEnd').classList.toggle('hide', !end);
+  if (!SG) soloRenderSetup(); else if (end) soloRenderEnd(); else soloRenderPlay();
+}
+function soloRenderSetup() {
+  var np = soloPoolFor(SO.kind, SO.level).length;
+  $('soloSetup').innerHTML = '<div class="card solo-setup">' +
+    '<label class="solo-lbl" for="soloName">' + T('Your name (optional)', 'Pangalan mo (optional)') + '</label>' +
+    '<input type="text" id="soloName" maxlength="30" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="' + esc(SO.name) + '">' +
+    '<p class="solo-lbl">' + T('Choose the game', 'Piliin ang laro') + '</p>' +
+    '<div class="kinds solo-kinds" id="soloKind"></div>' +
+    '<div class="chips" id="soloLevel"></div><div class="chips" id="soloN"></div><div class="chips" id="soloLang"></div>' +
+    '<p class="played" id="soloPlayed"></p>' +
+    '<p class="solo-best">' + (SO.games ? '🏆 ' + T('Best score: <b>' + SO.best + '</b>' + (SO.bestMax ? ' / ' + SO.bestMax : '') + ' · Last: ' + (SO.last == null ? '–' : SO.last + (SO.lastMax ? ' / ' + SO.lastMax : '')) + ' · Games played: ' + SO.games,
+      'Pinakamataas na score: <b>' + SO.best + '</b>' + (SO.bestMax ? ' / ' + SO.bestMax : '') + ' · Huli: ' + (SO.last == null ? '–' : SO.last + (SO.lastMax ? ' / ' + SO.lastMax : '')) + ' · Ilang beses nalaro: ' + SO.games)
+      : '🏆 ' + T('No score yet. Let’s start!', 'Wala pang score. Simulan na!')) + '</p>' +
+    (np ? '' : '<p class="solo-warn">' + T('No questions match. Choose another game or “All levels”.', 'Walang tugmang tanong. Pumili ng ibang laro o “Lahat ng level”.') + '</p>') +
+    '<button type="button" class="btn big" id="soloStart"' + (np ? '' : ' disabled') + '>▶ ' + T('Start', 'Simulan') + '</button>' +
+    '<p class="solo-how">' + T('Clue 1 shows first. Type your guess. Right on Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. Wrong? The next clue shows. You can also ask for the next clue, or give up.',
+      'Unang lalabas ang Clue 1. I-type ang hula mo. Tama sa Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. Mali? Lalabas ang susunod na clue. Puwede ka ring humingi ng susunod na clue, o sumuko.') + '</p></div>';
+  $('soloName').oninput = function () { SO.name = $('soloName').value.trim().slice(0, 30); soloSave(); };
+  $('soloKind').innerHTML = [['who', '🙋', T('Sino Ako?', 'Sino Ako?'), T('Guess the Bible person', 'Hulaan ang tao sa Biblia')], ['what', '📦', T('Ano Ako?', 'Ano Ako?'), T('Guess the thing, place, event or animal', 'Hulaan ang bagay, lugar, pangyayari o hayop')], ['both', '🔀', T('Both', 'Pareho'), T('A mix of people and things', 'Halo ng tao at bagay')]].map(function (k) {
+    return '<button type="button" class="kind" data-k="' + k[0] + '" aria-pressed="' + (SO.kind === k[0]) + '"><span class="ic">' + k[1] + '</span><b>' + k[2] + '</b><small>' + k[3] + ' · ' + soloPoolFor(k[0], SO.level).length + '</small></button>';
+  }).join('');
+  $('soloKind').querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { SO.kind = b.dataset.k; soloSave(); soloRenderSetup(); }; });
+  soloChips('soloLevel', T('Level:', 'Level:'), [['mix', T('All levels', 'Lahat ng level')], ['easy', T('Easy (kids)', 'Easy (bata)')], ['average', 'Average'], ['difficult', 'Difficult']], SO.level, function (v) { SO.level = v; });
+  soloChips('soloN', T('Number of questions:', 'Ilang tanong:'), [[5, '5'], [10, '10'], [15, '15']], SO.n, function (v) { SO.n = +v; });
+  soloChips('soloLang', T('Clues in:', 'Wika ng clues:'), [['en', 'English'], ['tl', 'Tagalog'], ['both', 'English + Tagalog']], SO.qlang, function (v) { SO.qlang = v; });
+  $('soloPlayed').innerHTML = playedInfo(soloPoolFor(SO.kind, SO.level).map(qkey));
+  var rb = $('soloPlayed').querySelector('[data-preset]'); if (rb) rb.onclick = function () { resetPlayed(); soloRenderSetup(); };
+  $('soloStart').onclick = soloStart;
+}
+function soloStart() {
+  if ($('soloName')) { SO.name = $('soloName').value.trim().slice(0, 30); soloSave(); }
+  var items = soloPick(SO.n);
+  if (!items.length) { toast(L('No questions match. Choose another game or level.', 'Walang tugmang tanong. Pumili ng ibang laro o level.')); return; }
+  SG = { items: items, idx: 0, shown: 1, done: false, over: false, tries: [], score: 0, correct: 0, log: [], msg: '' };
+  play('start');
+  soloRender(); soloBeginQ();
+}
+function soloBeginQ() {
+  var q = SG.items[SG.idx];
+  SG.shown = 1; SG.done = false; SG.tries = []; SG.msg = ''; SG.fresh = true;
+  markPlayed(qkey(q));
+  soloRenderPlay();
+  window.scrollTo(0, 0);
+  $('soloIn').value = ''; try { $('soloIn').focus({ preventScroll: true }); } catch (e) { $('soloIn').focus(); }
+}
+function soloRenderPlay() {
+  var g = SG, q = g.items[g.idx], kind = q.m === 'what' ? 'what' : 'who';
+  $('soloProg').innerHTML = T('Question ', 'Tanong ') + '<b>' + (g.idx + 1) + '/' + g.items.length + '</b>';
+  $('soloScore').innerHTML = '⭐ <b>' + g.score + '</b><span class="solo-pw"> points</span>';
+  $('soloSnd').textContent = sound ? '🔊' : '🔇';
+  $('soloKindTag').innerHTML = (kind === 'what' ? '📦 ANO AKO?' : '🙋 SINO AKO?') + (TN[q.tier] ? ' <span class="solo-lv">' + TN[q.tier] + '</span>' : '');
+  var cur = g.done ? (g.log[g.log.length - 1] || {}).pts || 0 : pts(g.shown);
+  $('soloWorth').innerHTML = g.done ? '<b>' + (cur ? '+' + cur : '0') + '</b><small>points</small>' : '<b>' + cur + '</b><small>' + T('points now', 'points ngayon') + '</small>';
+  var h = '';
+  for (var i = 0; i < 5; i++) {
+    var seen = i < g.shown;
+    if (!seen && !g.done) break;
+    var cls = 'solo-clue' + (!seen ? ' later' : '') + (!g.done && i === g.shown - 1 ? ' now' : '') + (!g.done && i === g.shown - 1 && i > 0 && g.fresh ? ' in' : '');
+    h += '<li class="' + cls + '"><span class="cn">' + (i + 1) + '</span><span class="ct">' + soloTxt((q.c || [])[i], q.ct && q.ct[i]) + '</span><span class="cp">' + pts(i + 1) + ' pt' + (i < 4 ? 's' : '') + '</span></li>';
+  }
+  g.fresh = false;
+  $('soloClues').innerHTML = h;
+  $('soloMsg').innerHTML = g.msg || ''; $('soloMsg').classList.toggle('hide', !g.msg);
+  $('soloTries').innerHTML = g.tries.length ? T('Your guesses: ', 'Mga hula mo: ') + g.tries.map(function (t) { return '<span>✗ ' + esc(t) + '</span>'; }).join(' ') : '';
+  $('soloTries').classList.toggle('hide', !g.tries.length);
+  $('soloAsk').classList.toggle('hide', g.done);
+  $('soloMore').classList.toggle('hide', g.shown >= 5);
+  var r = $('soloRes'); r.classList.toggle('hide', !g.done);
+  if (!g.done) { r.innerHTML = ''; return; }
+  var e = g.log[g.log.length - 1], last = g.idx + 1 >= g.items.length;
+  r.innerHTML = '<div class="solo-verdict ' + (e.ok ? 'ok' : 'no') + '">' + (e.ok ? '✅ ' + T('Correct! +' + e.pts + (e.pts === 1 ? ' point' : ' points') + ' on Clue ' + e.clue, 'Tama! +' + e.pts + ' points sa Clue ' + e.clue)
+      : e.how === 'gave' ? '🏳 ' + T('You gave up. 0 points', 'Sumuko ka. 0 points') : '❌ ' + T('Not this time. 0 points', 'Hindi ngayon. 0 points')) + '</div>' +
+    '<div class="solo-ak">' + (kind === 'what' ? T('I am…', 'Ako ay…') : T('I am…', 'Ako si…')) + '</div>' +
+    '<div class="solo-aw"><span class="solo-lg">EN</span> ' + esc(q.a) + '</div>' + (q.at && q.at !== q.a ? '<div class="solo-aw2"><span class="solo-lg">TL</span> ' + esc(q.at) + '</div>' : '') +
+    (q.ref ? '<div class="solo-ref">📖 ' + esc(q.ref) + '</div>' : '') +
+    (e.ok ? '<p class="solo-yours">' + T('You typed: ', 'Tinype mo: ') + '<b>' + esc(e.guess) + '</b></p>' : '') +
+    '<button type="button" class="btn big" id="soloGo">' + (last ? '🏆 ' + T('See my score', 'Tingnan ang score ko') : '▶ ' + T('Next question', 'Susunod na tanong')) + '</button>';
+  $('soloGo').onclick = soloNextQ;
+}
+function soloFinishQ(ok, how, guess) {
+  var g = SG; if (!g || g.done) return;
+  var p = ok ? pts(g.shown) : 0;
+  g.done = true; g.score += p; if (ok) g.correct++;
+  g.log.push({ q: g.items[g.idx], ok: ok, how: how, pts: p, clue: g.shown, guess: guess || '', tries: g.tries.slice() });
+  g.msg = '';
+  play(ok ? 'right' : 'reveal');
+  soloRenderPlay();
+  var go = $('soloGo');
+  if (go) { try { go.focus({ preventScroll: true }); } catch (e) { go.focus(); } setTimeout(function () { $('soloRes').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); }
+}
+function soloKeepInput() {
+  var i = $('soloIn'); i.value = ''; i.focus();
+  if (soloTouch()) setTimeout(function () { i.scrollIntoView({ block: 'center' }); }, 120);
+}
+function soloTouch() { return window.matchMedia && matchMedia('(pointer:coarse)').matches; }
+function soloGuess(text) {
+  var g = SG; if (!g || g.done || g.over) return;
+  var t = String(text || '').trim().slice(0, 60);
+  if (!soloNorm(t)) { g.msg = '✏️ ' + T('Type your guess first.', 'I-type muna ang hula mo.'); soloRenderPlay(); soloKeepInput(); return; }
+  var q = g.items[g.idx];
+  if (soloMatch(t, soloAnswers(q))) { soloFinishQ(true, 'right', t); return; }
+  g.tries.push(t);
+  if (g.shown >= 5) { soloFinishQ(false, 'wrong'); return; }
+  g.shown++; g.fresh = true;
+  g.msg = '❌ ' + T('Not yet! “' + esc(t) + '” is not it. Here is Clue ' + g.shown + ', for ' + pts(g.shown) + (pts(g.shown) === 1 ? ' point.' : ' points.'), 'Hindi pa! Hindi “' + esc(t) + '”. Heto ang Clue ' + g.shown + ', para sa ' + pts(g.shown) + ' points.');
+  play('wrong');
+  soloRenderPlay(); soloKeepInput();
+}
+function soloMoreClue() {
+  var g = SG; if (!g || g.done || g.shown >= 5) return;
+  g.shown++; g.fresh = true;
+  g.msg = '➡ ' + T('Clue ' + g.shown + ' is now worth ' + pts(g.shown) + (pts(g.shown) === 1 ? ' point.' : ' points.'), 'Clue ' + g.shown + ': ' + pts(g.shown) + ' points na lang.');
+  play('clue');
+  soloRenderPlay(); soloKeepInput();
+}
+function soloNextQ() {
+  var g = SG; if (!g || !g.done) return;
+  if (g.idx + 1 >= g.items.length) { soloEndGame(); return; }
+  g.idx++; soloBeginQ();
+}
+function soloEndGame() {
+  var g = SG, max = g.items.length * 5;
+  g.over = true; g.newBest = g.score > SO.best || (!SO.games && g.score > 0);
+  if (g.score > SO.best || !SO.games) { SO.best = g.score; SO.bestMax = max; }
+  SO.last = g.score; SO.lastMax = max; SO.games = (SO.games || 0) + 1; soloSave();
+  play('win');
+  soloRender(); window.scrollTo(0, 0);
+}
+function soloRenderEnd() {
+  var g = SG, max = g.items.length * 5, pc = max ? g.score / max : 0, nm = SO.name ? esc(SO.name) : '';
+  var head = pc >= 0.8 ? T('Excellent' + (nm ? ', ' + nm : '') + '! You know your Bible!', 'Ang galing' + (nm ? ', ' + nm : '') + '! Kilala mo ang Biblia!')
+    : pc >= 0.5 ? T('Well done' + (nm ? ', ' + nm : '') + '!', 'Magaling' + (nm ? ', ' + nm : '') + '!')
+    : T('Good try' + (nm ? ', ' + nm : '') + '!', 'Magandang subok' + (nm ? ', ' + nm : '') + '!');
+  var note = pc >= 0.5 ? T('Keep reading God’s word every day.', 'Ituloy ang pagbasa ng Salita ng Diyos araw-araw.') : T('Read a little of God’s word every day, then play again!', 'Magbasa ng kaunting Salita ng Diyos araw-araw, tapos maglaro ulit!');
+  $('soloEnd').innerHTML = '<div class="card solo-final">' +
+    '<div class="solo-trophy">' + (g.newBest ? '🏆' : pc >= 0.5 ? '🌟' : '👏') + '</div>' +
+    '<h2>' + head + '</h2>' +
+    '<div class="solo-total"><b>' + g.score + '</b> / ' + max + ' points</div>' +
+    '<p class="solo-sum">' + T('Correct: ' + g.correct + ' of ' + g.items.length, 'Tama: ' + g.correct + ' sa ' + g.items.length) + '</p>' +
+    '<p class="solo-sum">' + (g.newBest ? '<b class="solo-nb">🏆 ' + T('New best!', 'Bagong best score!') + '</b>' : T('Best score: ', 'Pinakamataas na score: ') + '<b>' + SO.best + '</b>' + (SO.bestMax ? ' / ' + SO.bestMax : '')) + '</p>' +
+    '<p class="solo-note">' + note + '</p>' +
+    '<div class="solo-btns"><button type="button" class="btn big" id="soloAgain">▶ ' + T('Play again', 'Maglaro ulit') + '</button>' +
+    '<button type="button" class="btn alt" id="soloSet">⚙ ' + T('Change settings', 'Palitan ang settings') + '</button>' +
+    '<a class="btn alt" href="#home">👥 Group Mode</a></div></div>' +
+    '<h2>' + T('Your answers', 'Mga sagot mo') + '</h2><ol class="solo-list">' + g.log.map(function (e, i) {
+      var q = e.q, yours = e.ok ? esc(e.guess) : e.tries.length ? e.tries.map(esc).join(', ') : '–';
+      return '<li class="' + (e.ok ? 'ok' : 'no') + '"><span class="n">' + (i + 1) + '</span><span class="q"><b>' + esc(q.a) + (q.at && q.at !== q.a ? ' · ' + esc(q.at) : '') + '</b>' +
+        '<small>' + (e.ok ? '✅ ' : '❌ ') + T('Your answer: ', 'Sagot mo: ') + yours + (e.how === 'gave' ? ' (' + T('gave up', 'sumuko') + ')' : '') + (e.ok ? ' · Clue ' + e.clue : '') + '</small>' +
+        (q.ref ? '<small>📖 ' + esc(q.ref) + '</small>' : '') + '</span><span class="p">' + (e.pts ? '+' + e.pts : '0') + '</span></li>';
+    }).join('') + '</ol>';
+  $('soloAgain').onclick = soloStart;
+  $('soloSet').onclick = function () { SG = null; soloRender(); window.scrollTo(0, 0); };
+}
+$('soloForm').onsubmit = function (e) { e.preventDefault(); soloGuess($('soloIn').value); };
+$('soloMore').onclick = soloMoreClue;
+$('soloGive').onclick = function () { if (SG && !SG.done) soloFinishQ(false, 'gave'); };
+$('soloQuit').onclick = function () { if (SG && !SG.over && !confirm(L('Quit this game? Your score in this game will not be saved.', 'Umalis sa larong ito? Hindi mase-save ang score mo sa larong ito.'))) return; SG = null; soloRender(); window.scrollTo(0, 0); };
+$('soloSnd').onclick = function () { sound = !sound; save('dunongSinoAkoSound', sound); $('soloSnd').textContent = sound ? '🔊' : '🔇'; };
+$('soloIn').addEventListener('focus', function () { if (soloTouch()) setTimeout(function () { $('soloIn').scrollIntoView({ block: 'center' }); }, 300); });
+
 /* ---------- routing ---------- */
 function route() {
   var h = location.hash || '#home';
@@ -852,7 +1247,7 @@ function route() {
   if (!$('v-' + v)) v = 'home';
   if (v === 'church' && CH) { location.hash = '#home'; return; }
   document.querySelectorAll('.view').forEach(function (x) { x.classList.toggle('hide', x.id !== 'v-' + v); });
-  if (v === 'home') renderHome(); if (v === 'bank') renderBank(); if (v === 'edit') openEditor(h.slice(6)); if (v === 'library') loadLib();
+  if (v === 'home') renderHome(); if (v === 'bank') renderBank(); if (v === 'edit') openEditor(h.slice(6)); if (v === 'library') loadLib(); if (v === 'solo') soloRender();
   window.scrollTo(0, 0);
 }
 function renderAll() { if (!$('board').classList.contains('hide')) renderBoard(); else { var h = location.hash || '#home'; if (h === '#home' || h === '') renderHome(); else if (h === '#bank') renderBank(); } }

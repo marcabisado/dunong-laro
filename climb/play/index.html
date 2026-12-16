@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
 <title>Bible Climb: Millionaire-Style Bible Quiz | Dunong Laro</title>
-<meta name="description" content="Bible Climb: a free Millionaire-style Bible quiz for church groups. Climb 15 steps of harder questions with lifelines, safe steps and a leaderboard, on a projector.">
+<meta name="description" content="Bible Climb: a free Millionaire-style Bible quiz for church groups. Climb 15 steps of harder questions with lifelines, safe steps and a leaderboard, on a projector. Play in Group Mode or Solo Mode on a phone, tablet or laptop.">
 <link rel="canonical" href="https://laro.dunong.org/climb/">
 <link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl">
 <meta name="theme-color" content="#14060a">
@@ -207,6 +207,132 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 #sheet{display:none}
 @media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:12pt/1.4 Lexend,sans-serif;color:#000}#sheet h2{font-size:14pt;margin:14px 0 4px}}
 .step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
+/* ---------- phone, tablet and laptop fit (group board) ---------- */
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
+#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
+#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#board .ctrl::-webkit-scrollbar{display:none}
+#board .ctrl>*{flex:none;white-space:nowrap}
+#board .ctrl button{padding:6px 10px;font-size:13px;min-height:42px}
+#board .ctrl kbd{display:none}
+#board .hint{font-size:12px;line-height:1.35}
+}
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
+.ctrl .main{order:-1}
+.mid{min-height:auto;overflow:visible;justify-content:flex-start;gap:14px;padding:22px 14px 14px}
+.qbox{font-size:clamp(17px,min(5.4vw,6vh),40px);padding:16px 14px 14px;border-width:3px;border-radius:18px}
+.qbox .stepnum{top:-12px;font-size:13px;padding:2px 12px}
+.answers{gap:8px}
+.ans{font-size:clamp(15px,min(4.4vw,4.8vh),30px);min-height:48px;padding:8px 14px;gap:10px;border-width:2px}
+.btop{padding:12px 14px 0;gap:10px}
+.bwho{font-size:clamp(15px,min(4.6vw,5vh),24px)}
+.lf{width:46px;height:46px;min-width:46px;min-height:46px;font-size:17px;border-width:2px}
+.lf small{display:none}
+.life{gap:8px}
+.ov{position:fixed;justify-content:flex-start;overflow-y:auto;padding:24px 14px 84px;gap:12px}
+.ov h2{font-size:clamp(24px,min(8vw,9vh),46px)}
+.ov p{font-size:clamp(15px,min(4.4vw,5vh),20px)}
+.ov .big{font-size:clamp(36px,min(13vw,15vh),80px)}
+.ov .bars{height:min(30vh,200px)}
+.ov .lb{width:100%;max-width:600px}
+.ov .lb div{font-size:clamp(15px,min(4.4vw,5vh),22px);padding:8px 12px;gap:10px}
+.ov.title{justify-content:center;padding:0}
+.ov.title p{left:50%;top:14px;transform:translateX(-50%);max-width:92vw;font-size:14px;padding:6px 14px;white-space:normal}
+.ov.title .go{right:auto;left:50%;transform:translateX(-50%);bottom:5vh;white-space:normal;max-width:92vw;font-size:14px;padding:8px 16px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#board{grid-template-rows:auto auto auto auto}.ladder{grid-row:1/3;max-height:calc(100vh - 80px);overflow:hidden}.mid{padding-bottom:10px}}
+/* setup lists on phones: question text gets the full width, buttons go below */
+@media(max-width:560px){.rows li{flex-wrap:wrap;gap:6px 8px}.rows .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rows .q+*{margin-left:auto}}
+/* ---------- Solo Mode ---------- */
+.solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
+@media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}
+.solo-mode{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:44px}
+.solo-mode:hover{border-color:var(--em)}
+.solo-mode .solo-mic{font-size:28px;line-height:1;flex:none}
+.solo-mode b{display:block;font-size:17px}
+.solo-mode small{display:block;color:var(--soft);font-size:14px;line-height:1.4}
+.solo-mode.on{border-color:var(--em);background:#fff8e1;box-shadow:0 8px 22px -16px rgba(184,134,11,.9)}
+.solo-mode.on b::after{content:" ✓";color:var(--em2)}
+#v-solo{max-width:768px}
+#v-solo .solo-tag{display:inline-block;vertical-align:middle;font-family:Lexend,sans-serif;font-size:15px;font-weight:700;background:var(--night);color:var(--em);border-radius:999px;padding:3px 12px}
+#v-solo .solo-card{margin:0 0 14px}
+#v-solo .solo-field{display:block;font-weight:600;margin:12px 0 6px}
+#v-solo .solo-card .solo-field:first-child{margin-top:0}
+#v-solo .solo-small{color:var(--soft);font-size:14px;margin:12px 0 0}
+#v-solo .solo-best{background:#fff8e1;border:1px solid #f5d77a;border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 6px}
+#v-solo .solo-h2{margin:0 0 8px;font-size:19px}
+#v-solo .solo-rules{margin:0 0 12px;padding:0 0 0 2px;list-style:none;display:grid;gap:8px;font-size:15px}
+#v-solo .solo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font-size:clamp(15px,4vw,17px)}
+#v-solo .solo-pts{font-weight:700;color:var(--em2)}
+#v-solo .solo-sp{flex:1}
+#v-solo .solo-tbtn{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;min-width:40px;padding:4px 10px;font-weight:700;font-size:14px;color:var(--ink)}
+#v-solo .solo-ladder{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin:0 0 6px}
+#v-solo .solo-rung{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:28px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--soft);line-height:1.15;padding:2px 0;font-variant-numeric:tabular-nums;overflow:hidden}
+#v-solo .solo-rung small{display:none;font-size:10px;font-weight:600}
+@media(min-width:560px){#v-solo .solo-rung{font-size:13px;min-height:40px}#v-solo .solo-rung small{display:block}}
+#v-solo .solo-rung.safe{border:2px solid var(--em);background:#fff8e1;color:#8a5a00}
+#v-solo .solo-rung.done{background:#e6f6dc;border-color:#9fd383;color:#2f6b12}
+#v-solo .solo-rung.now{background:var(--night);border-color:var(--em);color:var(--em)}
+#v-solo .solo-rung.lost{background:#fde4e1;border-color:#e8a49b;color:#a12a1c}
+#v-solo .solo-safe{margin:0 0 10px;font-size:14px;color:var(--soft)}
+#v-solo .solo-timer{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:700}
+#v-solo .solo-track{flex:1;height:10px;border-radius:999px;background:#fff;border:1px solid var(--line);overflow:hidden}
+#v-solo .solo-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--mat),#5fae3c);transition:width .2s linear}
+#v-solo .solo-timer.low .solo-track i{background:linear-gradient(90deg,#f59e0b,var(--red))}
+#v-solo .solo-timer.low b{color:#a12a1c}
+#v-solo .solo-timer b{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
+#v-solo .solo-q{background:linear-gradient(180deg,var(--night2),var(--night));color:#fff;border:3px solid var(--silver);border-radius:18px;padding:14px 16px 16px;margin:0 0 10px}
+#v-solo .solo-qtag{display:inline-block;background:linear-gradient(90deg,#f5c542,#d4a017);color:#2a0a10;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin:0 0 8px}
+#v-solo .solo-qtext{font-size:clamp(19px,4.8vw,26px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#v-solo .solo-alt{display:block;font-size:.8em;font-weight:500;color:var(--soft);margin-top:3px}
+#v-solo .solo-q .solo-alt{color:var(--silver)}
+#v-solo .solo-hint{margin:10px 0 0;background:rgba(245,197,66,.16);border-radius:10px;padding:6px 10px;color:var(--amber);font-weight:600;font-size:15px}
+#v-solo .solo-life{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#v-solo .solo-lf{display:inline-flex;align-items:center;gap:6px;border:2px solid #1f8a5b;background:#e9f7ef;color:#0f4d32;border-radius:999px;padding:5px 12px;min-height:40px;font-weight:700;font-size:14px}
+#v-solo .solo-lf:disabled{opacity:.45;cursor:not-allowed}
+#v-solo .solo-lf.used{text-decoration:line-through}
+#v-solo .solo-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+@media(min-width:600px){#v-solo .solo-choices{grid-template-columns:1fr 1fr}}
+#v-solo .solo-ch{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:52px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);font-size:clamp(16px,4.2vw,19px);font-weight:600;line-height:1.3}
+#v-solo .solo-ch i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--night);color:var(--em);display:grid;place-items:center;font-family:Righteous,sans-serif;font-size:17px}
+#v-solo .solo-ch span{flex:1;overflow-wrap:anywhere}
+#v-solo .solo-ch:hover:not(:disabled){border-color:var(--em)}
+#v-solo .solo-ch:disabled{cursor:default}
+#v-solo .solo-ch.sel{border-color:#f59e0b;background:#fff3d6}
+#v-solo .solo-ch.lock{background:linear-gradient(180deg,#f59e0b,#b45309);border-color:#fde68a;color:#fff}
+#v-solo .solo-ch.right{background:linear-gradient(180deg,#10b981,#047857);border-color:#f5d77a;color:#fff}
+#v-solo .solo-ch.wrong{background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fecaca;color:#fff}
+#v-solo .solo-ch.lock .solo-alt,#v-solo .solo-ch.right .solo-alt,#v-solo .solo-ch.wrong .solo-alt{color:rgba(255,255,255,.88)}
+#v-solo .solo-ch.gone{opacity:.35;text-decoration:line-through}
+#v-solo .solo-form{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 6px}
+#v-solo .solo-form label{flex:1 0 100%;font-weight:600;font-size:15px}
+#v-solo .solo-form input{flex:1 1 170px;width:auto;font-size:18px;min-height:48px}
+#v-solo .solo-form .btn{margin:0;min-height:48px;flex:none}
+#v-solo .solo-msg{min-height:1.5em;margin:0 0 8px;font-weight:600;font-size:15px}
+#v-solo .solo-msg.warn{color:#a12a1c}
+#v-solo .solo-fb{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;overflow-wrap:anywhere}
+#v-solo .solo-fb.ok{border-color:#7cc59a;background:#effaf3}
+#v-solo .solo-fb.bad{border-color:#f2c9c3;background:#fff5f4}
+#v-solo .solo-fb h3{margin:0 0 6px;font-size:clamp(20px,5vw,24px)}
+#v-solo .solo-fb p{margin:4px 0}
+#v-solo .solo-fb .btn{margin:10px 0 0}
+#v-solo .solo-walkrow{margin:4px 0 0}
+#v-solo .solo-walkrow .btn{margin:0}
+#v-solo .solo-score{text-align:center;margin:0 0 14px}
+#v-solo .solo-score p{margin:6px 0}
+#v-solo .solo-hi{font-weight:700;font-size:18px}
+#v-solo .solo-big{font-family:Righteous,sans-serif;font-size:clamp(36px,10vw,56px);color:var(--em2);line-height:1.1;overflow-wrap:anywhere}
+#v-solo .solo-newbest{display:inline-block;background:#fff3d6;color:#8a5a00;border-radius:999px;padding:3px 12px;font-weight:800}
+#v-solo .solo-sub{color:var(--soft)}
+#v-solo .solo-log{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+#v-solo .solo-log li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}
+#v-solo .solo-log small{color:var(--soft)}
+#v-solo .solo-log .solo-lq{display:block;font-size:16px;margin:2px 0 4px}
+#v-solo .solo-log p{margin:2px 0}
+#v-solo .solo-endbtns{display:flex;flex-wrap:wrap;gap:8px}
+#v-solo .solo-endbtns .btn{margin:0}
+.solo-conf{position:fixed;z-index:95}
 </style>
 </head>
 <body>
@@ -223,6 +349,10 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <h1>Bible Climb</h1>
   <p class="lead"><span class="l-en">A Millionaire-style Bible quiz: climb 15 steps of harder and harder questions, with lifelines and safe steps. Ready to play in 3 steps.</span><span class="l-tl">Millionaire-style na Bible quiz: aakyat sa 15 hakbang ng palalim na palalim na tanong, may lifelines at safe steps. Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-climb/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
+  <nav class="solo-modes" aria-label="Game mode">
+    <a class="solo-mode on" href="#home" aria-current="page"><span class="solo-mic">👥</span><span><b>Group Mode</b><small><span class="l-en">For a group, on a projector, TV or one screen. Teams and scores.</span><span class="l-tl">Para sa grupo, sa projector, TV o iisang screen. May teams at scores.</span></small></span></a>
+    <a class="solo-mode" href="#solo"><span class="solo-mic">🙋</span><span><b>Solo Mode</b><small><span class="l-en">Play by yourself on your phone, tablet or laptop. Type your answers.</span><span class="l-tl">Maglaro mag-isa sa phone, tablet o laptop. I-type ang sagot mo.</span></small></span></a>
+  </nav>
   <p id="curSet" class="hide" style="margin:0 0 6px"></p>
 
   <ol class="steps">
@@ -326,6 +456,65 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <p class="lead"><span class="l-en">Question sets shared by churches. Add one to your questions, or save a copy and change it.</span><span class="l-tl">Question sets na ibinahagi ng churches. Idagdag sa mga tanong mo, o mag-save ng kopya at baguhin ito.</span></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><input type="text" id="libQ" placeholder="Search…" style="flex:1 1 240px"><select id="libLang"><option value="">All languages</option><option value="en">English</option><option value="tl">Tagalog</option><option value="mix">Taglish</option></select><select id="libSort"><option value="top">Most used</option><option value="new">Newest</option></select></div>
   <div id="libList" class="grid"></div>
+</main>
+
+<!-- SOLO MODE -->
+<main class="page view hide" id="v-solo">
+  <nav class="solo-modes" id="soloPicker" aria-label="Game mode">
+    <a class="solo-mode" href="#home"><span class="solo-mic">👥</span><span><b>Group Mode</b><small><span class="l-en">For a group, on a projector, TV or one screen. Teams and scores.</span><span class="l-tl">Para sa grupo, sa projector, TV o iisang screen. May teams at scores.</span></small></span></a>
+    <a class="solo-mode on" href="#solo" aria-current="page"><span class="solo-mic">🙋</span><span><b>Solo Mode</b><small><span class="l-en">Play by yourself on your phone, tablet or laptop. Type your answers.</span><span class="l-tl">Maglaro mag-isa sa phone, tablet o laptop. I-type ang sagot mo.</span></small></span></a>
+  </nav>
+
+  <section id="soloSetup" class="solo-setup">
+    <h1>Bible Climb <span class="solo-tag">Solo Mode</span></h1>
+    <p class="lead"><span class="l-en">Climb the 15-step ladder by yourself. Tap A–D or type your answer.</span><span class="l-tl">Umakyat sa 15 hakbang nang mag-isa. I-tap ang A–D o i-type ang sagot mo.</span></p>
+    <div class="card solo-card">
+      <label class="solo-field" for="soloName"><span class="l-en">Your name (optional)</span><span class="l-tl">Pangalan mo (optional)</span></label>
+      <input type="text" id="soloName" maxlength="30" autocomplete="off" autocapitalize="words">
+      <p class="solo-field"><span class="l-en">Question language</span><span class="l-tl">Wika ng tanong</span></p>
+      <div class="chips" id="soloQl"></div>
+      <p class="solo-field"><span class="l-en">Timer</span><span class="l-tl">Timer</span></p>
+      <div class="chips" id="soloTm"></div>
+      <p class="solo-small"><span class="l-en">You can type answers in English or Tagalog, whichever language is shown. With the timer on, running out of time counts as a wrong answer.</span><span class="l-tl">Puwedeng i-type ang sagot sa English o Tagalog, kahit alin ang nakikita. Kapag naka-on ang timer, parang maling sagot ang pagkaubos ng oras.</span></p>
+    </div>
+    <p class="solo-best" id="soloBest"></p>
+    <p><button class="btn big" type="button" id="soloGo">▶ <span class="l-en">Start climbing</span><span class="l-tl">Simulan ang pag-akyat</span></button></p>
+    <div class="card solo-card">
+      <h2 class="solo-h2"><span class="l-en">How it works</span><span class="l-tl">Paano ito</span></h2>
+      <ul class="solo-rules">
+        <li>🧗 <span class="l-en">Answer 15 questions, one step at a time. Steps 1–5 are Easy, 6–10 Average, 11–15 Difficult.</span><span class="l-tl">Sagutin ang 15 tanong, isang hakbang bawat isa. Easy ang hakbang 1–5, Average ang 6–10, Difficult ang 11–15.</span></li>
+        <li>⌨️ <span class="l-en">Tap A–D, or type the letter or the answer itself, then press ✓ Answer (or Enter).</span><span class="l-tl">I-tap ang A–D, o i-type ang letra o ang mismong sagot, tapos pindutin ang ✓ Sagot (o Enter).</span></li>
+        <li>🛡 <span class="l-en">Safe steps: step 5 (1,000 pts) and step 10 (32,000 pts). A wrong answer ends the climb, but you keep the points of the last safe step you passed.</span><span class="l-tl">Safe steps: hakbang 5 (1,000 pts) at hakbang 10 (32,000 pts). Kapag nagkamali, tapos na ang pag-akyat, pero iuuwi mo ang points ng huling safe step na nalampasan mo.</span></li>
+        <li>🚶 <span class="l-en">Stop and keep: you may stop anytime and take home the points you already have.</span><span class="l-tl">Tumigil at iuwi: puwede kang tumigil anumang oras at iuwi ang points na hawak mo na.</span></li>
+        <li>✨ <span class="l-en">Lifelines, once each: ½ 50:50 removes two wrong answers · 📖 Bible hint shows where in the Bible to find the answer (+60 seconds if the timer is on) · 🔁 Switch question gives you another question of the same level.</span><span class="l-tl">Lifelines, tig-isang beses: ½ 50:50 tinatanggal ang dalawang maling sagot · 📖 Bible hint ipinapakita kung saan sa Biblia makikita ang sagot (+60 segundo kung naka-on ang timer) · 🔁 Ibang tanong papalitan ang tanong ng iba sa parehong level.</span></li>
+      </ul>
+      <div class="solo-ladder" id="soloLadPrev" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="soloPlay" class="solo-play hide" aria-label="Bible Climb Solo">
+    <div class="solo-bar">
+      <b id="soloProg"></b><span id="soloPts" class="solo-pts"></span><span class="solo-sp"></span>
+      <button type="button" class="solo-tbtn" id="soloSnd" aria-label="Sound"></button>
+      <button type="button" class="solo-tbtn" id="soloQuit">✕ <span class="l-en">Quit</span><span class="l-tl">Ihinto</span></button>
+    </div>
+    <div class="solo-ladder" id="soloLadder" aria-hidden="true"></div>
+    <p class="solo-safe" id="soloSafe"></p>
+    <div class="solo-timer hide" id="soloTimer">⏱ <span class="solo-track"><i id="soloTimerBar"></i></span><b id="soloTimerN"></b></div>
+    <div class="solo-q" id="soloQ" aria-live="polite"></div>
+    <div class="solo-life" id="soloLife"></div>
+    <div class="solo-choices" id="soloChoices"></div>
+    <form class="solo-form" id="soloForm" autocomplete="off">
+      <label for="soloIn"><span class="l-en">Your answer (A–D or the answer itself)</span><span class="l-tl">Sagot mo (A–D o ang mismong sagot)</span></label>
+      <input type="text" id="soloIn" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120">
+      <button class="btn" type="submit" id="soloSubmit">✓ <span class="l-en">Answer</span><span class="l-tl">Sagot</span></button>
+    </form>
+    <p class="solo-msg" id="soloMsg" role="status" aria-live="polite"></p>
+    <div class="solo-fb hide" id="soloFb"></div>
+    <p class="solo-walkrow" id="soloWalkRow"><button type="button" class="btn alt" id="soloWalk"></button></p>
+  </section>
+
+  <section id="soloEnd" class="solo-end hide"></section>
 </main>
 
 <div class="modal hide" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
@@ -855,6 +1044,282 @@ function loadLib() {
 $('libQ').oninput = function () { clearTimeout(libTimer); libTimer = setTimeout(loadLib, 350); };
 $('libLang').onchange = $('libSort').onchange = loadLib;
 
+/* ---------- Solo Mode: one player on a phone, tablet or laptop; tap A–D or type the answer ---------- */
+var SOLO_KEY = 'dunongSolo:climb', SOLO_SECS = 30, SOLO_BIBLE_SECS = 60;
+var SOLO_LIFE = { fifty: ['50:50', '50:50', '½'], hint: ['Bible hint', 'Bible hint', '📖'], swap: ['Switch question', 'Ibang tanong', '🔁'] };
+var SOLO_NUM = (function () {
+  var m = {}, en = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),
+    tl = ['isa', 'dalawa', 'tatlo', 'apat', 'lima', 'anim', 'pito', 'walo', 'siyam', 'sampu', 'labing isa', 'labindalawa', 'labintatlo', 'labing apat', 'labinlima', 'labing anim', 'labimpito', 'labingwalo', 'labinsiyam', 'dalawampu'];
+  en.forEach(function (w, i) { m[w] = String(i + 1); m[tl[i]] = String(i + 1); }); return m;
+})();
+function soloNorm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[’'`´]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ')
+  .replace(/\b(the|a|an|si|sina|ang|ng|mga|ni|nina|kay|kina|sa)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
+function soloLev(a, b) { if (a === b) return 0; var m = a.length, n = b.length; if (!m) return n; if (!n) return m; var p = [], c, i, j; for (j = 0; j <= n; j++) p[j] = j;
+  for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function soloMatch(guess, answers) { var g = soloNorm(guess); if (!g) return false;
+  return answers.some(function (a) { if (a == null || a === '') return false; var forms = [a].concat(String(a).split(/\s*[,(\/]|\bor\b|\bo\b\s*/i));
+    return forms.some(function (f) { var n = soloNorm(f); if (!n) return false; if (g === n) return true;
+      var tol = n.length >= 9 ? 2 : (n.length >= 5 ? 1 : 0); return soloLev(g, n) <= tol; }); }); }
+/* which choice did they type? {i} = a choice, {gone} = a choice removed by 50:50, {amb} = fits more than one, {} = none */
+function soloResolve(v, q, hide) {
+  var m = /^\s*\(?([abcd])\s*[.):]?\s*$/i.exec(v); if (m) return { i: 'abcd'.indexOf(m[1].toLowerCase()) };
+  var g = soloNorm(v), gNum = SOLO_NUM[g] || '', exact = [], near = [];
+  if (!g) return {};
+  for (var j = 0; j < 4; j++) {
+    var forms = [q.choices[j], q.ct && q.ct[j]].filter(Boolean), full = forms.map(soloNorm);
+    full.slice().forEach(function (f) { if (SOLO_NUM[f]) full.push(SOLO_NUM[f]); });
+    if (full.indexOf(g) >= 0 || (gNum && full.indexOf(gNum) >= 0)) exact.push(j);
+    else if (soloMatch(v, forms) || (gNum && soloMatch(gNum, forms))) near.push(j);
+  }
+  var best = exact.length ? exact : near, vis = best.filter(function (k) { return hide.indexOf(k) < 0; });
+  if (vis.length === 1) return { i: vis[0] };
+  if (vis.length > 1) return { amb: true };
+  if (best.length) return { gone: true };
+  return {};
+}
+var SO = null, soloTLast = 0, soloTick = -1;
+function soloData() { var d = load(SOLO_KEY, null); return d && typeof d === 'object' ? d : {}; }
+function soloPut(o) { var d = soloData(); Object.keys(o).forEach(function (k) { d[k] = o[k]; }); save(SOLO_KEY, d); return d; }
+function soloOpts() { var d = soloData(); return { name: String(d.name || '').slice(0, 30), ql: ['en', 'tl', 'both'].indexOf(d.ql) >= 0 ? d.ql : lang(), timer: !!d.timer }; }
+function soloFine() { return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches); }
+function soloTxt(en, tl, m) { if (!tl || tl === en) return esc(en); if (!en) return esc(tl); return m === 'en' ? esc(en) : m === 'tl' ? esc(tl) : esc(en) + '<small class="solo-alt">' + esc(tl) + '</small>'; }
+function soloBoth(en, tl) { return !tl || tl === en ? esc(en) : esc(en) + ' / ' + esc(tl); }
+function soloChoice(q, i, m) { return LET[i] + '. ' + (m === 'both' ? soloBoth(q.choices[i], q.ct && q.ct[i]) : soloTxt(q.choices[i], q.ct && q.ct[i], m)); }
+function soloShort(v) { return v >= 1000000 ? v / 1000000 + 'M' : v >= 1000 ? v / 1000 + 'K' : String(v); }
+function soloLadderHtml(done, now, lost) {
+  return LADDER.map(function (v, i) {
+    var cls = 'solo-rung' + (SAFE.indexOf(i) >= 0 ? ' safe' : '') + (i < done ? ' done' : '') + (i === now ? ' now' : '') + (i === lost ? ' lost' : '');
+    return '<span class="' + cls + '" title="' + (i + 1) + ' · ' + fmt(v) + ' pts' + (SAFE.indexOf(i) >= 0 ? ' 🛡' : '') + '">' + (i + 1) + '<small>' + soloShort(v) + '</small></span>';
+  }).join('');
+}
+function soloPickOne(tier, avoid) {
+  var p = A.custom.filter(function (q) { return q && q.tier === tier && q.q && q.choices && q.choices.length === 4 && q.ai >= 0 && q.ai < 4; })
+    .concat(AK_BANK.filter(function (b) { return b.t === tier; }).map(bankQ))
+    .map(function (q) { var k = qkey(q.q); return { q: q, s: (avoid[k] ? 2e13 : 0) + playedAt(k) + Math.random() }; });
+  p.sort(function (a, b) { return a.s - b.s; });
+  return p.length ? JSON.parse(JSON.stringify(p[0].q)) : null;
+}
+function soloMsg(h, warn) { $('soloMsg').innerHTML = h || ''; $('soloMsg').classList.toggle('warn', !!warn); }
+function soloShow(w) {
+  if (SO) SO.screen = w;
+  $('soloSetup').classList.toggle('hide', w !== 'setup'); $('soloPlay').classList.toggle('hide', w !== 'play'); $('soloEnd').classList.toggle('hide', w !== 'end');
+  $('soloPicker').classList.toggle('hide', w === 'play');
+  if (w === 'setup') soloRenderSetup(); else if (w === 'play') soloRenderPlay(); else soloRenderEnd();
+}
+function soloEnter() { soloShow(SO && SO.screen ? SO.screen : 'setup'); }
+function soloRender() { soloEnter(); }
+
+/* setup */
+function soloRenderSetup() {
+  var o = soloOpts(), d = soloData();
+  if (document.activeElement !== $('soloName')) $('soloName').value = o.name;
+  $('soloName').placeholder = L('e.g. Ana', 'hal. Ana');
+  $('soloQl').innerHTML = [['en', 'English'], ['tl', 'Tagalog'], ['both', 'English + Tagalog']].map(function (x) { return '<button type="button" class="chip" data-sql="' + x[0] + '" aria-pressed="' + (o.ql === x[0]) + '">' + x[1] + '</button>'; }).join('');
+  $('soloQl').querySelectorAll('[data-sql]').forEach(function (b) { b.onclick = function () { soloPut({ ql: b.dataset.sql }); soloRenderSetup(); }; });
+  $('soloTm').innerHTML = '<button type="button" class="chip" data-stm="0" aria-pressed="' + !o.timer + '">' + T('Off', 'Off') + '</button><button type="button" class="chip" data-stm="1" aria-pressed="' + o.timer + '">⏱ ' + T(SOLO_SECS + ' seconds per question', SOLO_SECS + ' segundo bawat tanong') + '</button>';
+  $('soloTm').querySelectorAll('[data-stm]').forEach(function (b) { b.onclick = function () { soloPut({ timer: b.dataset.stm === '1' }); soloRenderSetup(); }; });
+  $('soloBest').innerHTML = d.played
+    ? '🏆 ' + T('Your best: ', 'Best mo: ') + '<b>' + fmt(d.best || 0) + ' pts</b> (' + T('step ', 'hakbang ') + (d.bestStep || 0) + '/15) · ' + T('Last: ', 'Huli: ') + fmt(d.last || 0) + ' pts · ' + T(d.played + (d.played === 1 ? ' climb' : ' climbs'), d.played + ' beses nang umakyat')
+    : '🧗 ' + T('No solo climbs yet on this device. You can do it!', 'Wala pang solo climb sa device na ito. Kaya mo iyan!');
+  $('soloLadPrev').innerHTML = soloLadderHtml(0, -1, -1);
+}
+$('soloName').oninput = function () { soloPut({ name: this.value.trim().slice(0, 30) }); };
+$('soloGo').onclick = soloStart;
+
+/* play */
+function soloStart() {
+  var o = soloOpts(), qs = [], avoid = {};
+  for (var s = 0; s < 15; s++) { var q = soloPickOne(tierOf(s), avoid); if (!q) { toast(L('Not enough questions.', 'Kulang ang tanong.')); return; } avoid[qkey(q.q)] = 1; qs.push(q); }
+  SO = { name: o.name, ql: o.ql, timer: o.timer, qs: qs, step: 0, used: {}, log: [], screen: 'play' };
+  soloNewQ();
+}
+function soloNewQ() {
+  var c = SO; c.phase = 'ask'; c.sel = -1; c.hide = []; c.hint = false; c.tMax = c.tLeft = SOLO_SECS * 1000; soloTLast = 0; soloTick = -1;
+  $('soloIn').value = ''; soloMsg('');
+  markPlayed(qkey(c.qs[c.step].q));
+  soloShow('play'); play('q');
+  $('soloPlay').scrollIntoView({ block: 'start' });
+  if (soloFine()) $('soloIn').focus({ preventScroll: true });
+}
+function soloRenderPlay() {
+  var c = SO; if (!c) return;
+  var q = c.qs[c.step], over = c.phase === 'over', reveal = c.phase === 'right' || over, ask = c.phase === 'ask';
+  var have = over ? c.pts : c.phase === 'right' ? LADDER[c.step] : (c.step ? LADDER[c.step - 1] : 0);
+  $('soloProg').innerHTML = T('Step ', 'Hakbang ') + (c.step + 1) + '/15';
+  $('soloPts').innerHTML = '💰 ' + fmt(have) + ' pts';
+  $('soloSnd').textContent = sound ? '🔊' : '🔇';
+  var done = c.phase === 'right' || (over && c.how === 'won') ? c.step + 1 : c.step;
+  $('soloLadder').innerHTML = soloLadderHtml(done, over ? -1 : done, over && (c.how === 'wrong' || c.how === 'time') ? c.step : -1);
+  if (over) $('soloSafe').innerHTML = '';
+  else {
+    var at = c.phase === 'right' ? c.step + 1 : c.step, ns = SAFE.filter(function (i) { return i >= at; })[0];
+    $('soloSafe').innerHTML = '🛡 ' + T('Safe: ', 'Ligtas: ') + '<b>' + fmt(safeAt(at)) + ' pts</b> · ' +
+      (ns != null ? T('Next safe step: ', 'Susunod na safe step: ') + T('step ', 'hakbang ') + (ns + 1) + ' (' + fmt(LADDER[ns]) + ' pts)' : T('No more safe steps. Be careful!', 'Wala nang safe step. Ingat!'));
+  }
+  $('soloTimer').classList.toggle('hide', !(c.timer && (ask || c.phase === 'judge')));
+  if (c.timer) soloTimerUi();
+  $('soloQ').innerHTML = '<span class="solo-qtag">' + T('Step ', 'Hakbang ') + (c.step + 1) + ' · ' + fmt(LADDER[c.step]) + ' pts · ' + esc(tn(tierOf(c.step))) + '</span>' +
+    '<div class="solo-qtext">' + soloTxt(q.q, q.qt, c.ql) + '</div>' +
+    (c.hint && q.ref ? '<p class="solo-hint">📖 ' + T('Look in the Bible: ', 'Hanapin sa Biblia: ') + esc(q.ref) + '</p>' : '');
+  $('soloLife').classList.toggle('hide', reveal);
+  $('soloLife').innerHTML = Object.keys(SOLO_LIFE).map(function (k) { var x = SOLO_LIFE[k]; return '<button type="button" class="solo-lf' + (c.used[k] ? ' used' : '') + '" data-slf="' + k + '"' + (c.used[k] || !ask ? ' disabled' : '') + '><span aria-hidden="true">' + x[2] + '</span> ' + T(x[0], x[1]) + '</button>'; }).join('');
+  $('soloLife').querySelectorAll('[data-slf]').forEach(function (b) { b.onclick = function () { soloLife(b.dataset.slf); }; });
+  var h = '';
+  for (var j = 0; j < 4; j++) {
+    var gone = c.hide.indexOf(j) >= 0, cls = 'solo-ch' + (gone ? ' gone' : '');
+    if (c.sel === j && ask) cls += ' sel';
+    if (c.sel === j && c.phase === 'judge') cls += ' lock';
+    if (reveal && j === q.ai) cls += ' right';
+    if (reveal && j === c.sel && j !== q.ai && c.how === 'wrong') cls += ' wrong';
+    h += '<button type="button" class="' + cls + '" data-sch="' + j + '"' + (!ask || gone ? ' disabled' : '') + '><i>' + LET[j] + '</i><span>' + soloTxt(q.choices[j], q.ct && q.ct[j], c.ql) + '</span></button>';
+  }
+  $('soloChoices').innerHTML = h;
+  $('soloChoices').querySelectorAll('[data-sch]').forEach(function (b) { b.onclick = function () { soloTap(+b.dataset.sch); }; });
+  $('soloForm').classList.toggle('hide', reveal);
+  $('soloIn').disabled = !ask; $('soloSubmit').disabled = !ask;
+  $('soloIn').placeholder = L('Type A–D or the answer', 'I-type ang A–D o ang sagot');
+  if (reveal) soloMsg('');
+  $('soloWalkRow').classList.toggle('hide', !ask);
+  $('soloWalk').innerHTML = '🚶 ' + T('Stop and keep ' + fmt(c.step ? LADDER[c.step - 1] : 0) + ' pts', 'Tumigil at iuwi ang ' + fmt(c.step ? LADDER[c.step - 1] : 0) + ' pts');
+  var fb = $('soloFb'); fb.classList.toggle('hide', !reveal);
+  if (!reveal) { fb.innerHTML = ''; return; }
+  var ansLine = '<p>' + T('Right answer: ', 'Tamang sagot: ') + '<b>' + LET[q.ai] + '. ' + soloBoth(q.choices[q.ai], q.ct && q.ct[q.ai]) + '</b></p>' + (q.ref ? '<p>📖 ' + esc(q.ref) + '</p>' : '');
+  var yours = c.sel >= 0 ? '<p>' + T('Your answer: ', 'Sagot mo: ') + soloChoice(q, c.sel, c.ql) + '</p>' : '';
+  var good = c.phase === 'right' || c.how === 'won', f = '';
+  if (c.phase === 'right') {
+    f = '<h3>✅ ' + T('Correct!', 'Tama!') + '</h3><p>' + T('Step ' + (c.step + 1) + ' done. You now have ', 'Tapos ang hakbang ' + (c.step + 1) + '. Mayroon ka nang ') + '<b>' + fmt(LADDER[c.step]) + ' pts</b>.</p>' +
+      (SAFE.indexOf(c.step) >= 0 ? '<p>🛡 <b>' + T('Safe step!', 'Safe step!') + '</b> ' + T('These points are yours to keep even if you miss later.', 'Sa iyo na ang points na ito kahit magkamali ka mamaya.') + '</p>' : '') + ansLine +
+      '<p>' + T('Next: step ' + (c.step + 2) + ' · ' + fmt(LADDER[c.step + 1]) + ' pts', 'Susunod: hakbang ' + (c.step + 2) + ' · ' + fmt(LADDER[c.step + 1]) + ' pts') + '</p>' +
+      '<button type="button" class="btn" id="soloNext">' + T('Next step', 'Susunod na hakbang') + ' ▶</button>';
+  } else {
+    if (c.how === 'won') f = '<h3>🏆 ' + T('You reached the top!', 'Naabot mo ang tuktok!') + '</h3><p>' + T('All 15 steps correct: ', 'Tama lahat ng 15 hakbang: ') + '<b>' + fmt(c.pts) + ' pts</b></p>' + ansLine;
+    else if (c.how === 'walk') f = '<h3>🚶 ' + T('You stopped and kept your points.', 'Tumigil ka at iniuwi ang points mo.') + '</h3><p>' + T('You keep ', 'Iuuwi mo ang ') + '<b>' + fmt(c.pts) + ' pts</b>.</p>' + ansLine.replace(T('Right answer: ', 'Tamang sagot: '), T('The answer was: ', 'Ang sagot sana: '));
+    else f = '<h3>' + (c.how === 'time' ? '⏰ ' + T("Time's up.", 'Ubos na ang oras.') : '❌ ' + T('Wrong answer.', 'Mali ang sagot.')) + '</h3>' + yours + ansLine +
+      '<p>' + T('The climb ends. You keep ', 'Tapos na ang pag-akyat. Iuuwi mo ang ') + '<b>' + fmt(c.pts) + ' pts</b>' + (c.pts ? T(' (your last safe step).', ' (ang huling safe step mo).') : '.') + '</p>';
+    f += '<button type="button" class="btn" id="soloNext">🏆 ' + T('See results', 'Tingnan ang results') + ' ▶</button>';
+  }
+  fb.className = 'solo-fb ' + (good ? 'ok' : 'bad'); fb.innerHTML = f;
+  $('soloNext').onclick = c.phase === 'right' ? function () { c.step++; soloNewQ(); } : function () { soloShow('end'); window.scrollTo(0, 0); };
+}
+function soloFocusIn() { if (!$('soloIn').disabled) { $('soloIn').focus(); $('soloIn').select(); } }
+function soloTap(i) {
+  var c = SO; if (!c || c.phase !== 'ask' || c.hide.indexOf(i) >= 0) return;
+  if (c.sel === i) { soloFinal(i); return; }
+  c.sel = i; $('soloIn').value = LET[i];
+  soloMsg(T('Tap ' + LET[i] + ' again or press ✓ Answer for your final answer.', 'I-tap ulit ang ' + LET[i] + ' o pindutin ang ✓ Sagot para final answer.'));
+  soloRenderPlay();
+}
+function soloSubmit() {
+  var c = SO; if (!c || c.phase !== 'ask') return;
+  var v = $('soloIn').value.trim(), q = c.qs[c.step];
+  if (!v) { if (c.sel >= 0) { soloFinal(c.sel); return; } soloMsg(T('Type your answer or tap A–D.', 'I-type ang sagot mo o i-tap ang A–D.'), true); soloFocusIn(); return; }
+  var r = soloResolve(v, q, c.hide);
+  if (r.i >= 0 && c.hide.indexOf(r.i) >= 0) r = { gone: true };
+  if (r.i >= 0) { soloFinal(r.i); return; }
+  if (r.gone) soloMsg(T('That choice was removed by 50:50. Pick from the ones left.', 'Natanggal na iyan ng 50:50. Pumili sa natitira.'), true);
+  else if (r.amb) soloMsg(T('That fits more than one choice. Type more of the answer, or type its letter (A–D).', 'Tugma iyan sa higit sa isang pagpipilian. I-type nang mas buo, o i-type ang letra (A–D).'), true);
+  else soloMsg(T("That doesn't match any of the choices. Try again, or type its letter (A–D).", 'Hindi tugma sa kahit anong pagpipilian. Subukan ulit, o i-type ang letra (A–D).'), true);
+  soloFocusIn();
+}
+$('soloForm').onsubmit = function (e) { e.preventDefault(); soloSubmit(); };
+$('soloIn').addEventListener('focus', function () { if (!soloFine()) setTimeout(function () { $('soloIn').scrollIntoView({ block: 'center' }); }, 300); });
+function soloFinal(i) {
+  var c = SO; if (!c || c.phase !== 'ask') return;
+  c.sel = i; c.phase = 'judge'; soloMsg(''); $('soloIn').blur(); soloRenderPlay(); play('lock');
+  setTimeout(function () { if (SO === c && c.phase === 'judge') soloJudge(); }, 1300);
+}
+function soloJudge() {
+  var c = SO, q = c.qs[c.step], ok = c.sel === q.ai;
+  c.log.push({ q: q, pick: c.sel, ok: ok, step: c.step });
+  if (!ok) { soloEnd('wrong', safeAt(c.step)); return; }
+  if (c.step === 14) { soloEnd('won', LADDER[14]); return; }
+  c.phase = 'right'; play('right'); soloRenderPlay(); $('soloNext').focus();
+}
+function soloEnd(how, pts) {
+  var c = SO; c.phase = 'over'; c.how = how; c.pts = pts; c.reached = how === 'won' ? 15 : c.step;
+  var d = soloData(), nd = { played: (d.played || 0) + 1, last: pts, lastStep: c.reached, lastAt: Date.now() };
+  c.newBest = pts > (d.best || 0);
+  if (!d.played || c.newBest || (pts === (d.best || 0) && c.reached > (d.bestStep || 0))) { nd.best = pts; nd.bestStep = c.reached; }
+  soloPut(nd);
+  play(how === 'won' ? 'win' : how === 'walk' ? 'walk' : 'wrong');
+  soloRenderPlay(); $('soloNext').focus();
+  if (how === 'won') soloConfetti();
+}
+function soloTimeUp() { var c = SO; if (!c || c.phase !== 'ask') return; c.tLeft = 0; c.sel = -1; c.log.push({ q: c.qs[c.step], pick: -1, ok: false, step: c.step }); soloEnd('time', safeAt(c.step)); }
+function soloWalk() {
+  var c = SO; if (!c || c.phase !== 'ask') return; var pts = c.step ? LADDER[c.step - 1] : 0;
+  var yes = confirm(L('Stop now and keep ' + fmt(pts) + ' points?', 'Titigil na at iuuwi ang ' + fmt(pts) + ' points?')); soloTLast = 0;
+  if (!yes || SO !== c || c.phase !== 'ask') return;
+  c.sel = -1; c.log.push({ q: c.qs[c.step], pick: -2, ok: false, step: c.step }); soloEnd('walk', pts);
+}
+function soloLife(k) {
+  var c = SO; if (!c || c.phase !== 'ask' || c.used[k]) return; var q = c.qs[c.step];
+  if (k === 'hint' && !q.ref) { soloMsg(T('This question has no Bible reference.', 'Walang Bible reference ang tanong na ito.'), true); return; }
+  if (k === 'swap') {
+    var avoid = {}; c.qs.forEach(function (x) { avoid[qkey(x.q)] = 1; });
+    var n = soloPickOne(tierOf(c.step), avoid); if (!n || avoid[qkey(n.q)]) { soloMsg(T('No other question available.', 'Walang ibang tanong.'), true); return; }
+    c.used.swap = 1; c.qs[c.step] = n; c.sel = -1; c.hide = []; c.hint = false; c.tMax = c.tLeft = SOLO_SECS * 1000; soloTLast = 0; soloTick = -1;
+    $('soloIn').value = ''; markPlayed(qkey(n.q)); soloMsg('🔁 ' + T('Here is another question.', 'Heto ang ibang tanong.'));
+  } else if (k === 'fifty') {
+    c.used.fifty = 1; var wrong = [0, 1, 2, 3].filter(function (i) { return i !== q.ai; }); wrong.sort(function () { return Math.random() - 0.5; }); c.hide = wrong.slice(0, 2);
+    if (c.hide.indexOf(c.sel) >= 0) { c.sel = -1; $('soloIn').value = ''; } soloMsg('½ ' + T('Two wrong answers are gone.', 'Natanggal ang dalawang maling sagot.'));
+  } else {
+    c.used.hint = 1; c.hint = true; if (c.timer) { c.tLeft += SOLO_BIBLE_SECS * 1000; c.tMax += SOLO_BIBLE_SECS * 1000; }
+    soloMsg('📖 ' + T('Open your Bible to ' + q.ref + '.', 'Buklatin ang Biblia sa ' + q.ref + '.') + (c.timer ? ' +' + SOLO_BIBLE_SECS + 's' : ''));
+  }
+  play('life'); soloRenderPlay();
+}
+function soloTimerUi() { var c = SO; if (!c) return; var s = Math.max(0, Math.ceil(c.tLeft / 1000)); $('soloTimerN').textContent = s + 's'; $('soloTimerBar').style.width = Math.max(0, Math.min(100, c.tLeft / c.tMax * 100)) + '%'; $('soloTimer').classList.toggle('low', s <= 5); }
+setInterval(function () {
+  var c = SO; if (!c || !c.timer || c.phase !== 'ask' || $('v-solo').classList.contains('hide') || $('soloPlay').classList.contains('hide') || document.hidden) { soloTLast = 0; return; }
+  var t = Date.now(); if (soloTLast) c.tLeft -= t - soloTLast; soloTLast = t;
+  soloTimerUi();
+  var s = Math.ceil(c.tLeft / 1000); if (s <= 5 && s > 0 && s !== soloTick) { soloTick = s; play('tick'); }
+  if (c.tLeft <= 0) soloTimeUp();
+}, 200);
+$('soloWalk').onclick = soloWalk;
+$('soloSnd').onclick = function () { sound = !sound; save('dunongAkyatanSound', sound); $('soloSnd').textContent = sound ? '🔊' : '🔇'; };
+$('soloQuit').onclick = function () {
+  if (SO && SO.phase !== 'over') { var yes = confirm(L('Quit this climb? It will not be saved.', 'Ihihinto ang pag-akyat na ito? Hindi ito mase-save.')); soloTLast = 0; if (!yes) return; }
+  SO = null; soloShow('setup'); window.scrollTo(0, 0);
+};
+document.addEventListener('keydown', function (e) {
+  if (!SO || SO.phase !== 'ask' || $('v-solo').classList.contains('hide') || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || !$('modal').classList.contains('hide')) return;
+  var i = 'abcd'.indexOf(e.key.toLowerCase()); if (i < 0) return; e.preventDefault(); soloTap(i);
+});
+function soloConfetti() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cs = ['#34d399', '#fbbf24', '#cbd5e1', '#a78bfa', '#ef4444'];
+  for (var i = 0; i < 80; i++) { var d = document.createElement('div'); d.className = 'conf solo-conf'; d.style.left = Math.random() * 100 + 'vw'; d.style.background = cs[i % cs.length]; d.style.animationDuration = (2.4 + Math.random() * 2.4) + 's'; d.style.animationDelay = Math.random() * 1.2 + 's'; $('v-solo').appendChild(d); setTimeout(d.remove.bind(d), 6000); }
+}
+
+/* results */
+function soloRenderEnd() {
+  var c = SO; if (!c || c.phase !== 'over') { soloShow('setup'); return; }
+  var d = soloData();
+  var how = c.how === 'won' ? '🏆 ' + T('You reached the top of the ladder!', 'Naabot mo ang tuktok ng hagdan!')
+    : c.how === 'walk' ? '🚶 ' + T('You stopped on step ' + c.reached + ' and kept your points.', 'Tumigil ka sa hakbang ' + c.reached + ' at iniuwi ang points mo.')
+    : (c.how === 'time' ? '⏰ ' + T('Time ran out on step ' + (c.step + 1) + '.', 'Naubusan ng oras sa hakbang ' + (c.step + 1) + '.') : '❌ ' + T('Missed on step ' + (c.step + 1) + '.', 'Nagkamali sa hakbang ' + (c.step + 1) + '.')) + ' ' + T('You keep your last safe step.', 'Iuuwi mo ang huling safe step mo.');
+  var h = '<h1>' + (c.how === 'won' ? '🏆 ' : '🧗 ') + T('Results', 'Results') + '</h1>' +
+    '<div class="card solo-score">' + (c.name ? '<p class="solo-hi">' + (c.how === 'won' ? T('Amazing, ', 'Napakahusay, ') : T('Good climb, ', 'Magaling, ')) + esc(c.name) + '!</p>' : '') +
+    '<div class="solo-big">' + fmt(c.pts) + ' pts</div>' +
+    '<p>' + T('Highest step reached: ', 'Pinakamataas na naabot: ') + '<b>' + c.reached + '/15</b> · ' + T('Correct answers: ', 'Tamang sagot: ') + '<b>' + c.reached + '</b></p>' +
+    '<p>' + how + '</p>' +
+    (c.newBest ? '<p><span class="solo-newbest">🏆 ' + T('New best!', 'Bagong best!') + '</span></p>' : '<p class="solo-sub">🏆 ' + T('Your best: ', 'Best mo: ') + fmt(d.best || 0) + ' pts</p>') + '</div>' +
+    '<h2>' + T('Your answers', 'Mga sagot mo') + '</h2><ol class="solo-log">' + c.log.map(function (x) {
+      var q = x.q, mine = x.pick >= 0 ? (x.ok ? '✅ ' : '❌ ') + T('Your answer: ', 'Sagot mo: ') + soloChoice(q, x.pick, c.ql)
+        : x.pick === -1 ? '⏰ ' + T('No answer (time ran out)', 'Walang sagot (naubos ang oras)') : '🚶 ' + T('Not answered (you stopped)', 'Hindi sinagot (tumigil ka)');
+      return '<li><small>' + T('Step ', 'Hakbang ') + (x.step + 1) + ' · ' + fmt(LADDER[x.step]) + ' pts</small><b class="solo-lq">' + soloTxt(q.q, q.qt, c.ql) + '</b><p>' + mine + '</p>' +
+        (x.ok ? '' : '<p>' + T('Right answer: ', 'Tamang sagot: ') + '<b>' + LET[q.ai] + '. ' + soloBoth(q.choices[q.ai], q.ct && q.ct[q.ai]) + '</b></p>') + (q.ref ? '<p><small>📖 ' + esc(q.ref) + '</small></p>' : '') + '</li>';
+    }).join('') + '</ol>' +
+    '<div class="solo-endbtns"><button type="button" class="btn big" id="soloAgain">▶ ' + T('Play again', 'Maglaro ulit') + '</button><button type="button" class="btn alt" id="soloSettings">⚙ ' + T('Change settings', 'Baguhin ang settings') + '</button><a class="btn alt" href="#home">👥 Group Mode</a></div>';
+  $('soloEnd').innerHTML = h;
+  $('soloAgain').onclick = soloStart;
+  $('soloSettings').onclick = function () { SO = null; soloShow('setup'); window.scrollTo(0, 0); };
+}
+
 /* ---------- routing ---------- */
 function route() {
   var h = location.hash || '#home';
@@ -865,10 +1330,10 @@ function route() {
   if (!$('v-' + v)) v = 'home';
   if (v === 'church' && CH) { location.hash = '#home'; return; }
   document.querySelectorAll('.view').forEach(function (x) { x.classList.toggle('hide', x.id !== 'v-' + v); });
-  if (v === 'home') renderHome(); if (v === 'bank') renderBank(); if (v === 'edit') openEditor(h.slice(6)); if (v === 'library') loadLib();
+  if (v === 'home') renderHome(); if (v === 'bank') renderBank(); if (v === 'edit') openEditor(h.slice(6)); if (v === 'library') loadLib(); if (v === 'solo') soloEnter();
   window.scrollTo(0, 0);
 }
-function renderAll() { if (!$('board').classList.contains('hide')) renderBoard(); else { var h = location.hash || '#home'; if (h === '#home' || h === '') renderHome(); else if (h === '#bank') renderBank(); } }
+function renderAll() { if (!$('board').classList.contains('hide')) renderBoard(); else { var h = location.hash || '#home'; if (h === '#home' || h === '') renderHome(); else if (h === '#bank') renderBank(); else if (h === '#solo') soloRender(); } }
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', function (e) { if (e.key === 'dunongLaroLang' && (e.newValue === 'en' || e.newValue === 'tl')) setLang(e.newValue); });
 if (AUD) { document.title = 'Bible Climb · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }

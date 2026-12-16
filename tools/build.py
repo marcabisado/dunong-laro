@@ -192,11 +192,11 @@ def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong 
 
 # ---------- home ----------
 page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games for Kids',
-     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids, youth and church groups: Bible group games for the projector (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, Bible Sino Ako?) and Shepherd Squad games for kids. No sign-up.',
+     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids, youth and church groups: Bible Games with Group Mode for the projector and Solo Mode for one player (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, Bible Sino Ako?) and Shepherd Squad games for kids. No sign-up.',
      f'''<section class="cluster">
-<div class="cl-head"><span class="cl-tag">{T('👥 For church groups', '👥 Para sa church groups')}</span>{B('Bible group games', 'Bible group games', 'h2')}{B('Play together on a projector or TV, for church groups, youth, kids and families. Free, with ready-made questions and new ones every month.', 'Sabay-sabay na laro sa projector o TV para sa church groups, kabataan, bata at pamilya. Libre, may ready-made na tanong at may bago bawat buwan.', 'p')}</div>
+<div class="cl-head"><span class="cl-tag">{T('👥 Group Mode · 🙋 Solo Mode', '👥 Group Mode · 🙋 Solo Mode')}</span>{B('Bible Games', 'Bible Games', 'h2')}{B('Play together on a projector or TV in Group Mode, for church groups, youth, kids and families. Or play by yourself in Solo Mode and type your answers on a phone, tablet or laptop. Free, with ready-made questions and new ones every month.', 'Sabay-sabay na laro sa projector o TV sa Group Mode para sa church groups, kabataan, bata at pamilya. O maglaro nang mag-isa sa Solo Mode at i-type ang sagot sa phone, tablet o laptop. Libre, may ready-made na tanong at may bago bawat buwan.', 'p')}</div>
 <div class="grid">
-<!-- Bible group games: add new group games here -->
+<!-- Bible Games: add new games here -->
 <a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" alt="Bible Bakbakan game show title" loading="lazy"><h3>Bible Bakbakan</h3>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/quizbee/"><img src="/quizbee/title-640.jpg" alt="Bible Quiz Bee title art" loading="lazy"><h3>Bible Quiz Bee</h3>{B('A projector quiz bee for church groups: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker. New questions every month.', 'Quiz bee sa projector para sa church groups: Easy, Average at Difficult rounds, Sword Drill round, timer, scoreboard at tie-breaker. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h3>Bible Climb</h3>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard. New questions every month.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
@@ -381,6 +381,10 @@ FEUD_EN = """<h2>How it works</h2>
 <li><b>Survey your church (optional).</b> Show the QR code on the screen or send the link to your group chat. People answer on their phones with a 5-letter code. No app and no sign-up.</li>
 <li><b>Pick the top answers.</b> Similar answers (like “Lion” and “lions”) are grouped for you. Merge, rename or leave out answers, then add the top 8 to your game.</li>
 <li><b>Play!</b> Two teams take turns guessing. Reveal answers with the number keys, give strikes with X, and give the round's points to a team with A or B.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<li><b>Set up:</b> pick who it’s for (Everyone, Kids, Youth or Adults), a question pack, 3, 5 or 10 rounds and the language.</li>
+<li><b>Guess the hidden survey answers</b> by typing them. You get 3 strikes per round, and <b>Give up</b> shows the rest.</li></ul>
 <h2>Your church's own questions</h2>
 <ul><li><b>Saved online:</b> make a church or personal account with just a name and a PIN (no email). You get a code. With the code and PIN, you or any leader you trust can open your question sets on any laptop or phone. The account also remembers which questions you already played, so random picks give you fresh ones.</li>
 <li><b>Library:</b> share a set so other churches can use it, or add a set another church shared to your game. Dunong's ready-made sets are there too, in English-only and Tagalog-only versions.</li>
@@ -402,6 +406,10 @@ FEUD_TL = """<h2>Paano ito gumagana</h2>
 <li><b>I-survey ang church (optional).</b> Ipakita ang QR code sa screen o ipadala ang link sa group chat. Sasagot ang mga tao sa phone nila gamit ang 5-letter code. Walang app at walang sign-up.</li>
 <li><b>Piliin ang top answers.</b> Kusang pinagsasama ang magkakamukhang sagot (gaya ng “Lion” at “lions”). Puwedeng i-merge, palitan ang pangalan o tanggalin ang sagot, tapos idagdag ang top 8 sa laro.</li>
 <li><b>Maglaro!</b> Magsasalitan ang dalawang team sa paghula. Ipakita ang sagot gamit ang number keys, magbigay ng strike gamit ang X, at ibigay ang points ng round sa team gamit ang A o B.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<li><b>I-set up:</b> piliin kung para kanino (Everyone, Kids, Youth o Adults), ang question pack, 3, 5 o 10 rounds at ang wika.</li>
+<li><b>Hulaan ang nakatagong sagot sa survey</b> sa pag-type. May 3 strike bawat round, at ipapakita ng <b>Sumuko</b> ang natitirang sagot.</li></ul>
 <h2>Sariling questions ng church ninyo</h2>
 <ul><li><b>Naka-save online:</b> gumawa ng church o personal na account gamit lang ang pangalan at PIN (walang email). Bibigyan kayo ng code. Naaalala rin ng account kung aling tanong ang nalaro na, kaya bago ang mga tanong na random na mapipili. Gamit ang code at PIN, mabubuksan ng kahit sinong leader ang question sets ninyo sa kahit anong laptop o phone.</li>
 <li><b>Library:</b> ibahagi ang set para magamit ng ibang churches, o idagdag sa laro ninyo ang set na ibinahagi ng ibang church. Nandoon din ang ready-made sets ng Dunong, may English-only at Tagalog-only na bersyon.</li>
@@ -419,7 +427,7 @@ FEUD_TL = """<h2>Paano ito gumagana</h2>
 <p>Anonymous ang mga sagot sa survey at ang host lang ang makakakita. Binubura ang survey pagkalipas ng 90 araw. Basahin ang <a href="/privacy/">privacy notice</a>.</p>
 <div class="verse">“Let all things be done decently and in order.” (1 Corinthians 14:40)</div>"""
 page('/bakbakan/', 'Bible Bakbakan: Free Family Feud-Style Bible Survey Game for Church',
-     'Bible Bakbakan is a free Family Feud-style game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector. Libre, walang sign-up.',
+     'Free Family Feud-style Bible survey game: Group Mode for the projector (survey your church on their phones) and Solo Mode for one player. Libre, walang sign-up.',
      f"""{crumb(('Dunong Laro', '/'), ('Bible Bakbakan', '/bakbakan/'))}
 <a href="/bakbakan/play/"><img src="/bakbakan/title.jpg" alt="Bible Bakbakan: Family Feud-style Bible game" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/bakbakan/play/">▶ {T('Open Bible Bakbakan', 'Buksan ang Bible Bakbakan')}</a><a class="btn alt" href="/guides/paano-maglaro-ng-bible-family-feud/">{T('How to play', 'Paano laruin')}</a><a class="btn alt" href="/bakbakan/s/">📱 {T('Answer a survey', 'Sumagot sa survey')}</a></p>
@@ -444,6 +452,11 @@ QB_EN = """<h2>How it works</h2>
 <li><b>Play on a projector.</b> Read the question, start the timer, “Time’s up! Raise your boards!”, show the answer, then tap the teams that got it right.</li>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, show the reference, “Charge!” Players race to find the verse in their own Bibles; tap the teams in the order they stand and read: 1st, 2nd, 3rd.</li>
 <li><b>Tie?</b> The Clincher round breaks it: only the tied teams answer.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<li><b>Set up:</b> pick the level (Easy, Average, Difficult or Mix), 10, 15 or 20 questions, and a timer: quiz-bee timing, 15, 30 or 60 seconds, or off.</li>
+<li><b>Answer:</b> tap your choice for multiple choice and true or false; type the answer for identification. Easy is worth 1 point, Average 3 and Difficult 5.</li>
+<li>The Sword Drill is for Group Mode only.</li></ul>
 <h2>Rounds</h2>
 <table><tbody><tr><td><b>Easy</b></td><td>1 point, 15 seconds (multiple choice and true or false)</td></tr><tr><td><b>Average</b></td><td>3 points, 30 seconds</td></tr><tr><td><b>Difficult</b></td><td>5 points, 60 seconds</td></tr><tr><td><b>Sword Drill</b></td><td>3, 2 and 1 points for 1st, 2nd and 3rd. “Find the verse”, or “Find the book” for kids</td></tr><tr><td><b>Clincher</b></td><td>Tie-breaker for the top teams</td></tr></tbody></table>
 <p>You can change every number. Save your quiz with your church code and PIN (the same account as Bible Bakbakan) and open it on any device.</p>
@@ -456,6 +469,11 @@ QB_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Maglaro sa projector.</b> Basahin ang tanong, simulan ang timer, “Tapos na ang oras! Itaas ang boards!”, ipakita ang sagot, tapos i-tap ang teams na tama.</li>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, ipakita ang reference, “Charge!” Mag-uunahan ang players sa paghanap ng talata sa sarili nilang Biblia; i-tap ang teams ayon sa pagkakasunod ng pagtayo at pagbasa: 1st, 2nd, 3rd.</li>
 <li><b>Tabla?</b> Ang Clincher round ang magpapasya: ang tablang teams lang ang sasagot.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<li><b>I-set up:</b> piliin ang level (Easy, Average, Difficult o Mix), 10, 15 o 20 tanong, at ang timer: quiz-bee timing, 15, 30 o 60 segundo, o off.</li>
+<li><b>Sumagot:</b> i-tap ang sagot sa multiple choice at tama o mali; i-type ang sagot sa identification. 1 point ang Easy, 3 ang Average at 5 ang Difficult.</li>
+<li>Sa Group Mode lang ang Sword Drill.</li></ul>
 <h2>Rounds</h2>
 <table><tbody><tr><td><b>Easy</b></td><td>1 point, 15 segundo (multiple choice at tama o mali)</td></tr><tr><td><b>Average</b></td><td>3 points, 30 segundo</td></tr><tr><td><b>Difficult</b></td><td>5 points, 60 segundo</td></tr><tr><td><b>Sword Drill</b></td><td>3, 2 at 1 point para sa 1st, 2nd at 3rd. “Hanapin ang talata”, o “Hanapin ang aklat” para sa bata</td></tr><tr><td><b>Clincher</b></td><td>Tie-breaker para sa nangungunang teams</td></tr></tbody></table>
 <p>Puwedeng baguhin ang lahat ng numero. I-save ang quiz gamit ang church code at PIN (parehong account sa Bible Bakbakan) at buksan sa kahit anong device.</p>
@@ -463,7 +481,7 @@ QB_TL = """<h2>Paano ito gumagana</h2>
 <table><tbody><tr><td><b>Space</b></td><td>Susunod na hakbang: simulan ang timer, ipakita ang sagot, susunod na tanong</td></tr><tr><td><b>1–9, 0</b></td><td>Markahan ang team na tama (Sword Drill: 1st, 2nd, 3rd)</td></tr><tr><td><b>R</b></td><td>Ipakita ang sagot</td></tr><tr><td><b>P</b></td><td>I-pause o ituloy ang timer</td></tr><tr><td><b>S</b></td><td>Scoreboard</td></tr><tr><td><b>← / →</b></td><td>Nakaraan / laktawan</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“For the word of God is quick, and powerful, and sharper than any twoedged sword.” (Hebrews 4:12)</div>"""
 page('/quizbee/', 'Bible Quiz Bee with Sword Drill: Free Projector Quiz for Church',
-     'Bible Quiz Bee is a free projector quiz for church groups, youth and kids: Easy, Average and Difficult rounds, a Sword Drill round, timer, scoreboard and tie-breaker. Libre, walang sign-up.',
+     'Free Bible Quiz Bee: Group Mode for the projector with Sword Drill, timer and scoreboard, and Solo Mode for one player. Easy to Difficult. Libre, walang sign-up.',
      f"""{crumb(('Dunong Laro', '/'), ('Bible Quiz Bee', '/quizbee/'))}
 <a href="/quizbee/play/"><img src="/quizbee/title.jpg" alt="Bible Quiz Bee" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/quizbee/play/">▶ {T('Open Bible Quiz Bee', 'Buksan ang Bible Quiz Bee')}</a><a class="btn alt" href="/guides/paano-gumawa-ng-bible-quiz-bee/">{T('How to run a quiz bee', 'Paano magpatakbo ng quiz bee')}</a><a class="btn alt" href="/guides/sword-drill-sa-church/">{T('Sword Drill guide', 'Gabay sa Sword Drill')}</a></p>
@@ -488,6 +506,11 @@ AK_EN = """<h2>How it works</h2>
 <li><b>“Is that your final answer?”</b> The contestant chooses, the host locks it in, and after a short wait the board shows green for right or red for wrong.</li>
 <li><b>Safe steps.</b> Steps 5 (1,000 points) and 10 (32,000 points) are safe. A wrong answer drops the contestant to the last safe step they passed.</li>
 <li><b>Walk away.</b> Not sure? The contestant may stop and keep the points they already have.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<li><b>Climb 15 steps alone.</b> Tap a choice, or type the letter or the answer. You can turn on a 30-second timer.</li>
+<li><b>Lifelines:</b> 50:50, 📖 Bible hint (adds time) and Other question.</li>
+<li>A wrong answer drops you to your last safe step, and you can walk away any time.</li></ul>
 <h2>Lifelines (one use each per climb)</h2>
 <table><tbody><tr><td><b>½ 50:50</b></td><td>Removes two wrong answers</td></tr><tr><td><b>👥 Ask the church</b></td><td>The audience raises hands for A, B, C or D; the host taps to count and the board shows the bars</td></tr><tr><td><b>📞 Call a friend</b></td><td>30 seconds to ask one friend in the room</td></tr><tr><td><b>📖 Open the Bible</b></td><td>60 seconds to search the Bible for the answer</td></tr></tbody></table>
 <p>The game picks questions at random from 300 ready-made Bible questions in English and Tagalog, fresh ones first, so a second climb gets new questions. <b>New questions are added every month</b>, so come back for a fresh climb. You can add your own and save them with the same church code and PIN as Bible Bakbakan and Bible Quiz Bee.</p>
@@ -500,6 +523,11 @@ AK_TL = """<h2>Paano ito gumagana</h2>
 <li><b>“Final answer mo na ba iyan?”</b> Pipili ang contestant, ila-lock ito ng host, at pagkatapos ng sandaling paghihintay, berde ang ipapakita ng board kung tama o pula kung mali.</li>
 <li><b>Safe steps.</b> Ligtas ang hakbang 5 (1,000 points) at 10 (32,000 points). Kapag nagkamali, babalik ang contestant sa huling safe step na nalampasan niya.</li>
 <li><b>Walk away.</b> Hindi sigurado? Puwedeng huminto ang contestant at iuwi ang points na nakuha na niya.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<li><b>Umakyat sa 15 hakbang nang mag-isa.</b> I-tap ang sagot, o i-type ang letra o ang sagot. Puwedeng i-on ang 30-second timer.</li>
+<li><b>Lifelines:</b> 50:50, 📖 Bible hint (may dagdag na oras) at Ibang tanong.</li>
+<li>Kapag nagkamali, babalik ka sa huling safe step, at puwede kang mag-walk away anumang oras.</li></ul>
 <h2>Lifelines (isang beses bawat pag-akyat)</h2>
 <table><tbody><tr><td><b>½ 50:50</b></td><td>Tinatanggal ang dalawang maling sagot</td></tr><tr><td><b>👥 Tanong sa kongregasyon</b></td><td>Itataas ng audience ang kamay para sa A, B, C o D; ita-tap ng host para bilangin at ipapakita ng board ang bars</td></tr><tr><td><b>📞 Tawag sa kaibigan</b></td><td>30 segundo para magtanong sa isang kaibigan sa loob ng kuwarto</td></tr><tr><td><b>📖 Buklatin ang Biblia</b></td><td>60 segundo para hanapin ang sagot sa Biblia</td></tr></tbody></table>
 <p>Random na pumipili ang laro mula sa 300 ready-made na Bible questions sa English at Tagalog, inuuna ang hindi pa nalalaro, kaya bago ang tanong sa susunod na pag-akyat. <b>May bagong tanong na idinadagdag bawat buwan</b>, kaya bumalik para sa bagong pag-akyat. Puwede kang magdagdag ng sariling tanong at i-save gamit ang parehong church code at PIN sa Bible Bakbakan at Bible Quiz Bee.</p>
@@ -507,7 +535,7 @@ AK_TL = """<h2>Paano ito gumagana</h2>
 <table><tbody><tr><td><b>A–D</b></td><td>Pumili ng sagot</td></tr><tr><td><b>Enter</b></td><td>Final answer</td></tr><tr><td><b>Space</b></td><td>Susunod na hakbang o susunod na contestant</td></tr><tr><td><b>5–8</b></td><td>Lifelines</td></tr><tr><td><b>W</b></td><td>Walk away</td></tr><tr><td><b>S</b></td><td>Results</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“The fear of the LORD is the beginning of wisdom.” (Proverbs 9:10)</div>"""
 page('/climb/', 'Bible Climb: Free Millionaire-Style Bible Quiz for Church',
-     'Bible Climb is a free Millionaire-style Bible quiz for church groups: climb 15 steps of harder questions with lifelines, safe steps and a leaderboard on a projector. Libre, walang sign-up.',
+     'Free Millionaire-style Bible quiz: climb 15 steps with lifelines. Group Mode for the projector and Solo Mode for one player. Libre, walang sign-up.',
      f"""{crumb(('Dunong Laro', '/'), ('Bible Climb', '/climb/'))}
 <a href="/climb/play/"><img src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/climb/play/">▶ {T('Open Bible Climb', 'Buksan ang Bible Climb')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-climb/">{T('How to play', 'Paano laruin')}</a></p>
@@ -531,6 +559,10 @@ HY_EN = """<h2>How it works</h2>
 <li><b>The guesser turns away from the screen.</b> The answerer and the audience face it. When the host starts the timer, the Bible word appears.</li>
 <li><b>Ask yes-or-no questions.</b> “Is it a person?” “Is it in the Old Testament?” The answerer may only say <b>Oo</b> (yes), <b>Hindi</b> (no) or <b>Pwede</b> (maybe or partly).</li>
 <li><b>Guess the word before time runs out.</b> The host presses ✓ Nahulaan when the guesser says it.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<li><b>Guess the hidden Bible word</b> by typing. Letters are revealed little by little as time runs.</li>
+<li><b>Help:</b> 💡 Hint (−1 point), 📖 Bible reference (−2) or Pass. Timer: 60, 90 or 120 seconds, or no timer.</li></ul>
 <h2>Two ways to play</h2>
 <table><tbody><tr><td><b>Classic</b></td><td>One word per turn. Easy words are worth 1 point, Average 2 and Difficult 3.</td></tr><tr><td><b>Rapid</b></td><td>Guess as many words as you can before time runs out, with a limited number of passes.</td></tr></tbody></table>
 <p>The game has 540 ready-made Bible words in English and Tagalog: people, places, things, animals and events, at three levels. <b>New words are added every month.</b> It picks fresh words first. You can add your own words and save them with the same church code and PIN as the other Dunong Bible games. You can also choose the time per turn (1 to 3 minutes), how many turns each team gets, and whether to show the category.</p>
@@ -542,6 +574,10 @@ HY_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Tatalikod sa screen ang manghuhula.</b> Nakaharap dito ang sasagot at ang audience. Kapag sinimulan ng host ang oras, lalabas ang salita mula sa Biblia.</li>
 <li><b>Magtanong ng oo-o-hindi.</b> “Tao ba ito?” “Nasa Lumang Tipan ba?” <b>Oo</b>, <b>Hindi</b> o <b>Pwede</b> (puwede o bahagya) lang ang puwedeng isagot.</li>
 <li><b>Hulaan ang salita bago maubos ang oras.</b> Pipindutin ng host ang ✓ Nahulaan kapag nasabi na ito ng manghuhula.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<li><b>Hulaan ang nakatagong salita mula sa Biblia</b> sa pag-type. Unti-unting lumalabas ang mga letra habang tumatakbo ang oras.</li>
+<li><b>Tulong:</b> 💡 Hint (−1 point), 📖 Bible reference (−2) o Pass. Timer: 60, 90 o 120 segundo, o walang timer.</li></ul>
 <h2>Dalawang paraan ng paglalaro</h2>
 <table><tbody><tr><td><b>Classic</b></td><td>Isang salita bawat turn. 1 point ang Easy, 2 ang Average at 3 ang Difficult.</td></tr><tr><td><b>Rapid</b></td><td>Hulaan ang pinakamaraming salita bago maubos ang oras, may limitadong pass.</td></tr></tbody></table>
 <p>May 540 ready-made na salita mula sa Biblia sa English at Tagalog ang laro: tao, lugar, bagay, hayop at pangyayari, sa tatlong level. <b>May bagong salita na idinadagdag bawat buwan.</b> Inuuna nito ang hindi pa nalalaro. Puwede kang magdagdag ng sariling salita at i-save gamit ang parehong church code at PIN sa ibang Dunong Bible games. Puwede mo ring piliin ang oras bawat turn (1 hanggang 3 minuto), ilang turn bawat team, at kung ipapakita ang kategorya.</p>
@@ -549,7 +585,7 @@ HY_TL = """<h2>Paano ito gumagana</h2>
 <table><tbody><tr><td><b>Space</b></td><td>Simulan o i-pause ang oras, o lumipat sa susunod na team</td></tr><tr><td><b>Enter</b></td><td>Nahulaan</td></tr><tr><td><b>P</b></td><td>Pass (Rapid)</td></tr><tr><td><b>N</b></td><td>Susunod na team</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>"""
 page('/henyo/', 'Bible Henyo: Free Pinoy Henyo-Style Bible Guessing Game',
-     'Bible Henyo is a free Pinoy Henyo-style Bible guessing game for church groups: guess a hidden Bible word with only Oo, Hindi or Pwede answers. Teams, timer and scores on a projector. Libre, walang sign-up.',
+     'Free Pinoy Henyo-style Bible guessing game: Group Mode for the projector (Oo, Hindi, Pwede) and Solo Mode for one player. Libre, walang sign-up.',
      f"""{crumb(('Dunong Laro', '/'), ('Bible Henyo', '/henyo/'))}
 <a href="/henyo/play/"><img src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/henyo/play/">▶ {T('Open Bible Henyo', 'Buksan ang Bible Henyo')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-henyo/">{T('How to play', 'Paano laruin')}</a></p>
@@ -574,6 +610,10 @@ SA_EN = """<h2>The rules (simple!)</h2>
 <li><b>Right answer = points.</b> After Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. The earlier you guess, the more you get.</li>
 <li><b>Wrong answer?</b> That team sits out the rest of that question, and the next clue is shown for everyone else.</li>
 <li><b>Nobody gets it after Clue 5?</b> The answer is shown and nobody scores. The team with the most points at the end wins.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<li><b>Clues come one at a time.</b> Type the name: 5 points if you get it on the first clue, down to 1 on the last.</li>
+<li>Press <b>Next clue</b> for another clue, or <b>Give up</b> to see the answer.</li></ul>
 <h2>Sino Ako? or Ano Ako?</h2>
 <table><tbody><tr><td><b>🙋 Sino Ako?</b></td><td>Guess the Bible person: Noah, Esther, Zacchaeus, Barnabas…</td></tr><tr><td><b>📦 Ano Ako?</b></td><td>Guess the thing, place, event or animal: Noah’s ark, the Red Sea, Pentecost, Balaam’s donkey…</td></tr><tr><td><b>🔀 Both</b></td><td>A mix of both.</td></tr></tbody></table>
 <h2>Two ways to answer</h2>
@@ -588,6 +628,10 @@ SA_TL = """<h2>Ang rules (simple lang!)</h2>
 <li><b>Tamang sagot = points.</b> Sa Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. Mas maagang hula, mas malaking points.</li>
 <li><b>Mali ang sagot?</b> Hindi na makakasagot ang team na iyon sa tanong na iyon, at ipapakita ang susunod na clue para sa iba.</li>
 <li><b>Walang nakahula pagkatapos ng Clue 5?</b> Ipapakita ang sagot at walang makakakuha ng points. Panalo ang team na may pinakamaraming points sa dulo.</li></ol>
+<h2>Solo Mode</h2>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<li><b>Isa-isang lumalabas ang clue.</b> I-type ang pangalan: 5 points kung nahulaan sa unang clue, hanggang 1 sa huli.</li>
+<li>Pindutin ang <b>Susunod na clue</b> para sa isa pang clue, o <b>Sumuko</b> para makita ang sagot.</li></ul>
 <h2>Sino Ako? o Ano Ako?</h2>
 <table><tbody><tr><td><b>🙋 Sino Ako?</b></td><td>Hulaan ang tao sa Biblia: Noe, Esther, Zaqueo, Bernabe…</td></tr><tr><td><b>📦 Ano Ako?</b></td><td>Hulaan ang bagay, lugar, pangyayari o hayop: arko ni Noe, Dagat na Pula, Pentecostes, asno ni Balaam…</td></tr><tr><td><b>🔀 Pareho</b></td><td>Halo ng dalawa.</td></tr></tbody></table>
 <h2>Dalawang paraan ng pagsagot</h2>
@@ -597,7 +641,7 @@ SA_TL = """<h2>Ang rules (simple lang!)</h2>
 <table><tbody><tr><td><b>Space</b></td><td>Susunod na clue, tapos ipakita ang sagot, tapos susunod na tanong</td></tr><tr><td><b>1–9</b></td><td>Piliin ang team na sumagot</td></tr><tr><td><b>Enter</b></td><td>Tama</td></tr><tr><td><b>X</b></td><td>Mali</td></tr><tr><td><b>R</b></td><td>Ipakita agad ang sagot</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“Now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known.” (1 Corinthians 13:12)</div>"""
 page('/sinoako/', 'Bible Sino Ako?: Free Clue-by-Clue Bible Guessing Game',
-     'Bible Sino Ako? is a free clue-by-clue Bible guessing game for church groups: guess the hidden Bible person, thing or place from up to 5 clues. Guess early for more points. Libre, walang sign-up.',
+     'Free clue-by-clue Bible guessing game: guess the Bible person or thing from 5 clues. Group Mode for the projector and Solo Mode for one player. Libre, walang sign-up.',
      f"""{crumb(('Dunong Laro', '/'), ('Bible Sino Ako?', '/sinoako/'))}
 <a href="/sinoako/play/"><img src="/sinoako/title.jpg" alt="Bible Sino Ako?" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/sinoako/play/">▶ {T('Open Bible Sino Ako?', 'Buksan ang Bible Sino Ako?')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sino-ako/">{T('How to play', 'Paano laruin')}</a></p>
