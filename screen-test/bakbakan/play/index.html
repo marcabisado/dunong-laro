@@ -1974,14 +1974,22 @@ function soloForms(a) { // normalized forms of an answer, English and Tagalog, p
   });
   return out;
 }
+function soloRoot(x) { // rough Tagalog verb root, so "natutulog", "matulog" and "tulog" match
+  var r = x.replace(/^(nakiki|makiki|nagpa|magpa|pinag|nag|mag|nang|mang|nan|man|na|ma)(?=[a-z]{4})/, '');
+  r = r.replace(/^([bcdfghjklmnpqrstvwxyz])um(?=[aeiou])/, '$1');
+  var m = /^([bcdfghjklmnpqrstvwxyz]?[aeiou])(?=([bcdfghjklmnpqrstvwxyz]?[aeiou]))/.exec(r);
+  if (m && r.slice(m[1].length, m[1].length * 2) === m[1] && r.length - m[1].length >= 4) r = r.slice(m[1].length);
+  return r;
+}
 function soloFind(guess, Q) { // index of the best matching answer, or -1
-  var g = norm(guess), best = -1, bs = 0; if (!g) return -1;
+  var g = norm(guess), gr = soloRoot(g), best = -1, bs = 0; if (!g) return -1;
   Q.it.a.forEach(function (a, i) {
     var sc = 0;
     soloForms(a).forEach(function (x) {
       var m = Math.min(g.length, x.length), tol = m >= 9 ? 2 : m >= 5 ? 1 : 0, s = 0;
       if (x === g) s = 3;
       else if (tol && lev(g, x) <= tol) s = 2;
+      else if (gr.length >= 4 && gr === soloRoot(x)) s = 2;
       else if ((g.length >= 5 && x.indexOf(g) >= 0 && g.length >= x.length * 0.6) || (x.length >= 4 && g.indexOf(x) >= 0 && g.length <= x.length * 2.5 + 3)) s = 1;
       if (s > sc) sc = s;
     });
