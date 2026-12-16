@@ -303,6 +303,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media(max-height:520px) and (min-aspect-ratio:1/1){.choices{grid-template-columns:1fr 1fr}.tm{flex:0 1 auto}}
 /* setup lists on phones: question text gets the full width, buttons go below */
 @media(max-width:560px){.rows li{flex-wrap:wrap;gap:6px 8px}.rows .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rows .q+*{margin-left:auto}}
+/* settings table on phones: time chips go below the number box */
+@media(max-width:560px){.settings td,.settings th{padding:6px 4px}.settings input{width:62px}.settings td[style*=nowrap]{white-space:normal!important}.settings .tchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.settings .tchips .chip{margin:0}}
 /* ---------- Solo Mode ---------- */
 .solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
 @media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}
