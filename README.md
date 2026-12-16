@@ -35,7 +35,9 @@ The five Bible games (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, 
 
 ### Phones, tablets and laptops
 
-Each play page has a "phone fit" CSS block just before the Solo Mode CSS, under `@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1)` (phones in either direction and tablets held upright). It lets the board scroll, keeps the button bar fixed at the bottom on one line (it scrolls sideways), sizes text with `clamp()`, and wraps the setup lists. Laptops and wider screens keep the original layout. Check new layout changes at about 375×667, 667×375, 768×1024 and 1366×768.
+Each play page has a "phone fit" CSS block just before the Solo Mode CSS, under `@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1)` (phones in either direction and tablets held upright). It lets the board scroll, keeps the button bar fixed at the bottom and lets it wrap to a second line, sizes text with `clamp()`, and wraps the setup lists. Laptops and wider screens keep the original layout.
+
+On phones the less-used buttons (Undo, Scores, Two screens, Sound, Fullscreen and similar) are tagged `sec` and hide behind a "⋯ More / Iba pa" button; the small script before `</body>` sets this up and keeps `--ctrlh` (the bar's height) up to date so the board never sits under the bar. Add new extra buttons to that script's list. `TOUCH` (no hover, coarse pointer) switches hints like "press Space" or "press any key" to "tap" wording on phones and tablets. Check new layout changes at about 375×667, 667×375, 768×1024 and 1366×768.
 
 ## Shepherd Squad: Road to Zion
 

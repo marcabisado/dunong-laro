@@ -297,11 +297,13 @@ body.svmode #packList .pk small{display:none}
 #sheet{display:none}
 @media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:13pt/1.4 Outfit,sans-serif;color:#000}#sheet h2{margin:16px 0 4px;font-size:15pt}#sheet ol{margin:0}}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
+.ctrl .more{display:none}
 @media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
-#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(var(--ctrlh,62px) + 8px)}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
-#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#board .ctrl::-webkit-scrollbar{display:none}
+#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:wrap;justify-content:center;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+#board .ctrl:not(.open) .sec{display:none!important}
+#board .ctrl .more{display:inline-block}
 #board .ctrl>*{flex:none;white-space:nowrap}
 #board .ctrl button{padding:6px 10px;font-size:13px;min-height:42px}
 #board .ctrl kbd{display:none}
@@ -367,7 +369,7 @@ body.svmode #packList .pk small{display:none}
 .solo-mode:focus-visible{outline:3px solid var(--mat);outline-offset:1px}
 #v-solo{max-width:760px}
 #v-solo h1{overflow-wrap:anywhere}
-#v-solo .solo-best{background:#fff8e6;border:1px solid #f4dca0;border-radius:12px;padding:8px 12px;font-size:15px;margin:0 0 12px}
+#v-solo .solo-h1m{opacity:.75;font-size:.62em;white-space:nowrap}.solo-best{background:#fff8e6;border:1px solid #f4dca0;border-radius:12px;padding:8px 12px;font-size:15px;margin:0 0 12px}
 #v-solo .solo-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:16px}
 #v-solo .solo-f{display:flex;flex-direction:column;gap:6px;font-weight:600}
 #v-solo .solo-f small{color:var(--soft);font-weight:400;font-size:14px}
@@ -672,7 +674,7 @@ body.svmode #packList .pk small{display:none}
   </div>
 
   <section id="soloSetup">
-    <h1><span class="l-en">Solo Mode</span><span class="l-tl">Solo Mode</span></h1>
+    <h1>Bible Bakbakan <span class="solo-h1m">· Solo Mode</span></h1>
     <p class="lead"><span class="l-en">Guess the top answers by yourself. Type a guess: a right one shows on the board with its points. 3 wrong guesses end the question.</span><span class="l-tl">Hulaan mag-isa ang top sagot. Mag-type ng hula: lalabas sa board ang tamang hula kasama ang points nito. Tapos ang tanong pag 3 na ang maling hula.</span></p>
     <p class="solo-best" id="soloBest"></p>
     <div class="solo-card">
@@ -776,6 +778,7 @@ var lang = function () { return R.getAttribute('data-lang') === 'en' ? 'en' : 't
 var L = function (en, tl) { return lang() === 'en' ? en : tl; };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function T(en, tl) { return '<span class="l-en">' + en + '</span><span class="l-tl">' + tl + '</span>'; }
+var TOUCH = !!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches); // phone or tablet with no keyboard
 function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 var toastT;
@@ -898,7 +901,7 @@ function renderBoard(fx) {
   var ts = $('board').querySelector('.titlescr');
   if (G.title && !G.done) {
     if (!ts) { ts = document.createElement('div'); ts.className = 'titlescr'; ts.setAttribute('role', 'button'); ts.setAttribute('aria-label', 'Start'); $('board').appendChild(ts); ts.onclick = beginGame; }
-    ts.innerHTML = '<span>' + T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula') + '</span>';
+    ts.innerHTML = '<span>' + (TOUCH ? T('Tap to start', 'I-tap para magsimula') : T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula')) + '</span>';
   } else if (ts) ts.remove();
   var w = $('board').querySelector('.win');
   if (G.done) {
@@ -935,7 +938,7 @@ $('cPrev').onclick = prev; $('cNext').onclick = next; $('cX').onclick = strike; 
 $('tA').onclick = function () { award(0); }; $('tB').onclick = function () { award(1); };
 $('cRest').onclick = showRest; $('cUndo').onclick = undo; $('cFull').onclick = fullscreen; $('cMenu').onclick = closeBoard;
 $('cSound').onclick = function () { sound = !sound; save('dunongFeudSound', sound); renderBoard(); };
-$('cBuzz').onclick = function () { act(function () { G.buzzOn = !G.buzzOn; G.buzz = -1; }); toast(G.buzzOn ? L('Buzzer on: Team 1 presses Z, Team 2 presses M. Press Space to reset.', 'Buzzer on: Z ang pindutin ng Team 1, M ang Team 2. Space para i-reset.') : L('Buzzer off', 'Buzzer off')); };
+$('cBuzz').onclick = function () { act(function () { G.buzzOn = !G.buzzOn; G.buzz = -1; }); toast(G.buzzOn ? (TOUCH ? L('Buzzer on. It needs a keyboard: Team 1 presses Z, Team 2 presses M, Space resets.', 'Buzzer on. Kailangan nito ng keyboard: Z ang pindutin ng Team 1, M ang Team 2, Space para i-reset.') : L('Buzzer on: Team 1 presses Z, Team 2 presses M. Press Space to reset.', 'Buzzer on: Z ang pindutin ng Team 1, M ang Team 2. Space para i-reset.')) : L('Buzzer off', 'Buzzer off')); };
 $('cTwo').onclick = function () {
   var w = window.open(location.pathname + '?view=audience#play', 'dunongFeudTV', 'width=1280,height=720');
   if (!w) toast(L('Allow pop-ups to open the TV window.', 'I-allow ang pop-ups para mabuksan ang TV window.'));
@@ -2132,5 +2135,19 @@ route();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
+<script>/* Phone fit: extra buttons go under "⋯ More" so the bar stays short; --ctrlh keeps the board clear of it */
+(function () {
+  var c = document.getElementById('ctrl'); if (!c) return;
+  ['cPrev', 'cUndo', 'cBuzz', 'cTwo', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
+  var m = document.createElement('button'); m.type = 'button'; m.id = 'cMore'; m.className = 'more'; m.setAttribute('aria-expanded', 'false');
+  m.innerHTML = '⋯ <span class="l-en">More</span><span class="l-tl">Iba pa</span>';
+  m.onclick = function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  c.appendChild(m);
+  c.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.sec'); if (b) { c.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); } });
+  function fit() { document.documentElement.style.setProperty('--ctrlh', c.offsetHeight + 'px'); }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(c);
+  window.addEventListener('resize', fit); fit();
+})();
+</script>
 </body>
 </html>

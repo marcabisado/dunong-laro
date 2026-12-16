@@ -131,6 +131,14 @@ GUIDES = [
      'How to Play Bible Sino Ako?, a Clue-by-Clue Bible Guessing Game', 'Paano Laruin ang Bible Sino Ako?, Clue-by-Clue na Bible Guessing Game',
      'Simple rules, scoring, the Ano Ako? variant and hosting tips for a Bible guessing game where teams guess a hidden person from up to 5 clues.',
      'Simpleng rules, scoring, ang Ano Ako? variant at tips sa pag-host ng Bible guessing game kung saan huhulaan ng teams ang nakatagong tao mula sa hanggang 5 clue.'),
+    ('paano-maglaro-ng-bible-games-solo-mode',
+     'How to Play the Bible Games Alone: A Solo Mode Guide', 'Paano Maglaro ng Bible Games nang Mag-isa: Gabay sa Solo Mode',
+     'Step-by-step Solo Mode guide for Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo and Sino Ako?: settings, scoring and tips for typing answers on a phone, tablet or laptop.',
+     'Step-by-step na gabay sa Solo Mode ng Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo at Sino Ako?: settings, scoring at tips sa pag-type ng sagot sa phone, tablet o laptop.'),
+    ('bible-quiz-sa-phone-para-sa-sarili',
+     'Free Bible Quiz on Your Phone: A 5-Minute Daily Bible Review', 'Libreng Bible Quiz sa Phone: 5-Minutong Bible Review Araw-araw',
+     'A simple weekly plan for a short Bible review with Solo Mode, plus ideas for Sunday School teachers, youth leaders and families. Free, no app, no sign-up.',
+     'Simpleng weekly plan para sa maikling Bible review gamit ang Solo Mode, at ideas para sa Sunday School teachers, youth leaders at pamilya. Libre, walang app, walang sign-up.'),
     ('ligtas-na-online-games-para-sa-bata',
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
@@ -382,7 +390,7 @@ FEUD_EN = """<h2>How it works</h2>
 <li><b>Pick the top answers.</b> Similar answers (like “Lion” and “lions”) are grouped for you. Merge, rename or leave out answers, then add the top 8 to your game.</li>
 <li><b>Play!</b> Two teams take turns guessing. Reveal answers with the number keys, give strikes with X, and give the round's points to a team with A or B.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
 <li><b>Set up:</b> pick who it’s for (Everyone, Kids, Youth or Adults), a question pack, 3, 5 or 10 rounds and the language.</li>
 <li><b>Guess the hidden survey answers</b> by typing them. You get 3 strikes per round, and <b>Give up</b> shows the rest.</li></ul>
 <h2>Your church's own questions</h2>
@@ -407,7 +415,7 @@ FEUD_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Piliin ang top answers.</b> Kusang pinagsasama ang magkakamukhang sagot (gaya ng “Lion” at “lions”). Puwedeng i-merge, palitan ang pangalan o tanggalin ang sagot, tapos idagdag ang top 8 sa laro.</li>
 <li><b>Maglaro!</b> Magsasalitan ang dalawang team sa paghula. Ipakita ang sagot gamit ang number keys, magbigay ng strike gamit ang X, at ibigay ang points ng round sa team gamit ang A o B.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
 <li><b>I-set up:</b> piliin kung para kanino (Everyone, Kids, Youth o Adults), ang question pack, 3, 5 o 10 rounds at ang wika.</li>
 <li><b>Hulaan ang nakatagong sagot sa survey</b> sa pag-type. May 3 strike bawat round, at ipapakita ng <b>Sumuko</b> ang natitirang sagot.</li></ul>
 <h2>Sariling questions ng church ninyo</h2>
@@ -453,7 +461,7 @@ QB_EN = """<h2>How it works</h2>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, show the reference, “Charge!” Players race to find the verse in their own Bibles; tap the teams in the order they stand and read: 1st, 2nd, 3rd.</li>
 <li><b>Tie?</b> The Clincher round breaks it: only the tied teams answer.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
 <li><b>Set up:</b> pick the level (Easy, Average, Difficult or Mix), 10, 15 or 20 questions, and a timer: quiz-bee timing, 15, 30 or 60 seconds, or off.</li>
 <li><b>Answer:</b> tap your choice for multiple choice and true or false; type the answer for identification. Easy is worth 1 point, Average 3 and Difficult 5.</li>
 <li>The Sword Drill is for Group Mode only.</li></ul>
@@ -470,7 +478,7 @@ QB_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, ipakita ang reference, “Charge!” Mag-uunahan ang players sa paghanap ng talata sa sarili nilang Biblia; i-tap ang teams ayon sa pagkakasunod ng pagtayo at pagbasa: 1st, 2nd, 3rd.</li>
 <li><b>Tabla?</b> Ang Clincher round ang magpapasya: ang tablang teams lang ang sasagot.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
 <li><b>I-set up:</b> piliin ang level (Easy, Average, Difficult o Mix), 10, 15 o 20 tanong, at ang timer: quiz-bee timing, 15, 30 o 60 segundo, o off.</li>
 <li><b>Sumagot:</b> i-tap ang sagot sa multiple choice at tama o mali; i-type ang sagot sa identification. 1 point ang Easy, 3 ang Average at 5 ang Difficult.</li>
 <li>Sa Group Mode lang ang Sword Drill.</li></ul>
@@ -507,7 +515,7 @@ AK_EN = """<h2>How it works</h2>
 <li><b>Safe steps.</b> Steps 5 (1,000 points) and 10 (32,000 points) are safe. A wrong answer drops the contestant to the last safe step they passed.</li>
 <li><b>Walk away.</b> Not sure? The contestant may stop and keep the points they already have.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
 <li><b>Climb 15 steps alone.</b> Tap a choice, or type the letter or the answer. You can turn on a 30-second timer.</li>
 <li><b>Lifelines:</b> 50:50, 📖 Bible hint (adds time) and Other question.</li>
 <li>A wrong answer drops you to your last safe step, and you can walk away any time.</li></ul>
@@ -524,7 +532,7 @@ AK_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Safe steps.</b> Ligtas ang hakbang 5 (1,000 points) at 10 (32,000 points). Kapag nagkamali, babalik ang contestant sa huling safe step na nalampasan niya.</li>
 <li><b>Walk away.</b> Hindi sigurado? Puwedeng huminto ang contestant at iuwi ang points na nakuha na niya.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
 <li><b>Umakyat sa 15 hakbang nang mag-isa.</b> I-tap ang sagot, o i-type ang letra o ang sagot. Puwedeng i-on ang 30-second timer.</li>
 <li><b>Lifelines:</b> 50:50, 📖 Bible hint (may dagdag na oras) at Ibang tanong.</li>
 <li>Kapag nagkamali, babalik ka sa huling safe step, at puwede kang mag-walk away anumang oras.</li></ul>
@@ -560,7 +568,7 @@ HY_EN = """<h2>How it works</h2>
 <li><b>Ask yes-or-no questions.</b> “Is it a person?” “Is it in the Old Testament?” The answerer may only say <b>Oo</b> (yes), <b>Hindi</b> (no) or <b>Pwede</b> (maybe or partly).</li>
 <li><b>Guess the word before time runs out.</b> The host presses ✓ Nahulaan when the guesser says it.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
 <li><b>Guess the hidden Bible word</b> by typing. Letters are revealed little by little as time runs.</li>
 <li><b>Help:</b> 💡 Hint (−1 point), 📖 Bible reference (−2) or Pass. Timer: 60, 90 or 120 seconds, or no timer.</li></ul>
 <h2>Two ways to play</h2>
@@ -575,7 +583,7 @@ HY_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Magtanong ng oo-o-hindi.</b> “Tao ba ito?” “Nasa Lumang Tipan ba?” <b>Oo</b>, <b>Hindi</b> o <b>Pwede</b> (puwede o bahagya) lang ang puwedeng isagot.</li>
 <li><b>Hulaan ang salita bago maubos ang oras.</b> Pipindutin ng host ang ✓ Nahulaan kapag nasabi na ito ng manghuhula.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
 <li><b>Hulaan ang nakatagong salita mula sa Biblia</b> sa pag-type. Unti-unting lumalabas ang mga letra habang tumatakbo ang oras.</li>
 <li><b>Tulong:</b> 💡 Hint (−1 point), 📖 Bible reference (−2) o Pass. Timer: 60, 90 o 120 segundo, o walang timer.</li></ul>
 <h2>Dalawang paraan ng paglalaro</h2>
@@ -611,7 +619,7 @@ SA_EN = """<h2>The rules (simple!)</h2>
 <li><b>Wrong answer?</b> That team sits out the rest of that question, and the next clue is shown for everyone else.</li>
 <li><b>Nobody gets it after Clue 5?</b> The answer is shown and nobody scores. The team with the most points at the end wins.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
 <li><b>Clues come one at a time.</b> Type the name: 5 points if you get it on the first clue, down to 1 on the last.</li>
 <li>Press <b>Next clue</b> for another clue, or <b>Give up</b> to see the answer.</li></ul>
 <h2>Sino Ako? or Ano Ako?</h2>
@@ -629,7 +637,7 @@ SA_TL = """<h2>Ang rules (simple lang!)</h2>
 <li><b>Mali ang sagot?</b> Hindi na makakasagot ang team na iyon sa tanong na iyon, at ipapakita ang susunod na clue para sa iba.</li>
 <li><b>Walang nakahula pagkatapos ng Clue 5?</b> Ipapakita ang sagot at walang makakakuha ng points. Panalo ang team na may pinakamaraming points sa dulo.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
 <li><b>Isa-isang lumalabas ang clue.</b> I-type ang pangalan: 5 points kung nahulaan sa unang clue, hanggang 1 sa huli.</li>
 <li>Pindutin ang <b>Susunod na clue</b> para sa isa pang clue, o <b>Sumuko</b> para makita ang sagot.</li></ul>
 <h2>Sino Ako? o Ano Ako?</h2>
@@ -1369,6 +1377,142 @@ G['paano-laruin-ang-bible-sino-ako'] = ('''
 <h2>Tips para sa magandang clues</h2>
 <ul><li>Magsimula sa totoo pero hindi gaanong kilalang detalye, at tapusin sa pinakakilala.</li><li>Huwag isulat ang sagot sa loob ng clue.</li><li>Gamitin ang Bible reference pagkatapos ng bawat sagot para magbahagi ng maikling aral.</li></ul>
 <div class="verse">“Now we see through a glass, darkly; but then face to face.” (1 Corinthians 13:12)</div>
+''')
+G['paano-maglaro-ng-bible-games-solo-mode'] = ('''
+<p>Every Bible game on Dunong Laro has two modes. <b>Group Mode</b> is for a church group on a projector or TV. <b>Solo Mode</b> is for one person who wants to play alone on a phone, tablet or laptop: you read the question, type your answer, and the game checks it. It’s free, there’s no sign-up, and your best score stays on your device. Here’s how Solo Mode works in each game.</p>
+<h2>How to start Solo Mode</h2>
+<ol><li>Open one of the five Bible games: <a href="/bakbakan/play/#solo">Bible Bakbakan</a>, <a href="/quizbee/play/#solo">Bible Quiz Bee</a>, <a href="/climb/play/#solo">Bible Climb</a>, <a href="/henyo/play/#solo">Bible Henyo</a> or <a href="/sinoako/play/#solo">Bible Sino Ako?</a></li>
+<li>At the top of the game page, choose <b>🙋 Solo Mode</b>. (<b>👥 Group Mode</b> is the projector game.)</li>
+<li>Type your name if you like (it’s optional), choose the settings, then press <b>▶ Start</b>.</li>
+<li>Type your answer in the box and press <b>✓ Answer</b> or Enter. English or Tagalog both work.</li></ol>
+<p>The game gives you questions you haven’t played yet first, so the next game has fresh ones.</p>
+<h2>Bible Bakbakan (Family Feud-style)</h2>
+<ul><li><b>Set up:</b> choose who is playing (Everyone, Kids, Youth or Adults), a question pack, 3, 5 or 10 questions and the language.</li>
+<li><b>Play:</b> each question has hidden top answers. Type a guess: a right one shows on the board with its points. Three wrong guesses end the question, and <b>🏳 Give up</b> shows the rest.</li>
+<li><b>Tip:</b> one key word is often enough. “Donkey” finds “Jesus rode a donkey”, and a different verb form such as “nagwawagayway” still counts.</li>
+<li>In Solo Mode the points are sample answers made by Dunong, not from a real survey.</li></ul>
+<h2>Bible Quiz Bee</h2>
+<ul><li><b>Set up:</b> choose the level (Easy, Average, Difficult, or Mix from Easy to Difficult), 10, 15 or 20 questions, and the timer: quiz-bee timing (15, 30 and 60 seconds), 15, 30 or 60 seconds for every question, or no timer.</li>
+<li><b>Play:</b> tap the answer for multiple choice and true or false, or type it for identification. For multiple choice you can also type the letter.</li>
+<li><b>Points:</b> Easy 1, Average 3, Difficult 5. <b>⏭ Skip</b> gives 0 points.</li>
+<li>The Sword Drill round is only in Group Mode, because you need a Bible in your hands.</li></ul>
+<h2>Bible Climb (Millionaire-style)</h2>
+<ul><li><b>Set up:</b> choose the question language and turn the 30-second timer on or off.</li>
+<li><b>Play:</b> answer 15 questions, one step each. Steps 1 to 5 are Easy, 6 to 10 Average and 11 to 15 Difficult. Tap A–D, or type the letter or the answer itself.</li>
+<li><b>Safe steps:</b> step 5 (1,000 pts) and step 10 (32,000 pts). A wrong answer ends the climb, but you keep the points of the last safe step you passed. You can walk away at any time and keep what you have.</li>
+<li><b>Lifelines, once each:</b> ½ 50:50 removes two wrong answers, 📖 Bible hint shows where in the Bible the answer is (plus 60 seconds when the timer is on), and 🔁 Other question gives you a new question at the same level.</li></ul>
+<h2>Bible Henyo</h2>
+<ul><li><b>Set up:</b> choose the level (Easy, Average, Difficult or Mix), one category or all, 5, 10 or 15 words, the time per word (1, 1½ or 2 minutes, or no timer) and whether the letter blanks are in English or Tagalog.</li>
+<li><b>Play:</b> you see the category and a blank for each letter. Letters appear as time runs. Type your guess in English or Tagalog.</li>
+<li><b>Points:</b> each word starts at 10. You lose 1 for each letter shown (by time or by 💡 Hint) and 2 for the 📖 Bible reference. A right guess always earns at least 1 point; Pass or running out of time earns 0.</li></ul>
+<h2>Bible Sino Ako?</h2>
+<ul><li><b>Set up:</b> choose Sino Ako? (Bible people), Ano Ako? (things, places, events and animals) or both, the level, 5, 10 or 15 questions, and the language of the clues.</li>
+<li><b>Play:</b> Clue 1 shows first. Type your guess. Right on Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1.</li>
+<li>A wrong guess shows the next clue. You can also press <b>➡ Next clue</b>, or <b>🏳 Give up</b> to see the answer.</li></ul>
+<h2>Tips for typing answers</h2>
+<ul><li>Short answers work best: type the name or the word.</li><li>Spelling doesn’t have to be perfect. Small typos are usually accepted.</li><li>English or Tagalog both work, like “Moses” or “Moises”.</li><li>Missed one? Read the Bible reference that shows after the answer. That’s where the learning happens.</li></ul>
+<h2>Your score</h2>
+<p>Your best score, your last game and how many games you’ve played show at the top of each Solo Mode setup. They are saved only on your device, so there’s no account and nothing to sign up for. On another phone, or after clearing your browser, the scores start over.</p>
+<h2>Who Solo Mode is for</h2>
+<ul><li>Kids and youth who want to practice before a church quiz bee or Bible game night.</li><li>Sunday School classes: the teacher can ask everyone to play at home and bring their best score.</li><li>Anyone who wants a short Bible review on the bus, at break time or before bed.</li></ul>
+<p>Planning a daily habit? Read <a href="/guides/bible-quiz-sa-phone-para-sa-sarili/">Free Bible Quiz on Your Phone</a>.</p>
+<div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
+''', '''
+<p>May dalawang mode ang bawat Bible game sa Dunong Laro. Ang <b>Group Mode</b> ay para sa church group, sa projector o TV. Ang <b>Solo Mode</b> ay para sa isang tao na gustong maglaro nang mag-isa sa phone, tablet o laptop: babasahin mo ang tanong, ita-type ang sagot, at titingnan ng laro kung tama. Libre ito, walang sign-up, at naka-save sa device mo ang best score mo. Ganito ang Solo Mode sa bawat game.</p>
+<h2>Paano simulan ang Solo Mode</h2>
+<ol><li>Buksan ang isa sa limang Bible games: <a href="/bakbakan/play/#solo">Bible Bakbakan</a>, <a href="/quizbee/play/#solo">Bible Quiz Bee</a>, <a href="/climb/play/#solo">Bible Climb</a>, <a href="/henyo/play/#solo">Bible Henyo</a> o <a href="/sinoako/play/#solo">Bible Sino Ako?</a></li>
+<li>Sa itaas ng game page, piliin ang <b>🙋 Solo Mode</b>. (Ang <b>👥 Group Mode</b> ay para sa projector.)</li>
+<li>I-type ang pangalan mo kung gusto mo (optional ito), piliin ang settings, tapos pindutin ang <b>▶ Simulan</b>.</li>
+<li>I-type ang sagot sa box at pindutin ang <b>✓ Sagot</b> o Enter. Puwede ang English o Tagalog.</li></ol>
+<p>Inuuna ng laro ang mga tanong na hindi mo pa nalalaro, kaya bago ang tanong sa susunod mong laro.</p>
+<h2>Bible Bakbakan (Family Feud-style)</h2>
+<ul><li><b>I-set up:</b> piliin kung sino ang maglalaro (Everyone, Kids, Youth o Adults), ang question pack, 3, 5 o 10 tanong at ang wika.</li>
+<li><b>Maglaro:</b> may nakatagong top sagot ang bawat tanong. Mag-type ng hula: lalabas sa board ang tamang hula kasama ang points nito. Tapos ang tanong kapag 3 na ang maling hula, at ipapakita ng <b>🏳 Sumuko</b> ang natitirang sagot.</li>
+<li><b>Tip:</b> madalas sapat na ang isang key word. Lalabas ang “Jesus rode a donkey” kapag “donkey” ang tinype mo, at tama pa rin ang ibang anyo ng pandiwa gaya ng “nagwawagayway”.</li>
+<li>Sa Solo Mode, sample na sagot ang points, gawa ng Dunong at hindi galing sa totoong survey.</li></ul>
+<h2>Bible Quiz Bee</h2>
+<ul><li><b>I-set up:</b> piliin ang level (Easy, Average, Difficult, o Mix mula Easy hanggang Difficult), 10, 15 o 20 tanong, at ang timer: quiz-bee timing (15, 30 at 60 segundo), 15, 30 o 60 segundo sa bawat tanong, o walang timer.</li>
+<li><b>Maglaro:</b> i-tap ang sagot sa multiple choice at tama o mali, o i-type ito sa identification. Sa multiple choice, puwede ring i-type ang letra.</li>
+<li><b>Points:</b> 1 ang Easy, 3 ang Average, 5 ang Difficult. 0 points ang <b>⏭ Laktawan</b>.</li>
+<li>Sa Group Mode lang ang Sword Drill round, kasi kailangan mo ng Biblia na hawak mo.</li></ul>
+<h2>Bible Climb (Millionaire-style)</h2>
+<ul><li><b>I-set up:</b> piliin ang wika ng tanong at i-on o i-off ang 30-second timer.</li>
+<li><b>Maglaro:</b> sagutin ang 15 tanong, isang hakbang bawat isa. Easy ang hakbang 1 hanggang 5, Average ang 6 hanggang 10 at Difficult ang 11 hanggang 15. I-tap ang A–D, o i-type ang letra o ang mismong sagot.</li>
+<li><b>Safe steps:</b> hakbang 5 (1,000 pts) at hakbang 10 (32,000 pts). Kapag nagkamali, tapos na ang pag-akyat, pero iuuwi mo ang points ng huling safe step na nalampasan mo. Puwede kang tumigil anumang oras at iuwi ang hawak mo na.</li>
+<li><b>Lifelines, tig-isang beses:</b> tinatanggal ng ½ 50:50 ang dalawang maling sagot, ipinapakita ng 📖 Bible hint kung saan sa Biblia makikita ang sagot (may dagdag na 60 segundo kapag naka-on ang timer), at bibigyan ka ng 🔁 Ibang tanong ng bagong tanong sa parehong level.</li></ul>
+<h2>Bible Henyo</h2>
+<ul><li><b>I-set up:</b> piliin ang level (Easy, Average, Difficult o Mix), isang kategorya o lahat, 5, 10 o 15 salita, ang oras bawat salita (1, 1½ o 2 minuto, o walang timer), at kung English o Tagalog ang blanks ng letra.</li>
+<li><b>Maglaro:</b> makikita mo ang kategorya at may blank para sa bawat letra. May lumalabas na letra habang tumatakbo ang oras. I-type ang hula mo sa English o Tagalog.</li>
+<li><b>Points:</b> 10 ang simula ng bawat salita. Bawas 1 sa bawat letrang lumabas (dahil sa oras o sa 💡 Hint) at bawas 2 sa 📖 Bible reference. May 1 point ka man lang kapag nahulaan mo; 0 kapag nag-Pass o naubos ang oras.</li></ul>
+<h2>Bible Sino Ako?</h2>
+<ul><li><b>I-set up:</b> piliin ang Sino Ako? (tao sa Biblia), Ano Ako? (bagay, lugar, pangyayari at hayop) o pareho, ang level, 5, 10 o 15 tanong, at ang wika ng clues.</li>
+<li><b>Maglaro:</b> unang lalabas ang Clue 1. I-type ang hula mo. Tama sa Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1.</li>
+<li>Kapag mali ang hula, lalabas ang susunod na clue. Puwede mo ring pindutin ang <b>➡ Susunod na clue</b>, o ang <b>🏳 Sumuko</b> para makita ang sagot.</li></ul>
+<h2>Tips sa pag-type ng sagot</h2>
+<ul><li>Mas mabuti ang maikling sagot: i-type lang ang pangalan o ang salita.</li><li>Hindi kailangang perpekto ang spelling. Kadalasang tinatanggap ang maliit na typo.</li><li>Puwede ang English o Tagalog, gaya ng “Moses” o “Moises”.</li><li>Nagkamali? Basahin ang Bible reference na lumalabas pagkatapos ng sagot. Doon ka matututo.</li></ul>
+<h2>Ang score mo</h2>
+<p>Makikita sa itaas ng setup ng bawat Solo Mode ang best score mo, ang huli mong laro at kung ilang beses ka nang naglaro. Sa device mo lang ito naka-save, kaya walang account at walang kailangang sign-up. Sa ibang phone, o kapag nilinis ang browser, magsisimula ulit ang scores.</p>
+<h2>Para kanino ang Solo Mode</h2>
+<ul><li>Kids at youth na gustong mag-practice bago ang church quiz bee o Bible game night.</li><li>Sunday School classes: puwedeng ipalaro ng teacher sa bahay at ipadala sa klase ang best score nila.</li><li>Kahit sinong gusto ng maikling Bible review sa biyahe, sa break o bago matulog.</li></ul>
+<p>Gusto mo itong gawing araw-araw na habit? Basahin ang <a href="/guides/bible-quiz-sa-phone-para-sa-sarili/">Libreng Bible Quiz sa Phone</a>.</p>
+<div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
+''')
+G['bible-quiz-sa-phone-para-sa-sarili'] = ('''
+<p>You don’t need a group to enjoy a Bible game. With Solo Mode on Dunong Laro, you can play a short Bible quiz on your own phone, tablet or laptop, any time. It’s free, with no app to install and no sign-up. Here’s a simple way to turn it into a daily Bible review.</p>
+<p><a class="btn" href="/quizbee/play/#solo">▶ Start a Solo Quiz Bee</a></p>
+<h2>Why a short daily review helps</h2>
+<p>Bible facts stick when we see them again and again. A few minutes a day is easier to keep than one long session a week. Most questions also come with a Bible reference, so you can open your Bible and read the verse behind the answer.</p>
+<h2>A 5-minute plan for the week</h2>
+<ul><li><b>Monday:</b> Bible Quiz Bee, Easy, 10 questions.</li>
+<li><b>Tuesday:</b> Bible Sino Ako?, 5 Bible people.</li>
+<li><b>Wednesday:</b> Bible Henyo, 5 words.</li>
+<li><b>Thursday:</b> Bible Quiz Bee, Average, 10 questions.</li>
+<li><b>Friday:</b> Bible Bakbakan, 3 questions.</li>
+<li><b>Saturday:</b> Bible Climb. How high can you go?</li>
+<li><b>Sunday:</b> rest, or play together with your family after church in Group Mode.</li></ul>
+<p>Each game remembers what you’ve already played and gives you new questions first. How each game works is in the <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Solo Mode guide</a>.</p>
+<h2>For Sunday School teachers and youth leaders</h2>
+<ul><li>Give a weekly challenge: “Play Bible Climb in Solo Mode and bring your best score next Sunday.”</li>
+<li>Match the game to the lesson: Sino Ako? for a lesson about a Bible person, or Quiz Bee before your church quiz bee.</li>
+<li>Scores stay on each player’s own device, so kids can just show their screen. There’s no class list or account to set up.</li>
+<li>For a game the whole class plays together, switch to Group Mode on a projector or TV.</li></ul>
+<h2>For families</h2>
+<ul><li>Take turns on one phone and compare scores at dinner.</li>
+<li>Let younger kids choose Easy, and older kids Average or Difficult.</li>
+<li>After a hard question, read the Bible reference out loud together.</li></ul>
+<h2>Good habits</h2>
+<ul><li>Keep it short. One game is enough: the goal is to know God’s Word, not to beat a high score.</li>
+<li>For kids, let an adult set the time limit. See <a href="/guides/ligtas-na-online-games-para-sa-bata/">Safe Online Games for Kids</a>.</li>
+<li>When you miss a question, read the verse. That’s where the learning happens.</li></ul>
+<div class="verse">“Thy word have I hid in mine heart, that I might not sin against thee.” (Psalm 119:11)</div>
+''', '''
+<p>Hindi mo kailangan ng grupo para mag-enjoy sa Bible game. Gamit ang Solo Mode ng Dunong Laro, puwede kang maglaro ng maikling Bible quiz sa sarili mong phone, tablet o laptop, anumang oras. Libre ito, walang app na ii-install at walang sign-up. Ganito ito gawing araw-araw na Bible review.</p>
+<p><a class="btn" href="/quizbee/play/#solo">▶ Simulan ang Solo Quiz Bee</a></p>
+<h2>Bakit nakakatulong ang maikling review araw-araw</h2>
+<p>Mas natatandaan natin ang Bible facts kapag paulit-ulit natin itong nakikita. Mas madaling ituloy ang ilang minuto araw-araw kaysa sa isang mahabang session bawat linggo. May Bible reference din ang karamihan ng tanong, kaya puwede mong buksan ang Biblia mo at basahin ang talata sa likod ng sagot.</p>
+<h2>5-minutong plano para sa isang linggo</h2>
+<ul><li><b>Lunes:</b> Bible Quiz Bee, Easy, 10 tanong.</li>
+<li><b>Martes:</b> Bible Sino Ako?, 5 tao sa Biblia.</li>
+<li><b>Miyerkules:</b> Bible Henyo, 5 salita.</li>
+<li><b>Huwebes:</b> Bible Quiz Bee, Average, 10 tanong.</li>
+<li><b>Biyernes:</b> Bible Bakbakan, 3 tanong.</li>
+<li><b>Sabado:</b> Bible Climb. Gaano kataas ang kaya mo?</li>
+<li><b>Linggo:</b> pahinga, o maglaro kasama ang pamilya pagkatapos ng service gamit ang Group Mode.</li></ul>
+<p>Naaalala ng bawat game ang nalaro mo na at inuuna ang bagong tanong. Nasa <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">gabay sa Solo Mode</a> kung paano laruin ang bawat isa.</p>
+<h2>Para sa Sunday School teachers at youth leaders</h2>
+<ul><li>Magbigay ng weekly challenge: “Laruin ang Bible Climb sa Solo Mode at dalhin ang best score mo sa susunod na Linggo.”</li>
+<li>Itugma ang game sa lesson: Sino Ako? para sa lesson tungkol sa isang tao sa Biblia, o Quiz Bee bago ang church quiz bee ninyo.</li>
+<li>Nasa sariling device ng bawat player ang score, kaya ipakita lang ng kids ang screen nila. Walang class list o account na kailangang i-set up.</li>
+<li>Para sa larong sabay-sabay ang buong klase, lumipat sa Group Mode sa projector o TV.</li></ul>
+<h2>Para sa pamilya</h2>
+<ul><li>Magsalitan sa iisang phone at ikumpara ang scores sa hapunan.</li>
+<li>Easy ang piliin ng maliliit na bata, at Average o Difficult ang mas malalaki.</li>
+<li>Pagkatapos ng mahirap na tanong, sabay-sabay na basahin nang malakas ang Bible reference.</li></ul>
+<h2>Magandang habits</h2>
+<ul><li>Gawing maikli. Sapat na ang isang laro: ang layunin ay makilala ang Salita ng Diyos, hindi lang talunin ang high score.</li>
+<li>Para sa kids, hayaang magtakda ng oras ang isang adult. Basahin ang <a href="/guides/ligtas-na-online-games-para-sa-bata/">Ligtas na Online Games para sa Bata</a>.</li>
+<li>Kapag nagkamali, basahin ang talata. Doon ka matututo.</li></ul>
+<div class="verse">“Thy word have I hid in mine heart, that I might not sin against thee.” (Psalm 119:11)</div>
 ''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]

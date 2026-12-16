@@ -257,11 +257,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .kindpick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kindpick label{flex:1 1 130px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;cursor:pointer;background:#fff}.kindpick label:has(input:checked){border-color:var(--gold);background:#fff8e6}.kindpick input{width:18px;height:18px}
 #newChurch .k-person{display:none}#newChurch.person .k-person{display:inline}#newChurch.person .k-church{display:none}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
+.ctrl .more{display:none}
 @media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
-#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(var(--ctrlh,62px) + 8px)}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
-#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#board .ctrl::-webkit-scrollbar{display:none}
+#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:wrap;justify-content:center;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+#board .ctrl:not(.open) .sec{display:none!important}
+#board .ctrl .more{display:inline-block}
 #board .ctrl>*{flex:none;white-space:nowrap}
 #board .ctrl button{padding:6px 10px;font-size:13px;min-height:42px}
 #board .ctrl kbd{display:none}
@@ -304,7 +306,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 /* setup lists on phones: question text gets the full width, buttons go below */
 @media(max-width:560px){.rows li{flex-wrap:wrap;gap:6px 8px}.rows .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rows .q+*{margin-left:auto}}
 /* settings table on phones: time chips go below the number box */
-@media(max-width:560px){.settings td,.settings th{padding:6px 4px}.settings input{width:62px}.settings td[style*=nowrap]{white-space:normal!important}.settings .tchips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}.settings .tchips .chip{margin:0}}
+@media(max-width:560px){.settings td,.settings th{padding:6px 4px}.settings input{width:62px}.settings td[style*=nowrap]{white-space:normal!important}.settings .tchips{display:grid;grid-template-columns:repeat(2,max-content);gap:4px;margin:6px 0 0}.settings .tchips .chip{margin:0;padding:3px 8px;font-size:12px;text-align:center}.settings{width:100%}.settings td:first-child,.settings th:first-child,.settings td:nth-child(2),.settings th:nth-child(2){width:1%}}
 /* ---------- Solo Mode ---------- */
 .solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
 @media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}
@@ -645,6 +647,7 @@ var lang = function () { return R.getAttribute('data-lang') === 'en' ? 'en' : 't
 var L = function (en, tl) { return lang() === 'en' ? en : tl; };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function T(en, tl) { return '<span class="l-en">' + en + '</span><span class="l-tl">' + tl + '</span>'; }
+var TOUCH = !!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches); // phone or tablet with no keyboard
 function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 var toastT;
@@ -831,10 +834,10 @@ function renderBoard(fx) {
       if (ans) h += '<div class="answer"><b>' + tA(q) + '</b>' + (q.ref ? '<small>📖 ' + esc(q.ref) + '</small>' : '') + '</div>';
       else if (peek) h += '<div class="peekans">' + T('Answer: ', 'Sagot: ') + tA(q) + '</div>';
     }
-    if (Q.phase === 'ask') { main = '⏱ ' + T('Start timer', 'Simulan ang timer'); hint = T('Read the question, then press Space to start the timer.', 'Basahin ang tanong, tapos pindutin ang Space para simulan ang timer.'); }
+    if (Q.phase === 'ask') { main = '⏱ ' + T('Start timer', 'Simulan ang timer'); hint = TOUCH ? T('Read the question, then tap ⏱ Start timer.', 'Basahin ang tanong, tapos i-tap ang ⏱ Simulan ang timer.') : T('Read the question, then press Space to start the timer.', 'Basahin ang tanong, tapos pindutin ang Space para simulan ang timer.'); }
     else if (Q.phase === 'time') { main = '✋ ' + T('Stop', 'Itigil'); hint = T('Teams write their answers…', 'Isinusulat ng teams ang sagot…'); }
     else if (Q.phase === 'up') { main = '👁 ' + T('Show answer', 'Ipakita ang sagot'); h = '<div class="bigmsg" style="font-size:clamp(24px,7vh,80px)">' + T('Time’s up!', 'Tapos na ang oras!') + '<small>' + T('Raise your boards!', 'Itaas ang boards!') + '</small></div>' + h; hint = ''; }
-    else { main = T('Next', 'Susunod') + ' ▶'; hint = T('Tap the teams that got it right (or press 1–9, 0).', 'I-tap ang teams na tama (o pindutin ang 1–9, 0).'); }
+    else { main = T('Next', 'Susunod') + ' ▶'; hint = TOUCH ? T('Tap the teams that got it right.', 'I-tap ang teams na tama.') : T('Tap the teams that got it right (or press 1–9, 0).', 'I-tap ang teams na tama (o pindutin ang 1–9, 0).'); }
   } else if (st.k === 'drill') {
     var it = Q.drill.items[st.i];
     if (Q.phase === 'att') { h = '<div class="bigmsg">' + T('Attention!', 'Attention!') + '<small>' + T('Bibles closed, held at your side.', 'Sarado ang Biblia, nasa tagiliran.') + '</small></div>'; main = '⚔️ ' + T('Draw swords', 'Draw swords'); }
@@ -863,7 +866,7 @@ function renderBoard(fx) {
   drawClock();
   // overlays
   var ts = $('board').querySelector('.titlescr');
-  if (Q.title) { if (!ts) { ts = document.createElement('div'); ts.className = 'titlescr'; ts.onclick = mainAction; $('board').appendChild(ts); } ts.innerHTML = '<i>🐝⚔️📖</i><b>BIBLE<br>QUIZ BEE</b><span>' + T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula') + '</span>'; } else if (ts) ts.remove();
+  if (Q.title) { if (!ts) { ts = document.createElement('div'); ts.className = 'titlescr'; ts.onclick = mainAction; $('board').appendChild(ts); } ts.innerHTML = '<i>🐝⚔️📖</i><b>BIBLE<br>QUIZ BEE</b><span>' + (TOUCH ? T('Tap to start', 'I-tap para magsimula') : T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula')) + '</span>'; } else if (ts) ts.remove();
   var sc = $('board').querySelector('.scores');
   var showSc = Q.scores || (st.k === 'end' && fx && String(fx).indexOf('win') === 0);
   if (Q.scores) {
@@ -1608,5 +1611,19 @@ route();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
+<script>/* Phone fit: extra buttons go under "⋯ More" so the bar stays short; --ctrlh keeps the board clear of it */
+(function () {
+  var c = document.getElementById('ctrl'); if (!c) return;
+  ['cPrev', 'cPlus', 'cScores', 'cUndo', 'cTwo', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
+  var m = document.createElement('button'); m.type = 'button'; m.id = 'cMore'; m.className = 'more'; m.setAttribute('aria-expanded', 'false');
+  m.innerHTML = '⋯ <span class="l-en">More</span><span class="l-tl">Iba pa</span>';
+  m.onclick = function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  c.appendChild(m);
+  c.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.sec'); if (b) { c.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); } });
+  function fit() { document.documentElement.style.setProperty('--ctrlh', c.offsetHeight + 'px'); }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(c);
+  window.addEventListener('resize', fit); fit();
+})();
+</script>
 </body>
 </html>

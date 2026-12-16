@@ -200,11 +200,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media(prefers-reduced-motion:reduce){.ov.title .go,.clue.in,.answer{animation:none}}
 .step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
+.ctrl .more{display:none}
 @media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
-#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(var(--ctrlh,62px) + 8px)}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
-#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#board .ctrl::-webkit-scrollbar{display:none}
+#board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:wrap;justify-content:center;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+#board .ctrl:not(.open) .sec{display:none!important}
+#board .ctrl .more{display:inline-block}
 #board .ctrl>*{flex:none;white-space:nowrap}
 #board .ctrl button{padding:6px 10px;font-size:13px;min-height:42px}
 #board .ctrl kbd{display:none}
@@ -541,6 +543,7 @@ var lang = function () { return R.getAttribute('data-lang') === 'en' ? 'en' : 't
 var L = function (en, tl) { return lang() === 'en' ? en : tl; };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function T(en, tl) { return '<span class="l-en">' + en + '</span><span class="l-tl">' + tl + '</span>'; }
+var TOUCH = !!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches); // phone or tablet with no keyboard
 function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 var toastT;
@@ -715,7 +718,7 @@ function renderBoard(fx) {
   ['ovt', 'ovs'].forEach(function (id) { var e = $(id); if (e) e.remove(); });
   if (A.title) {
     var o = document.createElement('div'); o.className = 'ov title'; o.id = 'ovt'; o.onclick = mainAction;
-    o.innerHTML = '<p>' + (A.kind === 'what' ? '📦 Ano Ako?' : A.kind === 'both' ? '🙋 Sino Ako? · 📦 Ano Ako?' : '🙋 Sino Ako?') + ' · ' + (g ? g.items.length : A.rounds) + ' ' + T('questions', 'tanong') + '</p><div class="go">' + T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula') + '</div>';
+    o.innerHTML = '<p>' + (A.kind === 'what' ? '📦 Ano Ako?' : A.kind === 'both' ? '🙋 Sino Ako? · 📦 Ano Ako?' : '🙋 Sino Ako?') + ' · ' + (g ? g.items.length : A.rounds) + ' ' + T('questions', 'tanong') + '</p><div class="go">' + (TOUCH ? T('Tap to start', 'I-tap para magsimula') : T('Tap or press any key to start', 'I-tap o pumindot ng kahit anong key para magsimula')) + '</div>';
     $('board').appendChild(o);
   }
   // scoreboard
@@ -753,7 +756,7 @@ function renderBoard(fx) {
   if (g.phase === 'clues') {
     if (A.guess === 'turns') hint = T('<b>' + esc(tname(g.turn)) + '</b>, ' + (kind === 'what' ? 'what' : 'who') + ' am I? Answer now for ' + pts(g.shown) + ' points, or say “Pass”.', '<b>' + esc(tname(g.turn)) + '</b>, ' + (kind === 'what' ? 'ano' : 'sino') + ' ako? Sumagot ngayon para sa ' + pts(g.shown) + ' points, o sabihin ang “Pass”.');
     else hint = T('Know the answer? Raise your hand! Right now = ' + pts(g.shown) + ' points.', 'Alam mo ang sagot? Magtaas ng kamay! Tama ngayon = ' + pts(g.shown) + ' points.');
-  } else hint = g.idx + 1 >= g.items.length ? T('Last question done. Press Space for the final scores.', 'Tapos na ang huling tanong. Pindutin ang Space para sa final scores.') : T('Press Space for the next question.', 'Pindutin ang Space para sa susunod na tanong.');
+  } else hint = g.idx + 1 >= g.items.length ? (TOUCH ? T('Last question done. Tap 🏆 Final scores.', 'Tapos na ang huling tanong. I-tap ang 🏆 Final scores.') : T('Last question done. Press Space for the final scores.', 'Tapos na ang huling tanong. Pindutin ang Space para sa final scores.')) : (TOUCH ? T('Tap ▶ Next question.', 'I-tap ang ▶ Susunod na tanong.') : T('Press Space for the next question.', 'Pindutin ang Space para sa susunod na tanong.'));
   $('hint').innerHTML = hint;
   ctrl(g);
   if (A.scores) showScores();
@@ -766,7 +769,7 @@ function ctrl(g) {
     : (g.idx + 1 >= g.items.length ? '🏆 ' + T('Final scores', 'Final scores') : '▶ ' + T('Next question', 'Susunod na tanong')) + ' <kbd>Space</kbd>';
   var show = clues && t >= 0;
   $('cSelLbl').classList.toggle('hide', !clues);
-  $('cSelLbl').innerHTML = !clues ? '' : t >= 0 ? esc(tname(t)) + ':' : T('Who answered? Press 1–' + Math.min(9, nTeams()), 'Sinong sumagot? Pindutin ang 1–' + Math.min(9, nTeams()));
+  $('cSelLbl').innerHTML = !clues ? '' : t >= 0 ? esc(tname(t)) + ':' : (TOUCH ? T('Who answered? Tap the team.', 'Sinong sumagot? I-tap ang team.') : T('Who answered? Press 1–' + Math.min(9, nTeams()), 'Sinong sumagot? Pindutin ang 1–' + Math.min(9, nTeams())));
   $('cRight').classList.toggle('hide', !show); $('cWrong').classList.toggle('hide', !show);
   $('cWrong').innerHTML = '✗ ' + (A.guess === 'turns' ? T('Wrong / Pass', 'Mali / Pass') : T('Wrong', 'Mali')) + ' <kbd>X</kbd>';
   $('cReveal').classList.toggle('hide', !clues); $('cSwap').classList.toggle('hide', !clues || g.shown > 1);
@@ -1259,5 +1262,19 @@ route();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
+<script>/* Phone fit: extra buttons go under "⋯ More" so the bar stays short; --ctrlh keeps the board clear of it */
+(function () {
+  var c = document.getElementById('ctrl'); if (!c) return;
+  ['cScores', 'cUndo', 'cTwo', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
+  var m = document.createElement('button'); m.type = 'button'; m.id = 'cMore'; m.className = 'more'; m.setAttribute('aria-expanded', 'false');
+  m.innerHTML = '⋯ <span class="l-en">More</span><span class="l-tl">Iba pa</span>';
+  m.onclick = function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  c.appendChild(m);
+  c.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.sec'); if (b) { c.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); } });
+  function fit() { document.documentElement.style.setProperty('--ctrlh', c.offsetHeight + 'px'); }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(c);
+  window.addEventListener('resize', fit); fit();
+})();
+</script>
 </body>
 </html>
