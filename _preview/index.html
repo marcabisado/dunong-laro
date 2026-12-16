@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen test (temporary)</title>
+<style>
+body{margin:0;font:14px system-ui;background:#ddd}
+#bar{display:flex;gap:6px;flex-wrap:wrap;padding:6px;background:#222;color:#fff;align-items:center}
+#bar input{width:330px}
+#wrap{padding:8px;transform-origin:0 0}
+iframe{border:2px solid #000;background:#fff;display:block}
+#out{white-space:pre-wrap;font:12px monospace;background:#fff;padding:6px;margin:6px;max-height:40vh;overflow:auto}
+</style></head><body>
+<div id="bar">
+<input id="u" value="/henyo/play/"> w<input id="w" size="4" value="375"> h<input id="h" size="4" value="740"> zoom<input id="z" size="3" value="1">
+<button onclick="go()">Load</button><button onclick="chk()">Check</button>
+</div>
+<div id="out">-</div>
+<div id="wrap"><iframe id="f"></iframe></div>
+<script>
+var P=new URLSearchParams(location.search);
+['u','w','h','z'].forEach(function(k){if(P.get(k))document.getElementById(k).value=P.get(k)});
+function go(){var f=document.getElementById('f');f.style.width=w.value+'px';f.style.height=h.value+'px';document.getElementById('wrap').style.transform='scale('+z.value+')';f.src=u.value}
+function vis(el,win){var s=win.getComputedStyle(el);if(s.display=='none'||s.visibility=='hidden'||+s.opacity==0)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function name(el){return el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+(el.className&&typeof el.className=='string'?'.'+el.className.trim().split(/\s+/).join('.'):'')}
+function chk(){var f=document.getElementById('f'),d=f.contentDocument,win=f.contentWindow,W=win.innerWidth,H=win.innerHeight,out=[];
+ var leaves=[];d.querySelectorAll('body *').forEach(function(el){if(!vis(el,win))return;var hasText=[].some.call(el.childNodes,function(n){return n.nodeType==3&&n.textContent.trim()});
+  var s=win.getComputedStyle(el),r=el.getBoundingClientRect();
+  if(hasText){leaves.push([el,r]);
+   if((s.overflow+s.overflowX).indexOf('hidden')>=0||s.textOverflow=='ellipsis'){if(el.scrollWidth>el.clientWidth+2)out.push('CLIPPED-X '+name(el)+' "'+el.textContent.trim().slice(0,40)+'" '+el.scrollWidth+'>'+el.clientWidth)}
+   if(el.scrollHeight>el.clientHeight+4&&s.overflowY=='hidden')out.push('CLIPPED-Y '+name(el)+' "'+el.textContent.trim().slice(0,40)+'"')}
+  if(hasText&&(r.right>W+1||r.left<-1))out.push('OFFSCREEN-X '+name(el)+' "'+el.textContent.trim().slice(0,40)+'" ['+Math.round(r.left)+','+Math.round(r.right)+'] W='+W)});
+ // text overlap via text node ranges
+ var rs=[];leaves.forEach(function(p){var el=p[0];[].forEach.call(el.childNodes,function(n){if(n.nodeType==3&&n.textContent.trim()){var rg=d.createRange();rg.selectNodeContents(n);[].forEach.call(rg.getClientRects(),function(r){if(r.width>1&&r.height>1)rs.push([el,r,n.textContent.trim().slice(0,30)])})}})});
+ var seen=0;for(var i=0;i<rs.length;i++)for(var j=i+1;j<rs.length;j++){var a=rs[i],b=rs[j];if(a[0]===b[0])continue;var ix=Math.min(a[1].right,b[1].right)-Math.max(a[1].left,b[1].left),iy=Math.min(a[1].bottom,b[1].bottom)-Math.max(a[1].top,b[1].top);
+  if(ix>3&&iy>3){ // ignore if one is in a different stacking layer fully covering (fixed overlays)
+   if(seen++<60)out.push('OVERLAP "'+a[2]+'" ('+name(a[0])+') x "'+b[2]+'" ('+name(b[0])+')')}}
+ out.unshift('viewport '+W+'x'+H+' docW='+d.documentElement.scrollWidth+' problems='+out.length+' overlaps='+seen);
+ document.getElementById('out').textContent=out.join('\n')}
+if(P.get('u'))go();
+</script></body></html>
