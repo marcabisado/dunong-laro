@@ -107,7 +107,7 @@ function laptopBox(state, err) {
       '<div class="dr-code">' + code + '</div>' +
       '<p class="dr-st" id="drSt">⏳ ' + L('Waiting for your phone…', 'Hinihintay ang phone mo…') + '</p>' +
       '<small>' + L('Tip: scan before you show this screen on the TV, so only your phone links. Only one phone can link. The phone and the laptop both need internet (Wi-Fi or mobile data).',
-        'Tip: I-scan muna bago i-project sa TV, para phone mo lang ang maka-link. Isang phone lang ang puwedeng maka-link. Kailangan ng internet ang phone at laptop (Wi-Fi o mobile data).') + '</small>';
+        'Tip: I-scan muna bago i-project sa TV, para phone mo lang ang maka-link. Isang phone lang ang puwedeng maka-link. Kailangan ng internet ang phone at laptop (Wi-Fi o mobile data).') + ' <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/" target="_blank" rel="noopener">' + L('Read the guide', 'Basahin ang gabay') + '</a></small>';
   } else if (state === 'wait') {
     h += '<div class="dr-spin"></div><p>' + L('Making your code…', 'Ginagawa ang code mo…') + '</p>';
   } else {

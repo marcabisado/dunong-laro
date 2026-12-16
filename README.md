@@ -41,6 +41,8 @@ On phones the less-used buttons (Undo, Scores, Two screens, Sound, Fullscreen an
 
 ### Phone remote (all 5 Bible games)
 
+Guide page: `/guides/paano-gamitin-ang-phone-remote-sa-bible-games/` (linked from the 5 game pages, the guides list, the QR box and `/r/`).
+
 Group Mode has a **📱 Phone remote** button next to Two screens. The laptop shows a QR code and a 6-character code (first letter = game: B Bakbakan, Q Quiz Bee, C Climb, H Henyo, S Sino Ako). The host scans it, or opens `laro.dunong.org/r` and types the code; the phone becomes the host screen (answers and buttons) and the laptop becomes the TV view (no answers, no controls, a small "Naka-link ang phone / Ibalik sa laptop" chip). Without a phone, Group Mode works exactly as before.
 
 - Code: `remote/remote.js` (`window.DunongRemote`), with vendored `remote/peerjs.min.js` (PeerJS 1.5.5, MIT) and `remote/qrcode.min.js`. Each play page wraps its BroadcastChannel in `DunongRemote.chan(name)` and calls `DunongRemote.attach({get,set,tv,host})`, so the existing Two screens messages travel over the network instead.
