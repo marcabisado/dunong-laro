@@ -77,7 +77,7 @@ function css() {
     '.dr-chip{position:fixed;left:10px;bottom:10px;z-index:9980;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 6px 5px 12px;font:600 13px/1.2 system-ui,sans-serif;transition:opacity .6s;opacity:1}' +
     '.dr-chip.dim{opacity:.18}.dr-chip button{font:inherit;font-size:12px;border:0;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}' +
     '.dr-pill{position:fixed;top:6px;right:6px;z-index:9980;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:3px 4px 3px 10px;font:600 12px/1.2 system-ui,sans-serif}' +
-    '.dr-pill i{width:8px;height:8px;border-radius:50%;background:#3ccf6a;display:inline-block;margin-right:4px}.dr-pill.lost i{background:#f2a33a}' +
+    '.dr-pill i{width:8px;height:8px;border-radius:50%;background:#3ccf6a;display:inline-block;margin-right:4px}.dr-pill.lost i{background:#f2a33a}.dr-pill b{font-weight:600}.dr-pill.mini b{display:none}.dr-pill span{cursor:pointer}.dr-phone #hostTag{display:none!important}' +
     '.dr-pill button{font:inherit;border:0;background:transparent;color:#fff;font-size:15px;line-height:1;padding:4px 7px;cursor:pointer;opacity:.85}' +
     '.dr-phone #cTwo,.dr-phone #cPhone,.dr-phone #fmTwo{display:none!important}' +
     '.dr-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9995;background:#14203a;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px/1.35 system-ui,sans-serif;max-width:90vw;text-align:center}';
@@ -279,12 +279,15 @@ function phoneEnded() {
   cover('<p>' + L('The laptop took back the controls. The phone remote has ended.', 'Kinuha ulit ng laptop ang kontrol. Tapos na ang phone remote.') + '</p>', '<div class="dr-btns"><button class="dr-btn go" id="drQuit">OK</button></div>');
   q('drQuit').onclick = phoneLeave;
 }
+var pillT = 0;
 function pill() {
   if (role !== 'phone' || ended) return; css();
   var p = q('drPill');
   if (!p) { p = el('div', 'dr-pill'); p.id = 'drPill'; document.body.appendChild(p); }
-  p.classList.toggle('lost', !linked);
-  p.innerHTML = '<span><i></i>' + (linked ? L('Linked to TV', 'Naka-link sa TV') : L('Reconnecting…', 'Kumokonekta ulit…')) + '</span><button type="button" id="drEnd" aria-label="' + L('End phone remote', 'Tapusin ang phone remote') + '">✕</button>';
+  p.classList.toggle('lost', !linked); p.classList.remove('mini'); clearTimeout(pillT);
+  if (linked) pillT = setTimeout(function () { p.classList.add('mini'); }, 5000); // shrink to a dot so it does not cover the scores
+  p.innerHTML = '<span><i></i><b>' + (linked ? L('Linked to TV · only you see the answers', 'Naka-link sa TV · ikaw lang ang may sagot') : L('Reconnecting…', 'Kumokonekta ulit…')) + '</b></span><button type="button" id="drEnd" aria-label="' + L('End phone remote', 'Tapusin ang phone remote') + '">✕</button>';
+  p.firstChild.onclick = function () { pill(); };
   q('drEnd').onclick = function () {
     if (!confirm(L('End the phone remote? The laptop will get the controls back.', 'Tapusin ang phone remote? Babalik sa laptop ang kontrol.'))) return;
     send({ t: 'bye' }); setTimeout(phoneLeave, 500);
