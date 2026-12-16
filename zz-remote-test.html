@@ -5,9 +5,27 @@
 #bar{position:fixed;bottom:4px;left:8px;background:#fff;padding:4px 8px}</style></head><body>
 <div><b>Laptop 1280x720 (75%)</b><div class="lap"><iframe id="L"></iframe></div></div>
 <div><b>Phone 375x667</b><div class="ph"><iframe id="P"></iframe></div></div>
-<div id="bar"><button id="go">Link phone</button> <span id="info"></span></div>
+<div id="bar"><button id="go">Link phone</button> <span id="info"></span> <button id="rtc">RTC test</button><pre id="log" style="max-height:200px;overflow:auto;margin:0;font-size:11px"></pre></div>
 <script>
 var g=new URLSearchParams(location.search).get('g')||'bakbakan', base=location.pathname.replace(/zz-remote-test\.html$/,'')+g+'/play/index.html';
 document.getElementById('L').src=base+'#home';
 document.getElementById('go').onclick=function(){var d=document.getElementById('L').contentDocument, c=d.querySelector('.dr-code'); if(!c){document.getElementById('info').textContent='no code yet';return;} document.getElementById('info').textContent=c.textContent; document.getElementById('P').src=base+'?remote='+c.textContent.trim();};
+
+function lg(m){document.getElementById('log').textContent+=m+'\n';}
+document.getElementById('rtc').onclick=function(){
+ lg('loopback start');
+ var a=new RTCPeerConnection(),b=new RTCPeerConnection();
+ a.onicecandidate=function(e){if(e.candidate){lg('a cand '+e.candidate.candidate.slice(0,60));b.addIceCandidate(e.candidate);}};
+ b.onicecandidate=function(e){if(e.candidate)a.addIceCandidate(e.candidate);};
+ a.oniceconnectionstatechange=function(){lg('a ice '+a.iceConnectionState);};
+ var ch=a.createDataChannel('x');ch.onopen=function(){lg('LOOPBACK OPEN');};
+ a.createOffer().then(function(o){return a.setLocalDescription(o);}).then(function(){return b.setRemoteDescription(a.localDescription);}).then(function(){return b.createAnswer();}).then(function(x){return b.setLocalDescription(x);}).then(function(){return a.setRemoteDescription(b.localDescription);}).catch(function(e){lg('err '+e);});
+ var sc=document.createElement('script');sc.src='remote/peerjs.min.js';sc.onload=function(){
+  var id='dunong-laro-T'+Math.random().toString(36).slice(2,8);
+  var p1=new Peer(id,{debug:2}),p2;
+  p1.on('open',function(){lg('p1 open');p2=new Peer({debug:2});p2.on('open',function(){lg('p2 open');var c=p2.connect(id,{reliable:true});c.on('open',function(){lg('PEERJS OPEN');c.send('hi');});c.on('error',function(e){lg('c err '+e);});});p2.on('error',function(e){lg('p2 err '+e.type);});});
+  p1.on('connection',function(c){lg('p1 got conn');c.on('data',function(d){lg('p1 data '+d);});});
+  p1.on('error',function(e){lg('p1 err '+e.type);});
+ };document.body.appendChild(sc);
+};
 </script></body></html>
