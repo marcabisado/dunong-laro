@@ -200,7 +200,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media(prefers-reduced-motion:reduce){.ov.title .go,.clue.in,.answer{animation:none}}
 .step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 #board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
 #board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -210,7 +210,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 #board .ctrl kbd{display:none}
 #board .hint{font-size:12px;line-height:1.35}
 }
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 .ctrl .go{order:-1}
 .btop{padding:12px 14px 0;gap:8px 12px}
 .bwho{font-size:clamp(22px,min(7vw,8vh),34px)}
@@ -219,13 +219,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .worth b{font-size:clamp(22px,min(7vw,8vh),32px)}
 .worth small{font-size:10px}
 .stage{min-height:auto;overflow:visible;justify-content:flex-start;gap:8px;padding:12px 14px}
-.clue{font-size:clamp(14px,min(4.2vw,4.6vh),20px);padding:8px 10px;gap:10px;border-radius:12px}
+.clue{font-size:clamp(14px,min(4.2vw,4.6vh),28px);padding:8px 10px;gap:10px;border-radius:12px}
 .clue .cn{width:30px;height:30px;min-width:30px;min-height:30px;font-size:15px}
 .clue .cp{display:none}
 .stage.rev .clue{padding:5px 10px;font-size:13px}.stage.rev .clue .cn{width:24px;height:24px;min-width:24px;min-height:24px;font-size:12px}
 .answer{width:100%;padding:14px 14px;border-radius:18px;box-shadow:0 0 0 5px var(--lime),0 14px 30px rgba(0,0,0,.45)}
 .answer .ak{font-size:12px}
-.answer .aw{font-size:clamp(22px,min(8vw,9vh),44px)}
+.answer .aw{font-size:clamp(22px,min(8vw,9vh),60px)}
 .answer .aw2{font-size:clamp(14px,4vw,20px)}
 .answer .ar{font-size:12px}
 .answer .res{font-size:14px;padding:3px 14px}

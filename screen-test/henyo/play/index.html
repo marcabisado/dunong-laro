@@ -178,7 +178,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media(prefers-reduced-motion:reduce){.timer.low b,.ov.title .go,.wcard .stamp{animation:none}}
 .step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 #board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
 #board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -188,7 +188,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 #board .ctrl kbd{display:none}
 #board .hint{font-size:12px;line-height:1.35}
 }
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 .ctrl .go{order:-2}.ctrl .ok{order:-1}
 .btop{padding:12px 14px 0;gap:10px}
 .bteam{font-size:clamp(15px,min(5vw,5.4vh),26px)}
@@ -197,7 +197,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .stage{min-height:auto;overflow:visible;gap:12px;padding:16px 14px 12px}
 .catlbl{font-size:clamp(13px,min(3.8vw,4vh),18px)}
 .wcard{width:100%;min-height:min(30vh,220px);padding:22px 16px 26px;border-radius:22px;box-shadow:0 0 0 5px var(--lime),0 14px 30px rgba(0,0,0,.4)}
-.wcard .w{font-size:clamp(24px,min(9vw,11vh),54px)}
+.wcard .w{font-size:clamp(24px,min(9vw,11vh),72px)}
 .wcard .w2{font-size:clamp(14px,min(4.2vw,4.6vh),22px)}
 .wcard .ref{font-size:12px;bottom:6px;right:12px}
 .wcard .lv{top:-12px;font-size:12px;padding:2px 12px}

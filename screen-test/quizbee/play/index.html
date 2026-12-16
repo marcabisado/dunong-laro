@@ -257,7 +257,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .kindpick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kindpick label{flex:1 1 130px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;cursor:pointer;background:#fff}.kindpick label:has(input:checked){border-color:var(--gold);background:#fff8e6}.kindpick input{width:18px;height:18px}
 #newChurch .k-person{display:none}#newChurch.person .k-person{display:inline}#newChurch.person .k-church{display:none}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 #board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
 #board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -267,7 +267,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 #board .ctrl kbd{display:none}
 #board .hint{font-size:12px;line-height:1.35}
 }
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 .ctrl .main{order:-1}
 .bhead{padding:12px 14px 0;gap:10px}
 .rname{font-size:clamp(14px,min(4.4vw,5vh),24px)}
@@ -275,12 +275,12 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .clock{width:58px;height:58px;min-width:58px;min-height:58px;font-size:22px;flex:none}
 .clock::after{inset:6px}
 .stage{flex:1 0 auto;padding:10px 14px 12px;gap:12px}
-.qtext{font-size:clamp(18px,min(5.6vw,6vh),30px)}
+.qtext{font-size:clamp(18px,min(5.6vw,6vh),42px)}
 .choices{gap:8px}
-.choice{font-size:clamp(15px,min(4.3vw,4.6vh),21px);padding:9px 10px;gap:10px;border-width:2px;border-radius:12px}
+.choice{font-size:clamp(15px,min(4.3vw,4.6vh),30px);padding:9px 10px;gap:10px;border-width:2px;border-radius:12px}
 .choice i{width:32px;height:32px;min-width:32px;min-height:32px}
 .answer{padding:10px 18px;border-width:3px;border-radius:14px}
-.answer b{font-size:clamp(20px,min(7vw,8vh),38px)}
+.answer b{font-size:clamp(20px,min(7vw,8vh),52px)}
 .answer small{font-size:clamp(13px,min(3.6vw,4vh),18px)}
 .peekans{font-size:13px}
 .bigmsg{font-size:clamp(26px,min(10vw,12vh),56px)}

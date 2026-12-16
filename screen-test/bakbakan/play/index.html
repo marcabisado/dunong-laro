@@ -297,7 +297,7 @@ body.svmode #packList .pk small{display:none}
 #sheet{display:none}
 @media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:13pt/1.4 Outfit,sans-serif;color:#000}#sheet h2{margin:16px 0 4px;font-size:15pt}#sheet ol{margin:0}}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 #board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
 #board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -307,7 +307,7 @@ body.svmode #packList .pk small{display:none}
 #board .ctrl kbd{display:none}
 #board .hint{font-size:12px;line-height:1.35}
 }
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 .bhead{padding:12px 10px 0;gap:8px}
 .team{padding:6px 10px;gap:8px;border-width:3px;border-radius:12px;min-width:0}
 .team .nm{font-size:clamp(12px,min(3.6vw,4vh),18px)}
@@ -315,7 +315,7 @@ body.svmode #packList .pk small{display:none}
 .bank{min-width:0;padding:4px 10px;border-radius:12px;box-shadow:0 4px 0 var(--gold2)}
 .bank small{font-size:10px}
 .bank b{font-size:clamp(20px,min(6.4vw,7vh),34px)}
-.qline{margin:12px 14px 0;font-size:clamp(17px,min(5.2vw,5.8vh),28px);min-height:0}
+.qline{margin:12px 14px 0;font-size:clamp(17px,min(5.2vw,5.8vh),38px);min-height:0}
 .tiles{flex:none;max-height:none;grid-auto-rows:minmax(50px,auto);gap:8px;padding:12px 12px}
 .tiles.one{padding:12px 12px}
 .tile{height:52px}
@@ -323,7 +323,7 @@ body.svmode #packList .pk small{display:none}
 .tile .f .num{width:34px;height:34px;font-size:17px;border-width:2px}
 .tile .f .peek{font-size:13px}
 .tile .bk{padding-left:12px}
-.tile .bk .t{font-size:clamp(13px,min(4vw,4.4vh),19px)}
+.tile .bk .t{font-size:clamp(13px,min(4vw,4.4vh),26px)}
 .tile .bk .p{font-size:clamp(16px,min(5vw,5.4vh),24px)}
 .strikes{height:auto;margin:0 0 8px}
 .strikes span{font-size:30px}

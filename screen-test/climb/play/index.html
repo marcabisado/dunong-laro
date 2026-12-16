@@ -208,7 +208,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media print{body>*:not(#sheet){display:none!important}#sheet{display:block!important;font:12pt/1.4 Lexend,sans-serif;color:#000}#sheet h2{font-size:14pt;margin:14px 0 4px}}
 .step .more2{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}.step .more2 .btn{margin:0}
 /* ---------- phone, tablet and laptop fit (group board) ---------- */
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 #board{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 #board.audience,#board.noctrl,#board.fmode{padding-bottom:0}
 #board .ctrl{position:fixed;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -218,13 +218,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 #board .ctrl kbd{display:none}
 #board .hint{font-size:12px;line-height:1.35}
 }
-@media(max-width:760px),(max-height:520px){
+@media(max-width:760px),(max-height:520px),(max-aspect-ratio:1/1){
 .ctrl .main{order:-1}
 .mid{min-height:auto;overflow:visible;justify-content:flex-start;gap:14px;padding:22px 14px 14px}
-.qbox{font-size:clamp(17px,min(5.4vw,6vh),30px);padding:16px 14px 14px;border-width:3px;border-radius:18px}
+.qbox{font-size:clamp(17px,min(5.4vw,6vh),40px);padding:16px 14px 14px;border-width:3px;border-radius:18px}
 .qbox .stepnum{top:-12px;font-size:13px;padding:2px 12px}
 .answers{gap:8px}
-.ans{font-size:clamp(15px,min(4.4vw,4.8vh),22px);min-height:48px;padding:8px 14px;gap:10px;border-width:2px}
+.ans{font-size:clamp(15px,min(4.4vw,4.8vh),30px);min-height:48px;padding:8px 14px;gap:10px;border-width:2px}
 .btop{padding:12px 14px 0;gap:10px}
 .bwho{font-size:clamp(15px,min(4.6vw,5vh),24px)}
 .lf{width:46px;height:46px;min-width:46px;min-height:46px;font-size:17px;border-width:2px}
