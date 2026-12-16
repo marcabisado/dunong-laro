@@ -745,6 +745,7 @@ body.svmode #packList .pk small{display:none}
     <button id="cNext"><span class="l-en">Next round</span><span class="l-tl">Susunod</span> ▶ <kbd>→</kbd></button>
     <button id="cBuzz" title="Buzzer: Team 1 presses Z, Team 2 presses M">🔔 Buzzer</button>
     <button id="cTwo">🖥 Two screens</button>
+    <button id="cPhone">📱 Phone remote</button>
     <button id="cSound">🔊</button>
     <button id="cFull">⛶ <kbd>F</kbd></button>
     <button id="cMenu">☰ Menu</button>
@@ -764,6 +765,7 @@ body.svmode #packList .pk small{display:none}
 
 <div id="sheet"></div>
 
+<script src="/remote/remote.js"></script>
 <script src="/bakbakan/qrcode.min.js"></script>
 <script src="/bakbakan/play/packs.js"></script>
 <script src="/bakbakan/play/suggest.js"></script>
@@ -790,11 +792,12 @@ document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = fun
 
 /* ---------- game state (shared between windows) ---------- */
 var KEY = 'dunongFeudGame';
+if (window.DunongRemote && DunongRemote.phone) KEY += 'Remote'; // phone remote keeps its own copy, so this phone's own saved game stays
 function fresh() { return { teams: [{ name: '', score: 0 }, { name: '', score: 0 }], rounds: [], cur: 0, rev: [], strikes: 0, bank: 0, done: false, buzz: -1, v: 0 }; }
 var G = load(KEY, null) || fresh();
 if (!G.teams) G = fresh();
 var undoStack = [];
-var chan = 'BroadcastChannel' in window ? new BroadcastChannel('dunong-feud') : null;
+var chan = window.DunongRemote ? DunongRemote.chan('dunong-feud') : ('BroadcastChannel' in window ? new BroadcastChannel('dunong-feud') : null);
 var params = new URLSearchParams(location.search);
 var AUD = params.get('view') === 'audience';
 var lastPing = 0, sound = load('dunongFeudSound', true);
@@ -2130,6 +2133,20 @@ function renderAll() {
 }
 window.addEventListener('hashchange', route);
 if (AUD) { document.title = 'Bible Bakbakan · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
+/* ---------- phone remote: the laptop shows the game, the phone hosts it (see /remote/remote.js) ---------- */
+if (window.DunongRemote) DunongRemote.attach({
+  btn: $('cPhone'),
+  get: function () { return G; },
+  set: function (s) { G = s; save(KEY, G); },
+  tv: function (on) {
+    var b = $('board'), md = $('modal');
+    AUD = !!on;
+    if (on) { if (md) md.classList.add('hide'); document.querySelectorAll('.view').forEach(function (v) { v.classList.add('hide'); }); $('topbar').classList.add('hide'); b.classList.remove('hide'); b.classList.add('audience'); if (location.hash !== '#play') history.replaceState(null, '', '#play'); }
+    else { b.classList.remove('audience'); save(KEY, G); }
+    renderBoard();
+  },
+  host: function () { openBoard(); }
+});
 setLang(lang());
 route();
 })();
@@ -2138,7 +2155,7 @@ route();
 <script>/* Phone fit: extra buttons go under "⋯ More" so the bar stays short; --ctrlh keeps the board clear of it */
 (function () {
   var c = document.getElementById('ctrl'); if (!c) return;
-  ['cPrev', 'cUndo', 'cBuzz', 'cTwo', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
+  ['cPrev', 'cUndo', 'cBuzz', 'cTwo', 'cPhone', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
   var m = document.createElement('button'); m.type = 'button'; m.id = 'cMore'; m.className = 'more'; m.setAttribute('aria-expanded', 'false');
   m.innerHTML = '⋯ <span class="l-en">More</span><span class="l-tl">Iba pa</span>';
   m.onclick = function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); };

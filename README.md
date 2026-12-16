@@ -39,6 +39,15 @@ Each play page has a "phone fit" CSS block just before the Solo Mode CSS, under 
 
 On phones the less-used buttons (Undo, Scores, Two screens, Sound, Fullscreen and similar) are tagged `sec` and hide behind a "⋯ More / Iba pa" button; the small script before `</body>` sets this up and keeps `--ctrlh` (the bar's height) up to date so the board never sits under the bar. Add new extra buttons to that script's list. `TOUCH` (no hover, coarse pointer) switches hints like "press Space" or "press any key" to "tap" wording on phones and tablets. Check new layout changes at about 375×667, 667×375, 768×1024 and 1366×768.
 
+### Phone remote (all 5 Bible games)
+
+Group Mode has a **📱 Phone remote** button next to Two screens. The laptop shows a QR code and a 6-character code (first letter = game: B Bakbakan, Q Quiz Bee, C Climb, H Henyo, S Sino Ako). The host scans it, or opens `laro.dunong.org/r` and types the code; the phone becomes the host screen (answers and buttons) and the laptop becomes the TV view (no answers, no controls, a small "Naka-link ang phone / Ibalik sa laptop" chip). Without a phone, Group Mode works exactly as before.
+
+- Code: `remote/remote.js` (`window.DunongRemote`), with vendored `remote/peerjs.min.js` (PeerJS 1.5.5, MIT) and `remote/qrcode.min.js`. Each play page wraps its BroadcastChannel in `DunongRemote.chan(name)` and calls `DunongRemote.attach({get,set,tv,host})`, so the existing Two screens messages travel over the network instead.
+- Link: WebRTC data channel via the free public PeerJS signalling server (`0.peerjs.com`, peer id `dunong-laro-<code>`) and PeerJS's free STUN/TURN servers. No account, no paid service; works on mobile data. Both devices need internet.
+- One phone only: the laptop keeps the first phone's token and answers others with "busy". The phone reconnects by itself; the laptop resumes after a reload (sessionStorage, 6 hours). The phone keeps its own copy of the game under `KEY + 'Remote'`.
+- Ending: "Ibalik sa laptop" on the laptop, or ✕ on the phone. Either way the laptop gets its controls back with the game as it was.
+
 ## Shepherd Squad: Road to Zion
 
 `shepherd-squad/play/index.html` is the whole game, one hand-written page (canvas game, no build step). Progress and best scores stay on the device (`localStorage`). Its title page links back to Dunong Laro.

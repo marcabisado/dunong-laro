@@ -630,6 +630,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <button id="cScores">🏆 <kbd>S</kbd></button>
     <button id="cUndo">↶ <kbd>U</kbd></button>
     <button id="cTwo">🖥 Two screens</button>
+    <button id="cPhone">📱 Phone remote</button>
     <button id="cSound">🔊</button>
     <button id="cFull">⛶ <kbd>F</kbd></button>
     <button id="cMenu">☰ Menu</button>
@@ -637,6 +638,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </div>
 <div id="sheet"></div>
 
+<script src="/remote/remote.js"></script>
 <script src="/quizbee/play/bank.js"></script>
 <script>
 (function () {
@@ -672,6 +674,7 @@ function tf(j) { var m = ql(); return m === 'en' ? (j ? 'False' : 'True') : m ==
 function uiQ(q) { return lang() === 'tl' && q.qt ? q.qt : q.q; }
 /* ---------- quiz state ---------- */
 var KEY = 'dunongQuizBee';
+if (window.DunongRemote && DunongRemote.phone) KEY += 'Remote'; // phone remote keeps its own copy, so this phone's own saved game stays
 function fresh() {
   return { teams: [{ name: '' }, { name: '' }, { name: '' }], qs: [], drill: { on: true, mode: 'verse', items: [], pts: [3, 2, 1] },
     set: { easy: { p: 1, t: 15 }, average: { p: 3, t: 30 }, difficult: { p: 5, t: 60 }, clincher: { p: 1, t: 30 } }, order: ['easy', 'average', 'difficult', 'drill'], qlang: (localStorage.getItem('dunongLaroLang') === 'en' ? 'en' : 'tl'),
@@ -680,7 +683,7 @@ function fresh() {
 var Q = load(KEY, null) || fresh();
 if (!Q.teams || !Q.set) Q = fresh();
 var AUD = new URLSearchParams(location.search).get('view') === 'audience';
-var chan = 'BroadcastChannel' in window ? new BroadcastChannel('dunong-quizbee') : null;
+var chan = window.DunongRemote ? DunongRemote.chan('dunong-quizbee') : ('BroadcastChannel' in window ? new BroadcastChannel('dunong-quizbee') : null);
 var undoStack = [], lastPing = 0, sound = load('dunongQuizSound', true), lastFx = null;
 function tname(i) { return (Q.teams[i] && Q.teams[i].name) || 'Team ' + (i + 1); }
 function audienceOpen() { return !AUD && Date.now() - lastPing < 5000; }
@@ -1606,6 +1609,20 @@ function renderAll() { if (!$('board').classList.contains('hide')) renderBoard()
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', function (e) { if (e.key === 'dunongLaroLang' && (e.newValue === 'en' || e.newValue === 'tl')) setLang(e.newValue); });
 if (AUD) { document.title = 'Bible Quiz Bee · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
+/* ---------- phone remote: the laptop shows the game, the phone hosts it (see /remote/remote.js) ---------- */
+if (window.DunongRemote) DunongRemote.attach({
+  btn: $('cPhone'),
+  get: function () { return Q; },
+  set: function (s) { Q = s; save(KEY, Q); },
+  tv: function (on) {
+    var b = $('board'), md = $('modal');
+    AUD = !!on;
+    if (on) { if (md) md.classList.add('hide'); document.querySelectorAll('.view').forEach(function (v) { v.classList.add('hide'); }); $('topbar').classList.add('hide'); b.classList.remove('hide'); b.classList.add('audience'); if (location.hash !== '#play') history.replaceState(null, '', '#play'); }
+    else { b.classList.remove('audience'); save(KEY, Q); }
+    renderBoard();
+  },
+  host: function () { openBoard(); }
+});
 setLang(lang());
 route();
 })();
@@ -1614,7 +1631,7 @@ route();
 <script>/* Phone fit: extra buttons go under "⋯ More" so the bar stays short; --ctrlh keeps the board clear of it */
 (function () {
   var c = document.getElementById('ctrl'); if (!c) return;
-  ['cPrev', 'cPlus', 'cScores', 'cUndo', 'cTwo', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
+  ['cPrev', 'cPlus', 'cScores', 'cUndo', 'cTwo', 'cPhone', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
   var m = document.createElement('button'); m.type = 'button'; m.id = 'cMore'; m.className = 'more'; m.setAttribute('aria-expanded', 'false');
   m.innerHTML = '⋯ <span class="l-en">More</span><span class="l-tl">Iba pa</span>';
   m.onclick = function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); };
