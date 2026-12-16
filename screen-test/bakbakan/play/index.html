@@ -352,6 +352,8 @@ body.svmode #packList .pk small{display:none}
 .fmhost .qt{font-size:13px}
 }
 @media(max-height:520px) and (min-aspect-ratio:1/1){.tiles{grid-template-columns:1fr 1fr}}
+/* setup lists on phones: question text gets the full width, buttons go below */
+@media(max-width:560px){.rounds li{flex-wrap:wrap;gap:6px 8px}.rounds .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rounds .q+*{margin-left:auto}}
 /* ---------- Solo Mode ---------- */
 .solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 18px}
 @media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}

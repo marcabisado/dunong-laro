@@ -301,6 +301,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .scores .r .p{width:2.2em}
 }
 @media(max-height:520px) and (min-aspect-ratio:1/1){.choices{grid-template-columns:1fr 1fr}.tm{flex:0 1 auto}}
+/* setup lists on phones: question text gets the full width, buttons go below */
+@media(max-width:560px){.rows li{flex-wrap:wrap;gap:6px 8px}.rows .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rows .q+*{margin-left:auto}}
 /* ---------- Solo Mode ---------- */
 .solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
 @media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}

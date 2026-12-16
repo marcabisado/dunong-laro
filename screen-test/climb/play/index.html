@@ -242,6 +242,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .ov.title .go{right:auto;left:50%;transform:translateX(-50%);bottom:5vh;white-space:normal;max-width:92vw;font-size:14px;padding:8px 16px}
 }
 @media(max-height:520px) and (min-aspect-ratio:1/1){#board{grid-template-rows:auto auto auto auto}.ladder{grid-row:1/3;max-height:calc(100vh - 80px);overflow:hidden}.mid{padding-bottom:10px}}
+/* setup lists on phones: question text gets the full width, buttons go below */
+@media(max-width:560px){.rows li{flex-wrap:wrap;gap:6px 8px}.rows .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rows .q+*{margin-left:auto}}
 /* ---------- Solo Mode ---------- */
 .solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
 @media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}
