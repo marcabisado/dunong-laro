@@ -1890,7 +1890,7 @@ function soloPool() {
   FEUD_PACKS.forEach(function (p) { if (s.pack === 'all' || s.pack === p.id) p.items.forEach(function (it) { if ((s.who === 'all' || !it.g || it.g.indexOf(s.who) >= 0) && it.a && it.a.length) pool.push(it); }); });
   return pool;
 }
-function soloShow(id) { ['soloSetup', 'soloPlay', 'soloRes'].forEach(function (x) { $(x).classList.toggle('hide', x !== id); }); }
+function soloShow(id) { ['soloSetup', 'soloPlay', 'soloRes'].forEach(function (x) { $(x).classList.toggle('hide', x !== id); }); var m = document.querySelector('#v-solo .solo-modes'); if (m) m.classList.toggle('hide', id === 'soloPlay'); if (id === 'soloPlay') window.scrollTo(0, 0); }
 function soloOpen() { if (SG && !SG.over) { soloShow('soloPlay'); soloDraw(); } else { SG = null; soloShow('soloSetup'); soloSetup(); } }
 function soloRefresh() { // page language changed
   $('soloIn').placeholder = L('Type your guess…', 'I-type ang hula mo…');
