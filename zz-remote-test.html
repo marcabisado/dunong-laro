@@ -12,6 +12,27 @@ document.getElementById('L').src=base+'#home';
 document.getElementById('go').onclick=function(){var d=document.getElementById('L').contentDocument, c=d.querySelector('.dr-code'); if(!c){document.getElementById('info').textContent='no code yet';return;} document.getElementById('info').textContent=c.textContent; document.getElementById('P').src=base+'?remote='+c.textContent.trim();};
 
 function lg(m){document.getElementById('log').textContent+=m+'\n';}
+
+if(/fake=1/.test(location.search)){(function(){
+var reg={},n=0;
+function Em(){this._h={};}
+Em.prototype.on=function(e,f){(this._h[e]=this._h[e]||[]).push(f);return this;};
+Em.prototype.emit=function(e){var a=[].slice.call(arguments,1);(this._h[e]||[]).forEach(function(f){try{f.apply(null,a);}catch(x){lg('handler err '+e+' '+x.message);}});};
+function Conn(){Em.call(this);this.open=false;}
+Conn.prototype=Object.create(Em.prototype);
+Conn.prototype.send=function(d){var o=this.other;if(!this.open)throw new Error('not open');setTimeout(function(){o.open&&o.emit('data',d);},5);};
+Conn.prototype.close=function(){var s=this;if(!s.open)return;s.open=false;s.other.open=false;setTimeout(function(){s.emit('close');s.other.emit('close');},5);};
+function Peer(id){var s=this;Em.call(s);s.id=typeof id==='string'?id:'anon'+(++n);s.destroyed=false;s.disconnected=false;
+ if(reg[s.id]){setTimeout(function(){s.emit('error',{type:'unavailable-id'});},5);return;}
+ reg[s.id]=s;setTimeout(function(){s.emit('open',s.id);},10);}
+Peer.prototype=Object.create(Em.prototype);
+Peer.prototype.connect=function(id){var s=this,a=new Conn(),t=reg[id];
+ if(!t){setTimeout(function(){s.emit('error',{type:'peer-unavailable'});},10);return a;}
+ var b=new Conn();a.other=b;b.other=a;
+ setTimeout(function(){t.emit('connection',b);a.open=b.open=true;a.emit('open');b.emit('open');},10);return a;};
+Peer.prototype.destroy=function(){this.destroyed=true;if(reg[this.id]===this)delete reg[this.id];};
+Peer.prototype.reconnect=function(){};
+window.__fakePeer=Peer;lg('fake link on');})();}
 document.getElementById('rtc').onclick=function(){
  lg('loopback start');
  var a=new RTCPeerConnection(),b=new RTCPeerConnection();

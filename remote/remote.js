@@ -24,7 +24,7 @@ function parse(d) { if (typeof d !== 'string') return d && typeof d === 'object'
 function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
 function loadScript(src, have) { return new Promise(function (ok, no) { if (have()) return ok(); var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-function libs(qr) { return Promise.all([loadScript(PEERJS, function () { return !!window.Peer; }), qr ? loadScript(QRJS, function () { return !!window.qrcode; }) : null]); }
+function libs(qr) { try { if (parent !== window && parent.__fakePeer) window.Peer = parent.__fakePeer; } catch (e) {} return Promise.all([loadScript(PEERJS, function () { return !!window.Peer; }), qr ? loadScript(QRJS, function () { return !!window.qrcode; }) : null]); }
 
 var W = null, H = null;            // the game's channel wrapper, the game's hooks
 var role = PHONE ? 'phone' : null;  // 'laptop' (showing QR), 'tv' (laptop linked), 'phone'
@@ -270,7 +270,7 @@ function fail(kind) {
   if (!had && kind === 'gone') { phoneErr(L('This laptop code was not found. Make sure the QR code is still open on the laptop, then try again.', 'Hindi makita ang laptop na may ganitong code. Siguraduhing bukas pa ang QR code sa laptop, tapos subukan ulit.')); return; }
   if (!had && tries >= 3) { phoneErr(L('Could not link to the laptop. Check that both have internet, then try again.', 'Hindi maka-link sa laptop. Tingnan kung may internet ang dalawa, tapos subukan ulit.')); return; }
   if (had && realNow() - lostAt > 90000) { phoneErr(L('The laptop can no longer be reached. It may have been closed or lost its internet. Make a new QR code on the laptop and scan it again.', 'Hindi na maabot ang laptop. Baka nasara o nawalan ng internet. Gumawa ulit ng QR code sa laptop at i-scan ulit.')); return; }
-  pill(); redial(Math.min(1000 * tries, 5000));
+  if (had) pill(); redial(Math.min(1000 * tries, 5000));
 }
 function phoneEnded() {
   ended = true; linked = false; ssSet(phoneKey('have'), null); ssSet(phoneKey('tok'), null);
