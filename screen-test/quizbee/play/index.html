@@ -306,7 +306,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 /* setup lists on phones: question text gets the full width, buttons go below */
 @media(max-width:560px){.rows li{flex-wrap:wrap;gap:6px 8px}.rows .q{flex:1 1 calc(100% - 46px);min-width:0;overflow-wrap:anywhere}.rows .q+*{margin-left:auto}}
 /* settings table on phones: time chips go below the number box */
-@media(max-width:560px){.settings td,.settings th{padding:6px 4px}.settings input{width:54px}.settings td[style*=nowrap]{white-space:normal!important}.settings .tchips{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 0}.settings .tchips .chip{margin:0;padding:3px 7px;font-size:12px}.settings{width:100%}.settings td:first-child,.settings th:first-child,.settings td:nth-child(2),.settings th:nth-child(2){width:1%}}
+@media(max-width:560px){.settings td,.settings th{padding:6px 4px}.settings input{width:62px}.settings td[style*=nowrap]{white-space:normal!important}.settings .tchips{display:grid;grid-template-columns:repeat(2,max-content);gap:4px;margin:6px 0 0}.settings .tchips .chip{margin:0;padding:3px 8px;font-size:12px;text-align:center}.settings{width:100%}.settings td:first-child,.settings th:first-child,.settings td:nth-child(2),.settings th:nth-child(2){width:1%}}
 /* ---------- Solo Mode ---------- */
 .solo-modes{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
 @media(min-width:520px){.solo-modes{grid-template-columns:1fr 1fr}}
