@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fil" data-lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl">
+<meta name="robots" content="noindex">
+<title>Phone remote | Dunong Laro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0d1220);--ink:light-dark(#14203a,#eef2fb);--soft:light-dark(#4a5670,#aab4cc);--card:light-dark(#fff,#161d30);--line:light-dark(#d6dcea,#2a3350);--ac:#0b1f4d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif}
+.l-en{display:none}[data-lang="en"] .l-en{display:inline}[data-lang="en"] .l-tl{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;max-width:400px;width:100%;text-align:center;box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+h1{font-size:26px;margin:0 0 6px}p{margin:8px 0;color:var(--soft)}
+input{font:700 28px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center;width:100%;padding:12px;margin:14px 0 6px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit}
+input:focus{outline:3px solid #3a6fe0;outline-offset:1px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;min-height:48px;width:100%;margin-top:8px;background:var(--ac);color:#fff;cursor:pointer}
+[data-theme] button{background:var(--ac)}@media(prefers-color-scheme:dark){button{background:#3a6fe0}}
+.err{color:#d0453a;font-weight:600;min-height:1.5em}
+a{color:inherit}
+small{display:block;margin-top:14px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<form class="card" id="f" autocomplete="off">
+  <h1>📱 Phone remote</h1>
+  <p><span class="l-tl">I-type ang code na nasa screen ng laptop.</span><span class="l-en">Type the code shown on the laptop screen.</span></p>
+  <input id="c" inputmode="text" maxlength="8" autocapitalize="characters" spellcheck="false" aria-label="Code" placeholder="B4K7PM" required>
+  <div class="err" id="e" role="alert"></div>
+  <button type="submit"><span class="l-tl">Kumonekta</span><span class="l-en">Link</span></button>
+  <small><span class="l-tl">Sa laptop, buksan ang laro, pindutin ang 📱 Phone remote, tapos tingnan ang code.</span><span class="l-en">On the laptop, open the game, press 📱 Phone remote, and look for the code.</span> <a href="/"><span class="l-tl">Bumalik sa Dunong Laro</span><span class="l-en">Back to Dunong Laro</span></a></small>
+</form>
+<script>
+(function () {
+  var MAP = { B: 'bakbakan', Q: 'quizbee', C: 'climb', H: 'henyo', S: 'sinoako' };
+  var en = document.documentElement.getAttribute('data-lang') === 'en';
+  var c = document.getElementById('c'), e = document.getElementById('e');
+  var p = new URLSearchParams(location.search).get('c'); if (p) c.value = p;
+  document.getElementById('f').onsubmit = function (ev) {
+    ev.preventDefault();
+    var v = c.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), g = MAP[v.charAt(0)];
+    if (v.length !== 6 || !g) { e.textContent = en ? 'That code does not look right. It has 6 letters and numbers, like B4K7PM.' : 'Mukhang mali ang code. 6 na letra at numero ito, gaya ng B4K7PM.'; c.focus(); return; }
+    location.href = '/' + g + '/play/?remote=' + v;
+  };
+})();
+</script>
+</body>
+</html>

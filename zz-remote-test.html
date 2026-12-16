@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>remote test (temporary)</title>
+<style>body{margin:0;font:14px system-ui;background:#ddd;display:flex;gap:12px;padding:8px;align-items:flex-start}
+.lap{width:960px;height:540px;overflow:hidden;border:3px solid #333;background:#000}.lap iframe{width:1280px;height:720px;transform:scale(.75);transform-origin:0 0;border:0}
+.ph{width:375px;height:667px;border:3px solid #333;background:#fff}.ph iframe{width:375px;height:667px;border:0}
+#bar{position:fixed;bottom:4px;left:8px;background:#fff;padding:4px 8px}</style></head><body>
+<div><b>Laptop 1280x720 (75%)</b><div class="lap"><iframe id="L"></iframe></div></div>
+<div><b>Phone 375x667</b><div class="ph"><iframe id="P"></iframe></div></div>
+<div id="bar"><button id="go">Link phone</button> <span id="info"></span></div>
+<script>
+var g=new URLSearchParams(location.search).get('g')||'bakbakan', base=location.pathname.replace(/zz-remote-test\.html$/,'')+g+'/play/index.html';
+document.getElementById('L').src=base+'#home';
+document.getElementById('go').onclick=function(){var d=document.getElementById('L').contentDocument, c=d.querySelector('.dr-code'); if(!c){document.getElementById('info').textContent='no code yet';return;} document.getElementById('info').textContent=c.textContent; document.getElementById('P').src=base+'?remote='+c.textContent.trim();};
+</script></body></html>

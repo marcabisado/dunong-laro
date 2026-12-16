@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fil" data-lang="tl">
-<head>
+<head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
@@ -335,7 +335,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </head>
 <body>
 <header class="top" id="topbar">
-  <a class="home" href="/"><img src="/favicon.svg?v=dl" alt="" width="28" height="28"><span>Dunong Laro</span></a>
+  <a class="home" href="/"><img src="/marcabisado/dunong-laro/remote-test/favicon.svg?v=dl" alt="" width="28" height="28"><span>Dunong Laro</span></a>
   <span class="brand">› <i>BIBLE SINO AKO?</i></span>
   <span class="sp"></span>
   <a href="/sinoako/"><span class="l-en">About</span><span class="l-tl">Tungkol</span></a>
@@ -343,7 +343,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </header>
 
 <main class="page view" id="v-home">
-  <img class="titleimg" src="/sinoako/title.jpg" alt="Bible Sino Ako?" width="1280" height="720">
+  <img class="titleimg" src="/marcabisado/dunong-laro/remote-test/sinoako/title.jpg" alt="Bible Sino Ako?" width="1280" height="720">
   <h1>Bible Sino Ako?</h1>
   <p class="lead"><span class="l-en">A clue-by-clue Bible guessing game. The board shows up to 5 clues about a hidden Bible person (or a thing, place or event). Guess early for more points! Ready to play in 3 steps.</span><span class="l-tl">Bible guessing game na clue-by-clue. Lalabas sa board ang hanggang 5 clue tungkol sa isang nakatagong tao sa Biblia (o bagay, lugar o pangyayari). Mas maagang hula, mas malaking points! Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-sino-ako/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
@@ -527,13 +527,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <button id="cScores">🏆 <kbd>S</kbd></button>
     <button id="cUndo">↶ <kbd>U</kbd></button>
     <button id="cTwo">🖥 Two screens</button>
+    <button id="cPhone">📱 Phone remote</button>
     <button id="cSound">🔊</button>
     <button id="cFull">⛶ <kbd>F</kbd></button>
     <button id="cMenu">☰ Menu</button>
   </div>
 </div>
 
-<script src="/sinoako/play/bank.js"></script>
+<script src="/marcabisado/dunong-laro/remote-test/remote/remote.js"></script>
+<script src="/marcabisado/dunong-laro/remote-test/sinoako/play/bank.js"></script>
 <script>
 (function () {
 'use strict';
@@ -558,6 +560,7 @@ function pts(shown) { return 6 - shown; }
 
 /* ---------- state ---------- */
 var KEY = 'dunongSinoAko';
+if (window.DunongRemote && DunongRemote.phone) KEY += 'Remote'; // phone remote keeps its own copy, so this phone's own saved game stays
 function fresh() {
   return { teams: [{ name: '', score: 0 }, { name: '', score: 0 }], qlang: (localStorage.getItem('dunongLaroLang') === 'en' ? 'en' : 'tl'), kind: 'who', guess: 'buzz', rounds: 10,
     level: 'mix', useMine: 'mix', custom: [], g: null, title: false, scores: false, usedToday: {}, v: 0 };
@@ -565,7 +568,7 @@ function fresh() {
 var A = load(KEY, null) || fresh();
 if (!A.teams || !A.kind) A = fresh();
 var AUD = new URLSearchParams(location.search).get('view') === 'audience';
-var chan = 'BroadcastChannel' in window ? new BroadcastChannel('dunong-sinoako') : null;
+var chan = window.DunongRemote ? DunongRemote.chan('dunong-sinoako') : ('BroadcastChannel' in window ? new BroadcastChannel('dunong-sinoako') : null);
 var undoStack = [], lastPing = 0, sound = load('dunongSinoAkoSound', true), lastFx = null, sel = -1, lastShown = 0;
 function tname(i) { return (A.teams[i] && A.teams[i].name) || 'Team ' + (i + 1); }
 function audienceOpen() { return !AUD && Date.now() - lastPing < 5000; }
@@ -1257,6 +1260,20 @@ function renderAll() { if (!$('board').classList.contains('hide')) renderBoard()
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', function (e) { if (e.key === 'dunongLaroLang' && (e.newValue === 'en' || e.newValue === 'tl')) setLang(e.newValue); });
 if (AUD) { document.title = 'Bible Sino Ako? · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
+/* ---------- phone remote: the laptop shows the game, the phone hosts it (see /remote/remote.js) ---------- */
+if (window.DunongRemote) DunongRemote.attach({
+  btn: $('cPhone'),
+  get: function () { return A; },
+  set: function (s) { A = s; save(KEY, A); },
+  tv: function (on) {
+    var b = $('board'), md = $('modal');
+    AUD = !!on;
+    if (on) { if (md) md.classList.add('hide'); document.querySelectorAll('.view').forEach(function (v) { v.classList.add('hide'); }); $('topbar').classList.add('hide'); b.classList.remove('hide'); b.classList.add('audience'); if (location.hash !== '#play') history.replaceState(null, '', '#play'); }
+    else { b.classList.remove('audience'); save(KEY, A); }
+    renderBoard();
+  },
+  host: function () { openBoard(); }
+});
 setLang(lang());
 route();
 })();
@@ -1265,7 +1282,7 @@ route();
 <script>/* Phone fit: extra buttons go under "⋯ More" so the bar stays short; --ctrlh keeps the board clear of it */
 (function () {
   var c = document.getElementById('ctrl'); if (!c) return;
-  ['cScores', 'cUndo', 'cTwo', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
+  ['cScores', 'cUndo', 'cTwo', 'cPhone', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
   var m = document.createElement('button'); m.type = 'button'; m.id = 'cMore'; m.className = 'more'; m.setAttribute('aria-expanded', 'false');
   m.innerHTML = '⋯ <span class="l-en">More</span><span class="l-tl">Iba pa</span>';
   m.onclick = function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); };

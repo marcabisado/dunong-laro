@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fil" data-lang="tl">
-<head>
+<head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
@@ -339,7 +339,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </head>
 <body>
 <header class="top" id="topbar">
-  <a class="home" href="/"><img src="/favicon.svg?v=dl" alt="" width="28" height="28"><span>Dunong Laro</span></a>
+  <a class="home" href="/"><img src="/marcabisado/dunong-laro/remote-test/favicon.svg?v=dl" alt="" width="28" height="28"><span>Dunong Laro</span></a>
   <span class="brand">› <i>BIBLE CLIMB</i></span>
   <span class="sp"></span>
   <a href="/climb/"><span class="l-en">About</span><span class="l-tl">Tungkol</span></a>
@@ -347,7 +347,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </header>
 
 <main class="page view" id="v-home">
-  <img class="titleimg" src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720">
+  <img class="titleimg" src="/marcabisado/dunong-laro/remote-test/climb/title.jpg" alt="Bible Climb" width="1280" height="720">
   <h1>Bible Climb</h1>
   <p class="lead"><span class="l-en">A Millionaire-style Bible quiz: climb 15 steps of harder and harder questions, with lifelines and safe steps. Ready to play in 3 steps.</span><span class="l-tl">Millionaire-style na Bible quiz: aakyat sa 15 hakbang ng palalim na palalim na tanong, may lifelines at safe steps. Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-climb/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>
@@ -536,6 +536,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
     <button id="cScores">🏆 <kbd>S</kbd></button>
     <button id="cUndo">↶ <kbd>U</kbd></button>
     <button id="cTwo">🖥 Two screens</button>
+    <button id="cPhone">📱 Phone remote</button>
     <button id="cSound">🔊</button>
     <button id="cFull">⛶ <kbd>F</kbd></button>
     <button id="cMenu">☰ Menu</button>
@@ -543,7 +544,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </div>
 <div id="sheet"></div>
 
-<script src="/climb/play/bank.js"></script>
+<script src="/marcabisado/dunong-laro/remote-test/remote/remote.js"></script>
+<script src="/marcabisado/dunong-laro/remote-test/climb/play/bank.js"></script>
 <script>
 (function () {
 'use strict';
@@ -574,6 +576,7 @@ function safeAt(step) { var s = 0; SAFE.forEach(function (i) { if (step > i) s =
 
 /* ---------- state ---------- */
 var KEY = 'dunongAkyatan';
+if (window.DunongRemote && DunongRemote.phone) KEY += 'Remote'; // phone remote keeps its own copy, so this phone's own saved game stays
 function fresh() {
   return { players: [{ name: '', pts: null }, { name: '', pts: null }], qlang: (localStorage.getItem('dunongLaroLang') === 'en' ? 'en' : 'tl'), mode: 'mix',
     life: { fifty: true, aud: true, call: true, bible: true }, custom: [], climb: null, title: false, scores: false, usedToday: {}, v: 0 };
@@ -581,7 +584,7 @@ function fresh() {
 var A = load(KEY, null) || fresh();
 if (!A.players || !A.life) A = fresh();
 var AUD = new URLSearchParams(location.search).get('view') === 'audience';
-var chan = 'BroadcastChannel' in window ? new BroadcastChannel('dunong-akyatan') : null;
+var chan = window.DunongRemote ? DunongRemote.chan('dunong-akyatan') : ('BroadcastChannel' in window ? new BroadcastChannel('dunong-akyatan') : null);
 var undoStack = [], lastPing = 0, sound = load('dunongAkyatanSound', true), lastFx = null;
 function pname(i) { return (A.players[i] && A.players[i].name) || L('Contestant ', 'Contestant ') + (i + 1); }
 function audienceOpen() { return !AUD && Date.now() - lastPing < 5000; }
@@ -1340,6 +1343,20 @@ function renderAll() { if (!$('board').classList.contains('hide')) renderBoard()
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', function (e) { if (e.key === 'dunongLaroLang' && (e.newValue === 'en' || e.newValue === 'tl')) setLang(e.newValue); });
 if (AUD) { document.title = 'Bible Climb · TV'; if (chan) { chan.postMessage({ type: 'hello' }); setInterval(function () { chan.postMessage({ type: 'ping' }); }, 2000); } }
+/* ---------- phone remote: the laptop shows the game, the phone hosts it (see /remote/remote.js) ---------- */
+if (window.DunongRemote) DunongRemote.attach({
+  btn: $('cPhone'),
+  get: function () { return A; },
+  set: function (s) { A = s; save(KEY, A); },
+  tv: function (on) {
+    var b = $('board'), md = $('modal');
+    AUD = !!on;
+    if (on) { if (md) md.classList.add('hide'); document.querySelectorAll('.view').forEach(function (v) { v.classList.add('hide'); }); $('topbar').classList.add('hide'); b.classList.remove('hide'); b.classList.add('audience'); if (location.hash !== '#play') history.replaceState(null, '', '#play'); }
+    else { b.classList.remove('audience'); save(KEY, A); }
+    renderBoard();
+  },
+  host: function () { openBoard(); }
+});
 setLang(lang());
 route();
 })();
@@ -1348,7 +1365,7 @@ route();
 <script>/* Phone fit: extra buttons go under "⋯ More" so the bar stays short; --ctrlh keeps the board clear of it */
 (function () {
   var c = document.getElementById('ctrl'); if (!c) return;
-  ['cScores', 'cUndo', 'cTwo', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
+  ['cScores', 'cUndo', 'cTwo', 'cPhone', 'cSound', 'cFull'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.add('sec'); });
   var m = document.createElement('button'); m.type = 'button'; m.id = 'cMore'; m.className = 'more'; m.setAttribute('aria-expanded', 'false');
   m.innerHTML = '⋯ <span class="l-en">More</span><span class="l-tl">Iba pa</span>';
   m.onclick = function () { var o = c.classList.toggle('open'); m.setAttribute('aria-expanded', o ? 'true' : 'false'); };
