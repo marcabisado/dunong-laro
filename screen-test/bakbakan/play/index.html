@@ -1981,8 +1981,14 @@ function soloRoot(x) { // rough Tagalog verb root, so "natutulog", "matulog" and
   if (m && r.slice(m[1].length, m[1].length * 2) === m[1] && r.length - m[1].length >= 4) r = r.slice(m[1].length);
   return r;
 }
+var SOLO_COMMON = { jesus: 1, hesus: 1, god: 1, diyo: 1, lord: 1, panginoon: 1, people: 1, tao: 1, church: 1, simbahan: 1, bible: 1, biblia: 1 };
+function soloWords(a) { // each word of the answer on its own, English and Tagalog
+  var out = [];
+  [a[0], a[1]].forEach(function (s) { String(s || '').split(/[\s\/(),]+/).forEach(function (w) { var x = norm(w); if (x && out.indexOf(x) < 0) out.push(x); }); });
+  return out;
+}
 function soloFind(guess, Q) { // index of the best matching answer, or -1
-  var g = norm(guess), gr = soloRoot(g), best = -1, bs = 0; if (!g) return -1;
+  var g = norm(guess), gr = soloRoot(g), one = String(guess).trim().split(/\s+/).length === 1, best = -1, bs = 0; if (!g) return -1;
   Q.it.a.forEach(function (a, i) {
     var sc = 0;
     soloForms(a).forEach(function (x) {
@@ -1993,6 +1999,14 @@ function soloFind(guess, Q) { // index of the best matching answer, or -1
       else if ((g.length >= 5 && x.indexOf(g) >= 0 && g.length >= x.length * 0.6) || (x.length >= 4 && g.indexOf(x) >= 0 && g.length <= x.length * 2.5 + 3)) s = 1;
       if (s > sc) sc = s;
     });
+    if (!sc && one && gr.length >= 5) { // one typed verb, e.g. "nagwawagayway", finds "Nagwagayway ng palaspas"
+      var fw = String(a[1] || '').split(/\s+/).map(norm).filter(Boolean);
+      if (fw.length > 1 && soloRoot(fw[0]) !== fw[0] && (fw[0] === g || soloRoot(fw[0]) === gr)) sc = 1;
+    }
+    if (!sc && one && g.length >= 4 && !SOLO_COMMON[g] && soloWords(a).indexOf(g) >= 0) { // one key word, e.g. "donkey" finds "Jesus rode a donkey"
+      var only = Q.it.a.every(function (b, j) { return j === i || soloWords(b).indexOf(g) < 0; });
+      if (only) sc = 1;
+    }
     if (sc > bs || (sc && sc === bs && Q.rev[best] && !Q.rev[i])) { bs = sc; best = i; }
   });
   return best;
