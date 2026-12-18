@@ -135,6 +135,10 @@ GUIDES = [
      'How to Play the Bible Games Alone: A Solo Mode Guide', 'Paano Maglaro ng Bible Games nang Mag-isa: Gabay sa Solo Mode',
      'Step-by-step Solo Mode guide for Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo and Sino Ako?: settings, scoring and tips for typing answers on a phone, tablet or laptop.',
      'Step-by-step na gabay sa Solo Mode ng Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo at Sino Ako?: settings, scoring at tips sa pag-type ng sagot sa phone, tablet o laptop.'),
+    ('paano-gamitin-ang-phone-remote-sa-bible-games',
+     'How to Use the Phone Remote in the Bible Games: Host from Your Phone', 'Paano Gamitin ang Phone Remote sa Bible Games: Ang Phone Mo ang Host',
+     'Run Group Mode from your phone: scan the QR code on the laptop, see the answers and host buttons on your phone, and keep the TV for the players.',
+     'Patakbuhin ang Group Mode gamit ang phone mo: i-scan ang QR code sa laptop, makita ang sagot at host buttons sa phone, at para sa players lang ang TV.'),
     ('bible-quiz-sa-phone-para-sa-sarili',
      'Free Bible Quiz on Your Phone: A 5-Minute Daily Bible Review', 'Libreng Bible Quiz sa Phone: 5-Minutong Bible Review Araw-araw',
      'A simple weekly plan for a short Bible review with Solo Mode, plus ideas for Sunday School teachers, youth leaders and families. Free, no app, no sign-up.',
@@ -146,6 +150,24 @@ GUIDES = [
 ]
 
 
+# A guide whose hero and page description differ from its card blurb: slug -> (English, Tagalog)
+GUIDE_HERO = {
+    'paano-gamitin-ang-phone-remote-sa-bible-games': (
+        'A guide to the Group Mode phone remote: scan the QR code on the laptop, and the answers and host buttons show on your phone while the TV shows only what players see. Free, no app.',
+        'Gabay sa phone remote ng Group Mode: i-scan ang QR code sa laptop, at sa phone mo lalabas ang sagot at host buttons habang ang TV ay para sa players lang. Libre, walang app.'),
+}
+
+# Under "More guides", this guide's card comes first: slug -> related slug
+GUIDE_FIRST = {
+    'paano-maglaro-ng-bible-games-solo-mode': 'paano-gamitin-ang-phone-remote-sa-bible-games',
+    'paano-gamitin-ang-phone-remote-sa-bible-games': 'paano-maglaro-ng-bible-games-solo-mode',
+}
+
+# The web app manifest (manifest.webmanifest, so the site can be installed) is linked from the home page and the game pages.
+# The games' own play pages (e.g. bakbakan/play/index.html) are hand-edited and carry the same link.
+MANIFEST = '<link rel="manifest" href="/manifest.webmanifest">'
+GAME_PATHS = {'/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/'}
+
 def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.png'):
     url = SITE + path
     head = f'''<!DOCTYPE html>
@@ -154,7 +176,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {LANG_HEAD}
-<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#8fcf6a">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl">{MANIFEST if path in GAME_PATHS else ''}<meta name="theme-color" content="#8fcf6a">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
@@ -185,9 +207,11 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 
 
 def guide_cards(skip=None):
+    first = GUIDE_FIRST.get(skip)
+    order = sorted(GUIDES, key=lambda g: g[0] != first)
     return '<div class="grid">' + ''.join(
         f'<a class="card" href="/guides/{s}/"><h3>{T(html.escape(te), html.escape(tt))}</h3><p>{T(html.escape(de), html.escape(dt))}</p><span class="go">{T("Read →", "Basahin →")}</span></a>'
-        for s, te, tt, de, dt in GUIDES if s != skip) + '</div>'
+        for s, te, tt, de, dt in order if s != skip) + '</div>'
 
 
 def crumb(*parts):
@@ -390,7 +414,7 @@ FEUD_EN = """<h2>How it works</h2>
 <li><b>Pick the top answers.</b> Similar answers (like “Lion” and “lions”) are grouped for you. Merge, rename or leave out answers, then add the top 8 to your game.</li>
 <li><b>Play!</b> Two teams take turns guessing. Reveal answers with the number keys, give strikes with X, and give the round's points to a team with A or B.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li><li><b>Host from your phone:</b> In Group Mode, press <b>📱 Phone remote</b> and scan the QR code. The answers and host buttons show on your phone, and the TV shows only what the players see. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Read the phone remote guide</a>.</li>
 <li><b>Set up:</b> pick who it’s for (Everyone, Kids, Youth or Adults), a question pack, 3, 5 or 10 rounds and the language.</li>
 <li><b>Guess the hidden survey answers</b> by typing them. You get 3 strikes per round, and <b>Give up</b> shows the rest.</li></ul>
 <h2>Your church's own questions</h2>
@@ -415,7 +439,7 @@ FEUD_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Piliin ang top answers.</b> Kusang pinagsasama ang magkakamukhang sagot (gaya ng “Lion” at “lions”). Puwedeng i-merge, palitan ang pangalan o tanggalin ang sagot, tapos idagdag ang top 8 sa laro.</li>
 <li><b>Maglaro!</b> Magsasalitan ang dalawang team sa paghula. Ipakita ang sagot gamit ang number keys, magbigay ng strike gamit ang X, at ibigay ang points ng round sa team gamit ang A o B.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li><li><b>Phone mo ang host:</b> Sa Group Mode, pindutin ang <b>📱 Phone remote</b> at i-scan ang QR code. Sa phone mo lalabas ang sagot at host buttons, at sa TV, ang para sa players lang. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Basahin ang gabay sa phone remote</a>.</li>
 <li><b>I-set up:</b> piliin kung para kanino (Everyone, Kids, Youth o Adults), ang question pack, 3, 5 o 10 rounds at ang wika.</li>
 <li><b>Hulaan ang nakatagong sagot sa survey</b> sa pag-type. May 3 strike bawat round, at ipapakita ng <b>Sumuko</b> ang natitirang sagot.</li></ul>
 <h2>Sariling questions ng church ninyo</h2>
@@ -461,7 +485,7 @@ QB_EN = """<h2>How it works</h2>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, show the reference, “Charge!” Players race to find the verse in their own Bibles; tap the teams in the order they stand and read: 1st, 2nd, 3rd.</li>
 <li><b>Tie?</b> The Clincher round breaks it: only the tied teams answer.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li><li><b>Host from your phone:</b> In Group Mode, press <b>📱 Phone remote</b> and scan the QR code. The answers and host buttons show on your phone, and the TV shows only what the players see. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Read the phone remote guide</a>.</li>
 <li><b>Set up:</b> pick the level (Easy, Average, Difficult or Mix), 10, 15 or 20 questions, and a timer: quiz-bee timing, 15, 30 or 60 seconds, or off.</li>
 <li><b>Answer:</b> tap your choice for multiple choice and true or false; type the answer for identification. Easy is worth 1 point, Average 3 and Difficult 5.</li>
 <li>The Sword Drill is for Group Mode only.</li></ul>
@@ -478,7 +502,7 @@ QB_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Sword Drill.</b> “Attention!”, “Draw swords!”, ipakita ang reference, “Charge!” Mag-uunahan ang players sa paghanap ng talata sa sarili nilang Biblia; i-tap ang teams ayon sa pagkakasunod ng pagtayo at pagbasa: 1st, 2nd, 3rd.</li>
 <li><b>Tabla?</b> Ang Clincher round ang magpapasya: ang tablang teams lang ang sasagot.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li><li><b>Phone mo ang host:</b> Sa Group Mode, pindutin ang <b>📱 Phone remote</b> at i-scan ang QR code. Sa phone mo lalabas ang sagot at host buttons, at sa TV, ang para sa players lang. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Basahin ang gabay sa phone remote</a>.</li>
 <li><b>I-set up:</b> piliin ang level (Easy, Average, Difficult o Mix), 10, 15 o 20 tanong, at ang timer: quiz-bee timing, 15, 30 o 60 segundo, o off.</li>
 <li><b>Sumagot:</b> i-tap ang sagot sa multiple choice at tama o mali; i-type ang sagot sa identification. 1 point ang Easy, 3 ang Average at 5 ang Difficult.</li>
 <li>Sa Group Mode lang ang Sword Drill.</li></ul>
@@ -515,7 +539,7 @@ AK_EN = """<h2>How it works</h2>
 <li><b>Safe steps.</b> Steps 5 (1,000 points) and 10 (32,000 points) are safe. A wrong answer drops the contestant to the last safe step they passed.</li>
 <li><b>Walk away.</b> Not sure? The contestant may stop and keep the points they already have.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li><li><b>Host from your phone:</b> In Group Mode, press <b>📱 Phone remote</b> and scan the QR code. The answers and host buttons show on your phone, and the TV shows only what the players see. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Read the phone remote guide</a>.</li>
 <li><b>Climb 15 steps alone.</b> Tap a choice, or type the letter or the answer. You can turn on a 30-second timer.</li>
 <li><b>Lifelines:</b> 50:50, 📖 Bible hint (adds time) and Other question.</li>
 <li>A wrong answer drops you to your last safe step, and you can walk away any time.</li></ul>
@@ -532,7 +556,7 @@ AK_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Safe steps.</b> Ligtas ang hakbang 5 (1,000 points) at 10 (32,000 points). Kapag nagkamali, babalik ang contestant sa huling safe step na nalampasan niya.</li>
 <li><b>Walk away.</b> Hindi sigurado? Puwedeng huminto ang contestant at iuwi ang points na nakuha na niya.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li><li><b>Phone mo ang host:</b> Sa Group Mode, pindutin ang <b>📱 Phone remote</b> at i-scan ang QR code. Sa phone mo lalabas ang sagot at host buttons, at sa TV, ang para sa players lang. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Basahin ang gabay sa phone remote</a>.</li>
 <li><b>Umakyat sa 15 hakbang nang mag-isa.</b> I-tap ang sagot, o i-type ang letra o ang sagot. Puwedeng i-on ang 30-second timer.</li>
 <li><b>Lifelines:</b> 50:50, 📖 Bible hint (may dagdag na oras) at Ibang tanong.</li>
 <li>Kapag nagkamali, babalik ka sa huling safe step, at puwede kang mag-walk away anumang oras.</li></ul>
@@ -568,7 +592,7 @@ HY_EN = """<h2>How it works</h2>
 <li><b>Ask yes-or-no questions.</b> “Is it a person?” “Is it in the Old Testament?” The answerer may only say <b>Oo</b> (yes), <b>Hindi</b> (no) or <b>Pwede</b> (maybe or partly).</li>
 <li><b>Guess the word before time runs out.</b> The host presses ✓ Nahulaan when the guesser says it.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li><li><b>Host from your phone:</b> In Group Mode, press <b>📱 Phone remote</b> and scan the QR code. The answers and host buttons show on your phone, and the TV shows only what the players see. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Read the phone remote guide</a>.</li>
 <li><b>Guess the hidden Bible word</b> by typing. Letters are revealed little by little as time runs.</li>
 <li><b>Help:</b> 💡 Hint (−1 point), 📖 Bible reference (−2) or Pass. Timer: 60, 90 or 120 seconds, or no timer.</li></ul>
 <h2>Two ways to play</h2>
@@ -583,7 +607,7 @@ HY_TL = """<h2>Paano ito gumagana</h2>
 <li><b>Magtanong ng oo-o-hindi.</b> “Tao ba ito?” “Nasa Lumang Tipan ba?” <b>Oo</b>, <b>Hindi</b> o <b>Pwede</b> (puwede o bahagya) lang ang puwedeng isagot.</li>
 <li><b>Hulaan ang salita bago maubos ang oras.</b> Pipindutin ng host ang ✓ Nahulaan kapag nasabi na ito ng manghuhula.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li><li><b>Phone mo ang host:</b> Sa Group Mode, pindutin ang <b>📱 Phone remote</b> at i-scan ang QR code. Sa phone mo lalabas ang sagot at host buttons, at sa TV, ang para sa players lang. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Basahin ang gabay sa phone remote</a>.</li>
 <li><b>Hulaan ang nakatagong salita mula sa Biblia</b> sa pag-type. Unti-unting lumalabas ang mga letra habang tumatakbo ang oras.</li>
 <li><b>Tulong:</b> 💡 Hint (−1 point), 📖 Bible reference (−2) o Pass. Timer: 60, 90 o 120 segundo, o walang timer.</li></ul>
 <h2>Dalawang paraan ng paglalaro</h2>
@@ -619,7 +643,7 @@ SA_EN = """<h2>The rules (simple!)</h2>
 <li><b>Wrong answer?</b> That team sits out the rest of that question, and the next clue is shown for everyone else.</li>
 <li><b>Nobody gets it after Clue 5?</b> The answer is shown and nobody scores. The team with the most points at the end wins.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li>
+<ul><li><b>One player:</b> On the game page, choose <b>🙋 Solo Mode</b> to play by yourself (or <b>👥 Group Mode</b> for the projector game). Type your answer and press Enter on a phone, tablet or laptop. No sign-up, and your best score is saved on your device. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Read the Solo Mode guide</a>.</li><li><b>Host from your phone:</b> In Group Mode, press <b>📱 Phone remote</b> and scan the QR code. The answers and host buttons show on your phone, and the TV shows only what the players see. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Read the phone remote guide</a>.</li>
 <li><b>Clues come one at a time.</b> Type the name: 5 points if you get it on the first clue, down to 1 on the last.</li>
 <li>Press <b>Next clue</b> for another clue, or <b>Give up</b> to see the answer.</li></ul>
 <h2>Sino Ako? or Ano Ako?</h2>
@@ -637,7 +661,7 @@ SA_TL = """<h2>Ang rules (simple lang!)</h2>
 <li><b>Mali ang sagot?</b> Hindi na makakasagot ang team na iyon sa tanong na iyon, at ipapakita ang susunod na clue para sa iba.</li>
 <li><b>Walang nakahula pagkatapos ng Clue 5?</b> Ipapakita ang sagot at walang makakakuha ng points. Panalo ang team na may pinakamaraming points sa dulo.</li></ol>
 <h2>Solo Mode</h2>
-<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li>
+<ul><li><b>Para sa isang player:</b> Sa game page, piliin ang <b>🙋 Solo Mode</b> para maglaro nang mag-isa (o <b>👥 Group Mode</b> para sa projector). I-type ang sagot at pindutin ang Enter sa phone, tablet o laptop. Walang sign-up, at naka-save sa device ang best score mo. <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Basahin ang gabay sa Solo Mode</a>.</li><li><b>Phone mo ang host:</b> Sa Group Mode, pindutin ang <b>📱 Phone remote</b> at i-scan ang QR code. Sa phone mo lalabas ang sagot at host buttons, at sa TV, ang para sa players lang. <a href="/guides/paano-gamitin-ang-phone-remote-sa-bible-games/">Basahin ang gabay sa phone remote</a>.</li>
 <li><b>Isa-isang lumalabas ang clue.</b> I-type ang pangalan: 5 points kung nahulaan sa unang clue, hanggang 1 sa huli.</li>
 <li>Pindutin ang <b>Susunod na clue</b> para sa isa pang clue, o <b>Sumuko</b> para makita ang sagot.</li></ul>
 <h2>Sino Ako? o Ano Ako?</h2>
@@ -1514,8 +1538,78 @@ G['bible-quiz-sa-phone-para-sa-sarili'] = ('''
 <li>Kapag nagkamali, basahin ang talata. Doon ka matututo.</li></ul>
 <div class="verse">“Thy word have I hid in mine heart, that I might not sin against thee.” (Psalm 119:11)</div>
 ''')
+G['paano-gamitin-ang-phone-remote-sa-bible-games'] = ('''
+<p>In <b>Group Mode</b>, the laptop is connected to the TV or projector so everyone can see the game. With the <b>📱 Phone remote</b>, your phone becomes the host’s screen: the answers and the host buttons show only on your phone, and the TV shows only what the players should see. No more turning the laptop away so the answers stay hidden. It works in all five Bible games, and it’s free, with no app to install and no sign-up.</p>
+<h2>What you need</h2>
+<ul><li>A laptop or computer connected to the TV or projector.</li>
+<li>A phone with a camera. No camera? You can type a code instead.</li>
+<li>Internet on both. Wi-Fi or mobile data both work, and they don’t have to be on the same Wi-Fi.</li></ul>
+<h2>How to set it up</h2>
+<ol><li>On the laptop, open one of the five Bible games: <a href="/bakbakan/play/">Bible Bakbakan</a>, <a href="/quizbee/play/">Bible Quiz Bee</a>, <a href="/climb/play/">Bible Climb</a>, <a href="/henyo/play/">Bible Henyo</a> or <a href="/sinoako/play/">Bible Sino Ako?</a> Choose <b>👥 Group Mode</b>, set up the game and press <b>Start</b>.</li>
+<li>Press <b>📱 Phone remote</b> in the host buttons. A QR code and a 6-letter code will show.</li>
+<li>Scan the QR code with your phone’s camera. No QR scanner? On your phone, open <a href="/r/">laro.dunong.org/r</a> and type the code.</li>
+<li>When the laptop shows <b>📱 Phone linked</b>, show the laptop on the TV. Run the game from your phone.</li></ol>
+<div class="box"><b>Tip:</b> scan the code before you show the laptop on the TV, so only your phone can link. Only one phone can link to a laptop at a time.</div>
+<h2>What the host sees on the phone</h2>
+<ul><li><b>Bible Bakbakan:</b> every answer on the board, even the hidden ones, plus the buttons to reveal answers, give a strike and add points to a team. The TV shows an answer only when you reveal it.</li>
+<li><b>Bible Quiz Bee:</b> the right answer is marked on your phone, with the timer and the score buttons for each team. The TV shows the question and the timer, without the answer.</li>
+<li><b>Bible Climb:</b> the right answer has a gold outline on your phone, with the lifelines and <b>Final answer</b>. The answer the player picks shows on the TV too.</li>
+<li><b>Bible Henyo:</b> your phone shows the secret word before the timer starts, so you can show it to the partner. The TV shows the word only after you press the button to start the timer, when the guesser’s back is turned to the screen. You also press <b>✓ Nahulaan</b> on your phone.</li>
+<li><b>Bible Sino Ako?:</b> the answer and its Bible reference are in a box on your phone that the TV doesn’t show (scroll down if you don’t see it), with the buttons for the next clue and for ✓ right or ✗ wrong for each team.</li></ul>
+<h2>How to end it</h2>
+<ul><li>On the laptop, press <b>Back to laptop</b>.</li>
+<li>Or on the phone, press <b>✕</b> on the small bar at the top, then confirm.</li></ul>
+<p>Either way, the laptop gets the host buttons back and you can carry on with the game there.</p>
+<h2>If something goes wrong</h2>
+<ul><li><b>The laptop keeps saying “Waiting for your phone…”:</b> check that the phone has internet, then scan again or type the code at <a href="/r/">laro.dunong.org/r</a>.</li>
+<li><b>“This laptop code was not found”:</b> the QR code must still be open on the laptop. Press 📱 Phone remote again for a new code.</li>
+<li><b>“Another phone is already linked”:</b> on the laptop, press Back to laptop, then make a new code for this phone.</li>
+<li><b>The phone says “Reconnecting…”:</b> the internet dropped for a moment. Wait a few seconds. If the laptop can no longer be reached, make a new QR code on the laptop and scan it again.</li>
+<li><b>It won’t link at all:</b> some school, office or church Wi-Fi blocks this kind of connection. Try mobile data on the phone, or share your phone’s hotspot with the laptop.</li>
+<li><b>Keep the phone awake:</b> if the phone locks or you switch to another app, the link may drop. It reconnects when you come back.</li>
+<li><b>No internet?</b> Group Mode still works on the laptop alone, like before.</li></ul>
+<h2>Is it safe?</h2>
+<p>There’s no account and nothing to sign up for. Each code is new, and only one phone can link to it. The phone and the laptop link through free public services: PeerJS for a direct link, and public relay servers when a direct link can’t be made, like on mobile data or a strict Wi-Fi. Only the game itself is sent between them.</p>
+<p>New to the games? Read <a href="/guides/paano-maglaro-ng-bible-family-feud/">How to Play Bible Family Feud in Church</a> or <a href="/guides/paano-gumawa-ng-bible-quiz-bee/">How to Run a Bible Quiz Bee in Church</a>.</p>
+<div class="verse">“Let all things be done decently and in order.” (1 Corinthians 14:40)</div>
+''', '''
+<p>Sa <b>Group Mode</b>, nakakabit ang laptop sa TV o projector para makita ng lahat ang laro. Sa <b>📱 Phone remote</b>, ang phone mo ang nagiging screen ng host: sa phone mo lang lalabas ang sagot at ang host buttons, at sa TV, ang makikita lang ay ang para sa players. Hindi mo na kailangang italikod ang laptop para hindi makita ang sagot. Gumagana ito sa limang Bible games, libre, walang app na ii-install at walang sign-up.</p>
+<h2>Ano ang kailangan</h2>
+<ul><li>Laptop o computer na nakakabit sa TV o projector.</li>
+<li>Phone na may camera. Walang camera? Puwede ring i-type ang code.</li>
+<li>Internet sa dalawa. Puwede ang Wi-Fi o mobile data, at hindi kailangang iisang Wi-Fi ang gamit nila.</li></ul>
+<h2>Paano i-set up</h2>
+<ol><li>Sa laptop, buksan ang isa sa limang Bible games: <a href="/bakbakan/play/">Bible Bakbakan</a>, <a href="/quizbee/play/">Bible Quiz Bee</a>, <a href="/climb/play/">Bible Climb</a>, <a href="/henyo/play/">Bible Henyo</a> o <a href="/sinoako/play/">Bible Sino Ako?</a> Piliin ang <b>👥 Group Mode</b>, i-set up ang laro, tapos pindutin ang <b>Simulan</b>.</li>
+<li>Pindutin ang <b>📱 Phone remote</b> sa host buttons. Lalabas ang QR code at isang 6-letter code.</li>
+<li>I-scan ang QR code gamit ang camera ng phone mo. Walang QR scanner? Sa phone, buksan ang <a href="/r/">laro.dunong.org/r</a> at i-type ang code.</li>
+<li>Kapag lumabas sa laptop ang <b>📱 Naka-link ang phone</b>, i-project na ang laptop sa TV. Sa phone mo na patakbuhin ang laro.</li></ol>
+<div class="box"><b>Tip:</b> i-scan muna ang code bago i-project ang laptop sa TV, para phone mo lang ang maka-link. Isang phone lang ang puwedeng maka-link sa isang laptop.</div>
+<h2>Ano ang makikita ng host sa phone</h2>
+<ul><li><b>Bible Bakbakan:</b> lahat ng sagot sa board, kahit ang nakatago pa, at ang buttons para i-reveal ang sagot, magbigay ng strike at magdagdag ng points sa team. Sa TV, lalabas lang ang sagot kapag ni-reveal mo.</li>
+<li><b>Bible Quiz Bee:</b> may marka sa phone mo ang tamang sagot, kasama ang timer at ang score buttons ng bawat team. Sa TV, ang tanong at timer lang, walang sagot.</li>
+<li><b>Bible Climb:</b> may gold na outline sa phone mo ang tamang sagot, kasama ang lifelines at <b>Final answer</b>. Lalabas din sa TV ang sagot na pinili ng player.</li>
+<li><b>Bible Henyo:</b> makikita sa phone mo ang salita bago magsimula ang oras, kaya puwede mo itong ipakita sa partner. Sa TV, lalabas lang ang salita kapag pinindot mo na ang button para simulan ang oras, habang nakatalikod na sa screen ang manghuhula. Sa phone mo rin pipindutin ang <b>✓ Nahulaan</b>.</li>
+<li><b>Bible Sino Ako?:</b> nasa box sa phone mo ang sagot at ang Bible reference nito, at hindi ito lumalabas sa TV (i-scroll pababa kung hindi mo makita). Nandiyan din ang buttons para sa susunod na clue at ang ✓ tama o ✗ mali para sa bawat team.</li></ul>
+<h2>Paano tapusin</h2>
+<ul><li>Sa laptop, pindutin ang <b>Ibalik sa laptop</b>.</li>
+<li>O sa phone, pindutin ang <b>✕</b> sa maliit na bar sa itaas, tapos kumpirmahin.</li></ul>
+<p>Alinman dito, babalik sa laptop ang host buttons at doon mo na itutuloy ang laro.</p>
+<h2>Kapag may problema</h2>
+<ul><li><b>“Hinihintay ang phone mo…” lang ang nasa laptop:</b> tingnan kung may internet ang phone, tapos i-scan ulit o i-type ang code sa <a href="/r/">laro.dunong.org/r</a>.</li>
+<li><b>“Hindi makita ang laptop na may ganitong code”:</b> dapat bukas pa ang QR code sa laptop. Pindutin ulit ang 📱 Phone remote para sa bagong code.</li>
+<li><b>“May ibang phone nang naka-link”:</b> sa laptop, pindutin ang Ibalik sa laptop, tapos gumawa ng bagong code para sa phone na ito.</li>
+<li><b>“Kumokonekta ulit…” ang nasa phone:</b> nawalan sandali ng internet. Maghintay ng ilang segundo. Kapag hindi na maabot ang laptop, gumawa ulit ng QR code sa laptop at i-scan ulit.</li>
+<li><b>Ayaw talagang mag-link:</b> may ilang Wi-Fi sa school, office o church na nagba-block ng ganitong connection. Subukan ang mobile data sa phone, o i-share ang hotspot ng phone mo sa laptop.</li>
+<li><b>Huwag hayaang mag-lock ang phone:</b> kapag nag-lock ang phone o lumipat ka sa ibang app, baka maputol ang link. Kokonekta ulit ito pagbalik mo.</li>
+<li><b>Walang internet?</b> Gumagana pa rin ang Group Mode sa laptop lang, gaya ng dati.</li></ul>
+<h2>Ligtas ba ito?</h2>
+<p>Walang account at walang kailangang sign-up. Bago ang bawat code, at isang phone lang ang puwedeng maka-link dito. Nagli-link ang phone at laptop gamit ang libreng public services: PeerJS para sa direktang link, at public relay servers kapag hindi puwede ang direkta, gaya sa mobile data o mahigpit na Wi-Fi. Ang laro lang ang ipinapasa sa pagitan nila.</p>
+<p>Bago ka sa games? Basahin ang <a href="/guides/paano-maglaro-ng-bible-family-feud/">Paano Maglaro ng Bible Family Feud sa Church</a> o ang <a href="/guides/paano-gumawa-ng-bible-quiz-bee/">Paano Magpatakbo ng Bible Quiz Bee sa Church</a>.</p>
+<div class="verse">“Let all things be done decently and in order.” (1 Corinthians 14:40)</div>
+''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
+    de, dt = GUIDE_HERO.get(slug, (de, dt))
     page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
          crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + B(en, tl, 'article')
          + '<section class="sec">' + B('More guides', 'Iba pang guides', 'h2') + guide_cards(slug) + '</section>',
