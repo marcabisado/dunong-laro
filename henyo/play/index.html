@@ -498,6 +498,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <script src="/remote/remote.js"></script>
 <script src="/henyo/play/bank.js"></script>
+<script src="/bible-names.js"></script>
 <script>
 (function () {
 'use strict';
@@ -1011,7 +1012,7 @@ function soloKnown() {
   return soloKnownSet;
 }
 function soloCheck(guess, answers) {
-  var g = soloNorm(guess); if (!g) return false;
+  var g = soloNorm(guess); if (!g) return false; if (window.laroNameAliases) answers = window.laroNameAliases(answers);
   if (answers.some(function (a) { return soloNorm(a) === g; })) return true;
   if (soloKnown()[g]) return false;
   return soloMatch(guess, answers);

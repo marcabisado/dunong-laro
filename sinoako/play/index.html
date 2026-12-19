@@ -426,7 +426,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
   <p class="lead"><span class="l-en">Type the answer and 5 clues. Clue 1 is the hardest (5 points) and Clue 5 is the easiest (1 point). Don’t write the answer inside the clues. Tagalog is optional.</span><span class="l-tl">I-type ang sagot at 5 clue. Pinakamahirap ang Clue 1 (5 points) at pinakamadali ang Clue 5 (1 point). Huwag isulat ang sagot sa loob ng clues. Optional ang Tagalog.</span></p>
   <label><span class="l-en">Type</span><span class="l-tl">Uri</span><select id="edKind" style="width:100%"></select></label>
   <label><span class="l-en">Answer (English, or your main language)</span><span class="l-tl">Sagot (English, o ang pangunahing wika mo)</span><input type="text" id="edA" maxlength="60" placeholder="Moses"></label>
-  <label><span class="l-en">Answer in Tagalog (optional)</span><span class="l-tl">Sagot sa Tagalog (optional)</span><input type="text" id="edAt" maxlength="60" placeholder="Moises"></label>
+  <label><span class="l-en">Answer in Tagalog (optional)</span><span class="l-tl">Sagot sa Tagalog (optional)</span><input type="text" id="edAt" maxlength="60" placeholder="Moses"></label>
   <div id="edClues"></div>
   <label><span class="l-en">Level</span><span class="l-tl">Level</span><select id="edTier" style="width:100%"></select></label>
   <label><span class="l-en">Bible reference (optional)</span><span class="l-tl">Bible reference (optional)</span><input type="text" id="edRef" maxlength="40" placeholder="Exodus 3"></label>
@@ -536,6 +536,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <script src="/remote/remote.js"></script>
 <script src="/sinoako/play/bank.js"></script>
+<script src="/bible-names.js"></script>
 <script>
 (function () {
 'use strict';
@@ -1042,7 +1043,7 @@ function soloNorm(s) { return String(s == null ? '' : s).toLowerCase().normalize
   .replace(/\b(the|a|an|si|sina|ang|ng|mga|ni|nina|kay|kina|sa)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
 function soloLev(a, b) { if (a === b) return 0; var m = a.length, n = b.length; if (!m) return n; if (!n) return m; var p = [], c, i, j; for (j = 0; j <= n; j++) p[j] = j;
   for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
-function soloMatch(guess, answers) { var g = soloNorm(guess); if (!g) return false;
+function soloMatch(guess, answers) { var g = soloNorm(guess); if (!g) return false; if (window.laroNameAliases) answers = window.laroNameAliases(answers);
   return answers.some(function (a) { if (a == null || a === '') return false; var forms = [a].concat(String(a).split(/\s*[,(\/]|\bor\b|\bo\b\s*/i));
     return forms.some(function (f) { var n = soloNorm(f); if (!n) return false; if (g === n) return true;
       var tol = n.length >= 9 ? 2 : (n.length >= 5 ? 1 : 0); return soloLev(g, n) <= tol; }); }); }

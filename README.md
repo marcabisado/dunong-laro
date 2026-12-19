@@ -13,6 +13,14 @@ Every Bible game here, now and in the future (questions, answers, words, stories
 - Salvation is by grace through faith in Jesus Christ alone; baptism is by immersion of believers; the Holy Spirit, His gifts and Spirit baptism are presented in line with Full Gospel teaching.
 - Plain Bible events (Christmas, Holy Week, Easter, Pentecost) are fine.
 
+## Bible names in English (owner's standing rule, Dec 19, 2026)
+
+In every Bible game (Bakbakan, Quiz Bee, Climb, Henyo, Sino Ako?, Pa-Quiz and any new one), **proper names stay in English in both the English and the Tagalog text**, because most Filipino churches know them by their English names. For example, Zacchaeus stays "Zacchaeus" in Tagalog mode, not "Zaqueo".
+- This covers people (Moses, Peter, Mary, Joseph, John the Baptist), places (Egypt, Bethlehem, Red Sea, Mount of Olives), Bible books (Exodus, Psalms, Acts, Revelation, Romans) and named feasts (Passover, Pentecost, Feast of Tabernacles, Day of Atonement).
+- The rest of the sentence stays in natural Tagalog ("Sino ang umakyat sa puno para makita si Jesus?" → "… si Zacchaeus"). Titles and words for God stay Tagalog (Diyos, Panginoon, Banal na Espiritu, Cristo), as do the words for peoples (Judio, Israelita, Filisteo, Samaritano, Romano) and for "Old/New Testament" (Lumang/Bagong Tipan).
+- When a Tagalog line adds a book name the English line does not have, use the English book name too ("Psalm 23", not "Awit 23").
+- Typed answers in Solo Mode still accept the old Tagalog spellings (e.g. "Moises", "Pedro", "Zaqueo"): `bible-names.js` holds the Tagalog forms and `laroNameAliases()` adds them to the accepted answers in Climb, Quiz Bee, Henyo, Sino Ako? and Bakbakan. Add a new Tagalog spelling there if you meet one.
+
 ## Pages
 
 `tools/build.py` writes the home page, `shepherd-squad/index.html`, `tactics/index.html` (game landing page with the game in a frame), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.

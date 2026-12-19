@@ -768,6 +768,7 @@ body.svmode #packList .pk small{display:none}
 <script src="/remote/remote.js"></script>
 <script src="/bakbakan/qrcode.min.js"></script>
 <script src="/bakbakan/play/packs.js"></script>
+<script src="/bible-names.js"></script>
 <script src="/bakbakan/play/suggest.js"></script>
 <script>
 (function () {
@@ -1974,7 +1975,8 @@ function soloDraw() {
 }
 function soloForms(a) { // normalized forms of an answer, English and Tagalog, plus parts split at "/", "or", "o", "(", ", "
   var out = [];
-  [a[0], a[1]].forEach(function (s) {
+  var src = [a[0], a[1]]; if (window.laroNameAliases) src = window.laroNameAliases(src);
+  src.forEach(function (s) {
     s = String(s || '');
     [s].concat(s.split(/\s*\/\s*|\s+or\s+|\s+o\s+|\s*[()]\s*|,\s+/i)).forEach(function (f) { var x = norm(f); if (x && out.indexOf(x) < 0) out.push(x); });
   });

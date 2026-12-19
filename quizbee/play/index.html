@@ -640,6 +640,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <script src="/remote/remote.js"></script>
 <script src="/quizbee/play/bank.js"></script>
+<script src="/bible-names.js"></script>
 <script>
 (function () {
 'use strict';
@@ -1412,7 +1413,7 @@ function soloForms(a) { // accepted forms of one answer
   return f;
 }
 function soloDist(guess, answers) { // smallest edit distance to an accepted form, or Infinity when none is close enough
-  var g = soloKey(guess), best = Infinity; if (!g) return best;
+  var g = soloKey(guess), best = Infinity; if (!g) return best; if (window.laroNameAliases) answers = window.laroNameAliases(answers);
   var gs = g.split(' ').sort().join(' '), gd = (g.match(/\d+/g) || []).join(' ');
   (answers || []).forEach(function (a) { if (a == null || a === '') return; soloForms(a).forEach(function (n) {
     if (/\d/.test(n) && (n.match(/\d+/g) || []).join(' ') !== gd) return;

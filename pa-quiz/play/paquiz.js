@@ -33,13 +33,13 @@
     ['all', 'All categories', 'Lahat ng category'],
     ['ot', 'Old Testament (all)', 'Lumang Tipan (lahat)'],
     ['nt', 'New Testament (all)', 'Bagong Tipan (lahat)'],
-    ['torah', 'Beginnings & Moses (Genesis–Deuteronomy)', 'Simula at si Moises (Genesis–Deuteronomio)'],
-    ['history', "Israel's history (Joshua–Esther)", 'Kasaysayan ng Israel (Josue–Esther)'],
-    ['wisdom', 'Psalms & wisdom (Job–Song of Solomon)', 'Awit at Karunungan (Job–Awit ni Solomon)'],
-    ['prophets', 'Prophets (Isaiah–Malachi)', 'Mga Propeta (Isaias–Malakias)'],
-    ['jesus', 'Life of Jesus (Matthew–John)', 'Buhay ni Jesus (Mateo–Juan)'],
-    ['church', 'Early church (Acts)', 'Unang Iglesia (Mga Gawa)'],
-    ['letters', 'Letters & Revelation (Romans–Revelation)', 'Mga Sulat at Pahayag (Roma–Pahayag)'],
+    ['torah', 'Beginnings & Moses (Genesis–Deuteronomy)', 'Simula at si Moses (Genesis–Deuteronomy)'],
+    ['history', "Israel's history (Joshua–Esther)", 'Kasaysayan ng Israel (Joshua–Esther)'],
+    ['wisdom', 'Psalms & wisdom (Job–Song of Solomon)', 'Awit at Karunungan (Job–Song of Solomon)'],
+    ['prophets', 'Prophets (Isaiah–Malachi)', 'Mga Propeta (Isaiah–Malachi)'],
+    ['jesus', 'Life of Jesus (Matthew–John)', 'Buhay ni Jesus (Matthew–John)'],
+    ['church', 'Early church (Acts)', 'Unang Iglesia (Acts)'],
+    ['letters', 'Letters & Revelation (Romans–Revelation)', 'Mga Sulat at Revelation (Romans–Revelation)'],
     ['general', 'The Bible in general', 'Biblia sa pangkalahatan']
   ];
   var OT = { torah: 1, history: 1, wisdom: 1, prophets: 1 }, NT = { jesus: 1, church: 1, letters: 1 };

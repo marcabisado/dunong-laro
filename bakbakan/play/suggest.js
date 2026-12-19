@@ -6,7 +6,7 @@ window.FEUD_IDEAS = [
     ['Name something God created.', 'Magbigay ng isang bagay na nilikha ng Diyos.'],
     ['Name a prophet in the Old Testament.', 'Magbigay ng isang propeta sa Lumang Tipan.'],
     ['Name one of the twelve tribes or sons of Jacob.', 'Magbigay ng isa sa labindalawang anak ni Jacob.'],
-    ['Name something Moses did.', 'Magbigay ng isang ginawa ni Moises.'],
+    ['Name something Moses did.', 'Magbigay ng isang ginawa ni Moses.'],
     ['Name something found in the Garden of Eden.', 'Magbigay ng makikita sa Halamanan ng Eden.'],
     ['Name a giant or a strong man in the Bible.', 'Magbigay ng higante o malakas na tao sa Biblia.'],
     ['Name one of the Ten Commandments.', 'Magbigay ng isa sa Sampung Utos.'],
@@ -43,7 +43,7 @@ window.FEUD_IDEAS = [
     ['Name a musical instrument in the Bible.', 'Magbigay ng instrumentong pangmusika sa Biblia.'],
     ['Name something made of gold in the Bible.', 'Magbigay ng bagay na yari sa ginto sa Biblia.'],
     ['Name a piece of the armor of God.', 'Magbigay ng bahagi ng baluti ng Diyos.'],
-    ['Name something Noah needed for the ark.', 'Magbigay ng kailangan ni Noe para sa arko.'],
+    ['Name something Noah needed for the ark.', 'Magbigay ng kailangan ni Noah para sa arko.'],
     ['Name a color mentioned in the Bible.', 'Magbigay ng kulay na binanggit sa Biblia.'],
   ] },
   { id: 'life', name: ['Christian life', 'Buhay Kristiyano'], items: [

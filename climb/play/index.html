@@ -546,6 +546,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 
 <script src="/remote/remote.js"></script>
 <script src="/climb/play/bank.js"></script>
+<script src="/bible-names.js"></script>
 <script>
 (function () {
 'use strict';
@@ -1063,7 +1064,7 @@ function soloNorm(s) { return String(s == null ? '' : s).toLowerCase().normalize
   .replace(/\b(the|a|an|si|sina|ang|ng|mga|ni|nina|kay|kina|sa)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
 function soloLev(a, b) { if (a === b) return 0; var m = a.length, n = b.length; if (!m) return n; if (!n) return m; var p = [], c, i, j; for (j = 0; j <= n; j++) p[j] = j;
   for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
-function soloMatch(guess, answers) { var g = soloNorm(guess); if (!g) return false;
+function soloMatch(guess, answers) { var g = soloNorm(guess); if (!g) return false; if (window.laroNameAliases) answers = window.laroNameAliases(answers);
   return answers.some(function (a) { if (a == null || a === '') return false; var forms = [a].concat(String(a).split(/\s*[,(\/]|\bor\b|\bo\b\s*/i));
     return forms.some(function (f) { var n = soloNorm(f); if (!n) return false; if (g === n) return true;
       var tol = n.length >= 9 ? 2 : (n.length >= 5 ? 1 : 0); return soloLev(g, n) <= tol; }); }); }

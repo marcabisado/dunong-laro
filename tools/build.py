@@ -681,7 +681,7 @@ SA_TL = """<h2>Ang rules (simple lang!)</h2>
 <li><b>Isa-isang lumalabas ang clue.</b> I-type ang pangalan: 5 points kung nahulaan sa unang clue, hanggang 1 sa huli.</li>
 <li>Pindutin ang <b>Susunod na clue</b> para sa isa pang clue, o <b>Sumuko</b> para makita ang sagot.</li></ul>
 <h2>Sino Ako? o Ano Ako?</h2>
-<table><tbody><tr><td><b>🙋 Sino Ako?</b></td><td>Hulaan ang tao sa Biblia: Noe, Esther, Zaqueo, Bernabe…</td></tr><tr><td><b>📦 Ano Ako?</b></td><td>Hulaan ang bagay, lugar, pangyayari o hayop: arko ni Noe, Dagat na Pula, Pentecostes, asno ni Balaam…</td></tr><tr><td><b>🔀 Pareho</b></td><td>Halo ng dalawa.</td></tr></tbody></table>
+<table><tbody><tr><td><b>🙋 Sino Ako?</b></td><td>Hulaan ang tao sa Biblia: Noah, Esther, Zacchaeus, Barnabas…</td></tr><tr><td><b>📦 Ano Ako?</b></td><td>Hulaan ang bagay, lugar, pangyayari o hayop: arko ni Noah, Red Sea, Pentecost, asno ni Balaam…</td></tr><tr><td><b>🔀 Pareho</b></td><td>Halo ng dalawa.</td></tr></tbody></table>
 <h2>Dalawang paraan ng pagsagot</h2>
 <table><tbody><tr><td><b>✋ Taas-kamay</b></td><td>Puwedeng sumagot ang kahit anong team pagkatapos ng kahit anong clue. Ang pinakamabilis na kamay ang may pagkakataon. Bagay sa kabataan at matatanda.</td></tr><tr><td><b>🔄 Salitan</b></td><td>Bawat clue ay para sa susunod na team. Bagay sa mga bata at maliit na grupo, para walang maiwan.</td></tr></tbody></table>
 <p>May 200 ready-made na tanong ang laro sa English at Tagalog, bawat isa may 5 clue at Bible reference, sa tatlong level. <b>May bagong tanong na idinadagdag bawat buwan.</b> Inuuna nito ang hindi pa nalalaro. Puwede kang gumawa ng sariling tanong at i-save gamit ang parehong church code at PIN sa ibang Dunong Bible games.</p>
@@ -1201,7 +1201,7 @@ G['paano-maglaro-ng-bible-family-feud'] = ('''
 </ul>
 <h2>Question ideas</h2>
 <ul>
-<li>Magbigay ng kailangan ni Noe para sa arko.</li>
+<li>Magbigay ng kailangan ni Noah para sa arko.</li>
 <li>Magbigay ng tauhan sa Biblia na nanalangin.</li>
 <li>Magbigay ng kantang kinakanta sa church.</li>
 <li>Magbigay ng puwedeng gawin ng Kristiyano para tulungan ang kapitbahay.</li>
@@ -1295,12 +1295,12 @@ G['sword-drill-sa-church'] = ('''
 <li>Practice the short books that are easy to miss: Obadiah, Philemon, 2 John, 3 John, Jude.</li></ul>
 <div class="verse">“And take the helmet of salvation, and the sword of the Spirit, which is the word of God.” (Ephesians 6:17)</div>
 ''', '''
-<p>Ang <b>Sword Drill</b> ay paligsahan sa paghanap ng talata sa Biblia. Galing ang pangalan nito sa Efeso 6:17, na tinatawag ang salita ng Diyos na “tabak ng Espiritu.” Tinutulungan nito ang kids at youth na matutunan ang pagkakasunod-sunod ng mga aklat ng Biblia at mabilis na makahanap ng talata. Patakbuhin ito sa projector gamit ang libreng <a href="/quizbee/">Bible Quiz Bee</a> board.</p>
+<p>Ang <b>Sword Drill</b> ay paligsahan sa paghanap ng talata sa Biblia. Galing ang pangalan nito sa Ephesians 6:17, na tinatawag ang salita ng Diyos na “tabak ng Espiritu.” Tinutulungan nito ang kids at youth na matutunan ang pagkakasunod-sunod ng mga aklat ng Biblia at mabilis na makahanap ng talata. Patakbuhin ito sa projector gamit ang libreng <a href="/quizbee/">Bible Quiz Bee</a> board.</p>
 <p><a class="btn" href="/quizbee/play/">▶ Buksan ang Bible Quiz Bee</a></p>
 <h2>Ang commands</h2>
 <ol><li><b>“Attention!”</b> Nakatayo nang tuwid ang players, sarado ang Biblia at nasa tagiliran.</li>
 <li><b>“Draw swords!”</b> Hawak ang Biblia nang pahiga sa harap, sarado, nakapatong ang kamay sa cover. Walang daliring nakasingit sa pahina.</li>
-<li>Babasahin nang malinaw ng leader ang <b>reference</b>, dalawang beses (halimbawa, “Juan 3:16 … Juan 3:16”). Ipapakita ito ng board sa malalaking letra.</li>
+<li>Babasahin nang malinaw ng leader ang <b>reference</b>, dalawang beses (halimbawa, “John 3:16 … John 3:16”). Ipapakita ito ng board sa malalaking letra.</li>
 <li><b>“Charge!”</b> Bubuksan ng players ang Biblia at mag-uunahang hanapin ang talata. Ang unang makahanap ay hahakbang paharap (o tatayo) at babasahin ito nang malakas.</li></ol>
 <h2>Patas na paghuhusga</h2>
 <ul><li>Panalo lang ang player kung tama ang talatang binasa. Kung mali, ang susunod na player ang may pagkakataon.</li>
@@ -1308,12 +1308,12 @@ G['sword-drill-sa-church'] = ('''
 <li>Kung maaari, iisang translation ang gamitin ng lahat para madaling tingnan ang binasa.</li>
 <li>Sa board, i-tap ang teams ayon sa pagkakasunod ng pagtapos: 1st, 2nd, 3rd (3, 2 at 1 point bilang default).</li></ul>
 <h2>Dalawang level</h2>
-<ul><li><b>Hanapin ang aklat</b> (para sa mas batang kids): pangalan lang ng aklat ang sasabihin ng leader, gaya ng “Exodo” o “Habakuk.” Panalo ang unang makabuklat sa aklat na iyon.</li>
-<li><b>Hanapin ang talata</b> (para sa mas malaking kids, youth at adults): buong reference ang gamitin. Puwedeng pumili ang board ng kilalang talata, at puwedeng isama ang mas mahirap na aklat gaya ng Nahum o Sofonias.</li></ul>
+<ul><li><b>Hanapin ang aklat</b> (para sa mas batang kids): pangalan lang ng aklat ang sasabihin ng leader, gaya ng “Exodus” o “Habakkuk.” Panalo ang unang makabuklat sa aklat na iyon.</li>
+<li><b>Hanapin ang talata</b> (para sa mas malaking kids, youth at adults): buong reference ang gamitin. Puwedeng pumili ang board ng kilalang talata, at puwedeng isama ang mas mahirap na aklat gaya ng Nahum o Zephaniah.</li></ul>
 <h2>Practice tips</h2>
 <ul><li>Kabisaduhin ang mga aklat ayon sa pagkakasunod gamit ang kanta, nang pa-grupo: Kautusan, Kasaysayan, Panulaan, mga Propeta, mga Ebanghelyo, Kasaysayan, mga Sulat, Propesiya.</li>
-<li>Tandaan kung nasaan ang gitna: malapit sa gitna ng Biblia ang Mga Awit.</li>
-<li>Sanayin ang maiikling aklat na madaling malaktawan: Obadias, Filemon, 2 Juan, 3 Juan, Judas.</li></ul>
+<li>Tandaan kung nasaan ang gitna: malapit sa gitna ng Biblia ang Psalms.</li>
+<li>Sanayin ang maiikling aklat na madaling malaktawan: Obadiah, Philemon, 2 John, 3 John, Jude.</li></ul>
 <div class="verse">“And take the helmet of salvation, and the sword of the Spirit, which is the word of God.” (Ephesians 6:17)</div>
 ''')
 G['paano-laruin-ang-bible-climb'] = ('''
@@ -1423,7 +1423,7 @@ G['paano-laruin-ang-bible-henyo'] = ('''
 <h2>Patas na laro</h2>
 <ul><li>Bawal sabihin ng sasagot ang kahit anong bahagi ng salita, bawal umarte o gumawa ng tunog.</li><li>Ang “Pwede” ay para sa sagot na bahagyang totoo. Gamitin ito nang tapat.</li><li>Pinal ang desisyon ng host. Kung masyadong mahirap o malabo ang salita, pindutin ang 🔁 <b>Ibang salita</b> bago simulan ang oras.</li></ul>
 <h2>Magagandang tanong na ituturo sa manghuhula</h2>
-<ul><li>Tao, lugar o bagay ba ito?</li><li>Nasa Lumang Tipan ba?</li><li>Lalaki ba? Hari ba? Propeta? Alagad?</li><li>May kinalaman ba kay Jesus? Kay Moises?</li><li>Nakakain ba? Buhay ba?</li></ul>
+<ul><li>Tao, lugar o bagay ba ito?</li><li>Nasa Lumang Tipan ba?</li><li>Lalaki ba? Hari ba? Propeta? Alagad?</li><li>May kinalaman ba kay Jesus? Kay Moses?</li><li>Nakakain ba? Buhay ba?</li></ul>
 <h2>Tips sa pag-host</h2>
 <ul><li>Gamitin ang <b>🖥 Two screens</b> para makita mo sa laptop ang susunod na salita bago ito lumabas sa TV.</li><li>Pagkatapos ng bawat salita, basahin ang Bible reference at magsabi ng isang pangungusap tungkol dito. Magiging maikling Bible lesson ang laro.</li><li>Ipares ang maliliit na bata sa isang mas nakatatandang kabataan bilang sasagot.</li></ul>
 <div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>
@@ -1469,7 +1469,7 @@ G['paano-laruin-ang-bible-sino-ako'] = ('''
 <li>Kung walang nakahula pagkatapos ng Clue 5, ipapakita ang sagot at walang makakakuha ng points.</li>
 <li>Pagkatapos ng lahat ng tanong, panalo ang team na may pinakamaraming points.</li></ol>
 <h2>Sino Ako? at Ano Ako?</h2>
-<p>Sa step 2 ng game page, piliin ang <b>🙋 Sino Ako?</b> para sa mga tao sa Biblia, <b>📦 Ano Ako?</b> para sa bagay, lugar, pangyayari at hayop (gaya ng arko ni Noe, Dagat na Pula o Pentecostes), o <b>🔀 Pareho</b> para sa halo.</p>
+<p>Sa step 2 ng game page, piliin ang <b>🙋 Sino Ako?</b> para sa mga tao sa Biblia, <b>📦 Ano Ako?</b> para sa bagay, lugar, pangyayari at hayop (gaya ng arko ni Noah, Red Sea o Pentecost), o <b>🔀 Pareho</b> para sa halo.</p>
 <h2>Taas-kamay o salitan</h2>
 <ul><li><b>✋ Taas-kamay</b> (default): puwedeng sumagot ang kahit anong team pagkatapos ng kahit anong clue. Mabilis at masaya para sa kabataan at matatanda.</li>
 <li><b>🔄 Salitan</b>: ang Clue 1 ay para sa Team 1, ang Clue 2 sa Team 2, at iba pa. Puwedeng sumagot o magsabi ng “Pass” ang team. Bagay sa mga bata, para hindi palaging ang mabibilis ang sumasagot.</li></ul>
@@ -1844,10 +1844,10 @@ G['bible-tanong-ng-araw-posting-plan'] = ('''
 <p>I-post ang tanong sa umaga at ang answer reveal sa gabi, o kinabukasan ng umaga kasabay ng bagong tanong.</p>
 <h2>Isang bahagi ng Biblia bawat linggo</h2>
 <p>Sa Pa-Quiz, itakda ang <b>Category</b> para sa linggo:</p>
-<ol><li><b>Week 1:</b> Simula at si Moises (Genesis–Deuteronomio)</li>
-<li><b>Week 2:</b> Kasaysayan ng Israel (Josue–Esther)</li>
-<li><b>Week 3:</b> Buhay ni Jesus (Mateo–Juan)</li>
-<li><b>Week 4:</b> Unang Iglesia, mga Sulat at Pahayag</li></ol>
+<ol><li><b>Week 1:</b> Simula at si Moses (Genesis–Deuteronomy)</li>
+<li><b>Week 2:</b> Kasaysayan ng Israel (Joshua–Esther)</li>
+<li><b>Week 3:</b> Buhay ni Jesus (Matthew–John)</li>
+<li><b>Week 4:</b> Unang Iglesia, mga Sulat at Revelation</li></ol>
 <p>Sa susunod na buwan, ang Awit at Karunungan at ang Mga Propeta naman, o itugma ang category sa sermon series ng church ninyo.</p>
 <h2>Levels</h2>
 <p>Easy tuwing Lunes at para sa groups na maraming bata. Average sa kalagitnaan ng linggo, at isang Difficult sa Sabado bilang “hard one” ng linggo.</p>
