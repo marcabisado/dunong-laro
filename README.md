@@ -23,7 +23,7 @@ Every page and the game have an English | Tagalog switch. Pages hold both texts 
 
 ## Bible Games: Group Mode and Solo Mode
 
-The five Bible games (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, Bible Sino Ako?) are listed on the home page as **Bible Games** (renamed from "Bible Group Games", Dec 2026; URLs unchanged). Each game page (`<game>/play/index.html`) opens with a mode picker:
+The five Bible games (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, Bible Sino Ako?) are listed on the home page as **Bible Games** (Bible Pa-Quiz, the FB post maker, has a card there too but no Group/Solo Mode) (renamed from "Bible Group Games", Dec 2026; URLs unchanged). Each game page (`<game>/play/index.html`) opens with a mode picker:
 
 - **👥 Group Mode** (`#home`, then `#play`): the original game for a projector, TV or one shared screen, with teams and scores. Unchanged.
 - **🙋 Solo Mode** (`#solo`): one person plays on their own phone, tablet or laptop and types the answers. Each game uses its own ready-made questions and played list, so fresh questions come first. Best score and last game are kept on the device as `localStorage` `dunongSolo:<game>` (Bakbakan and Quiz Bee also keep the player's name as `dunongSoloName`; Henyo keeps its solo settings as `dunongHenyoSolo`).
@@ -78,6 +78,18 @@ If the API can't be reached, scores are saved on the device and the board shows 
 ## Shepherd Squad: Tactics
 
 `tactics/play/index.html` is one hand-written page (no build step): a turn-based Bible strategy game, English only. Chapter 1 (Crossing the Red Sea) has four parts; Chapter 2 (The Battle with Amalek) has four battles and the Yahweh Nissi epilogue. Maps and units are in the `LEVELS` array, unit stats in `KINDS`, story text in `S`. Characters are drawn in code (`CH`), so there are no image files. Easy/Hard difficulty is chosen on the title card (`hard()`; Easy adds a turn before the chase, a second Cloud, weaker Amalekites and +6 HP for Joshua and Caleb). Mid-level surprises and character lines are in `EV` (per level: turn or condition, lines, spawns); goals, bonus objectives and verses are in `MIS`. Stars: win, turn limit (`par`), bonus. Chapters 3 (Sihon) and 4 (Og) are teased as coming soon. Progress stays on the device (`localStorage` key `ssq_prog3`, stars per difficulty). The landing page `tactics/index.html` is written by `build.py`; `tactics/og.png` is a screenshot of the game.
+
+## Bible Pa-Quiz (FB post maker)
+
+`pa-quiz/play/index.html` (page) + `pa-quiz/play/paquiz.js` (engine) make "Tanong ng Araw — i-comment ang sagot mo!" image posts for church FB groups. Hand-written, no build step; the landing page `pa-quiz/index.html` and the three guides (`paano-gamitin-ang-bible-pa-quiz`, `paano-dumami-ang-comments-sa-church-fb-group`, `bible-tanong-ng-araw-posting-plan`) are written by `build.py`.
+
+- **Questions** are read live from the other games' banks, so their monthly updates reach Pa-Quiz too: Bible Climb `AK_BANK` and Quiz Bee `QB_BANK` multiple choice → Pa-Quiz (A/B/C/D); Quiz Bee true/false → Tama o Mali?; Quiz Bee identification → Kumpletuhin ang Verse (has `___`), Ilan? ("How many/How old") or Quick Tanong; Sino Ako? `SA_BANK` → Sino Ako? / Ano Ako? (clues 2–4 on the post, clue 5 on the answer post); Henyo `HY_BANK` one-word answers (4–10 letters) → Ayusin ang Letra. Pa-Quiz's own `pa-quiz/play/bank.js` (`PQ_BANK`) adds Emoji Bible, more Ilan?, verses, Tama o Mali and Anong Book? items. Every verse item also becomes an Anong Book? question. Same doctrine rule as above; every item has a Bible reference.
+- **Category** comes from the reference's book (`catOf`): Genesis–Deuteronomy, Joshua–Esther, Job–Song of Solomon, Isaiah–Malachi, Gospels, Acts, Romans–Revelation, or "Bible in general". Book names in Tagalog come from `QB_BOOKS`.
+- **Randomizer**: "All formats" picks a format first, then a question, so the big banks don't crowd out the small ones. Never-posted questions come first. A question is marked posted when it is downloaded, shared or its caption copied (`localStorage` `dunongPaQuizUsed`, id → time). Settings: `dunongPaQuiz`.
+- **Templates**: 12 in `TPL` (colors, fonts, background painter). Posts are drawn on a canvas at 1080×1350 (4:5) or 1080×1080 with a question post and an answer reveal post (`draw(..., mode 'q'|'a')`). Fonts are self-hosted in `pa-quiz/fonts/` (SIL Open Font License: Unbounded, Bricolage Grotesque, Space Grotesk, Sora, Plus Jakarta Sans, Archivo Black, Instrument Serif) so downloads never fall back to a system font.
+- **Share to FB** uses the Web Share API with the image file (phones); otherwise it downloads the image and shows posting steps. The caption is copied either way. FB doesn't let a site pre-fill a post, so the caption is pasted by hand.
+- No "Ikaw Kaya?" (opinion) questions: every post has one right answer.
+- `window.PaQuiz.draw(canvas, templateId, itemId, mode, size, lang)` renders any post (used for checks and the title art `pa-quiz/title.jpg`, `title-640.jpg`, `og.jpg`).
 
 ## Bible Bakbakan (Family Feud-style survey game)
 

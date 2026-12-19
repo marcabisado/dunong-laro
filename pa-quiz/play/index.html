@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fil" data-lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>
+<title>Bible Pa-Quiz Maker: Tanong ng Araw para sa FB Group</title>
+<meta name="description" content="Gumawa ng Bible quiz post para sa FB group mo: Tanong ng Araw, i-comment ang sagot mo! 10 format, randomizer, 12 modern templates, answer reveal post at…">
+<link rel="canonical" href="https://laro.dunong.org/pa-quiz/play/">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d0b1e">
+<meta property="og:image" content="https://laro.dunong.org/pa-quiz/og.jpg"><meta property="og:title" content="Bible Pa-Quiz: Tanong ng Araw"><meta property="og:description" content="Libreng Bible quiz post maker para sa FB group mo."><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/pa-quiz/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/pa-quiz/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/pa-quiz/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(/pa-quiz/fonts/unbounded-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-weight:800;font-display:swap;src:url(/pa-quiz/fonts/unbounded-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:500;font-display:swap;src:url(/pa-quiz/fonts/bricolage-grotesque-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(/pa-quiz/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(/pa-quiz/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(/pa-quiz/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-weight:400;font-display:swap;src:url(/pa-quiz/fonts/sora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-weight:600;font-display:swap;src:url(/pa-quiz/fonts/sora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-weight:800;font-display:swap;src:url(/pa-quiz/fonts/sora-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:500;font-display:swap;src:url(/pa-quiz/fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;font-display:swap;src:url(/pa-quiz/fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Black';font-weight:400;font-display:swap;src:url(/pa-quiz/fonts/archivo-black-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-style:normal;font-display:swap;src:url(/pa-quiz/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(/pa-quiz/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+:root{--bg:#f5f3ff;--ink:#17132e;--soft:#5d5880;--line:#e2ddf7;--card:#fff;--acc:#6d28d9;--acc2:#c6ff3d;--hot:#ff3d8b;--ok:#15803d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--acc)}
+.top{display:flex;gap:12px;align-items:center;padding:10px max(4vw,14px);background:#fff;border-bottom:1px solid var(--line);font-weight:800;flex-wrap:wrap}
+.top a.home{text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px}
+.top img{width:28px;height:28px;border-radius:8px}
+.top .sep{opacity:.35}
+.top .nm{font-family:Unbounded,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.top .links{margin-left:auto;display:flex;gap:14px;font-size:14px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:6px 12px;font-size:14px;font-weight:800;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{background:#0d0b1e;color:#fff;padding:clamp(22px,4vw,40px) max(4vw,14px) clamp(26px,4vw,44px);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side at 78% 30%,rgba(255,61,139,.45),transparent),radial-gradient(closest-side at 15% 85%,rgba(0,214,255,.35),transparent);pointer-events:none}
+.hero>*{position:relative;max-width:1200px;margin:0 auto}
+.hero small{display:inline-block;background:var(--acc2);color:#0d0b1e;font-weight:800;border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.04em}
+.hero h1{font:800 clamp(30px,5vw,52px)/1.05 Unbounded,sans-serif;margin:12px 0 6px;letter-spacing:-.02em}
+.hero .tag{font:700 clamp(18px,2.4vw,24px)/1.3 'Space Grotesk',sans-serif;color:var(--acc2);margin:0 0 8px}
+.hero p{margin:0;max-width:44em;opacity:.88}
+.app{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"pick out" "style out";gap:20px;align-items:start}
+.pick{grid-area:pick}.style{grid-area:style}.out{grid-area:out;position:sticky;top:12px}
+@media(max-width:900px){.app{grid-template-columns:1fr;grid-template-areas:"pick" "out" "style"}.out{position:static}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 18px 40px -30px rgba(40,20,90,.45)}
+.panel+.panel{margin-top:16px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:800 18px/1.2 'Space Grotesk',sans-serif}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;flex:none}
+.fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fmt{display:flex;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 10px;font-weight:800;font-size:14px;line-height:1.2;min-height:48px}
+.fmt i{font-style:normal;font-size:20px;flex:none}
+.fmt small{display:block;font-weight:600;color:var(--soft);font-size:12px}
+.fmt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.fmt[aria-pressed=true] small{color:#c9c4e6}
+.fmt.all{grid-column:1/-1;justify-content:center;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row>label{flex:1 1 260px;display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:13px;color:var(--soft)}
+select,input[type=text],textarea{border:2px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;font-weight:600;font-size:15px;width:100%}
+select:focus,input:focus,textarea:focus,button:focus-visible{outline:3px solid #a78bfa;outline-offset:1px}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{flex:1;border:0;background:transparent;padding:8px 6px;font-weight:800;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dice{margin-top:16px;width:100%;border:0;border-radius:16px;padding:16px;font:800 20px/1.1 Unbounded,sans-serif;background:linear-gradient(135deg,#ff3d8b,#7b2ff7);color:#fff;box-shadow:0 6px 0 #4c1d95;transition:transform .08s}
+.dice:active{transform:translateY(3px);box-shadow:0 3px 0 #4c1d95}
+.meta{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--soft);font-weight:600}
+.meta button{border:0;background:none;color:var(--acc);font-weight:800;padding:4px;text-decoration:underline}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.tpl{border:3px solid transparent;border-radius:14px;padding:0;background:none;overflow:hidden;position:relative;line-height:0}
+.tpl canvas{width:100%;height:auto;display:block;border-radius:10px}
+.tpl span{position:absolute;left:6px;bottom:6px;line-height:1.2;background:rgba(0,0,0,.66);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.tpl[aria-pressed=true]{border-color:var(--hot)}
+.tpl[aria-pressed=true]:after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--hot);color:#fff;font:800 14px/24px sans-serif;text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;font-weight:800;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stage{background:repeating-conic-gradient(#eeeaf9 0 25%,#f8f6ff 0 50%) 0 0/22px 22px;border-radius:16px;padding:10px;display:flex;justify-content:center}
+#main{width:100%;max-width:520px;height:auto;border-radius:10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);display:block}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.acts button{border:0;border-radius:14px;padding:12px 8px;font-weight:800;font-size:15px;background:var(--ink);color:#fff;min-height:50px}
+.acts .fb{background:#1877f2}
+.acts .cp{background:#fff;color:var(--ink);border:2px solid var(--line)}
+@media(max-width:420px){.acts{grid-template-columns:1fr 1fr}.acts .fb{grid-column:1/-1;order:-1}}
+.cap{margin-top:12px}
+.cap textarea{min-height:150px;font-size:14px;line-height:1.45;font-weight:500}
+.cap label{font-weight:800;font-size:13px;color:var(--soft);display:block;margin-bottom:4px}
+.tip{margin-top:12px;background:#fff7d6;border:1px solid #f5d76e;border-radius:14px;padding:10px 12px;font-size:14px}
+.used{display:inline-block;background:#e8f7ec;color:var(--ok);font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px}
+details.edit{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+details.edit summary{font-weight:800;cursor:pointer}
+.ef{display:grid;gap:8px;margin-top:10px}
+.ef label{font-size:12px;font-weight:800;color:var(--soft);display:grid;gap:3px}
+.ef textarea{min-height:64px}
+.ef .rst{justify-self:start;border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:800}
+.toast{opacity:0;visibility:hidden;position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:#17132e;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;max-width:min(92vw,520px);box-shadow:0 18px 30px -12px rgba(0,0,0,.5);transition:transform .25s;z-index:50;font-size:15px}
+.toast.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+dialog{border:0;border-radius:20px;padding:22px;max-width:min(92vw,460px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(13,11,30,.55)}
+dialog h2{margin:0 0 8px;font:800 20px/1.2 'Space Grotesk',sans-serif}
+dialog ol{padding-left:20px;margin:8px 0 14px}
+dialog .row button,dialog .row a{flex:1;text-align:center;border:0;border-radius:12px;padding:11px;font-weight:800;text-decoration:none}
+dialog .go{background:#1877f2;color:#fff}
+dialog .x{background:#eee;color:#222}
+.help{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 40px}
+.help h2{font:800 22px/1.2 'Space Grotesk',sans-serif}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;padding:0;list-style:none}
+.fl li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.fl b{display:block}
+.fl span{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.toast,.dice{transition:none}}
+</style>
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://laro.dunong.org/" style="--dbc:#8fcf6a">Laro</a></div></nav><!-- /dunong-bar -->
+<!-- dunong-follow --><div class="dfol" id="dfol" data-site="laro" role="region" aria-label="Sundan ang Dunong"><style>.dfol{display:block;width:100%;box-sizing:border-box;height:44px;overflow:hidden;background:#e6f7f5;border-bottom:1px solid #c4e9e3;color:#14386c;font:500 14.5px/1.2 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:0 max(5vw,16px);position:relative;z-index:4;flex:none;text-align:left}.dfol[hidden]{display:none!important}.dfol-in{max-width:1180px;height:44px;margin:0 auto;display:flex;align-items:center;gap:6px}.dfol-v{flex:1;min-width:0;height:44px;position:relative;touch-action:pan-y}.dfol-a{position:absolute;inset:0;display:flex;align-items:center;gap:10px;color:#14386c!important;text-decoration:none!important;transition:opacity .45s ease,transform .45s ease}.dfol-a[aria-hidden=true]{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}.dfol-a:focus-visible{outline:2px solid #14386c;outline-offset:-2px;border-radius:6px}.dfol-ic{flex:none;width:26px;height:26px;display:block}.dfol-t,.dfol-s{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dfol-s{display:none}.dfol-b{flex:none;margin-left:auto;background:#14386c;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}.dfol-a:hover .dfol-b{background:#0e2a52}.dfol-n,.dfol-x{flex:none;width:32px;height:32px;border:0;background:none;color:#14386c;font:400 22px/1 system-ui,sans-serif;cursor:pointer;border-radius:50%;padding:0;opacity:.65}.dfol-n:hover,.dfol-x:hover{opacity:1;background:rgba(20,56,108,.08)}.dfol-n:focus-visible,.dfol-x:focus-visible{outline:2px solid #14386c;opacity:1}.dfol-n[hidden]{display:none}@media(max-width:600px){.dfol{font-size:14px;padding:0 6px 0 12px}.dfol-t{display:none}.dfol-s{display:block}.dfol-b{padding:6px 10px}}@media(prefers-reduced-motion:reduce){.dfol-a{transition:none}}@media print{.dfol{display:none!important}}</style><div class="dfol-in"><div class="dfol-v"><a class="dfol-a" href="https://www.facebook.com/profile.php?id=61597358663423" target="_blank" rel="noopener" data-k="fb"><svg class="dfol-ic" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1877f2"/><path d="M14.3 21v-6.6h2.2l.4-2.6h-2.6v-1.6c0-.8.3-1.3 1.4-1.3h1.3V6.6a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v1.9H9.5v2.6h2.2V21z" fill="#fff"/></svg><span class="dfol-t">Sundan ang Dunong sa Facebook: bagong libreng tools at tips araw-araw</span><span class="dfol-s">Sundan kami sa Facebook</span><span class="dfol-b">I-follow</span></a></div><button class="dfol-n" type="button" aria-label="Susunod" hidden>›</button><button class="dfol-x" type="button" aria-label="Isara">×</button></div></div><script>(function(){var d=document.getElementById('dfol');if(!d)return;try{if(+localStorage.getItem('dfol-x')>Date.now()){d.hidden=true;return}}catch(e){}d.querySelector('.dfol-x').onclick=function(){d.hidden=true;try{localStorage.setItem('dfol-x',Date.now()+6048e5)}catch(e){}}})();</script><script src="https://dunong.org/assets/follow.js" defer></script><!-- /dunong-follow -->
+<header class="top"><a class="home" href="/"><img src="/favicon.svg?v=dl" alt="" width="28" height="28">Dunong Laro</a><span class="sep">/</span><a class="home nm" href="/pa-quiz/">Bible Pa-Quiz</a>
+<div class="links"><a href="/guides/paano-gamitin-ang-bible-pa-quiz/"><span class="l-en">How to use</span><span class="l-tl">Paano gamitin</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></div></header>
+
+<section class="hero">
+<small>📖 BIBLE PA-QUIZ</small>
+<h1>Tanong ng Araw</h1>
+<p class="tag">— i-comment ang sagot mo! 👇</p>
+<p><span class="l-en">Make a Bible quiz post for your FB group in seconds: pick a format, roll a random question, choose a template, then download or share. Every question comes with an answer reveal post and a ready caption.</span><span class="l-tl">Gumawa ng Bible quiz post para sa FB group mo sa ilang segundo: pumili ng format, mag-random ng tanong, pumili ng template, tapos i-download o i-share. May kasamang answer reveal post at ready na caption ang bawat tanong.</span></p>
+</section>
+
+<main class="app">
+<div class="pick">
+<section class="panel">
+<h2 class="step"><b>1</b><span class="l-en">Format</span><span class="l-tl">Format</span></h2>
+<div class="fmts" id="fmts" role="group" aria-label="Format"></div>
+<div class="row">
+<label><span class="l-en">Category</span><span class="l-tl">Category</span><select id="cat"></select></label>
+<label><span class="l-en">Level</span><span class="l-tl">Level</span><div class="seg" id="lv" role="group" aria-label="Level"></div></label>
+</div>
+<div class="row">
+<label><span class="l-en">Question language</span><span class="l-tl">Wika ng tanong</span><div class="seg" id="ql" role="group" aria-label="Question language"><button type="button" data-v="tl">Tagalog</button><button type="button" data-v="en">English</button></div></label>
+</div>
+<button type="button" class="dice" id="roll">🎲 <span class="l-en">Random question</span><span class="l-tl">Random na Tanong</span></button>
+<div class="meta"><span id="poolTxt"></span><span><button type="button" id="back">↩ <span class="l-en">Previous</span><span class="l-tl">Nakaraan</span></button> <button type="button" id="resetUsed"></button></span></div>
+</section>
+</div>
+
+<div class="out">
+<section class="panel">
+<div class="tabs" role="group" aria-label="Post"><button type="button" data-m="q" aria-pressed="true">1 · <span class="l-en">Question</span><span class="l-tl">Tanong</span></button><button type="button" data-m="a" aria-pressed="false">2 · <span class="l-en">Answer reveal</span><span class="l-tl">Sagot (reveal)</span></button></div>
+<div class="stage"><canvas id="main" width="1080" height="1350" role="img" aria-label="Bible Pa-Quiz post"></canvas></div>
+<p style="margin:8px 0 0;font-size:13px;color:var(--soft)" id="curInfo"></p>
+<div class="acts">
+<button type="button" id="dl">⬇ <span class="l-en">Download</span><span class="l-tl">I-download</span></button>
+<button type="button" class="fb" id="share">📤 <span class="l-en">Share to FB</span><span class="l-tl">I-share sa FB</span></button>
+<button type="button" class="cp" id="copy">📋 <span class="l-en">Copy caption</span><span class="l-tl">Kopyahin ang caption</span></button>
+</div>
+<div class="cap"><label for="capTxt"><span class="l-en">Caption (you can edit it)</span><span class="l-tl">Caption (pwede mong i-edit)</span></label><textarea id="capTxt" spellcheck="false"></textarea></div>
+<div class="tip" id="tip"></div>
+<details class="edit" id="edit"><summary>✏️ <span class="l-en">Edit the text on this post</span><span class="l-tl">I-edit ang text ng post na ito</span></summary><div class="ef" id="ef"></div></details>
+</section>
+</div>
+
+<div class="style">
+<section class="panel">
+<h2 class="step"><b>2</b><span class="l-en">Template</span><span class="l-tl">Template</span></h2>
+<div class="tpls" id="tpls" role="group" aria-label="Templates"></div>
+<div class="row">
+<label><span class="l-en">Size</span><span class="l-tl">Size</span><div class="seg" id="size" role="group" aria-label="Size"><button type="button" data-v="portrait">4:5 <span class="l-en">Portrait</span><span class="l-tl">Patayo</span></button><button type="button" data-v="square">1:1 Square</button></div></label>
+<label><span class="l-en">Your group name (optional)</span><span class="l-tl">Pangalan ng group mo (optional)</span><input type="text" id="group" maxlength="40" placeholder="Hal. Youth ng Born in Zion"></label>
+</div>
+</section>
+</div>
+</main>
+
+<section class="help">
+<h2><span class="l-en">The 10 formats</span><span class="l-tl">Ang 10 format</span></h2>
+<ul class="fl" id="fl"></ul>
+<p><a href="/guides/paano-gamitin-ang-bible-pa-quiz/"><span class="l-en">How to use Bible Pa-Quiz</span><span class="l-tl">Paano gamitin ang Bible Pa-Quiz</span></a> · <a href="/guides/paano-dumami-ang-comments-sa-church-fb-group/"><span class="l-en">Tips for more comments in your church FB group</span><span class="l-tl">Tips para dumami ang comments sa church FB group</span></a> · <a href="/guides/bible-tanong-ng-araw-posting-plan/"><span class="l-en">4-week posting plan</span><span class="l-tl">4-week na posting plan</span></a></p>
+</section>
+
+<dialog id="dlg"><h2><span class="l-en">Ready to post!</span><span class="l-tl">Ready na i-post!</span></h2>
+<p style="margin:0"><span class="l-en">The image is downloaded and the caption is copied.</span><span class="l-tl">Na-download na ang image at na-copy na ang caption.</span></p>
+<ol><li><span class="l-en">Open your FB group and tap <b>Write something…</b></span><span class="l-tl">Buksan ang FB group mo at pindutin ang <b>Write something…</b></span></li><li><span class="l-en">Add the image (Photo/video).</span><span class="l-tl">I-attach ang image (Photo/video).</span></li><li><span class="l-en">Paste the caption, then Post.</span><span class="l-tl">I-paste ang caption, tapos Post.</span></li></ol>
+<div class="row"><a class="go" href="https://www.facebook.com/" target="_blank" rel="noopener"><span class="l-en">Open Facebook</span><span class="l-tl">Buksan ang Facebook</span></a><button type="button" class="x" id="dlgX">OK</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span></a></li><li style="--dfc:#d9842f"><a class="dfam-c" href="https://damayan.dunong.org/"><b><img src="https://dunong.org/assets/strands/damayan-128.png" alt="" width="20" height="20">Dunong Damayan</b><span>Tulong-tulong sa oras ng pangangailangan: Akay burol at abuloy page, at mga gabay</span></a></li><li style="--dfc:#2f7fd0"><a class="dfam-c" href="https://presyo.dunong.org/"><b><img src="https://dunong.org/assets/strands/presyo-128.png" alt="" width="20" height="20">Dunong Presyo</b><span>Libreng tools sa presyo: gas, ₱20 na bigas, padala at papeles</span></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li><li style="--dfc:#1b6b3a"><a class="dfam-c" href="https://asenso.dunong.org/"><b><img src="https://dunong.org/assets/strands/asenso-128.png" alt="" width="20" height="20">Dunong Asenso</b><span>Libreng tools para sa negosyo, ipon at pera</span></a></li></ul><p class="dfam-fb">May mali o suggestion? <a href="https://dunong.org/feedback/?page=https%3A%2F%2Flaro.dunong.org%2Fpa-quiz%2Fplay%2F">Sabihin sa amin ›</a></p></div></nav><!-- /dunong-family -->
+<script src="/climb/play/bank.js"></script>
+<script src="/quizbee/play/bank.js"></script>
+<script src="/sinoako/play/bank.js"></script>
+<script src="/henyo/play/bank.js"></script>
+<script src="/pa-quiz/play/bank.js"></script>
+<script src="/pa-quiz/play/paquiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
