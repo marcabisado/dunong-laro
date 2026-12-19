@@ -268,40 +268,40 @@
   /* ---------- the 12 templates ---------- */
   function grid(c, W, H, step, col) { c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); for (var x = step; x < W; x += step) { c.moveTo(x, 0); c.lineTo(x, H); } for (var y = step; y < H; y += step) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); }
   var TPL = [
-    { id: 'neon', name: 'Neon Night', h: 'Unbounded', hw: 800, upper: 1, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700,
+    { id: 'neon', sw: '#ff3d8b', swInk: '#ffffff', name: 'Neon Night', h: 'Unbounded', hw: 800, upper: 1, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700,
       ink: '#ffffff', sub: '#b9b3dd', acc: '#c6ff3d', accInk: '#0d0b1e', card: 'rgba(255,255,255,0.07)', cardInk: '#ffffff', line: 'rgba(255,255,255,0.22)', lw: 2, r: 26,
       bg: function (c, W, H) { c.fillStyle = '#0d0b1e'; c.fillRect(0, 0, W, H); grid(c, W, H, 60, 'rgba(255,255,255,0.035)'); blob(c, W * 0.95, H * 0.05, W * 0.75, '255,61,139', 0.55); blob(c, W * 0.02, H * 0.98, W * 0.8, '0,214,255', 0.4); } },
-    { id: 'sunset', name: 'Sunset Glow', h: 'Bricolage Grotesque', hw: 800, p: 'Bricolage Grotesque', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
+    { id: 'sunset', sw: '#ffe14d', swInk: '#4a1442', name: 'Sunset Glow', h: 'Bricolage Grotesque', hw: 800, p: 'Bricolage Grotesque', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
       ink: '#ffffff', sub: 'rgba(255,255,255,0.85)', acc: '#ffe14d', accInk: '#4a1442', card: 'rgba(255,255,255,0.17)', cardInk: '#ffffff', line: 'rgba(255,255,255,0.45)', lw: 2, r: 30,
       bg: function (c, W, H) { c.fillStyle = lin(c, 0, 0, W, H, [[0, '#ff8a3d'], [0.5, '#ff3d77'], [1, '#7b2ff7']]); c.fillRect(0, 0, W, H); blob(c, W * 0.85, H * 0.15, W * 0.5, '255,225,77', 0.35); blob(c, W * 0.1, H * 0.6, W * 0.45, '255,255,255', 0.14); } },
-    { id: 'bubble', name: 'Bubblegum', h: 'Bricolage Grotesque', hw: 800, p: 'Bricolage Grotesque', pw: 800, b: 'Sora', bw: 400, bb: 600,
+    { id: 'bubble', sw: '#2d1b4e', swInk: '#ffffff', name: 'Bubblegum', h: 'Bricolage Grotesque', hw: 800, p: 'Bricolage Grotesque', pw: 800, b: 'Sora', bw: 400, bb: 600,
       ink: '#2d1b4e', sub: '#6b4f8f', acc: '#ff4fa3', accInk: '#ffffff', card: '#ffffff', cardInk: '#2d1b4e', line: '#2d1b4e', lw: 4, r: 28, shadow: 'hard', sh: 8, shCol: '#2d1b4e', pill: '#2d1b4e', pillInk: '#ffffff',
       bg: function (c, W, H) { c.fillStyle = '#ffe3f1'; c.fillRect(0, 0, W, H); [[0.92, 0.1, 0.28, '#c9b8ff'], [0.05, 0.42, 0.18, '#ffc2e2'], [0.9, 0.78, 0.22, '#b8f0ff'], [0.15, 0.95, 0.2, '#fff0a8']].forEach(function (b) { c.fillStyle = b[3]; c.beginPath(); c.arc(W * b[0], H * b[1], W * b[2], 0, 7); c.fill(); }); c.fillStyle = '#ff4fa3'; ['✦', '✧', '✦'].forEach(function (s, i) { c.font = F(800, 46 - i * 8, 'Sora'); c.fillText(s, W * (0.78 - i * 0.3), H * (0.2 + i * 0.03)); }); } },
-    { id: 'brutal', name: 'Bold Block', h: 'Archivo Black', hw: 400, upper: 1, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700,
+    { id: 'brutal', sw: '#ff5a36', swInk: '#111111', name: 'Bold Block', h: 'Archivo Black', hw: 400, upper: 1, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700,
       ink: '#111111', sub: '#3d3d3d', acc: '#ffd400', accInk: '#111111', card: '#ffffff', cardInk: '#111111', line: '#111111', lw: 5, r: 6, shadow: 'hard', sh: 10, shCol: '#111111', pill: '#111111', pillInk: '#ffd400', chip: '#ff5a36', chipInk: '#111111',
       bg: function (c, W, H) { c.fillStyle = '#f4f1e8'; c.fillRect(0, 0, W, H); c.fillStyle = '#ffd400'; c.fillRect(W * 0.72, 0, W * 0.28, H * 0.11); c.fillStyle = '#111'; c.fillRect(0, H - 16, W, 16); c.fillRect(0, 0, 16, H); } },
-    { id: 'glass', name: 'Frosted Glass', h: 'Sora', hw: 800, p: 'Sora', pw: 600, b: 'Sora', bw: 400, bb: 600,
+    { id: 'glass', sw: '#fde047', swInk: '#1e3a8a', name: 'Frosted Glass', h: 'Sora', hw: 800, p: 'Sora', pw: 600, b: 'Sora', bw: 400, bb: 600,
       ink: '#ffffff', sub: 'rgba(255,255,255,0.82)', acc: '#fde047', accInk: '#1e3a8a', card: 'rgba(255,255,255,0.18)', cardInk: '#ffffff', line: 'rgba(255,255,255,0.5)', lw: 2, r: 34, shadow: 'soft', shCol: 'rgba(10,20,60,0.35)',
       bg: function (c, W, H) { c.fillStyle = lin(c, 0, 0, W * 0.4, H, [[0, '#1e3a8a'], [1, '#0ea5e9']]); c.fillRect(0, 0, W, H); blob(c, W * 0.1, H * 0.12, W * 0.55, '236,72,153', 0.7); blob(c, W * 0.95, H * 0.5, W * 0.5, '34,211,238', 0.6); blob(c, W * 0.35, H * 1.02, W * 0.6, '168,85,247', 0.6); } },
-    { id: 'editorial', name: 'Editorial', h: 'Instrument Serif', hw: 400, hit: 1, p: 'Plus Jakarta Sans', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800, q: 'Instrument Serif', qw: 400, qit: 1, hScale: 1.25, k: 'Plus Jakarta Sans', kw: 800,
+    { id: 'editorial', sw: '#1b1b1b', swInk: '#f6efe3', name: 'Editorial', h: 'Instrument Serif', hw: 400, hit: 1, p: 'Plus Jakarta Sans', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800, q: 'Instrument Serif', qw: 400, qit: 1, hScale: 1.25, k: 'Plus Jakarta Sans', kw: 800,
       ink: '#1b1b1b', sub: '#5b5247', acc: '#e4572e', accInk: '#ffffff', card: '#fffaf2', cardInk: '#1b1b1b', line: 'rgba(27,27,27,0.25)', lw: 2, r: 4, pill: '#1b1b1b', pillInk: '#f6efe3',
       bg: function (c, W, H) { c.fillStyle = '#f6efe3'; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(27,27,27,0.12)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W * 0.07, H * 0.045); c.lineTo(W * 0.93, H * 0.045); c.moveTo(W * 0.07, H * 0.955); c.lineTo(W * 0.93, H * 0.955); c.stroke(); c.fillStyle = 'rgba(228,87,46,0.12)'; c.beginPath(); c.arc(W * 0.9, H * 0.2, W * 0.2, 0, 7); c.fill(); } },
-    { id: 'matcha', name: 'Matcha', h: 'Plus Jakarta Sans', hw: 800, p: 'Plus Jakarta Sans', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
+    { id: 'matcha', sw: '#1f3a2b', swInk: '#ffffff', name: 'Matcha', h: 'Plus Jakarta Sans', hw: 800, p: 'Plus Jakarta Sans', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
       ink: '#1f3a2b', sub: '#4f6b58', acc: '#2f7d4f', accInk: '#ffffff', card: '#ffffff', cardInk: '#1f3a2b', line: 'rgba(31,58,43,0.12)', lw: 2, r: 30, shadow: 'soft', shCol: 'rgba(31,58,43,0.18)',
       bg: function (c, W, H) { c.fillStyle = '#e8f0e3'; c.fillRect(0, 0, W, H); c.fillStyle = '#d3e4c8'; c.beginPath(); c.ellipse(W * 0.95, H * 0.08, W * 0.35, W * 0.2, -0.5, 0, 7); c.fill(); c.beginPath(); c.ellipse(W * 0.02, H * 0.9, W * 0.3, W * 0.17, 0.6, 0, 7); c.fill(); c.fillStyle = '#c2d9b4'; c.beginPath(); c.ellipse(W * 0.86, H * 0.14, W * 0.16, W * 0.07, -0.5, 0, 7); c.fill(); } },
-    { id: 'ocean', name: 'Deep Ocean', h: 'Sora', hw: 800, p: 'Sora', pw: 600, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
+    { id: 'ocean', sw: '#5eead4', swInk: '#03242f', name: 'Deep Ocean', h: 'Sora', hw: 800, p: 'Sora', pw: 600, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
       ink: '#ecfeff', sub: '#9fd8e0', acc: '#5eead4', accInk: '#03242f', card: 'rgba(255,255,255,0.08)', cardInk: '#ecfeff', line: 'rgba(94,234,212,0.4)', lw: 2, r: 24,
       bg: function (c, W, H) { c.fillStyle = lin(c, 0, 0, 0, H, [[0, '#03242f'], [1, '#075a78']]); c.fillRect(0, 0, W, H); blob(c, W * 0.8, H * 0.1, W * 0.6, '94,234,212', 0.22); c.strokeStyle = 'rgba(94,234,212,0.18)'; c.lineWidth = 3; for (var k = 0; k < 5; k++) { c.beginPath(); for (var x = 0; x <= W; x += 20) { var y = H * (0.86 + k * 0.03) + Math.sin(x / 90 + k) * 14; if (x) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); } } },
-    { id: 'retro', name: 'Retro 70s', h: 'Bricolage Grotesque', hw: 800, p: 'Bricolage Grotesque', pw: 800, b: 'Space Grotesk', bw: 500, bb: 700,
+    { id: 'retro', sw: '#3b1f0e', swInk: '#fff1d6', name: 'Retro 70s', h: 'Bricolage Grotesque', hw: 800, p: 'Bricolage Grotesque', pw: 800, b: 'Space Grotesk', bw: 500, bb: 700,
       ink: '#3b1f0e', sub: '#7a4a2a', acc: '#f26b1d', accInk: '#fff6e5', card: '#fff8ea', cardInk: '#3b1f0e', line: '#3b1f0e', lw: 3, r: 22, pill: '#3b1f0e', pillInk: '#fff1d6',
       bg: function (c, W, H) { c.fillStyle = '#fff1d6'; c.fillRect(0, 0, W, H); ['#8c4a2f', '#f26b1d', '#f2b134', '#fff1d6'].forEach(function (col, i) { c.fillStyle = col; c.beginPath(); c.arc(W * 1.02, H * 1.02, W * (0.34 - i * 0.07), 0, 7); c.fill(); }); ['#f2b134', '#f26b1d'].forEach(function (col, i) { c.fillStyle = col; c.beginPath(); c.arc(-W * 0.02, -W * 0.02, W * (0.2 - i * 0.07), 0, 7); c.fill(); }); } },
-    { id: 'gold', name: 'Dunong Gold', h: 'Unbounded', hw: 800, p: 'Plus Jakarta Sans', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
+    { id: 'gold', sw: '#f2b632', swInk: '#1f1300', name: 'Dunong Gold', h: 'Unbounded', hw: 800, p: 'Plus Jakarta Sans', pw: 800, b: 'Plus Jakarta Sans', bw: 500, bb: 800,
       ink: '#fff8e1', sub: '#cfe0c5', acc: '#f2b632', accInk: '#1f1300', card: 'rgba(255,255,255,0.06)', cardInk: '#fff8e1', line: 'rgba(242,182,50,0.55)', lw: 2, r: 22,
       bg: function (c, W, H) { c.fillStyle = lin(c, 0, 0, W, H, [[0, '#123d22'], [1, '#08200f']]); c.fillRect(0, 0, W, H); blob(c, W * 0.9, H * 0.08, W * 0.55, '242,182,50', 0.3); blob(c, W * 0.05, H * 0.95, W * 0.45, '143,207,106', 0.22); c.strokeStyle = 'rgba(242,182,50,0.35)'; c.lineWidth = 3; rr(c, 22, 22, W - 44, H - 44, 30); c.stroke(); } },
-    { id: 'notebook', name: 'Notebook', h: 'Space Grotesk', hw: 700, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700, hl: '#fff176',
+    { id: 'notebook', sw: '#ff4d6d', swInk: '#ffffff', name: 'Notebook', h: 'Space Grotesk', hw: 700, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700, hl: '#fff176',
       ink: '#1a2340', sub: '#4a5578', acc: '#3b5bfd', accInk: '#ffffff', card: '#ffffff', cardInk: '#1a2340', line: '#1a2340', lw: 3, r: 16, shadow: 'hard', sh: 6, shCol: '#3b5bfd',
       bg: function (c, W, H) { c.fillStyle = '#fbfcff'; c.fillRect(0, 0, W, H); grid(c, W, H, 36, '#e3e9f7'); c.strokeStyle = '#ff8fa3'; c.lineWidth = 3; c.beginPath(); c.moveTo(48, 0); c.lineTo(48, H); c.stroke(); } },
-    { id: 'pop', name: 'Pop Halftone', h: 'Archivo Black', hw: 400, upper: 1, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700,
+    { id: 'pop', sw: '#ffe500', swInk: '#111111', name: 'Pop Halftone', h: 'Archivo Black', hw: 400, upper: 1, p: 'Space Grotesk', pw: 700, b: 'Space Grotesk', bw: 500, bb: 700,
       ink: '#ffffff', sub: '#dfe3ff', acc: '#ffe500', accInk: '#111111', card: '#ffffff', cardInk: '#111111', line: '#111111', lw: 4, r: 18, shadow: 'hard', sh: 9, shCol: '#111111', pill: '#ffe500', pillInk: '#111111',
       bg: function (c, W, H) { c.fillStyle = '#2b45ff'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,0.13)'; for (var y = 0; y < H; y += 26) for (var x = (y / 26 % 2) * 13; x < W; x += 26) { var r = 1 + 7 * Math.max(0, 1 - Math.hypot(x - W, y) / (W * 0.9)); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } } }
   ];
@@ -352,10 +352,22 @@
     c.font = F(T.bw, 22, T.b); c.fillStyle = T.sub; c.textBaseline = 'alphabetic';
     c.fillText('laro.dunong.org/pa-quiz', P, fy); c.textAlign = 'right'; c.fillText('#BiblePaQuiz', W - P, fy); c.textAlign = 'left';
     var cta = mode === 'q' ? fm.cta : 'Congrats sa mga nakatama! 🎉';
-    var cs = fitOne(c, cta, T.bb, T.b, 34, 22, W - 2 * P);
-    c.font = F(T.bb, cs, T.b); c.fillStyle = T.ink; c.fillText(cta, P, fy - 40);
+    var cs = fitOne(c, cta, T.bb, T.b, 34, 22, W - 2 * P), ctaY = fy - 40;
+    if (mode === 'q') {
+      // photo 1 of 2: a loud "answer first" strip, so nobody swipes to the answer before commenting
+      var sh = big ? 108 : 88, sy = fy - 38 - sh;
+      card(c, T, P, sy, W - 2 * P, sh, T.sw, T.sw);
+      var st = '✋ SAGUTIN MUNA BAGO MAG-SWIPE!', ss = fitOne(c, st, T.hw, T.k || T.h, big ? 40 : 34, 20, W - 2 * P - 200);
+      c.font = F(T.kw || T.hw, ss, T.k || T.h); c.fillStyle = T.swInk; c.textBaseline = 'middle';
+      c.fillText(st, P + 28, sy + sh / 2 + 1);
+      c.textAlign = 'right'; c.font = F(T.bb, big ? 40 : 34, T.b); c.fillText('1/2 👉', W - P - 26, sy + sh / 2 + 1); c.textAlign = 'left';
+      c.textBaseline = 'alphabetic'; ctaY = sy - 22;
+    } else {
+      c.textAlign = 'right'; c.font = F(T.bb, 30, T.b); c.fillStyle = T.ink; c.fillText('2/2', W - P, ctaY); c.textAlign = 'left';
+    }
+    c.font = F(T.bb, cs, T.b); c.fillStyle = T.ink; c.fillText(cta, P, ctaY);
     c.textBaseline = 'top';
-    var bot = fy - 40 - cs - 30, x = P, w = W - 2 * P;
+    var bot = ctaY - cs - 30, x = P, w = W - 2 * P;
     body(c, T, V, mode, x, y, w, bot - y, big, L1);
     c.restore();
   }
@@ -527,7 +539,7 @@
       else if (V.kind === 'tiles') out.push(V.prompt + ' ' + V.big.split('').join(' '), '(' + V.hint + ')');
       else if (V.kind === 'quote') out.push(V.prompt, '“' + V.quote + '”');
       else out.push(V.prompt);
-      out.push('', '👇 ' + fm.cta.replace(/\s*👇$/, ''), 'Abangan ang sagot mamaya! 🙌');
+      out.push('', '👇 ' + fm.cta.replace(/\s*👇$/, ''), '✋ Sagutin muna bago mag-swipe! Nasa 2nd photo ang sagot 👉');
     } else {
       out.push('✅ Ang Sagot sa Tanong ng Araw!', '');
       if (V.kind === 'emoji') out.push(V.big); else if (V.kind === 'quote') out.push('“' + V.quote + '”'); else if (V.kind === 'clues') out.push(V.prompt); else if (V.kind === 'verse') out.push('“' + fillVerse(V.prompt, V.answer) + '”'); else out.push(V.prompt);
@@ -562,7 +574,7 @@
       });
     }, 30);
   }
-  function setCaption() { var V = curView(); if (V) $('#capTxt').value = caption(V, S.mode, true); }
+  function setCaption() { var V = curView(); if (V) $('#capTxt').value = caption(V, 'q', true); }
   function info() {
     var it = cur(); if (!it) { $('#curInfo').textContent = ''; return; }
     var u = USED[it.id], lvT = { easy: 'Easy', average: 'Average', difficult: 'Difficult' }[it.lv] || '';
@@ -574,9 +586,8 @@
     $('#resetUsed').textContent = TT('Reset posted list', 'I-reset ang nai-post');
     $('#resetUsed').style.display = Object.keys(USED).length ? '' : 'none';
     $('#back').style.display = HIST.length ? '' : 'none';
-    $('#tip').innerHTML = S.mode === 'q'
-      ? TT('💡 Post the <b>Question</b> now, then the <b>Answer reveal</b> (tab 2) a few hours later or the next day. Two posts, two rounds of comments!', '💡 I-post ang <b>Tanong</b> ngayon, tapos ang <b>Sagot (reveal)</b> (tab 2) pagkalipas ng ilang oras o kinabukasan. Dalawang post, dalawang ikot ng comments!')
-      : TT('💡 This is the answer post. Reply to the first correct comments in the question post too, so people feel seen.', '💡 Ito ang answer post. I-reply din ang mga unang tamang comment sa tanong na post, para maramdaman nilang napansin sila.');
+    $('#tip').innerHTML = TT('💡 Every post has <b>2 photos</b>: photo 1 is the Question, photo 2 is the Answer. Download and Share give you both, in order. Post them together in one post, the Question first.',
+      '💡 May <b>2 photo</b> ang bawat post: ang photo 1 ay ang Tanong, ang photo 2 ay ang Sagot. Parehong makukuha sa I-download at I-share, nasa tamang ayos. Sabay silang i-post sa iisang post, una ang Tanong.');
   }
   function refresh() { renderMain(); renderThumbs(); setCaption(); info(); buildEdit(); }
 
@@ -636,26 +647,38 @@
 
   // actions
   function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 3800); }
-  function fname() { var it = cur(); return 'bible-pa-quiz-' + (it ? it.f : 'post') + '-' + (S.mode === 'q' ? 'tanong' : 'sagot') + '.png'; }
-  function blob() { return new Promise(function (res) { main.toBlob(function (b) { res(b); }, 'image/png'); }); }
-  function download(b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+  function fname(mode) { var it = cur(); return 'bible-pa-quiz-' + (it ? it.f : 'post') + (mode === 'q' ? '-1-tanong' : '-2-sagot') + '.png'; }
+  // both photos of the post, drawn off-screen: [question, answer]
+  function blobs() {
+    var V = curView(), d = dims();
+    return Promise.all(['q', 'a'].map(function (m) {
+      var cv = document.createElement('canvas'); cv.width = d.W; cv.height = d.H;
+      draw(cv.getContext('2d'), TBY[S.tpl] || TPL[0], V, m, d.W, d.H, S.group.trim());
+      return new Promise(function (res) { cv.toBlob(function (b) { res({ b: b, name: fname(m) }); }, 'image/png'); });
+    }));
+  }
+  function download(list) {
+    list.forEach(function (x, i) {
+      setTimeout(function () { var a = document.createElement('a'); a.href = URL.createObjectURL(x.b); a.download = x.name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }, i * 600);
+    });
+  }
   function copyText(t) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacy(); });
     return Promise.resolve(legacy());
     function legacy() { var ta = $('#capTxt'); ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e) { return false; } }
   }
   function markUsed() { var it = cur(); if (!it) return; USED[it.id] = Date.now(); save(USED_KEY, USED); info(); }
-  $('#dl').onclick = function () { blob().then(function (b) { download(b); markUsed(); toast(TT('Downloaded! Copy the caption too.', 'Na-download! Kopyahin din ang caption.')); }); };
+  $('#dl').onclick = function () { blobs().then(function (l) { download(l); markUsed(); toast(TT('2 photos downloaded (Question + Answer). Copy the caption too.', 'Na-download ang 2 photo (Tanong + Sagot). Kopyahin din ang caption.')); }); };
   $('#copy').onclick = function () { copyText($('#capTxt').value).then(function (ok) { toast(ok ? TT('Caption copied!', 'Na-copy ang caption!') : TT('Select the caption and copy it.', 'Piliin ang caption at i-copy.')); }); };
   $('#share').onclick = function () {
     var cap = $('#capTxt').value;
-    blob().then(function (b) {
+    blobs().then(function (l) {
       markUsed();
-      var file = null; try { file = new File([b], fname(), { type: 'image/png' }); } catch (e) {}
+      var files = null; try { files = l.map(function (x) { return new File([x.b], x.name, { type: 'image/png' }); }); } catch (e) {}
       copyText(cap).then(function () {
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], text: cap }).then(function () { toast(TT('Caption is copied too: paste it in your post.', 'Na-copy din ang caption: i-paste lang sa post mo.')); }, function (e) { if (e && e.name !== 'AbortError') { download(b); $('#dlg').showModal(); } });
-        } else { download(b); if ($('#dlg').showModal) $('#dlg').showModal(); }
+        if (files && navigator.canShare && navigator.canShare({ files: files })) {
+          navigator.share({ files: files, text: cap }).then(function () { toast(TT('Caption is copied too: paste it in your post.', 'Na-copy din ang caption: i-paste lang sa post mo.')); }, function (e) { if (e && e.name !== 'AbortError') { download(l); $('#dlg').showModal(); } });
+        } else { download(l); if ($('#dlg').showModal) $('#dlg').showModal(); }
       });
     });
   };

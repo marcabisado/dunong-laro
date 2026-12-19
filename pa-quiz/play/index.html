@@ -133,7 +133,7 @@ dialog .x{background:#eee;color:#222}
 <small>📖 BIBLE PA-QUIZ</small>
 <h1>Tanong ng Araw</h1>
 <p class="tag">— i-comment ang sagot mo! 👇</p>
-<p><span class="l-en">Make a Bible quiz post for your FB group in seconds: pick a format, roll a random question, choose a template, then download or share. Every question comes with an answer reveal post and a ready caption.</span><span class="l-tl">Gumawa ng Bible quiz post para sa FB group mo sa ilang segundo: pumili ng format, mag-random ng tanong, pumili ng template, tapos i-download o i-share. May kasamang answer reveal post at ready na caption ang bawat tanong.</span></p>
+<p><span class="l-en">Make a Bible quiz post for your FB group in seconds: pick a format, roll a random question, choose a template, then download or share. Every post has 2 photos, the Question and the Answer, plus a ready caption.</span><span class="l-tl">Gumawa ng Bible quiz post para sa FB group mo sa ilang segundo: pumili ng format, mag-random ng tanong, pumili ng template, tapos i-download o i-share. May 2 photo ang bawat post, ang Tanong at ang Sagot, at may ready na caption.</span></p>
 </section>
 
 <main class="app">
@@ -155,11 +155,11 @@ dialog .x{background:#eee;color:#222}
 
 <div class="out">
 <section class="panel">
-<div class="tabs" role="group" aria-label="Post"><button type="button" data-m="q" aria-pressed="true">1 · <span class="l-en">Question</span><span class="l-tl">Tanong</span></button><button type="button" data-m="a" aria-pressed="false">2 · <span class="l-en">Answer reveal</span><span class="l-tl">Sagot (reveal)</span></button></div>
+<div class="tabs" role="group" aria-label="Post"><button type="button" data-m="q" aria-pressed="true"><span class="l-en">Photo </span>1 · <span class="l-en">Question</span><span class="l-tl">Tanong</span></button><button type="button" data-m="a" aria-pressed="false"><span class="l-en">Photo </span>2 · <span class="l-en">Answer</span><span class="l-tl">Sagot</span></button></div>
 <div class="stage"><canvas id="main" width="1080" height="1350" role="img" aria-label="Bible Pa-Quiz post"></canvas></div>
 <p style="margin:8px 0 0;font-size:13px;color:var(--soft)" id="curInfo"></p>
 <div class="acts">
-<button type="button" id="dl">⬇ <span class="l-en">Download</span><span class="l-tl">I-download</span></button>
+<button type="button" id="dl">⬇ <span class="l-en">Download (2)</span><span class="l-tl">I-download (2)</span></button>
 <button type="button" class="fb" id="share">📤 <span class="l-en">Share to FB</span><span class="l-tl">I-share sa FB</span></button>
 <button type="button" class="cp" id="copy">📋 <span class="l-en">Copy caption</span><span class="l-tl">Kopyahin ang caption</span></button>
 </div>
@@ -188,8 +188,8 @@ dialog .x{background:#eee;color:#222}
 </section>
 
 <dialog id="dlg"><h2><span class="l-en">Ready to post!</span><span class="l-tl">Ready na i-post!</span></h2>
-<p style="margin:0"><span class="l-en">The image is downloaded and the caption is copied.</span><span class="l-tl">Na-download na ang image at na-copy na ang caption.</span></p>
-<ol><li><span class="l-en">Open your FB group and tap <b>Write something…</b></span><span class="l-tl">Buksan ang FB group mo at pindutin ang <b>Write something…</b></span></li><li><span class="l-en">Add the image (Photo/video).</span><span class="l-tl">I-attach ang image (Photo/video).</span></li><li><span class="l-en">Paste the caption, then Post.</span><span class="l-tl">I-paste ang caption, tapos Post.</span></li></ol>
+<p style="margin:0"><span class="l-en">The 2 photos are downloaded and the caption is copied.</span><span class="l-tl">Na-download na ang 2 photo at na-copy na ang caption.</span></p>
+<ol><li><span class="l-en">Open your FB group and tap <b>Write something…</b></span><span class="l-tl">Buksan ang FB group mo at pindutin ang <b>Write something…</b></span></li><li><span class="l-en">Add both photos (Photo/video): the <b>Question first</b>, then the Answer.</span><span class="l-tl">I-attach ang 2 photo (Photo/video): <b>una ang Tanong</b>, tapos ang Sagot.</span></li><li><span class="l-en">Paste the caption, then Post.</span><span class="l-tl">I-paste ang caption, tapos Post.</span></li></ol>
 <div class="row"><a class="go" href="https://www.facebook.com/" target="_blank" rel="noopener"><span class="l-en">Open Facebook</span><span class="l-tl">Buksan ang Facebook</span></a><button type="button" class="x" id="dlgX">OK</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
