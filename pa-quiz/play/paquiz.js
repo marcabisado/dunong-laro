@@ -146,7 +146,7 @@
   }
 
   /* ---------- settings ---------- */
-  var S = Object.assign({ fmt: 'all', cat: 'all', lv: 'all', ql: 'tl', tpl: 'neon', size: 'portrait', group: '', mode: 'q', cur: null }, load(KEY, {}));
+  var S = Object.assign({ fmt: 'all', cat: 'all', lv: 'all', ql: 'tl', tpl: 'neon', size: 'portrait', group: '', mode: 'q', cur: null, post: 'fb' }, load(KEY, {}));
   var USED = load(USED_KEY, {});
   var EDIT = {}, HIST = [], SHOWN = {};
   function persist() { save(KEY, S); }
@@ -322,7 +322,8 @@
     return w;
   }
 
-  function draw(c, T, V, mode, W, H, group) {
+  function draw(c, T, V, mode, W, H, group, style) {
+    style = style || (S.post === 'ig' ? 'swipe' : 'later');
     var P = 76, big = H > 1200, L1 = S.ql === 'en' ? 0 : 1;
     c.save(); c.textBaseline = 'top'; c.textAlign = 'left'; c.globalAlpha = 1;
     T.bg(c, W, H);
@@ -354,15 +355,18 @@
     var cta = mode === 'q' ? fm.cta : 'Congrats sa mga nakatama! 🎉';
     var cs = fitOne(c, cta, T.bb, T.b, 34, 22, W - 2 * P), ctaY = fy - 40;
     if (mode === 'q') {
-      // photo 1 of 2: a loud "answer first" strip, so nobody swipes to the answer before commenting
-      var sh = big ? 108 : 88, sy = fy - 38 - sh;
+      // a loud strip: "answer first" (swipe = 2-photo post) or "answer comes later" (FB: question now, answer later)
+      var sw = style === 'swipe', sh = big ? 108 : 88, sy = fy - 38 - sh;
       card(c, T, P, sy, W - 2 * P, sh, T.sw, T.sw);
-      var st = '✋ SAGUTIN MUNA BAGO MAG-SWIPE!', ss = fitOne(c, st, T.hw, T.k || T.h, big ? 40 : 34, 20, W - 2 * P - 200);
+      var right = sw ? '1/2 👉' : 'Sagot mamaya 👀';
+      c.font = F(T.bb, big ? 34 : 30, T.b); var rw = c.measureText(right).width;
+      if (!sw) { c.font = F(T.bb, big ? 30 : 26, T.b); rw = c.measureText(right).width; }
+      var st = sw ? '✋ SAGUTIN MUNA BAGO MAG-SWIPE!' : '✋ I-COMMENT ANG SAGOT MO!', ss = fitOne(c, st, T.kw || T.hw, T.k || T.h, big ? 40 : 34, 18, W - 2 * P - rw - 80);
       c.font = F(T.kw || T.hw, ss, T.k || T.h); c.fillStyle = T.swInk; c.textBaseline = 'middle';
       c.fillText(st, P + 28, sy + sh / 2 + 1);
-      c.textAlign = 'right'; c.font = F(T.bb, big ? 40 : 34, T.b); c.fillText('1/2 👉', W - P - 26, sy + sh / 2 + 1); c.textAlign = 'left';
+      c.textAlign = 'right'; c.font = F(T.bb, sw ? (big ? 40 : 34) : (big ? 30 : 26), T.b); c.fillText(right, W - P - 26, sy + sh / 2 + 1); c.textAlign = 'left';
       c.textBaseline = 'alphabetic'; ctaY = sy - 22;
-    } else {
+    } else if (style === 'swipe') {
       c.textAlign = 'right'; c.font = F(T.bb, 30, T.b); c.fillStyle = T.ink; c.fillText('2/2', W - P, ctaY); c.textAlign = 'left';
     }
     c.font = F(T.bb, cs, T.b); c.fillStyle = T.ink; c.fillText(cta, P, ctaY);
@@ -526,7 +530,7 @@
   }
 
   /* ---------- captions ---------- */
-  function caption(V, mode, withLink) {
+  function caption(V, mode, withLink, style) {
     var fm = FMT[V.f], out = [];
     if (mode === 'q') {
       out.push('📖 Tanong ng Araw — i-comment ang sagot mo!', '');
@@ -539,7 +543,7 @@
       else if (V.kind === 'tiles') out.push(V.prompt + ' ' + V.big.split('').join(' '), '(' + V.hint + ')');
       else if (V.kind === 'quote') out.push(V.prompt, '“' + V.quote + '”');
       else out.push(V.prompt);
-      out.push('', '👇 ' + fm.cta.replace(/\s*👇$/, ''), '✋ Sagutin muna bago mag-swipe! Nasa 2nd photo ang sagot 👉');
+      out.push('', '👇 ' + fm.cta.replace(/\s*👇$/, ''), style === 'swipe' ? '✋ Sagutin muna bago mag-swipe! Nasa 2nd photo ang sagot 👉' : 'Abangan ang sagot mamaya! 👀');
     } else {
       out.push('✅ Ang Sagot sa Tanong ng Araw!', '');
       if (V.kind === 'emoji') out.push(V.big); else if (V.kind === 'quote') out.push('“' + V.quote + '”'); else if (V.kind === 'clues') out.push(V.prompt); else if (V.kind === 'verse') out.push('“' + fillVerse(V.prompt, V.answer) + '”'); else out.push(V.prompt);
@@ -574,7 +578,9 @@
       });
     }, 30);
   }
-  function setCaption() { var V = curView(); if (V) $('#capTxt').value = caption(V, 'q', true); }
+  function capKind() { return S.mode === 'a' ? (S.post === 'ig' ? 'both' : 'a') : (S.post === 'ig' ? 'both' : 'q'); }
+  function capFor(which, V) { return caption(V || curView(), which === 'a' ? 'a' : 'q', true, which === 'both' ? 'swipe' : 'later'); }
+  function setCaption() { var V = curView(); if (V) { $('#capTxt').value = capFor(capKind(), V); $('#capTxt').dataset.k = capKind(); } }
   function info() {
     var it = cur(); if (!it) { $('#curInfo').textContent = ''; return; }
     var u = USED[it.id], lvT = { easy: 'Easy', average: 'Average', difficult: 'Difficult' }[it.lv] || '';
@@ -586,8 +592,9 @@
     $('#resetUsed').textContent = TT('Reset posted list', 'I-reset ang nai-post');
     $('#resetUsed').style.display = Object.keys(USED).length ? '' : 'none';
     $('#back').style.display = HIST.length ? '' : 'none';
-    $('#tip').innerHTML = TT('💡 Every post has <b>2 photos</b>: photo 1 is the Question, photo 2 is the Answer. Download and Share give you both, in order. Post them together in one post, the Question first.',
-      '💡 May <b>2 photo</b> ang bawat post: ang photo 1 ay ang Tanong, ang photo 2 ay ang Sagot. Parehong makukuha sa I-download at I-share, nasa tamang ayos. Sabay silang i-post sa iisang post, una ang Tanong.');
+    $('#tip').innerHTML = S.post === 'ig'
+      ? TT('💡 <b>Instagram:</b> choose <b>Both</b> when you share. The 2 photos become a swipe post, so the answer stays hidden until people swipe.', '💡 <b>Instagram:</b> piliin ang <b>Pareho</b> kapag nag-share. Magiging swipe post ang 2 photo, kaya nakatago ang sagot hanggang mag-swipe.')
+      : TT('💡 <b>Facebook:</b> share the <b>Question only</b> now. Pa-Quiz keeps the answer ready: come back in a few hours or tomorrow and tap <b>Share the Answer</b>.', '💡 <b>Facebook:</b> i-share muna ang <b>Tanong lang</b>. Nakahanda ang sagot dito: bumalik pagkalipas ng ilang oras o bukas at pindutin ang <b>I-share ang Sagot</b>.');
   }
   function refresh() { renderMain(); renderThumbs(); setCaption(); info(); buildEdit(); }
 
@@ -648,14 +655,48 @@
   // actions
   function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 3800); }
   function fname(mode) { var it = cur(); return 'bible-pa-quiz-' + (it ? it.f : 'post') + (mode === 'q' ? '-1-tanong' : '-2-sagot') + '.png'; }
-  // both photos of the post, drawn off-screen: [question, answer]
-  function blobs() {
-    var V = curView(), d = dims();
-    return Promise.all(['q', 'a'].map(function (m) {
+  // the photos to export, drawn off-screen. which: 'q' (question only), 'a' (answer only), 'both' (2-photo swipe post)
+  function blobs(which) {
+    var V = curView(), d = dims(), style = which === 'both' ? 'swipe' : 'later';
+    return Promise.all((which === 'both' ? ['q', 'a'] : [which]).map(function (m) {
       var cv = document.createElement('canvas'); cv.width = d.W; cv.height = d.H;
-      draw(cv.getContext('2d'), TBY[S.tpl] || TPL[0], V, m, d.W, d.H, S.group.trim());
+      draw(cv.getContext('2d'), TBY[S.tpl] || TPL[0], V, m, d.W, d.H, S.group.trim(), style);
       return new Promise(function (res) { cv.toBlob(function (b) { res({ b: b, name: fname(m) }); }, 'image/png'); });
     }));
+  }
+  // answers still to post (after sharing a question only), kept on this device
+  var PEND_KEY = 'dunongPaQuizPending', PEND = load(PEND_KEY, []);
+  function savePend() { PEND = PEND.slice(0, 10); save(PEND_KEY, PEND); renderPend(); }
+  function addPend() {
+    var it = cur(); if (!it) return;
+    PEND = PEND.filter(function (p) { return p.id !== it.id; });
+    var V = curView();
+    PEND.unshift({ id: it.id, ql: S.ql, tpl: S.tpl, size: S.size, group: S.group, edit: EDIT[it.id + ':' + L()] || null, q: (V.kind === 'emoji' ? V.big : V.kind === 'quote' ? V.quote : V.prompt) || '', t: Date.now() });
+    savePend();
+  }
+  function dropPend(id) { PEND = PEND.filter(function (p) { return p.id !== id; }); savePend(); }
+  function openPend(p) {
+    if (!BYID[p.id]) { dropPend(p.id); return false; }
+    S.ql = p.ql; S.tpl = p.tpl; S.size = p.size; S.group = p.group || ''; $('#group').value = S.group;
+    if (p.edit) EDIT[p.id + ':' + (p.ql === 'en' ? 0 : 1)] = p.edit;
+    S.mode = 'a'; buildAll(); document.querySelectorAll('.tpl').forEach(function (x, i) { x.setAttribute('aria-pressed', TPL[i].id === S.tpl); });
+    setCur(BYID[p.id]); return true;
+  }
+  function ago(t) { var m = Math.round((Date.now() - t) / 60000); if (m < 60) return TT(m + ' min ago', m + ' min ang nakalipas'); var h = Math.round(m / 60); if (h < 48) return TT(h + ' h ago', h + ' oras ang nakalipas'); return new Date(t).toLocaleDateString(); }
+  function renderPend() {
+    var box = $('#pend'); if (!box) return;
+    if (!PEND.length) { box.innerHTML = ''; box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<b>⏳ ' + esc(TT('Answers to post', 'Sagot na hindi pa nai-post')) + '</b>' + PEND.slice(0, 3).map(function (p, i) {
+      var q = p.q.length > 70 ? p.q.slice(0, 68) + '…' : p.q;
+      return '<div class="pr"><span>“' + esc(q) + '”<small>' + esc(TT('Question posted ', 'Nai-post ang Tanong ') + ago(p.t)) + '</small></span>' +
+        '<button type="button" class="go" data-i="' + i + '">📤 ' + esc(TT('Share the Answer', 'I-share ang Sagot')) + '</button>' +
+        '<button type="button" class="see" data-i="' + i + '">' + esc(TT('Open', 'Buksan')) + '</button>' +
+        '<button type="button" class="x" data-i="' + i + '" aria-label="' + esc(TT('Remove', 'Alisin')) + '">✕</button></div>';
+    }).join('');
+    box.querySelectorAll('.go').forEach(function (b) { b.onclick = function () { var p = PEND[+b.dataset.i]; if (openPend(p)) exportPost('a', 'share'); }; });
+    box.querySelectorAll('.see').forEach(function (b) { b.onclick = function () { openPend(PEND[+b.dataset.i]); $('#main').scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
+    box.querySelectorAll('.x').forEach(function (b) { b.onclick = function () { dropPend(PEND[+b.dataset.i].id); }; });
   }
   function download(list) {
     list.forEach(function (x, i) {
@@ -668,12 +709,21 @@
     function legacy() { var ta = $('#capTxt'); ta.focus(); ta.select(); try { return document.execCommand('copy'); } catch (e) { return false; } }
   }
   function markUsed() { var it = cur(); if (!it) return; USED[it.id] = Date.now(); save(USED_KEY, USED); info(); }
-  $('#dl').onclick = function () { blobs().then(function (l) { download(l); markUsed(); toast(TT('2 photos downloaded (Question + Answer). Copy the caption too.', 'Na-download ang 2 photo (Tanong + Sagot). Kopyahin din ang caption.')); }); };
-  $('#copy').onclick = function () { copyText($('#capTxt').value).then(function (ok) { toast(ok ? TT('Caption copied!', 'Na-copy ang caption!') : TT('Select the caption and copy it.', 'Piliin ang caption at i-copy.')); }); };
-  $('#share').onclick = function () {
-    var cap = $('#capTxt').value;
-    blobs().then(function (l) {
-      markUsed();
+  function afterExport(which) {
+    var it = cur(); if (!it) return;
+    markUsed();
+    if (which === 'q') addPend(); else dropPend(it.id);
+  }
+  function exportPost(which, action) {
+    var ta = $('#capTxt'), cap = ta.dataset.k === which ? ta.value : capFor(which);
+    var n = which === 'both' ? 2 : 1;
+    blobs(which).then(function (l) {
+      afterExport(which);
+      if (action === 'download') {
+        download(l);
+        copyText(cap).then(function () { toast(n === 2 ? TT('2 photos downloaded, caption copied.', 'Na-download ang 2 photo, na-copy ang caption.') : TT('Photo downloaded, caption copied.', 'Na-download ang photo, na-copy ang caption.')); });
+        return;
+      }
       var files = null; try { files = l.map(function (x) { return new File([x.b], x.name, { type: 'image/png' }); }); } catch (e) {}
       copyText(cap).then(function () {
         if (files && navigator.canShare && navigator.canShare({ files: files })) {
@@ -681,7 +731,22 @@
         } else { download(l); if ($('#dlg').showModal) $('#dlg').showModal(); }
       });
     });
-  };
+  }
+  // chooser: Question only / Answer only / Both
+  var pickAction = 'share';
+  function openPick(action) {
+    pickAction = action; var d = $('#pick');
+    d.querySelectorAll('.ph').forEach(function (h) { h.hidden = h.dataset.a !== action; });
+    var rec = S.post === 'ig' ? 'both' : (S.mode === 'a' ? 'a' : 'q');
+    d.querySelectorAll('[data-w]').forEach(function (b) { b.classList.toggle('rec', b.dataset.w === rec); });
+    if (d.showModal) d.showModal();
+    var r = d.querySelector('[data-w="' + rec + '"]'); if (r) r.focus();
+  }
+  $('#pick').querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { $('#pick').close(); exportPost(b.dataset.w, pickAction); }; });
+  $('#pickX').onclick = function () { $('#pick').close(); };
+  $('#dl').onclick = function () { openPick('download'); };
+  $('#copy').onclick = function () { copyText($('#capTxt').value).then(function (ok) { toast(ok ? TT('Caption copied!', 'Na-copy ang caption!') : TT('Select the caption and copy it.', 'Piliin ang caption at i-copy.')); }); };
+  $('#share').onclick = function () { openPick('share'); };
   $('#dlgX').onclick = function () { $('#dlg').close(); };
   $('#roll').onclick = function () { var it = roll(); if (it) setCur(it); else toast(TT('No questions match. Try "All".', 'Walang tugmang tanong. Subukan ang "Lahat".')); };
   $('#back').onclick = function () { var id = HIST.pop(); if (id && BYID[id]) setCur(BYID[id], true); };
@@ -694,16 +759,17 @@
     seg('#lv', 'lv', LEVELS, function () { buildFmts(); afterFilter(); });
     seg('#ql', 'ql', null, function () { buildFmts(); afterFilter(); });
     seg('#size', 'size', null, function () { renderMain(); renderThumbs(); });
+    seg('#post', 'post', null, function () { renderMain(); renderThumbs(); setCaption(); info(); });
     document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.m === S.mode); });
   }
   // site language switch (shared with the other Dunong Laro pages)
-  function setLang(l) { document.documentElement.setAttribute('data-lang', l); try { localStorage.setItem('dunongLaroLang', l); } catch (e) {} document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); }); buildAll(); if (cur()) { info(); buildEdit(); } }
+  function setLang(l) { document.documentElement.setAttribute('data-lang', l); try { localStorage.setItem('dunongLaroLang', l); } catch (e) {} document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); }); buildAll(); if (cur()) { info(); buildEdit(); } renderPend(); }
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
 
   // fonts first, so the posts never draw with a fallback font
   var FONTS = [['Unbounded', 800], ['Unbounded', 600], ['Bricolage Grotesque', 800], ['Bricolage Grotesque', 500], ['Space Grotesk', 700], ['Space Grotesk', 500], ['Sora', 800], ['Sora', 600], ['Sora', 400], ['Plus Jakarta Sans', 800], ['Plus Jakarta Sans', 500], ['Archivo Black', 400], ['Instrument Serif', 400]];
   var ready = document.fonts && document.fonts.load ? Promise.all(FONTS.map(function (f) { return document.fonts.load(f[1] + ' 40px "' + f[0] + '"'); }).concat([document.fonts.load('italic 400 40px "Instrument Serif"')])).catch(function () {}) : Promise.resolve();
-  setLang(ui()); buildTpls();
+  setLang(ui()); buildTpls(); renderPend();
   ready.then(function () {
     if (!cur() || !matches(cur())) setCur(roll(), true); else refresh();
   });
