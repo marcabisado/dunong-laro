@@ -691,12 +691,63 @@
       var q = p.q.length > 70 ? p.q.slice(0, 68) + '…' : p.q;
       return '<div class="pr"><span>“' + esc(q) + '”<small>' + esc(TT('Question posted ', 'Nai-post ang Tanong ') + ago(p.t)) + '</small></span>' +
         '<button type="button" class="go" data-i="' + i + '">📤 ' + esc(TT('Share the Answer', 'I-share ang Sagot')) + '</button>' +
+        (remindOn() ? '<button type="button" class="cal" data-i="' + i + '" aria-label="' + esc(TT('Remind me', 'Ipaalala')) + '">📅</button>' : '') +
         '<button type="button" class="see" data-i="' + i + '">' + esc(TT('Open', 'Buksan')) + '</button>' +
         '<button type="button" class="x" data-i="' + i + '" aria-label="' + esc(TT('Remove', 'Alisin')) + '">✕</button></div>';
     }).join('');
     box.querySelectorAll('.go').forEach(function (b) { b.onclick = function () { var p = PEND[+b.dataset.i]; if (openPend(p)) exportPost('a', 'share'); }; });
     box.querySelectorAll('.see').forEach(function (b) { b.onclick = function () { openPend(PEND[+b.dataset.i]); $('#main').scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
     box.querySelectorAll('.x').forEach(function (b) { b.onclick = function () { dropPend(PEND[+b.dataset.i].id); }; });
+    box.querySelectorAll('.cal').forEach(function (b) { b.onclick = function () { showRemind(+b.dataset.i); }; });
+    if (remindFor !== null && PEND[remindFor] && remindOn()) showRemind(remindFor);
+  }
+
+  /* ---------- optional calendar reminder for the answer ---------- */
+  var NOREM_KEY = 'dunongPaQuizNoRemind', remindFor = null;
+  function remindOn() { return !load(NOREM_KEY, false); }
+  function setRemindOn(on) { save(NOREM_KEY, !on); var cb = $('#remOn'); if (cb) cb.checked = on; remindFor = null; renderPend(); }
+  function remindTimes() {
+    var now = new Date(), out = [], t;
+    t = new Date(now); t.setHours(19, 0, 0, 0);
+    if (t - now > 45 * 60000) out.push([t, TT('Tonight, 7 PM', 'Mamayang 7 PM')]);
+    out.push([new Date(now.getTime() + 3 * 3600000), TT('In 3 hours', 'Sa loob ng 3 oras')]);
+    t = new Date(now); t.setDate(t.getDate() + 1); t.setHours(7, 0, 0, 0); out.push([t, TT('Tomorrow, 7 AM', 'Bukas, 7 AM')]);
+    return out;
+  }
+  function showRemind(i) {
+    remindFor = i;
+    var box = $('#pend'), rows = box.querySelectorAll('.pr'), row = rows[i]; if (!row) return;
+    var old = box.querySelector('.rem'); if (old) old.remove();
+    var d = document.createElement('div'); d.className = 'rem';
+    d.innerHTML = '<b>📅 ' + esc(TT('Remind me to share the answer?', 'Ipaalala ang Sagot?')) + '</b><div class="rt">' +
+      remindTimes().map(function (x, k) { return '<button type="button" data-k="' + k + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="rf"><button type="button" class="no">' + esc(TT('Not now', 'Huwag muna')) + '</button>' +
+      '<label><input type="checkbox" class="never"> ' + esc(TT("Don't show this again", 'Huwag nang ipakita')) + '</label></div>';
+    row.after(d);
+    var times = remindTimes();
+    d.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { addToCalendar(PEND[i], times[+b.dataset.k][0]); remindFor = null; d.remove(); }; });
+    d.querySelector('.no').onclick = function () { remindFor = null; d.remove(); };
+    d.querySelector('.never').onchange = function (e) { if (e.target.checked) { setRemindOn(false); toast(TT('OK. Turn it back on under "Where will you post?"', 'Sige. Puwedeng ibalik sa ilalim ng "Saan ipo-post?"')); } };
+  }
+  function icsDate(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function addToCalendar(p, when) {
+    if (!p) return;
+    var end = new Date(when.getTime() + 15 * 60000), url = 'https://laro.dunong.org/pa-quiz/play/#sagot=' + p.id;
+    var title = '📖 Bible Pa-Quiz: I-share ang Sagot', q = p.q.length > 90 ? p.q.slice(0, 88) + '…' : p.q;
+    var details = 'Oras na para i-share ang sagot sa Tanong ng Araw:\n“' + q + '”\n\nBuksan: ' + url;
+    var ios = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && (navigator.maxTouchPoints > 1 || /iPad|iPhone|iPod/.test(navigator.userAgent));
+    var android = /Android/i.test(navigator.userAgent);
+    if (android || (!ios && !/Mac|Windows/i.test(navigator.platform || ''))) {
+      window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + icsDate(when) + '/' + icsDate(end) + '&details=' + encodeURIComponent(details), '_blank', 'noopener');
+    } else {
+      var esc2 = function (t) { return t.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dunong Laro//Bible Pa-Quiz//EN', 'BEGIN:VEVENT', 'UID:' + p.id + '-' + Date.now() + '@laro.dunong.org',
+        'DTSTAMP:' + icsDate(new Date()), 'DTSTART:' + icsDate(when), 'DTEND:' + icsDate(end), 'SUMMARY:' + esc2(title), 'DESCRIPTION:' + esc2(details), 'URL:' + url,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2(title), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'paalala-sagot.ics';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    }
+    toast(TT('Save the event in your calendar to get the reminder.', 'I-save ang event sa calendar mo para sa paalala.'));
   }
   function download(list) {
     list.forEach(function (x, i) {
@@ -712,7 +763,7 @@
   function afterExport(which) {
     var it = cur(); if (!it) return;
     markUsed();
-    if (which === 'q') addPend(); else dropPend(it.id);
+    if (which === 'q') { addPend(); if (remindOn()) { remindFor = 0; renderPend(); } } else dropPend(it.id);
   }
   function exportPost(which, action) {
     var ta = $('#capTxt'), cap = ta.dataset.k === which ? ta.value : capFor(which);
@@ -771,8 +822,17 @@
   var ready = document.fonts && document.fonts.load ? Promise.all(FONTS.map(function (f) { return document.fonts.load(f[1] + ' 40px "' + f[0] + '"'); }).concat([document.fonts.load('italic 400 40px "Instrument Serif"')])).catch(function () {}) : Promise.resolve();
   setLang(ui()); buildTpls(); renderPend();
   ready.then(function () {
+    var m = /#sagot=([\w-]+)/.exec(location.hash), id = m && m[1];
+    if (id && BYID[id]) {
+      var p = PEND.filter(function (x) { return x.id === id; })[0];
+      if (p) openPend(p); else { S.mode = 'a'; buildAll(); setCur(BYID[id], true); }
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      toast(TT('Here is the answer. Tap Share, then Answer only.', 'Narito ang sagot. Pindutin ang I-share, tapos Sagot lang.'));
+      return;
+    }
     if (!cur() || !matches(cur())) setCur(roll(), true); else refresh();
   });
+  var rc = $('#remOn'); if (rc) { rc.checked = remindOn(); rc.onchange = function () { setRemindOn(rc.checked); }; }
 
   // for checks and title art: window.PaQuiz.draw(canvas, templateId, itemId, mode, size, lang)
   window.PaQuiz = {
