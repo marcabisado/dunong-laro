@@ -119,6 +119,16 @@
   var FEUD_BIBLE_PACK = { bible: 1, ot: 1, nt: 1, christmas: 1, easter: 1 };
   var FEUD_BIBLE = /Bible|Jesus|God\b|Lord|church|Sunday School|pray|worship|pastor|disciple|apostle|psalm|sermon|Christmas|Easter|Noah|Moses|David|Goliath|Daniel|Jonah|Abraham|Paul|Peter|heaven|angel|verse|Christian|shepherd|parable|miracle|youth camp|VBS|obey|neighbor/i;
   var FEUD_PACK_CAT = { nt: 'jesus', easter: 'jesus', christmas: 'jesus', church: 'life', youth: 'life', family: 'life' };
+  // Pa-Quiz's own Feud questions (PQ_BANK.feud) use the same ids, so after they move into Bakbakan nothing repeats or is lost
+  function addFeud(x, cat) {
+    var n = (x.a || []).length; if (n < 4) return;
+    var mid = 1 + parseInt(hash(x.q[0]), 36) % (n - 2);
+    [[0, 'easy'], [mid, 'average']].forEach(function (h) {
+      var it = { id: 'kulang-' + hash('fd' + h[0] + '|' + x.q[0]), f: 'kulang', lv: h[1], r: x.r || '', cat: cat, d: { q: x.q, a: x.a, h: h[0] } };
+      if (!BYID[it.id]) { BYID[it.id] = it; ITEMS.push(it); }
+    });
+  }
+  (PQ.feud || []).forEach(function (x) { addFeud(x, catOf(bookOf(x.r))); });
   (window.FEUD_PACKS || []).forEach(function (p) {
     (p.items || []).forEach(function (x) {
       var n = (x.a || []).length; if (n < 4) return;
@@ -127,11 +137,8 @@
       var cat = 'general';
       FEUD_CAT.some(function (m) { if (m[0].test(x.q[0])) { cat = m[1]; return true; } });
       if (cat === 'general' && FEUD_PACK_CAT[p.id]) cat = FEUD_PACK_CAT[p.id];
-      var mid = 1 + parseInt(hash(x.q[0]), 36) % (n - 2);
-      [[0, 'easy'], [mid, 'average']].forEach(function (h) {
-        var it = { id: 'kulang-' + hash('fd' + h[0] + '|' + x.q[0]), f: 'kulang', lv: h[1], r: '', cat: cat, d: { q: x.q, a: x.a, h: h[0] } };
-        if (!BYID[it.id]) { BYID[it.id] = it; ITEMS.push(it); }
-      });
+      if (x.r) cat = catOf(bookOf(x.r));
+      addFeud(x, cat);
     });
   });
 
