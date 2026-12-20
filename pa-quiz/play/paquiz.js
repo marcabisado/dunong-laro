@@ -23,9 +23,10 @@
     emoji: { icon: '😄', tag: 'EMOJI BIBLE', en: 'Emoji Bible', tl: 'Emoji Bible', den: 'A Bible story in emojis', dtl: 'Bible story sa emojis', cta: 'Anong Bible story ito? I-comment! 👇' },
     letra: { icon: '🔤', tag: 'AYUSIN ANG LETRA', en: 'Ayusin ang Letra', tl: 'Ayusin ang Letra', den: 'Unscramble a Bible word', dtl: 'Ayusin ang letra ng salita', cta: 'I-comment ang tamang salita! 👇' },
     book: { icon: '📚', tag: 'ANONG BOOK?', en: 'Anong Book?', tl: 'Anong Book?', den: 'Name the book of the Bible', dtl: 'Saang aklat ng Biblia?', cta: 'Saang book ito? I-comment! 👇' },
+    kulang: { icon: '📊', tag: 'HULAAN ANG KULANG', en: 'Hulaan ang Kulang', tl: 'Hulaan ang Kulang', den: 'Family Feud style: guess the hidden answer', dtl: 'Family Feud style: hulaan ang nakatagong sagot', cta: 'Ano ang kulang na sagot? I-comment! 👇' },
     quick: { icon: '⚡', tag: 'QUICK TANONG', en: 'Quick Tanong', tl: 'Quick Tanong', den: 'A short-answer question', dtl: 'Maikling sagot lang', cta: 'I-comment ang sagot mo! 👇' }
   };
-  var FORDER = ['paquiz', 'tama', 'sino', 'ano', 'verse', 'ilan', 'emoji', 'letra', 'book', 'quick'];
+  var FORDER = ['paquiz', 'tama', 'sino', 'ano', 'verse', 'ilan', 'emoji', 'letra', 'book', 'kulang', 'quick'];
   var LET = ['A', 'B', 'C', 'D', 'E'];
   var KIND = { person: ['Bible person', 'Tao sa Biblia'], place: ['Place', 'Lugar'], thing: ['Thing', 'Bagay'], animal: ['Animal', 'Hayop'], event: ['Event', 'Pangyayari'] };
   var LEVELS = [['all', 'All', 'Lahat'], ['easy', 'Easy', 'Easy'], ['average', 'Average', 'Average'], ['difficult', 'Difficult', 'Difficult']];
@@ -40,6 +41,7 @@
     ['jesus', 'Life of Jesus (Matthew–John)', 'Buhay ni Jesus (Matthew–John)'],
     ['church', 'Early church (Acts)', 'Unang Iglesia (Acts)'],
     ['letters', 'Letters & Revelation (Romans–Revelation)', 'Mga Sulat at Revelation (Romans–Revelation)'],
+    ['life', 'Church & family life', 'Buhay-church at pamilya'],
     ['general', 'The Bible in general', 'Biblia sa pangkalahatan']
   ];
   var OT = { torah: 1, history: 1, wisdom: 1, prophets: 1 }, NT = { jesus: 1, church: 1, letters: 1 };
@@ -111,6 +113,27 @@
   (PQ.verse || []).forEach(function (x) { addVerse('pq', x.q[0], x.t, x.r, x.q, x.a); });
   (PQ.tf || []).forEach(function (x) { add('tama', 'pq', x.q[0], x.t, x.r, { q: x.q, a: x.a, x: x.x }); });
   (PQ.book || []).forEach(function (x) { var b = bookOf(x.r); if (b >= 0) add('book', 'pq', x.q[0], x.t, x.r, { q: x.q, b: b }); });
+  // Hulaan ang Kulang: Bible Bakbakan's Family Feud questions; all answers shown but one.
+  // Two posts per question: Easy hides the #1 answer, Average hides one from the middle.
+  var FEUD_CAT = [[/Moses|Noah|Abraham|Joseph|Adam|Eve|Jacob|Isaac|Egypt|Red Sea|Ten Commandments|creat/i, 'torah'], [/David|Goliath|Samson|Joshua|Jericho|Esther|Ruth|Elijah|Solomon|Gideon/i, 'history'], [/Psalm|Proverb/i, 'wisdom'], [/Daniel|Jonah|Isaiah|Jeremiah/i, 'prophets'], [/Paul|Pentecost|early church|Acts/i, 'church']];
+  var FEUD_BIBLE_PACK = { bible: 1, ot: 1, nt: 1, christmas: 1, easter: 1 };
+  var FEUD_BIBLE = /Bible|Jesus|God\b|Lord|church|Sunday School|pray|worship|pastor|disciple|apostle|psalm|sermon|Christmas|Easter|Noah|Moses|David|Goliath|Daniel|Jonah|Abraham|Paul|Peter|heaven|angel|verse|Christian|shepherd|parable|miracle|youth camp|VBS|obey|neighbor/i;
+  var FEUD_PACK_CAT = { nt: 'jesus', easter: 'jesus', christmas: 'jesus', church: 'life', youth: 'life', family: 'life' };
+  (window.FEUD_PACKS || []).forEach(function (p) {
+    (p.items || []).forEach(function (x) {
+      var n = (x.a || []).length; if (n < 4) return;
+      // Bible Pa-Quiz: Bible questions, plus church-life ones; everyday-life questions (kitchen, phones...) stay in Bakbakan only
+      if (!FEUD_BIBLE_PACK[p.id] && !FEUD_BIBLE.test(x.q[0])) return;
+      var cat = 'general';
+      FEUD_CAT.some(function (m) { if (m[0].test(x.q[0])) { cat = m[1]; return true; } });
+      if (cat === 'general' && FEUD_PACK_CAT[p.id]) cat = FEUD_PACK_CAT[p.id];
+      var mid = 1 + parseInt(hash(x.q[0]), 36) % (n - 2);
+      [[0, 'easy'], [mid, 'average']].forEach(function (h) {
+        var it = { id: 'kulang-' + hash('fd' + h[0] + '|' + x.q[0]), f: 'kulang', lv: h[1], r: '', cat: cat, d: { q: x.q, a: x.a, h: h[0] } };
+        if (!BYID[it.id]) { BYID[it.id] = it; ITEMS.push(it); }
+      });
+    });
+  });
 
   function okLang(it, L) { return it.f !== 'letra' || WORD.test(it.d.w[L]); }
 
@@ -140,6 +163,9 @@
         var w = WORD.test(d.w[L]) ? d.w[L] : d.w[1 - L];
         V.kind = 'tiles'; V.word = w.toUpperCase(); V.big = scramble(V.word, it.id + L); V.answer = w;
         V.prompt = L ? 'Ayusin ang mga letra!' : 'Unscramble the letters!'; V.hint = (L ? 'Hint: ' : 'Hint: ') + KIND[d.k][L]; break;
+      case 'kulang':
+        V.kind = 'board'; V.prompt = d.q[L]; V.items = d.a.map(function (a) { return a[L]; }); V.pts = d.a.map(function (a) { return a[2]; }); V.hide = d.h; V.answer = V.items[d.h];
+        V.note = d.h === 0 ? (L ? 'Ito ang #1 na sagot!' : 'This is the #1 answer!') : (L ? 'Ito ang sagot #' : 'This is answer #') + (d.h + 1) + '.'; break;
       case 'book': V.kind = 'quote'; V.prompt = L ? 'Saang book ng Biblia ito mababasa?' : 'In which book of the Bible is this?'; V.quote = d.q[L]; V.answer = L ? BK[d.b].tl : BK[d.b].en; break;
     }
     return V;
@@ -180,6 +206,7 @@
     var it = cur(); if (!it) return null;
     var V = view(it, L()), e = EDIT[it.id + ':' + L()];
     if (e) { for (var k in e) V[k] = Array.isArray(e[k]) ? e[k].slice() : e[k]; }
+    if (V.kind === 'board') V.answer = V.items[V.hide];
     return V;
   }
 
@@ -452,6 +479,7 @@
       if (rev) refLine(c, T, V, x, top + h - 34);
       return;
     }
+    if (V.kind === 'board') { board(c, T, V, rev, x, top, w, h, big, refH, pf, pwgt); return; }
     if (V.kind === 'tiles' && !rev) {
       var R5 = promptBlock(V.prompt, 120, big ? 56 : 48, 28); drawFit(c, R5, x, top, T.ink);
       var hy = top + R5.h + 16; pill(c, x, hy, 48, V.hint, T.card === T.acc ? T.ink : T.acc, T.card === T.acc ? T.acc : T.accInk, F(T.bb, 24, T.b), 20);
@@ -506,6 +534,38 @@
     refLine(c, T, V, x, top + h - 34);
   }
 
+  // Family Feud board: ranked answers with points, one hidden ("?") until the answer photo
+  function board(c, T, V, rev, x, top, w, h, big, refH, pf, pwgt) {
+    var n = V.items.length, gap = 14, cols = (!big && n > 4) ? 2 : 1, rows = Math.ceil(n / cols);
+    var rh = Math.min(big ? 92 : 78, (h * 0.74 - gap * (rows - 1)) / rows), BH = rows * rh + gap * (rows - 1);
+    var R = fit(c, V.prompt, { w: pwgt, fam: pf, maxW: w, maxH: h - BH - 28, max: big ? 58 : 48, min: 24, lh: 1.16 });
+    drawFit(c, R, x, top + Math.max(0, (h - BH - 28 - R.h) / 2), T.ink);
+    var cw = (w - gap * (cols - 1)) / cols, by = top + h - BH, br = rh * 0.32;
+    var ts = 40, pw2 = 0;
+    c.font = F(T.bb, rh * 0.36, T.b); V.pts.forEach(function (p) { pw2 = Math.max(pw2, c.measureText(String(p)).width); });
+    var tw = cw - (18 + br * 2 + 16) - (pw2 + 40);
+    V.items.forEach(function (t, i) { if (i !== V.hide || rev) ts = Math.min(ts, fit(c, t, { w: T.bb, fam: T.b, maxW: tw, maxH: rh - 16, max: big ? 34 : 30, min: 15, lh: 1.1 }).s); });
+    V.items.forEach(function (t, i) {
+      var col = Math.floor(i / rows), row = i % rows, cx = x + col * (cw + gap), cy = by + row * (rh + gap), hid = i === V.hide;
+      var fill = hid ? (rev ? T.acc : T.sw) : T.card, ink = hid ? (rev ? T.accInk : T.swInk) : T.cardInk;
+      card(c, T, cx, cy, cw, rh, fill, hid ? fill : T.line);
+      c.fillStyle = hid ? ink : (T.pill || T.acc); c.beginPath(); c.arc(cx + 18 + br, cy + rh / 2, br, 0, 7); c.fill();
+      c.fillStyle = hid ? fill : (T.pillInk || T.accInk); c.font = F(T.kw || T.hw, br * 1.05, T.k || T.h); c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(String(i + 1), cx + 18 + br, cy + rh / 2 + 2);
+      var tx = cx + 18 + br * 2 + 16;
+      if (hid && !rev) {
+        c.font = F(T.kw || T.hw, rh * 0.42, T.k || T.h); c.fillStyle = ink; c.textAlign = 'left'; c.fillText('? ? ?', tx, cy + rh / 2 + 2);
+        c.textAlign = 'right'; c.font = F(T.bb, rh * 0.36, T.b); c.fillText('??', cx + cw - 20, cy + rh / 2 + 2);
+      } else {
+        c.textAlign = 'left'; c.textBaseline = 'top';
+        var R2 = fit(c, t, { w: T.bb, fam: T.b, maxW: tw, maxH: rh - 16, max: ts, min: ts, lh: 1.1 });
+        drawFit(c, R2, tx, cy + (rh - R2.h) / 2, ink);
+        c.textBaseline = 'middle'; c.textAlign = 'right'; c.font = F(T.bb, rh * 0.36, T.b); c.fillStyle = ink; c.globalAlpha = hid ? 1 : 0.75;
+        c.fillText(String(V.pts[i]), cx + cw - 20, cy + rh / 2 + 2); c.globalAlpha = 1;
+      }
+      c.textAlign = 'left'; c.textBaseline = 'top';
+    });
+  }
   function tiles(c, T, letters, x, y, w, h, solved) {
     var n = letters.length, g = 14, s = Math.min(132, (w - g * (n - 1)) / n, h * 0.8), tw = n * s + (n - 1) * g, x0 = x + (w - tw) / 2, y0 = y + (h - s) / 2;
     letters.forEach(function (ch, i) {
@@ -542,12 +602,13 @@
       else if (V.kind === 'emoji') out.push(V.prompt, V.big);
       else if (V.kind === 'tiles') out.push(V.prompt + ' ' + V.big.split('').join(' '), '(' + V.hint + ')');
       else if (V.kind === 'quote') out.push(V.prompt, '“' + V.quote + '”');
+      else if (V.kind === 'board') { out.push(V.prompt, ''); V.items.forEach(function (t, i) { out.push((i + 1) + '. ' + (i === V.hide ? '❓ ______' : t)); }); }
       else out.push(V.prompt);
       out.push('', '👇 ' + fm.cta.replace(/\s*👇$/, ''), style === 'swipe' ? '✋ Sagutin muna bago mag-swipe! Nasa 2nd photo ang sagot 👉' : 'Abangan ang sagot mamaya! 👀');
     } else {
       out.push('✅ Ang Sagot sa Tanong ng Araw!', '');
       if (V.kind === 'emoji') out.push(V.big); else if (V.kind === 'quote') out.push('“' + V.quote + '”'); else if (V.kind === 'clues') out.push(V.prompt); else if (V.kind === 'verse') out.push('“' + fillVerse(V.prompt, V.answer) + '”'); else out.push(V.prompt);
-      out.push('', '👉 Sagot: ' + (V.kind === 'choices' ? LET[V.correct] + '. ' + V.answer : V.answer));
+      out.push('', '👉 Sagot: ' + (V.kind === 'choices' ? LET[V.correct] + '. ' + V.answer : V.kind === 'board' ? '#' + (V.hide + 1) + ' ' + V.answer : V.answer));
       if (V.ref) out.push('📖 ' + V.ref);
       if (V.note) out.push(V.note);
       out.push('', 'Congrats sa mga nakatama! 🎉 Abangan ang susunod na Tanong ng Araw.');
@@ -633,10 +694,10 @@
     function fld(name, label, val, area) { f.push('<label>' + esc(label) + (area ? '<textarea data-k="' + name + '">' + esc(val) + '</textarea>' : '<input type="text" data-k="' + name + '" value="' + esc(val) + '">') + '</label>'); }
     if (V.kind === 'quote') fld('quote', TT('Story / passage', 'Kuwento / talata'), V.quote, 1);
     else if (V.kind !== 'emoji' && V.kind !== 'tiles') fld('prompt', V.kind === 'verse' ? TT('Verse (use ___ for the blank)', 'Talata (gamitin ang ___ para sa blangko)') : TT('Question', 'Tanong'), V.prompt, 1);
-    if (V.items) V.items.forEach(function (t, i) { fld('items.' + i, (V.kind === 'choices' ? TT('Choice ', 'Pagpipilian ') + LET[i] : 'Clue ' + (i + 1)), t); });
+    if (V.items) V.items.forEach(function (t, i) { fld('items.' + i, (V.kind === 'board' ? TT('Answer #', 'Sagot #') + (i + 1) + (i === V.hide ? TT(' (hidden)', ' (nakatago)') : '') : V.kind === 'choices' ? TT('Choice ', 'Pagpipilian ') + LET[i] : 'Clue ' + (i + 1)), t); });
     if (V.kind === 'emoji') fld('big', 'Emojis', V.big);
     if (V.kind === 'tiles') fld('big', TT('Scrambled letters', 'Ginulong letra'), V.big);
-    if (V.kind !== 'choices' && V.kind !== 'tf') fld('answer', TT('Answer', 'Sagot'), V.answer);
+    if (V.kind !== 'choices' && V.kind !== 'tf' && V.kind !== 'board') fld('answer', TT('Answer', 'Sagot'), V.answer);
     fld('note', TT('Note on the answer post (optional)', 'Note sa answer post (optional)'), V.note || '');
     fld('ref', TT('Bible reference', 'Bible reference'), V.ref || '');
     f.push('<button type="button" class="rst">↺ ' + esc(TT('Back to the original text', 'Ibalik sa original')) + '</button>');

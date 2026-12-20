@@ -133,8 +133,8 @@ GUIDES = [
      'Simpleng rules, scoring, ang Ano Ako? variant at tips sa pag-host ng Bible guessing game kung saan huhulaan ng teams ang nakatagong tao mula sa hanggang 5 clue.'),
     ('paano-gamitin-ang-bible-pa-quiz',
      'How to Use Bible Pa-Quiz: Bible Quiz Posts for Your FB Group', 'Paano Gamitin ang Bible Pa-Quiz: Bible Quiz Post para sa FB Group',
-     'Step by step: pick a format, roll a random question, choose a template, share the question to Facebook and the answer later. 10 formats explained.',
-     'Step by step: pumili ng format, mag-random ng tanong, pumili ng template, i-share sa Facebook at i-post ang sagot. Paliwanag sa 10 format.'),
+     'Step by step: pick a format, roll a random question, choose a template, share the question to Facebook and the answer later. 11 formats explained.',
+     'Step by step: pumili ng format, mag-random ng tanong, pumili ng template, i-share sa Facebook at i-post ang sagot. Paliwanag sa 11 format.'),
     ('paano-dumami-ang-comments-sa-church-fb-group',
      '10 Tips for More Comments in Your Church FB Group', '10 Tips para Dumami ang Comments sa Church FB Group',
      'Simple ways to get members talking with a daily Bible question: clear answer instructions, timing, the answer post, replies and avoiding engagement bait.',
@@ -249,7 +249,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <a class="card" href="/climb/"><img src="/climb/title-640.jpg" alt="Bible Climb title art" loading="lazy"><h3>Bible Climb</h3>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard. New questions every month.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/henyo/"><img src="/henyo/title-640.jpg" alt="Bible Henyo title art" loading="lazy"><h3>Bible Henyo</h3>{B('A Pinoy Henyo-style guessing game: one player guesses a hidden Bible word while the partner may only answer Oo, Hindi or Pwede. Teams, timer and scores. New words every month.', 'Pinoy Henyo-style na hulaan: huhulaan ng isang player ang nakatagong salita mula sa Biblia habang Oo, Hindi o Pwede lang ang sagot ng partner. May teams, timer at scores. May bagong salita bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/sinoako/"><img src="/sinoako/title-640.jpg" alt="Bible Sino Ako? title art" loading="lazy"><h3>Bible Sino Ako?</h3>{B('A clue-by-clue guessing game: guess the hidden Bible person (Sino Ako?) or thing, place or event (Ano Ako?) from up to 5 clues. Guess early for more points. New questions every month.', 'Clue-by-clue na hulaan: hulaan ang nakatagong tao sa Biblia (Sino Ako?) o bagay, lugar o pangyayari (Ano Ako?) mula sa hanggang 5 clue. Mas maagang hula, mas malaking points. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/pa-quiz/"><img src="/pa-quiz/title-640.jpg" alt="Bible Pa-Quiz: Tanong ng Araw" loading="lazy"><h3>Bible Pa-Quiz</h3>{B('Tanong ng Araw for your FB group: make a Bible quiz post in seconds with 10 formats, a randomizer, 12 modern templates, and a question photo and answer photo for every question.', 'Tanong ng Araw para sa FB group mo: gumawa ng Bible quiz post sa ilang segundo, may 10 format, randomizer, 12 modern templates, at may Tanong photo at Sagot photo ang bawat tanong.', 'p')}<span class="go">{T('Make a post →', 'Gumawa ng post →')}</span></a>
+<a class="card" href="/pa-quiz/"><img src="/pa-quiz/title-640.jpg" alt="Bible Pa-Quiz: Tanong ng Araw" loading="lazy"><h3>Bible Pa-Quiz</h3>{B('Tanong ng Araw for your FB group: make a Bible quiz post in seconds with 11 formats, a randomizer, 12 modern templates, and a question photo and answer photo for every question.', 'Tanong ng Araw para sa FB group mo: gumawa ng Bible quiz post sa ilang segundo, may 11 format, randomizer, 12 modern templates, at may Tanong photo at Sagot photo ang bawat tanong.', 'p')}<span class="go">{T('Make a post →', 'Gumawa ng post →')}</span></a>
 </div>
 </section>
 <section class="sec">{B('Shepherd Squad games for kids', 'Shepherd Squad games para sa mga bata', 'h2')}
@@ -717,7 +717,7 @@ PQ_EN = """<h2>What it is</h2>
 <li><b>Choose one of 12 templates</b> and a size: 4:5 portrait (best in the FB feed) or 1:1 square. You can add your group’s name.</li>
 <li><b>Download</b> or <b>Share to FB</b>, and copy the ready caption.</li>
 <li>When you press Share or Download, choose <b>Question only</b>, <b>Answer only</b> or <b>Both</b>. After you share a Question, Pa-Quiz keeps its Answer ready: come back later and tap <b>Share the Answer</b>.</li></ol>
-<h2>The 10 formats</h2>
+<h2>The 11 formats</h2>
 <table><tbody>
 <tr><td><b>🅰️ Pa-Quiz (A/B/C/D)</b></td><td>Multiple choice. People comment the letter.</td></tr>
 <tr><td><b>✅ Tama o Mali?</b></td><td>A true-or-false statement.</td></tr>
@@ -728,9 +728,10 @@ PQ_EN = """<h2>What it is</h2>
 <tr><td><b>😄 Emoji Bible</b></td><td>A Bible story told in emojis.</td></tr>
 <tr><td><b>🔤 Ayusin ang Letra</b></td><td>Unscramble a Bible word.</td></tr>
 <tr><td><b>📚 Anong Book?</b></td><td>Name the book of the Bible where a story or verse is found.</td></tr>
+<tr><td><b>📊 Hulaan ang Kulang</b></td><td>Family Feud style: all the top answers but one are shown. Guess the hidden one.</td></tr>
 <tr><td><b>⚡ Quick Tanong</b></td><td>A short-answer question.</td></tr>
 </tbody></table>
-<p>More than 1,300 questions, each with a Bible reference. Many come from the other Dunong Laro Bible games, so <b>new questions arrive every month</b>. The randomizer gives you questions you haven’t posted yet first.</p>
+<p>More than 1,400 questions. Every Bible question has a Bible reference. Many come from the other Dunong Laro Bible games, so <b>new questions arrive every month</b>. The randomizer gives you questions you haven’t posted yet first.</p>
 <div class="verse">“Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another.” (Colossians 3:16)</div>"""
 PQ_TL = """<h2>Ano ito?</h2>
 <p>Gumagawa ang Bible Pa-Quiz ng Bible question na ready nang i-post sa FB group o page mo: <b>Tanong ng Araw — i-comment ang sagot mo!</b> May 2 photo ang bawat tanong: ang Tanong at ang Sagot. Sa Facebook, i-share muna ang Tanong at mamaya ang Sagot; sa Instagram, pareho bilang swipe post. Libre, walang sign-up at walang app.</p>
@@ -741,7 +742,7 @@ PQ_TL = """<h2>Ano ito?</h2>
 <li><b>Pumili sa 12 template</b> at ng size: 4:5 patayo (pinakamaganda sa FB feed) o 1:1 square. Puwedeng ilagay ang pangalan ng group ninyo.</li>
 <li><b>I-download</b> o <b>I-share sa FB</b>, at kopyahin ang ready na caption.</li>
 <li>Pagpindot ng I-share o I-download, piliin ang <b>Tanong lang</b>, <b>Sagot lang</b> o <b>Pareho</b>. Pagka-share ng Tanong, nakahanda na ang Sagot nito: bumalik mamaya at pindutin ang <b>I-share ang Sagot</b>.</li></ol>
-<h2>Ang 10 format</h2>
+<h2>Ang 11 format</h2>
 <table><tbody>
 <tr><td><b>🅰️ Pa-Quiz (A/B/C/D)</b></td><td>Multiple choice. Letter ang ico-comment.</td></tr>
 <tr><td><b>✅ Tama o Mali?</b></td><td>Totoo ba o hindi ang pahayag?</td></tr>
@@ -752,12 +753,13 @@ PQ_TL = """<h2>Ano ito?</h2>
 <tr><td><b>😄 Emoji Bible</b></td><td>Bible story na sinabi sa emojis.</td></tr>
 <tr><td><b>🔤 Ayusin ang Letra</b></td><td>Ayusin ang ginulong salita mula sa Biblia.</td></tr>
 <tr><td><b>📚 Anong Book?</b></td><td>Saang aklat ng Biblia makikita ang kuwento o talata?</td></tr>
+<tr><td><b>📊 Hulaan ang Kulang</b></td><td>Family Feud style: kita ang lahat ng top answers maliban sa isa. Hulaan ang nakatago.</td></tr>
 <tr><td><b>⚡ Quick Tanong</b></td><td>Tanong na maikli lang ang sagot.</td></tr>
 </tbody></table>
-<p>Mahigit 1,300 tanong, bawat isa may Bible reference. Marami ang galing sa ibang Bible games ng Dunong Laro, kaya <b>may bagong tanong bawat buwan</b>. Inuuna ng randomizer ang mga tanong na hindi mo pa nai-post.</p>
+<p>Mahigit 1,400 tanong. May Bible reference ang bawat Bible question. Marami ang galing sa ibang Bible games ng Dunong Laro, kaya <b>may bagong tanong bawat buwan</b>. Inuuna ng randomizer ang mga tanong na hindi mo pa nai-post.</p>
 <div class="verse">“Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another.” (Colossians 3:16)</div>"""
 page('/pa-quiz/', 'Bible Pa-Quiz: Free Bible Quiz Post Maker for FB Groups',
-     'Tanong ng Araw — i-comment ang sagot mo! Free Bible quiz post maker for church FB groups: 10 formats, randomizer, 12 modern templates, question and answer photos, and captions. Libre, walang sign-up.',
+     'Tanong ng Araw — i-comment ang sagot mo! Free Bible quiz post maker for church FB groups: 11 formats, randomizer, 12 modern templates, question and answer photos, and captions. Libre, walang sign-up.',
      f"""{crumb(('Dunong Laro', '/'), ('Bible Pa-Quiz', '/pa-quiz/'))}
 <a href="/pa-quiz/play/"><img src="/pa-quiz/title.jpg" alt="Bible Pa-Quiz: Tanong ng Araw" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/pa-quiz/play/">▶ {T('Make a post', 'Gumawa ng post')}</a><a class="btn alt" href="/guides/paano-gamitin-ang-bible-pa-quiz/">{T('How to use', 'Paano gamitin')}</a></p>
@@ -769,7 +771,7 @@ page('/pa-quiz/', 'Bible Pa-Quiz: Free Bible Quiz Post Maker for FB Groups',
      ld={"@context": "https://schema.org", "@type": "WebApplication", "name": "Bible Pa-Quiz", "url": SITE + "/pa-quiz/",
          "applicationCategory": "DesignApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
-         "description": "A free Bible quiz post maker for church Facebook groups: 10 formats, a randomizer, 12 templates, question and answer photos and captions.",
+         "description": "A free Bible quiz post maker for church Facebook groups: 11 formats, a randomizer, 12 templates, question and answer photos and captions.",
          "image": SITE + "/pa-quiz/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/pa-quiz/og.jpg')
@@ -1694,7 +1696,7 @@ G['paano-gamitin-ang-bible-pa-quiz'] = ('''
 <p>Bible Pa-Quiz makes a Bible question you can post in your church’s Facebook group or page in under a minute. Every post says <b>Tanong ng Araw — i-comment ang sagot mo!</b>, so members know exactly what to do: answer in the comments. Every question has 2 photos, the Question and the Answer. It’s free, with no app and no sign-up.</p>
 <p><a class="btn" href="/pa-quiz/play/">▶ Open Bible Pa-Quiz</a></p>
 <h2>Step by step</h2>
-<ol><li><b>Choose a format.</b> Pick one of the 10 formats below, or <b>All formats (mixed)</b> to get a different kind of question each time.</li>
+<ol><li><b>Choose a format.</b> Pick one of the 11 formats below, or <b>All formats (mixed)</b> to get a different kind of question each time.</li>
 <li><b>Narrow it down if you want.</b> Choose a category (for example, Life of Jesus or the Prophets), a level (Easy, Average or Difficult) and the question language (Tagalog or English). Leave them on All for the widest choice.</li>
 <li><b>Press 🎲 Random na Tanong.</b> Don’t like it? Press it again. <b>↩ Previous</b> brings back the last one.</li>
 <li><b>Choose a template.</b> There are 12, from Neon Night to Editorial and Dunong Gold. Pick 4:5 portrait for the FB feed (it fills more of the screen) or 1:1 square. Type your group’s name if you want it on the post.</li>
@@ -1702,7 +1704,7 @@ G['paano-gamitin-ang-bible-pa-quiz'] = ('''
 <li><b>Share the Answer later.</b> After you share a Question only, it waits in <b>⏳ Answers to post</b> at the top of the maker, even if you close the page. A few hours later or tomorrow, tap <b>📤 Share the Answer</b>. The Answer photo shows the right answer, the Bible reference and a short note, with its own caption. Want a reminder? Tap <b>📅</b> and choose tonight at 7 PM, in 3 hours or tomorrow at 7 AM; your phone’s calendar opens with the event ready to save. It’s optional, and you can turn it off.</li></ol>
 <h2>Facebook or Instagram?</h2>
 <p>Under <b>Where will you post?</b>, choose Facebook or Instagram. <b>Facebook:</b> share the <b>Question only</b>; the photo says <b>✋ I-COMMENT ANG SAGOT MO! Sagot mamaya 👀</b>. Facebook shows a 2-photo post side by side, so sharing both at once would show the answer right away. <b>Instagram:</b> share <b>Both</b>. Instagram turns 2 photos into a swipe post, and photo 1 says <b>✋ SAGUTIN MUNA BAGO MAG-SWIPE!</b></p>
-<h2>The 10 formats and how people answer</h2>
+<h2>The 11 formats and how people answer</h2>
 <table><tbody>
 <tr><td><b>🅰️ Pa-Quiz (A/B/C/D)</b></td><td>Comment the letter: “B”. The fastest to answer, so it usually gets the most comments.</td></tr>
 <tr><td><b>✅ Tama o Mali?</b></td><td>Comment “Tama” or “Mali”. Invite people to add why.</td></tr>
@@ -1713,12 +1715,13 @@ G['paano-gamitin-ang-bible-pa-quiz'] = ('''
 <tr><td><b>😄 Emoji Bible</b></td><td>A Bible story in emojis; comment the story. Very popular with kids and youth.</td></tr>
 <tr><td><b>🔤 Ayusin ang Letra</b></td><td>Scrambled letters with a hint; comment the word.</td></tr>
 <tr><td><b>📚 Anong Book?</b></td><td>Comment the book of the Bible.</td></tr>
+<tr><td><b>📊 Hulaan ang Kulang</b></td><td>Family Feud style: every top answer is on the board except one. Comment the hidden answer. Questions come from Bible Bakbakan.</td></tr>
 <tr><td><b>⚡ Quick Tanong</b></td><td>Comment a short answer.</td></tr>
 </tbody></table>
 <h2>Changing the words</h2>
 <p>Open <b>✏️ Edit the text on this post</b> to change the question, the choices, the answer, the note or the reference. Your changes show on the image and in the caption right away. They are not saved, so press <b>Back to the original text</b> to undo them.</p>
 <h2>Where the questions come from</h2>
-<p>There are more than 1,300 questions, each with a Bible reference. Many come from the other Dunong Laro Bible games (Bible Climb, Bible Quiz Bee, Bible Sino Ako? and Bible Henyo), so when those games get their monthly new questions, Pa-Quiz gets them too. All questions follow the 66 books of the Bible.</p>
+<p>There are more than 1,400 questions. Every Bible question has a Bible reference. Many come from the other Dunong Laro Bible games (Bible Climb, Bible Quiz Bee, Bible Sino Ako?, Bible Henyo and Bible Bakbakan), so when those games get their monthly new questions, Pa-Quiz gets them too. All questions follow the 66 books of the Bible. Hulaan ang Kulang uses Bible Bakbakan’s answers, which are sample answers written by Dunong, not a real survey.</p>
 <h2>The “posted” list</h2>
 <p>When you download, share or copy a post, that question is marked as posted <b>on your device</b>, and the randomizer gives you fresh questions first. Nothing is sent to a server, and there is no account. You can clear the list with <b>Reset posted list</b>.</p>
 <p>Want more comments? Read <a href="/guides/paano-dumami-ang-comments-sa-church-fb-group/">10 tips for more comments in your church FB group</a> and the <a href="/guides/bible-tanong-ng-araw-posting-plan/">4-week posting plan</a>.</p>
@@ -1727,7 +1730,7 @@ G['paano-gamitin-ang-bible-pa-quiz'] = ('''
 <p>Gumagawa ang Bible Pa-Quiz ng Bible question na puwede mong i-post sa FB group o page ng church ninyo sa loob ng isang minuto. Nakasulat sa bawat post ang <b>Tanong ng Araw — i-comment ang sagot mo!</b>, kaya alam agad ng members ang gagawin: sumagot sa comments. May 2 photo ang bawat tanong, ang Tanong at ang Sagot. Libre, walang app at walang sign-up.</p>
 <p><a class="btn" href="/pa-quiz/play/">▶ Buksan ang Bible Pa-Quiz</a></p>
 <h2>Step by step</h2>
-<ol><li><b>Pumili ng format.</b> Pumili sa 10 format sa ibaba, o <b>Lahat ng format (halo-halo)</b> para iba-iba ang lalabas na tanong.</li>
+<ol><li><b>Pumili ng format.</b> Pumili sa 11 format sa ibaba, o <b>Lahat ng format (halo-halo)</b> para iba-iba ang lalabas na tanong.</li>
 <li><b>Paliitin kung gusto mo.</b> Pumili ng category (hal. Buhay ni Jesus o Mga Propeta), level (Easy, Average o Difficult) at wika ng tanong (Tagalog o English). Iwan sa Lahat para pinakamaraming pagpipilian.</li>
 <li><b>Pindutin ang 🎲 Random na Tanong.</b> Ayaw mo? Pindutin ulit. Ibinabalik ng <b>↩ Nakaraan</b> ang huling tanong.</li>
 <li><b>Pumili ng template.</b> May 12, mula Neon Night hanggang Editorial at Dunong Gold. Piliin ang 4:5 patayo para sa FB feed (mas malaki sa screen) o 1:1 square. I-type ang pangalan ng group ninyo kung gusto mo itong makita sa post.</li>
@@ -1735,7 +1738,7 @@ G['paano-gamitin-ang-bible-pa-quiz'] = ('''
 <li><b>I-share ang Sagot mamaya.</b> Pagka-share ng Tanong lang, maghihintay ito sa <b>⏳ Sagot na hindi pa nai-post</b> sa itaas ng maker, kahit isara mo ang page. Pagkalipas ng ilang oras o bukas, pindutin ang <b>📤 I-share ang Sagot</b>. Nasa Sagot photo ang tamang sagot, ang Bible reference at maikling note, at may sarili itong caption. Gusto mo ng paalala? Pindutin ang <b>📅</b> at piliin ang mamayang 7 PM, sa loob ng 3 oras o bukas ng 7 AM; bubukas ang calendar ng phone mo na handa nang i-save ang event. Optional ito, at puwedeng i-off.</li></ol>
 <h2>Facebook o Instagram?</h2>
 <p>Sa <b>Saan ipo-post?</b>, piliin ang Facebook o Instagram. <b>Facebook:</b> i-share ang <b>Tanong lang</b>; nakasulat sa photo ang <b>✋ I-COMMENT ANG SAGOT MO! Sagot mamaya 👀</b>. Magkatabing ipinapakita ng Facebook ang 2 photo ng isang post, kaya kapag sabay na-share, makikita agad ang sagot. <b>Instagram:</b> i-share ang <b>Pareho</b>. Ginagawang swipe post ng Instagram ang 2 photo, at nakasulat sa photo 1 ang <b>✋ SAGUTIN MUNA BAGO MAG-SWIPE!</b></p>
-<h2>Ang 10 format at paano sasagot ang mga tao</h2>
+<h2>Ang 11 format at paano sasagot ang mga tao</h2>
 <table><tbody>
 <tr><td><b>🅰️ Pa-Quiz (A/B/C/D)</b></td><td>I-comment ang letter: “B”. Pinakamabilis sagutin, kaya kadalasan ito ang may pinakamaraming comments.</td></tr>
 <tr><td><b>✅ Tama o Mali?</b></td><td>I-comment ang “Tama” o “Mali”. Hikayatin silang idagdag kung bakit.</td></tr>
@@ -1746,12 +1749,13 @@ G['paano-gamitin-ang-bible-pa-quiz'] = ('''
 <tr><td><b>😄 Emoji Bible</b></td><td>Bible story sa emojis; i-comment ang kuwento. Paborito ng kids at kabataan.</td></tr>
 <tr><td><b>🔤 Ayusin ang Letra</b></td><td>Ginulong letra na may hint; i-comment ang salita.</td></tr>
 <tr><td><b>📚 Anong Book?</b></td><td>I-comment ang aklat ng Biblia.</td></tr>
+<tr><td><b>📊 Hulaan ang Kulang</b></td><td>Family Feud style: nasa board ang lahat ng top answers maliban sa isa. I-comment ang nakatagong sagot. Galing ang mga tanong sa Bible Bakbakan.</td></tr>
 <tr><td><b>⚡ Quick Tanong</b></td><td>I-comment ang maikling sagot.</td></tr>
 </tbody></table>
 <h2>Pagpalit ng salita</h2>
 <p>Buksan ang <b>✏️ I-edit ang text ng post na ito</b> para palitan ang tanong, ang choices, ang sagot, ang note o ang reference. Lalabas agad sa image at sa caption ang binago mo. Hindi ito sine-save, kaya pindutin ang <b>Ibalik sa original</b> para ibalik.</p>
 <h2>Saan galing ang mga tanong</h2>
-<p>Mahigit 1,300 tanong, bawat isa may Bible reference. Marami ang galing sa ibang Bible games ng Dunong Laro (Bible Climb, Bible Quiz Bee, Bible Sino Ako? at Bible Henyo), kaya kapag nadagdagan ng bagong tanong ang mga ito bawat buwan, nadadagdagan din ang Pa-Quiz. Lahat ng tanong ay ayon sa 66 na aklat ng Biblia.</p>
+<p>Mahigit 1,400 tanong. May Bible reference ang bawat Bible question. Marami ang galing sa ibang Bible games ng Dunong Laro (Bible Climb, Bible Quiz Bee, Bible Sino Ako?, Bible Henyo at Bible Bakbakan), kaya kapag nadagdagan ng bagong tanong ang mga ito bawat buwan, nadadagdagan din ang Pa-Quiz. Lahat ng tanong ay ayon sa 66 na aklat ng Biblia. Sa Hulaan ang Kulang, galing ang mga sagot sa Bible Bakbakan: sample answers ito na isinulat ng Dunong, hindi totoong survey.</p>
 <h2>Ang listahan ng “nai-post na”</h2>
 <p>Kapag nag-download, nag-share o nag-copy ka ng post, mamarkahan ang tanong na nai-post na <b>sa device mo</b>, at uunahin ng randomizer ang mga bagong tanong. Walang ipinapadala sa server at walang account. Puwedeng i-clear ang listahan gamit ang <b>I-reset ang nai-post</b>.</p>
 <p>Gusto mo ng mas maraming comments? Basahin ang <a href="/guides/paano-dumami-ang-comments-sa-church-fb-group/">10 tips para dumami ang comments sa church FB group</a> at ang <a href="/guides/bible-tanong-ng-araw-posting-plan/">4-week na posting plan</a>.</p>
