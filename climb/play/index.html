@@ -186,6 +186,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .ov .vote button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px}
 #board.audience .ov .vote,#board.audience .ov .hostonly{display:none}
 .ov.title{background:#14060a url(/climb/title.jpg) center/contain no-repeat;cursor:pointer;z-index:10}
+@media(max-width:760px){.ov.title{background-image:url(/climb/title-640.jpg)}}
 .ov.title p{position:absolute;left:3vw;top:4vh;background:rgba(20,6,10,.75);border-radius:999px;padding:.6vh 2vw}
 .ov.title .go{position:absolute;right:3vw;bottom:4vh}
 @media(max-aspect-ratio:1/1){.ov.title .go{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
@@ -347,7 +348,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </header>
 
 <main class="page view" id="v-home">
-  <img class="titleimg" src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720">
+  <picture style="display:contents"><source media="(max-width:760px)" srcset="/climb/title-640.jpg"><img class="titleimg" src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720"></picture>
   <h1>Bible Climb</h1>
   <p class="lead"><span class="l-en">A Millionaire-style Bible quiz: climb 15 steps of harder and harder questions, with lifelines and safe steps. Ready to play in 3 steps.</span><span class="l-tl">Millionaire-style na Bible quiz: aakyat sa 15 hakbang ng palalim na palalim na tanong, may lifelines at safe steps. Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-climb/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>

@@ -169,6 +169,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .ov .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #board.audience .ov .btns{display:none}
 .ov.title{background:#12052e url(/henyo/title.jpg) center/contain no-repeat;cursor:pointer;z-index:10}
+@media(max-width:760px){.ov.title{background-image:url(/henyo/title-640.jpg)}}
 .ov.title p{position:absolute;left:3vw;top:4vh;background:rgba(18,5,46,.8);border-radius:999px;padding:.6vh 2vw}
 .ov.title .go{position:absolute;right:2vw;bottom:2.4vh;background:rgba(18,5,46,.8);border:.3vh solid var(--lime);color:var(--lime);border-radius:999px;padding:.7vh 1.6vw;font-weight:800;font-size:clamp(12px,2.2vh,22px);animation:pulse2 1.6s infinite}
 @keyframes pulse2{50%{opacity:.5}}
@@ -304,7 +305,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 </header>
 
 <main class="page view" id="v-home">
-  <img class="titleimg" src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720">
+  <picture style="display:contents"><source media="(max-width:760px)" srcset="/henyo/title-640.jpg"><img class="titleimg" src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720"></picture>
   <h1>Bible Henyo</h1>
   <p class="lead"><span class="l-en">A Pinoy Henyo-style Bible guessing game: the guesser finds the hidden Bible word, and the partner may only answer “Oo”, “Hindi” or “Pwede”. Ready to play in 3 steps.</span><span class="l-tl">Pinoy Henyo-style na Bible guessing game: huhulaan ng manghuhula ang nakatagong salita mula sa Biblia, at “Oo”, “Hindi” o “Pwede” lang ang puwedeng isagot ng partner. Handa nang laruin sa 3 hakbang.</span></p>
   <p style="margin:-6px 0 12px;font-size:15px">📘 <a href="/guides/paano-laruin-ang-bible-henyo/"><span class="l-en">How to play</span><span class="l-tl">Paano laruin</span></a></p>

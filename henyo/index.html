@@ -40,7 +40,7 @@ a.card:focus-visible{outline:3px solid var(--acd);outline-offset:3px}
 .card p{margin:0;color:var(--soft);font-size:16px}
 .card .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--acd)}
 .card.soon{box-shadow:none;border-style:dashed;background:transparent}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#1d1408}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#1d1408}
 .cluster{background:linear-gradient(180deg,#fff6d6,#fffdf4);border:2px solid var(--gold);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 40px -24px rgba(120,80,0,.55)}
 .cl-head{margin:0 0 18px}
 .cl-tag{display:inline-block;background:var(--gold);color:#2b1d0e;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
@@ -82,7 +82,7 @@ html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
 <section class="hero"><small><span class="l-en" lang="en">🎮 Dunong Laro</span><span class="l-tl" lang="tl">🎮 Dunong Laro</span></small><p class="h1 l-en" lang="en" role="heading" aria-level="1">Bible Henyo</p><h1 class="l-tl" lang="tl">Bible Henyo</h1><p class="l-en" lang="en">A Pinoy Henyo-style Bible guessing game: one player guesses, the partner may only answer Oo, Hindi or Pwede.</p><p class="l-tl" lang="tl">Pinoy Henyo-style na Bible guessing game: isa ang manghuhula, Oo, Hindi o Pwede lang ang sagot ng partner.</p></section>
 <main><div class="wrap">
 <p class="crumb"><a href="/">Dunong Laro</a> › <a href="/henyo/">Bible Henyo</a></p>
-<a href="/henyo/play/"><img src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
+<a href="/henyo/play/"><picture><source media="(max-width:700px)" srcset="/henyo/title-640.jpg"><img src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/henyo/play/">▶ <span class="l-en" lang="en">Open Bible Henyo</span><span class="l-tl" lang="tl">Buksan ang Bible Henyo</span></a><a class="btn alt" href="/guides/paano-laruin-ang-bible-henyo/"><span class="l-en" lang="en">How to play</span><span class="l-tl" lang="tl">Paano laruin</span></a></p>
 <article class="l-en" lang="en"><h2>How it works</h2>
 <ol><li><b>Name the teams and press Start.</b> The game page has 3 steps: teams, words (already ready) and Play. Each turn, a team sends a pair: one <b>guesser</b> and one <b>answerer</b>.</li>
