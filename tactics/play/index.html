@@ -203,6 +203,7 @@ const S={
  wallDown:[['N','"And the pillar of the cloud went from before their face, and stood behind them." — Exodus 14:19'],['N','The Egyptians cannot come near you all night! Now bring Moses to the ★ rock and keep him there while the east wind blows.']],
  stoneUp:[['hur','I have the stone! Now back up the hill to Moses.']],
  noneSaved:'None of the families reached the camp. Try again!',
+ tooFew:(n,t,m)=>'Too many '+(m?'messengers':'families')+' were lost. On Hard, at least '+n+' of the '+t+' must reach the camp. Try again!',
  noneMsg:'None of the messengers reached the camp. Try again!',noneFam:'The enemy broke into the camp. The families need you — try again!',
  msgSaved:(n,t,a)=>n+' of '+t+' messengers came back safely. '+a+' fighters will march with Joshua in Chapters 3 and 4.',
  famSaved:(n,t)=>n+' of '+t+' families are safe in the camp.',
@@ -280,7 +281,7 @@ const S={
   {name:'Into the Wilderness',ref:'Exodus 13:17–22; 14:5–9; Psalm 105:39',cine:['God did not lead His people by the short road. He led them through the wilderness, toward the Red Sea.','The LORD went before them: by day in a pillar of cloud, and by night in a pillar of fire.','He spread the cloud over them for a covering, and He never took it away.','But in Egypt, Pharaoh\'s heart turned. "Why have we let Israel go from serving us?"','He made ready his chariot, took six hundred chosen chariots, and chased after them.','You cannot outrun chariots, Squad. Stay under the cloud!'],
    tips:[['moses','Where the cloud goes, we go. Under it, we are safe.'],['N','NEW: THE CLOUD IS A COVERING. The white area around the pillar is under the cloud. Egyptians cannot enter it, and they cannot catch anyone inside it. Anyone OUTSIDE it when your turn ends can be caught.'],['N','The cloud moves at the start of every turn. The dotted ring shows where it will be NEXT turn, so plan ahead. Sheep are slow, and sand is slower: let Moses carry them!'],['joshua','I cannot be caught, and nobody gets past me. If someone falls behind, I will stand in the way.'],['N','GOAL: Keep everyone under the cloud until it reaches the edge of the map on turn 12. Then the green exit opens.']],taunt:'Ready the chariots!'},
   {name:'By the Sea',ref:'Exodus 14:9–21',cine:['The Egyptians chase after them: all the horses and chariots of Pharaoh, and his army.','They overtake Israel camping beside the sea. The people look up, and they are very afraid.','Moses says, "Fear ye not, stand still, and see the salvation of the LORD."','Then the pillar of cloud moves from in front of them and stands behind them, between Egypt and Israel.','It is cloud and darkness to the Egyptians, but it gives light by night to Israel.','And Moses stretches out his hand over the sea...'],
-   tips:[['moses','The camp is scattered. Bring everyone to the shore, quickly!'],['N','NEW: THE CLOUD COMES DOWN. On turn 9 the pillar of cloud will stand along the dotted line, and the Egyptians will not be able to pass it. Anyone still on the Egyptian side of the line is lost. Until then, the Egyptians can go anywhere!'],['joshua','There are three gaps in the rocks. The middle one is fastest. The other two are deep sand: slow for us, slower for chariots.'],['N','THE ROCK AND THE WIND. After the cloud comes down, keep Moses on the ★ rock for 3 turns while the east wind blows. Then the sea opens.'],['N','GOAL: Get everyone past the dotted line by the end of turn 8 without being caught. Sheep are slow: carry them with Moses, and block with Joshua.']],taunt:'There they are, beside the sea!'},
+   tips:[['moses','The camp is scattered. Bring everyone to the shore, quickly!'],['N','NEW: THE CLOUD COMES DOWN. On turn 9 the pillar of cloud will stand along the dotted line, and the Egyptians will not be able to pass it. Anyone still on the Egyptian side of the line is lost. Until then, the Egyptians can go anywhere!'],['joshua','There are three gaps in the rocks. The middle one is fastest. The other two are deep sand: slow for us, slower for chariots.'],['N','THE ROCK AND THE WIND. After the cloud comes down, keep Moses on the ★ rock for 3 turns while the east wind blows. Then the sea opens.'],['N','GOAL: Get everyone past the dotted line by the end of turn 8 without being caught. Sheep are slow: carry them with Moses, and block with Joshua.']],etip:[['N','EASY: You have one ☁ Cloud here. If someone is about to be caught, press it and the Egyptians lose their next turn.']],taunt:'There they are, beside the sea!'},
   {name:'Through the Sea',ref:'Exodus 14:21–31',cine:['All that night the LORD drives the sea back with a strong east wind, and the waters are divided.','The children of Israel walk into the middle of the sea on dry ground. The water is a wall on their right hand and on their left.','The Egyptians follow them in: all Pharaoh\'s horses, his chariots and his horsemen.','In the morning watch, the LORD looks down from the pillar of fire and cloud, and troubles the Egyptians.','Get every family across. Then Moses will stretch out his hand over the sea once more.'],
    tips:[['moses','Family by family, we cross. I will be the last one out.'],['N','NEW: ROCKY GROUND. Chariots cannot cross the rocky sea bed. People on foot can (2 movement). Stand deep in the rocks and chariots cannot reach you, but soldiers still can.'],['N','More families enter the sea on turns 2, 4 and 6. Then the cloud lifts and the Egyptians rush in. They are faster than you! The ☁ Cloud button stops them for one turn.'],['N','GOAL: Bring everyone to the green exit. The far shore is safe. When morning comes on turn 12 and all the others are across, bring Moses to the ★ rock.']],taunt:'The pillar of cloud still stands between Egypt and Israel.'},
   {name:'Ambush at Rephidim',ref:'Exodus 17:1–8; Deuteronomy 25:17–18',cine:['Israel camps at Rephidim, and there is no water for the people to drink.','The LORD tells Moses to strike the rock, and water pours out for everyone.','Then Amalek comes and fights with Israel.','They attack from behind, striking the weak and the weary at the back of the line.','Joshua! Stand between Amalek and the families!'],
@@ -314,8 +315,8 @@ const S={
  <li>When everyone has acted (or you press <b>End Turn</b>), the enemy moves. Red striped tiles (<b>Danger</b>) show where the enemy can reach next turn.</li>
  <li>Watch for <b>surprises</b>: new enemies can appear in the middle of a level.</li></ul>
  <h3>Easy and Hard</h3>
- <ul><li><b>Easy:</b> the chase starts one turn later, you get 2 Clouds (3 Trumpets in Chapters 3 and 4), enemies are weaker, and Joshua and Caleb have more HP.</li>
- <li><b>Hard:</b> less time, 1 Cloud (2 Trumpets), full-strength enemies and extra surprise enemies. Stars are kept for each difficulty.</li></ul>
+ <ul><li><b>Easy:</b> the chase starts one turn later, you get more Clouds (3 Trumpets in Chapters 3 and 4), enemies are weaker, and your leaders have more HP.</li>
+ <li><b>Hard:</b> less time, fewer Clouds (2 Trumpets), full-strength enemies and more surprise enemies. When you escort families or messengers, at least 3 of the 6 must arrive. Stars are kept for each difficulty.</li></ul>
  <h3>Stars</h3>
  <ul><li>★ Win the level. ★ Finish within the turn limit. ★ Complete the bonus objective shown before the level.</li></ul>
  <h3>Long battles</h3>
@@ -325,7 +326,7 @@ const S={
  <li><b>Moves:</b> Moses 3 · Joshua 3 · Israelite 3 · Sheep 2 · Soldier 3 · Chariot 4 · Pharaoh 5. Sand costs 2 (3 for chariots).</li>
  <li><b>Moses — Carry:</b> after moving, he can lift a friend next to him to his other side. <b>Joshua</b> can't be caught, and enemies can't walk through him.</li>
  <li><b>Marked doors</b> (Part 1): end a move next to a lit door to bring the family out. <b>Pillar of cloud</b> (Part 2): it is a covering that moves each turn. Anyone outside it at the end of your turn can be caught. <b>The cloud comes down</b> (Part 3): get everyone past the dotted line before turn 9, then keep Moses on the ★ rock for 3 turns. <b>Rocky ground</b> (Part 4): chariots cannot cross it.</li>
- <li><b>Cloud</b> button (Part 4): the Egyptians lose a turn.</li></ul>
+ <li><b>Cloud</b> button: the Egyptians lose a turn. Part 3: 1 use on Easy only. Part 4: 2 uses on Easy, 1 on Hard.</li></ul>
  <h3>Chapter 2 · The Battle with Amalek</h3>
  <ul><li>Every fighter has <b>HP</b> (life), <b>Attack</b>, <b>Defense</b> and <b>Move</b>. Damage = Attack − Defense. A fighter who is hit strikes back if he can reach.</li>
  <li><b>Sword beats Axe · Axe beats Archer · Archer beats Sword</b> (+3 damage when strong, −2 when weak). <b>Archers</b> shoot from exactly 2 tiles away and can't fight up close.</li>
@@ -500,7 +501,7 @@ const LEVELS=[
   units:[['moses',6,5],['joshua',5,5],['israelite',6,4],['israelite',6,6],['sheep',5,4],['sheep',5,6],['sheep',7,5],
    ['chariot',0,3],['chariot',0,7],['soldier',0,4],['soldier',0,5],['soldier',0,6]]},
  /* 1-3 new feature: the cloud comes down behind Israel on turn 9 (a deadline line), then the rock and the east wind */
- {ch:1,n:3,theme:'shore',wall:9,wallX:12,wind:3,cloud:0,delay:2,par:15,ai:'hunt',boss:'soldier',part:true,sea:1,cast:['moses','sheep','israelite','pharaoh'],map:[
+ {ch:1,n:3,theme:'shore',wall:9,wallX:12,wind:3,cloud:[1,0],delay:2,par:15,ai:'hunt',boss:'soldier',part:true,sea:1,cast:['moses','sheep','israelite','pharaoh'],map:[
   "..r....s...r.....www",
   "...........r..p..www",
   "..p......ssss....www",
@@ -531,7 +532,7 @@ const LEVELS=[
    ['pharaoh',0,5],['chariot',0,2],['chariot',0,8],['soldier',0,4],['soldier',0,6]]},
  /* ---------- Chapter 2: The Battle with Amalek (Exodus 17) ---------- */
  /* 2-1 new feature: the spring from the rock (heals) */
- {ch:2,n:1,mode:'battle',goal:'escape',theme:'wild',delay:0,par:13,cast:['joshua','caleb','israelite','asword','aaxe'],map:[
+ {ch:2,n:1,mode:'battle',goal:'escape',need:[1,3],total:6,theme:'wild',delay:0,par:13,cast:['joshua','caleb','israelite','asword','aaxe'],map:[
   "..r....s.....t.E",
   ".......s..r....E",
   "...s.........r.E",
@@ -586,7 +587,7 @@ const LEVELS=[
    ['chief',17,5,'hold'],['asword',15,3],['asword',15,7],['aarcher',16,4,'hold'],['aarcher',16,6,'hold'],['aaxe',15,5,'hold']]},
  /* ---------- Chapter 3: Sihon and the Amorites (Numbers 21:21-31; Deuteronomy 2:24-37) ---------- */
  /* 3-1 new feature: the river and its fords ('f') */
- {ch:3,n:1,mode:'battle',goal:'escape',army:4,s2:4,s2t:'Bring back at least 4 of the 6 messengers.',theme:'plain',delay:0,par:14,cast:['moses','messenger','joshua','caleb','sihon'],map:[
+ {ch:3,n:1,mode:'battle',goal:'escape',need:[1,3],total:6,army:4,s2:4,s2t:'Bring back at least 4 of the 6 messengers.',theme:'plain',delay:0,par:14,cast:['moses','messenger','joshua','caleb','sihon'],map:[
   "..r....s.w.....E",
   ".....r...w..t..E",
   "..s......f.....E",
@@ -754,16 +755,16 @@ const best=i=>Math.max(prog.e[i]||0,prog.h[i]||0);
 const unlocked=i=>LEVELS[i].n===1||best(i-1)>0;
 let cnt={};
 function mkUnit(k,x,y,flag){
- cnt[k]=(cnt[k]||0)+1;const K=KINDS[k],u={id:units.length,kind:k,n:cnt[k],x,y,team:K.team,alive:true,safe:false,done:false,flash:false,lift:false,bx:0,by:0,mv:K.mv,rng:0,hold:flag==='hold',multi:false};
+ cnt[k]=(cnt[k]||0)+1;const K=KINDS[k],u={id:units.length,kind:k,n:cnt[k],x,y,team:K.team,alive:true,safe:false,done:false,flash:false,lift:false,bx:0,by:0,mv:K.mv,rng:0,hold:flag==='hold',raid:flag==='raid',multi:false};
  if(battle()){const b=K.b;Object.assign(u,{hp:b.hp,max:b.hp,atk:b.atk,def:b.def,mv:b.mv,rng:b.rng,cls:b.cls||null,major:!!b.major,boss:!!b.boss,still:!!b.still,gate:!!b.gate,tent:!!b.tent,giant:!!b.giant,acts:1});
   const V=VET[LV.ch];if(V&&u.team==='p'&&u.rng){u.hp=u.max=u.hp+V.hp;u.atk+=V.atk;u.def+=V.def;}
   if(u.gate&&typeof flag==='number')u.hp=u.max=flag;
   if(u.team==='e'&&!hard()){u.hp=u.max=u.hp-2;u.atk-=1;}
-  if(u.major&&u.rng&&!hard())u.hp=u.max=u.hp+6;}
+  if(u.major&&!hard())u.hp=u.max=u.hp+6;}
  units.push(u);return u;
 }
 function setup(i){
- lvIdx=i;LV=LEVELS[i];cnt={};W=LV.map[0].length;H=LV.map.length;if(cv.width!==W*TS*SC||cv.height!==H*TS*SC){cv.width=W*TS*SC;cv.height=H*TS*SC;}const B=battle();let slot=0;const army=LV.army||(LV.ch>2?Math.max(4,Math.min(6,prog.army2[prog.diff]||4)):Math.max(hard()?2:3,Math.min(6,prog.army[prog.diff]||3)));
+ lvIdx=i;LV=LEVELS[i];cnt={};W=LV.map[0].length;H=LV.map.length;if(cv.width!==W*TS*SC||cv.height!==H*TS*SC){cv.width=W*TS*SC;cv.height=H*TS*SC;}const B=battle();let slot=0;const army=LV.army||(LV.ch>2?Math.max(4,Math.min(6,prog.army2[prog.diff]||4)):Math.max(3,Math.min(6,prog.army[prog.diff]||3)));
  units=[];
  for(let[k,x,y,flag]of LV.units.concat((hard()&&LV.hunits)||[])){
   if(k==='army'){if(slot>=army)continue;k=ARMY[slot++];}
@@ -771,7 +772,7 @@ function setup(i){
  }
  units.forEach(u=>{u.multi=cnt[u.kind]>1;});
  const m=units[0];
- G={phase:'title',turn:1,delay:B?0:LV.delay+(hard()||LV.noEasyDelay?0:1),parted:false,flood:0,pillar:B?(LV.trumpet?(hard()?2:3):0):(LV.cloud!==undefined?LV.cloud:(hard()?1:2)),doors:(LV.doors||[]).map(([x,y,t,kinds,who])=>({x,y,t,kinds,who,st:0})),gifts:new Set(),wallOn:false,wind:0,wearyOn:false,stone:false,saidD:0,blow:0,lit:false,swarm:0,ogHits:0,trumpets:0,beacons:new Set(),banners:new Set(),marks:[],ogDmg:0,rockHits:0,tentN:0,tentTurn:0,beaconTurn:0,saidB:0,nB:LV.map.join('').split('B').length-1,pillarActive:false,hands:false,handsTurn:0,usedCloud:false,carries:0,kills:{},lost:0,lastOut:'',fired:new Set(),sel:null,range:null,eRange:null,carry:null,atk:null,pops:[],danger:new Set(),cur:{x:m.x,y:m.y},busy:false,kb:false,showDanger:G?G.showDanger:true};
+ G={phase:'title',turn:1,delay:B?0:LV.delay+(hard()||LV.noEasyDelay?0:1+(LV.edelay||0)),parted:false,flood:0,pillar:B?(LV.trumpet?(hard()?2:3):0):(Array.isArray(LV.cloud)?LV.cloud[hard()?1:0]:LV.cloud!==undefined?LV.cloud:(hard()?1:2)),doors:(LV.doors||[]).map(([x,y,t,kinds,who])=>({x,y,t,kinds,who,st:0})),gifts:new Set(),wallOn:false,wind:0,wearyOn:false,stone:false,saidD:0,blow:0,lit:false,swarm:0,ogHits:0,trumpets:0,beacons:new Set(),banners:new Set(),marks:[],ogDmg:0,rockHits:0,tentN:0,tentTurn:0,beaconTurn:0,saidB:0,nB:LV.map.join('').split('B').length-1,pillarActive:false,hands:false,handsTurn:0,usedCloud:false,carries:0,kills:{},lost:0,lastOut:'',fired:new Set(),sel:null,range:null,eRange:null,carry:null,atk:null,pops:[],danger:new Set(),cur:{x:m.x,y:m.y},busy:false,kb:false,showDanger:G?G.showDanger:true};
 }
 const uname=u=>L().names[u.kind]+(u.multi?' '+u.n:'');
 const ch=(x,y)=>LV.map[y][x];
@@ -803,6 +804,7 @@ const frozen=()=>G.pillarActive||G.wallOn;
 const chaseWon=()=>!doorsLeft()&&!pending()&&(!LV.morning||G.turn>=LV.morning)&&players().every(p=>p.safe||(LV.close&&p.kind==='moses'&&active(p)&&ch(p.x,p.y)==='M'));
 /* a timed wave that has not arrived yet: the battle cannot end before it */
 const pending=()=>(EV[lvIdx]||[]).some((e,n)=>typeof e.t==='number'&&!G.fired.has(n)&&(!e.d||e.d===prog.diff)&&(e.spawn||(e.hspawn&&hard())));
+const needN=()=>LV.need?LV.need[hard()?1:0]:1;
 const curse=()=>(LV.weary&&(!LV.stone||G.wearyOn))||(LV.fear&&G.banners.size<2);
 const catchable=u=>u.team==='p'&&active(u)&&u.kind!=='joshua'&&!covered(u.x,u.y);
 const isExit=(x,y)=>{const c=ch(x,y);return c==='E'||(c==='o'&&G.parted&&x===W-1);};
@@ -906,6 +908,8 @@ async function checkBattle(){
  if(LV.goal==='hold'){const c=civs();if(!c.some(active)){await loseLevel(P.noneFam,LV.boss);return true;}}
  if(LV.goal==='seize'&&units.some(u=>u.kind==='caleb'&&active(u)&&ch(u.x,u.y)==='K')){await winLevel();return true;}
  if(LV.goal==='escape'){const civ=players().filter(p=>!p.rng),left=civ.filter(active);
+  const need=needN(),gone=civ.filter(c=>!c.alive).length;
+  if(need>1&&gone>LV.total-need){await loseLevel(P.tooFew(need,LV.total,LV.ch>2),LV.ch>2?'amaxe':'aaxe');return true;}
   if(!pending()&&(!left.length||!foes.length)){const saved=civ.filter(c=>c.alive).length;
    if(!saved){await loseLevel(LV.ch>2?P.noneMsg:P.noneSaved,LV.ch>2?'amaxe':'aaxe');return true;}
    civ.forEach(c=>{if(c.alive)c.safe=true;});await winLevel({saved,total:civ.length});return true;}}
@@ -976,17 +980,17 @@ const EV=[
   {t:12,say:[['N','Morning is here. "And the sea returned to his strength when the morning appeared." Bring Moses to the ★ rock! — Exodus 14:27']]}],
  [{t:2,say:[['aaxe','Stragglers! Take everything they have!'],['joshua','You will not touch them. Caleb, hold the line by the spring!']]},
   {t:3,say:[['N','Surprise! More raiders jump out from behind the rocks!']],spawn:[['asword',2,8]]},
-  {t:4,say:[['israelite','Wait for us! We are so tired...'],['N','Two more families are at the back of the line.']],spawn:[['israelite',0,2],['israelite',0,6]]},
-  {t:5,spawn:[['aaxe',5,0]],say:[['N','A raider cuts in from the hills!']]},
-  {t:8,say:[['N','The last and weakest families are still far behind!']],spawn:[['israelite',0,3],['israelite',0,5]]},
-  {t:9,say:[['asword','Do not let them reach the camp!']],spawn:[['asword',4,0],['aarcher',4,8]]},
-  {t:12,say:[['N','Surprise! One last band of raiders rushes in!']],spawn:[['aaxe',0,4]],hspawn:[['asword',0,1]]},
+  {t:4,say:[['israelite','Wait for us! We are so tired...'],['N','Two more families are at the back of the line.']],spawn:[['israelite',0,2],['israelite',0,6]],hspawn:[['aarcher',2,0]]},
+  {t:5,spawn:[['aaxe',5,0,'raid']],say:[['N','A raider cuts in from the hills!']]},
+  {t:8,say:[['N','The last and weakest families are still far behind!']],spawn:[['israelite',0,3],['israelite',0,5]],hspawn:[['aaxe',1,8]]},
+  {t:9,say:[['asword','Do not let them reach the camp!']],spawn:[['asword',4,0,'raid'],['aarcher',4,8]]},
+  {t:12,say:[['N','Surprise! One last band of raiders rushes in!']],spawn:[['aaxe',0,4,'raid']],hspawn:[['asword',0,1,'raid']]},
   {on:'firstSafe',say:[['israelite','We made it to the camp! Thank you, Joshua!'],['N','"God is our refuge and strength, a very present help in trouble." — Psalm 46:1']]}],
  [{t:2,say:[['asword','So this is Israel\'s army? Shepherds and brick-makers!'],['joshua','We do not fight alone. Take the hills!']]},
-  {t:3,say:[['N','More Amalekites come down the valley!']],spawn:[['aaxe',15,3]]},
-  {t:6,say:[['caleb','Joshua, behind us! They were hiding in the rocks!']],spawn:[['asword',0,0]],hspawn:[['aarcher',15,4]]},
-  {t:9,say:[['N','Another band arrives. Hold the high ground!']],spawn:[['aaxe',15,7]]},
-  {t:12,say:[['N','Surprise! The last of them charge together!']],spawn:[['asword',15,4]],hspawn:[['aarcher',15,2]]}],
+  {t:3,say:[['N','More Amalekites come down the valley!']],spawn:[['aaxe',15,3]],hspawn:[['asword',15,5]]},
+  {t:6,say:[['caleb','Joshua, behind us! They were hiding in the rocks!']],spawn:[['asword',0,0],['aarcher',15,4]],hspawn:[['aarcher',0,1]]},
+  {t:9,say:[['N','Another band arrives. Hold the high ground!']],spawn:[['aaxe',15,7]],hspawn:[['aaxe',0,8]]},
+  {t:12,say:[['N','Surprise! The last of them charge together!']],spawn:[['asword',15,4],['aaxe',15,6]],hspawn:[['aarcher',15,2]]}],
  [{t:2,say:[['caleb','The guards will not leave their posts. We choose where to break through!']]},
   {t:4,say:[['N','A patrol comes up behind you!']],spawn:[['asword',0,8]]},
   {on:'cross',x:8,say:[['aaxe','They broke through the wall! Bring up the reserves!']],spawn:[['asword',15,4]],hspawn:[['aarcher',15,7]]},
@@ -1002,19 +1006,19 @@ const EV=[
   {on:'hands',fx:'charge',say:[['chief','What? Their strength is back? Then I will crush them myself. CHARGE!'],['caleb','Here they come. Now we are ready!']]}],
  /* Chapter 3 */
  [{t:2,say:[['messenger','We only asked to walk on the road! We offered to pay for the water!'],['amaxe','King Sihon does not want your money. He wants you gone!']]},
-  {t:3,say:[['N','Surprise! Sihon\'s scouts were waiting beside the road!']],spawn:[['amsword',6,0]]},
+  {t:3,say:[['N','Surprise! Sihon\'s scouts were waiting beside the road!']],spawn:[['amsword',6,0]],hspawn:[['amarcher',7,4]]},
   {t:4,say:[['messenger','Wait for us! We ran from Heshbon as fast as we could!'],['joshua','Two more messengers! Keep the fords open for them!']],spawn:[['messenger',0,2],['messenger',0,6]]},
-  {t:5,say:[['amarcher','Cut them off before the river!']],spawn:[['amaxe',7,8],['amarcher',6,0]]},
-  {t:8,say:[['N','The last two messengers have escaped from Sihon\'s court. They are far behind!']],spawn:[['messenger',0,3],['messenger',0,5]]},
-  {t:9,say:[['amsword','Do not let even one of them reach the river!']],spawn:[['amsword',6,0],['amaxe',6,8]],hspawn:[['amarcher',0,4]]},
-  {t:12,say:[['N','Surprise! Sihon sends his last riders after them!']],spawn:[['amsword',0,4]],hspawn:[['amaxe',0,1]]},
+  {t:5,say:[['amarcher','Cut them off before the river!']],spawn:[['amaxe',7,8,'raid'],['amarcher',6,0]],hspawn:[['amsword',8,8]]},
+  {t:8,say:[['N','The last two messengers have escaped from Sihon\'s court. They are far behind!']],spawn:[['messenger',0,3],['messenger',0,5]],hspawn:[['amaxe',2,4]]},
+  {t:9,say:[['amsword','Do not let even one of them reach the river!']],spawn:[['amsword',6,0,'raid'],['amaxe',6,8]],hspawn:[['amarcher',0,4]]},
+  {t:12,say:[['N','Surprise! Sihon sends his last riders after them!']],spawn:[['amsword',0,4,'raid']],hspawn:[['amaxe',0,1,'raid']]},
   {on:'firstSafe',say:[['messenger','Moses! Sihon said no. His whole army is coming!'],['N','"Sihon would not suffer Israel to pass through his border." — Numbers 21:23']]}],
  [{t:2,say:[['amsword','Look, only tents and shepherds. This will be easy!'],['joshua','Hold the gaps. Nobody gets past the barricades!']]},
-  {t:3,say:[['N','A second wave comes over the hill!']],spawn:[['amaxe',15,1],['amarcher',15,7]]},
-  {t:5,say:[['israelite','Joshua, there are more of them!'],['caleb','Let them come. Remember the Lord, and fight for your families!']],spawn:[['amsword',15,4],['amsword',15,0]]},
-  {t:7,say:[['amaxe','Break the barricades! Smash them!']],spawn:[['amaxe',15,8],['amarcher',15,4],['amsword',15,2]]},
-  {t:9,say:[['N','The sun is going down, and still they come!']],spawn:[['amaxe',15,3],['amaxe',15,5],['amarcher',15,6]]},
-  {t:11,say:[['N','Surprise! One last charge comes running out of the dust. Hold on until the end of turn 12!']],spawn:[['amsword',15,1],['amsword',15,7]],hspawn:[['amaxe',15,4]]}],
+  {t:3,say:[['N','A second wave comes over the hill!'],['amaxe','Forget the soldiers. Run for the tents!'],['N','Raiders run straight for the families. Do not let them through the gaps!']],spawn:[['amaxe',15,1,'raid'],['amarcher',15,7],['amsword',9,0,'raid']]},
+  {t:5,say:[['israelite','Joshua, there are more of them!'],['caleb','Let them come. Remember the Lord, and fight for your families!']],spawn:[['amsword',15,4],['amsword',15,0,'raid'],['amaxe',9,8,'raid']],hspawn:[['amaxe',12,8,'raid']]},
+  {t:7,say:[['amaxe','Break the barricades! Smash them!']],spawn:[['amaxe',15,8,'raid'],['amarcher',15,4],['amsword',15,2,'raid'],['amsword',8,0,'raid']],hspawn:[['amarcher',11,0]]},
+  {t:9,say:[['N','The sun is going down, and still they come!']],spawn:[['amaxe',12,3,'raid'],['amaxe',12,5],['amarcher',12,6],['amsword',8,8,'raid']]},
+  {t:11,say:[['N','Surprise! One last charge comes running out of the dust. Hold on until the end of turn 12!']],spawn:[['amsword',10,1,'raid'],['amsword',10,7,'raid']],hspawn:[['amaxe',10,4,'raid']]}],
  [{t:2,say:[['amsword','More of us will keep coming out of the tents, shepherds!'],['joshua','Then the tents must come down.']]},
   {t:5,say:[['N','Surprise! More of Sihon\'s soldiers arrive from Jahaz!']],spawn:[['amsword',15,2]]},
   {t:8,say:[['amaxe','The king is on his way. Hold them here!']],spawn:[['amaxe',15,6],['amarcher',15,3]]},
@@ -1026,9 +1030,9 @@ const EV=[
   {on:'gate',say:[['joshua','The gate is down! Into the city! Caleb, the square is yours!'],['N','"There was not one city too strong for us." — Deuteronomy 2:36']]}],
  /* Chapter 4 */
  [{t:2,say:[['iaxe','I heard something in the grass...'],['joshua','Light the beacons. The LORD sees in the dark, even when we cannot.']]},
-  {t:3,say:[['N','Surprise! Something moves in the dark behind you!']],spawn:[['bsword',5,8]]},
-  {t:6,say:[['bsword','They are lighting the beacons! Stop them!']],spawn:[['baxe',9,0],['bsword',3,0]]},
-  {t:9,fx:'fire',say:[['N','Surprise! A pillar of fire lights up the whole valley! "By night in a pillar of fire, to give them light." — Exodus 13:21'],['caleb','There they are! Now we can see every one of them!']],spawn:[['bsword',15,2],['barcher',15,6]]},
+  {t:3,say:[['N','Surprise! Something moves in the dark behind you!']],spawn:[['bsword',5,8]],hspawn:[['baxe',0,0]]},
+  {t:6,say:[['bsword','They are lighting the beacons! Stop them!']],spawn:[['baxe',9,0],['bsword',3,0]],hspawn:[['barcher',0,8]]},
+  {t:9,fx:'fire',say:[['N','Surprise! A pillar of fire lights up the whole valley! "By night in a pillar of fire, to give them light." — Exodus 13:21'],['caleb','There they are! Now we can see every one of them!']],spawn:[['bsword',15,2],['barcher',15,6]],hspawn:[['baxe',15,8]]},
   {t:12,fx:'charge',say:[['bsword','Everyone, out of the trees! Attack!']],spawn:[['baxe',15,4],['bsword',15,5]],hspawn:[['barcher',15,3]]}],
  [{t:2,say:[['capaxe','Shepherds! Did you lose your sheep?'],['joshua','No. Our Shepherd never loses His.']]},
   {t:4,say:[['N','A guard runs in from the road!']],spawn:[['baxe',15,8]]},
@@ -1330,7 +1334,7 @@ function showEnd(html,btns,cls){
 }
 function mission(i){return new Promise(res=>{const P=L(),M=MIS[i];
  ov.classList.add('on');ovc.className='card';
- ovc.innerHTML='<p class="kick">'+P.chapter+' '+LV.ch+' · '+lvTag(LV)+' · '+(hard()?'Hard':'Easy')+'</p><h2>'+P.lv[i].name+'</h2><ul class="obj"><li>★ <b>Goal:</b> '+M.goal+'</li><li>★ '+star2(i)+'</li><li>★ <b>Bonus:</b> '+M.bonus+'</li></ul><p class="vs">'+M.v1+'</p><button class="btn" id="mGo" data-key="Enter">▶ Start</button>';
+ ovc.innerHTML='<p class="kick">'+P.chapter+' '+LV.ch+' · '+lvTag(LV)+' · '+(hard()?'Hard':'Easy')+'</p><h2>'+P.lv[i].name+'</h2><ul class="obj"><li>★ <b>Goal:</b> '+M.goal+(needN()>1?' <b>On Hard, at least '+needN()+' of the '+LV.total+' must arrive.</b>':'')+'</li><li>★ '+star2(i)+'</li><li>★ <b>Bonus:</b> '+M.bonus+'</li></ul><p class="vs">'+M.v1+'</p><button class="btn" id="mGo" data-key="Enter">▶ Start</button>';
  $('mGo').onclick=()=>{SFX.sel();ov.classList.remove('on');ovc.innerHTML='';res();};});}
 let CREF='',CTH='';
 function cine(kick,title,lines,cast,sea){return new Promise(res=>{const ref=CREF;CREF='';
@@ -1377,7 +1381,7 @@ function updateUI(){
  const lb=s=>'<span class="lb">&nbsp;'+s+'</span>';
  $('bEnd').innerHTML='✓'+lb(P.end);$('bPillar').innerHTML=(LV.trumpet?'🎺'+lb(P.trumpet):'☁'+lb(P.cloud))+' ×'+G.pillar;$('bHelp').innerHTML='?'+lb(P.help);
  $('bDanger').innerHTML='⚠'+lb(P.danger);$('pA').textContent='● '+P.sel;$('pB').textContent='✕ '+P.cancel;
- $('bDanger').classList.toggle('off',G.showDanger===false);$('bPillar').style.visibility=(!B&&LV.cloud===0)?'hidden':'';
+ $('bDanger').classList.toggle('off',G.showDanger===false);$('bPillar').style.visibility=(!B&&LV.cloud===0)||(!B&&Array.isArray(LV.cloud)&&!LV.cloud[hard()?1:0])?'hidden':'';
  const can=G.phase==='player'&&!G.busy&&!dlg;
  $('bEnd').disabled=!can;$('bPillar').disabled=!can||G.pillar<1||!!G.carry||(B&&!!G.atk);$('bMenu').disabled=!can;
  $('bMute').textContent=muted?'🔇':'🔊';
@@ -1603,7 +1607,7 @@ async function aiAct(u){
  }
  for(const k of r.dest){const[x,y]=unkey(k);u.x=x;u.y=y;
   for(const t of foes){if(!inRng(u,t))continue;const d=capd(t,dmg(u,t)),kill=d>=t.hp,c=!kill&&inRng(t,u)?dmg(t,u):0;if(!d||(mine&&u.major&&t.giant&&u.hp<u.max*.6))continue;
-   let s=Math.min(d,t.hp)*2+(kill?25:0)+(t.gate?(mine?(t.tent?9:4):-8):t.rng?0:10)+(t.major?2:0)+(t.boss?4:0)-c+(ch(x,y)==='^'?2:0)-r.dist.get(k)*.01;
+   let s=Math.min(d,t.hp)*2+(kill?25:0)+(t.gate?(mine?(t.tent?9:4):-8):t.rng?0:u.raid?25:10)+(t.major?2:0)+(t.boss?4:0)-c+(ch(x,y)==='^'?2:0)-r.dist.get(k)*.01;
    if(c>=u.hp)s-=60;if(mine&&marked(x,y))s-=14;if(mine&&LV.goal==='sunset')s-=Math.max(0,x-10)*5;if(ch(x,y)==='f')s-=3;if(mine&&curse()&&!G.hands&&!kill)s-=c*2+4;if(mine&&G.danger.has(k)&&u.hp<u.max*.4)s-=6;
    if(s>bs){bs=s;best={k,t};}}}
  u.x=ox;u.y=oy;
@@ -1618,7 +1622,8 @@ async function aiAct(u){
  if(u.hold)return false;
  if(mine&&LV.weary&&!G.hands){let b=null,bv=INF;for(const k of r.dest){const[x,y]=unkey(k);const v=(G.danger.has(k)?50:0)+Math.abs(x-(LV.stone?8:5))+r.dist.get(k)*.1;if(v<bv){bv=v;b=k;}}
   if(b&&b!==key(u.x,u.y))await walk(u,pathTo(r,b),70);return false;}
- const src=[];for(const t of foes){if(!mine&&t.gate)continue;for(const[x,y]of ring(t.x,t.y,u.rng)){const o=unitAt(x,y);if(enterCost(u,x,y)<INF&&!(o&&o.team!==u.team))src.push([x,y,0]);}}
+ const prey=!mine&&u.raid&&foes.some(t=>!t.rng&&!t.gate);
+ const src=[];for(const t of foes){if(!mine&&t.gate)continue;if(prey&&(t.rng||t.gate))continue;for(const[x,y]of ring(t.x,t.y,u.rng)){const o=unitAt(x,y);if(enterCost(u,x,y)<INF&&!(o&&o.team!==u.team))src.push([x,y,0]);}}
  if(mine&&LV.night&&!G.lit&&!src.length)for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(LV.map[y][x]==='B'&&!G.beacons.has(key(x,y)))for(const[a,b]of ring(x,y,1))if(enterCost(u,a,b)<INF)src.push([a,b,0]);
  if(mine&&!src.length){const j=units.find(z=>z.kind==='joshua');if(j&&j!==u)for(const[a,b]of ring(j.x,j.y,1))if(enterCost(u,a,b)<INF)src.push([a,b,0]);}
  const blk=(x,y)=>{const o=unitAt(x,y);return !!o&&o.team!==u.team;};
@@ -1641,6 +1646,7 @@ async function enemyPhase(){
   for(const e of order){if(G.phase!=='enemy')return;if(!e.alive)continue;if(await(battle()?aiAct(e):enemyAct(e)))return;}
  }
  if(G.phase!=='enemy')return;
+ if(battle()&&await checkBattle())return;
  if(LV.goal==='hold'&&G.turn>=LV.hold){await winHold();return;}
  if(LV.goal==='sunset'&&G.turn>=LV.hold&&G.hands){await winLevel();return;}
  if(LV.limit&&G.turn>=LV.limit[hard()?1:0]){await loseLevel(L().tooSlow,'israelite');return;}
@@ -1678,7 +1684,7 @@ async function startLevel(i){
  CREF=P.lv[i].ref||'';CTH='c'+LV.ch;
  await cine(P.chapter+' '+LV.ch+' · '+lvTag(LV),P.lv[i].name,P.lv[i].cine,LV.cast,LV.sea);
  await mission(i);
- await say(P.lv[i].tips);
+ await say(P.lv[i].tips.concat(!hard()&&P.lv[i].etip?P.lv[i].etip:[]));
  players().forEach(p=>{p.acts=p.kind==='joshua'?2:1;});
  G.phase='player';calcDanger();updateUI();await banner('player');await openDoors();
  setInfo('N',LV.fear?P.fear:LV.weary?P.weary:battle()?P.hintB:LV.cloudPath?P.hintC:P.hint);updateUI();
@@ -1687,7 +1693,7 @@ async function winLevel(info){
  G.busy=true;G.phase='ending';clearSel();G.atk=null;G.danger=new Set();updateUI();
  const P=L(),i=lvIdx,M=MIS[i],d=prog.diff;
  const s2=LV.goal==='sunset'?G.handsTurn>0&&G.handsTurn<=9:info?info.saved>=(LV.s2||4):G.turn<=LV.par,s3=!!M.ok(info),st=1+(s2?1:0)+(s3?1:0);
- if(LV.goal==='escape'){if(LV.ch>2)prog.army2[d]=Math.max(4,Math.min(6,info.saved));else prog.army[d]=Math.max(hard()?2:3,info.saved);}
+ if(LV.goal==='escape'){if(LV.ch>2)prog.army2[d]=Math.max(4,Math.min(6,info.saved));else prog.army[d]=Math.max(3,info.saved);}
  prog[d][i]=Math.max(prog[d][i]||0,st);saveProg();
  if(LV.finale==='sea'){
   await say([['N',P.win1]]);

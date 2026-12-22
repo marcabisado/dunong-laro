@@ -871,8 +871,8 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </tbody></table></div>
 <h2>Easy, Hard and stars</h2>
 <ul>
-<li><b>Easy:</b> the chase starts one turn later, you get 2 Clouds (3 Trumpets in Chapters 3 and 4), enemies are weaker, and Joshua and Caleb have more HP. Start here.</li>
-<li><b>Hard:</b> less time, 1 Cloud (2 Trumpets), full-strength enemies and extra surprise enemies. Stars are kept separately for each difficulty.</li>
+<li><b>Easy:</b> the chase starts one turn later, you get more Clouds (3 Trumpets in Chapters 3 and 4), enemies are weaker, and your leaders have more HP. Start here.</li>
+<li><b>Hard:</b> less time, fewer Clouds (2 Trumpets), full-strength enemies and more surprise enemies. A straight charge will not win: use each map's new feature. When you escort families or messengers, at least 3 of the 6 must arrive. Stars are kept separately for each difficulty.</li>
 <li><b>Three stars per level:</b> win the level, finish within the turn limit, and complete the bonus objective. The mission card before each level shows all three, with a Bible verse.</li>
 <li><b>Surprises:</b> new enemies can appear in the middle of a level, and characters speak during the battle. In <i>Through the Sea</i> the chariot wheels come off (Exodus 14:25), and in <i>The Hands of Moses</i> the Chief charges once Moses' hands are steady.</li>
 </ul>
@@ -898,7 +898,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <ul>
 <li>Sand costs 2 movement (3 for chariots). Rocks, trees and houses block the way.</li>
 <li>The Egyptians wait a few turns before they chase. The chip at the top shows the turn.</li>
-<li><b>Cloud</b> button (Part 4 only): the Egyptians lose their next turn (2 uses on Easy, 1 on Hard).</li>
+<li><b>Cloud</b> button: the Egyptians lose their next turn. Part 3: 1 use on Easy, none on Hard. Part 4: 2 uses on Easy, 1 on Hard.</li>
 </ul>
 <h2>Chapter 2: The Battle with Amalek</h2>
 <p>Now your people fight. Every fighter has <b>HP</b> (life), <b>Attack</b>, <b>Defense</b> and <b>Move</b>. Damage is Attack minus Defense (at least 1). A fighter who is hit strikes back if he can reach the attacker.</p>
@@ -917,7 +917,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <p>Joshua and Caleb must survive every battle. If either falls, the battle is lost.</p>
 <h3>The four battles</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>New on the map</th><th>Goal</th></tr></thead><tbody>
-<tr><td>1. Ambush at Rephidim</td><td><b>The spring.</b> A fighter next to the rock with water heals 3 HP every turn</td><td>Hold off the raiders while the families reach the green exit. They come in three groups. <b>Every family saved becomes a fighter</b> in the next three battles (at least 2, up to 6)</td></tr>
+<tr><td>1. Ambush at Rephidim</td><td><b>The spring.</b> A fighter next to the rock with water heals 3 HP every turn</td><td>Hold off the raiders while the families reach the green exit. They come in three groups. <b>Every family saved becomes a fighter</b> in the next three battles (at least 3, up to 6). On Hard, at least 3 of the 6 families must arrive</td></tr>
 <tr><td>2. The Valley of Rephidim</td><td><b>Hills.</b> +2 Defense, but 2 movement to climb</td><td>Defeat every Amalekite. More keep coming until turn 12</td></tr>
 <tr><td>3. The Narrow Pass</td><td><b>Guard posts.</b> Guards with a yellow mark hold a gap in the rock wall until you come within reach</td><td>Break through and defeat everyone. On turn 12 every guard charges</td></tr>
 <tr><td>4. The Hands of Moses</td><td><b>Moses' hill and the stone.</b> Also the spring, hills and guard posts</td><td>On turn 3 Moses' hands grow heavy: −2 Attack and −2 Defense. Send Aaron or Hur to the ★ stone and back beside Moses, and every fighter heals and gets +2 and +2. Then hold on until sunset, the end of turn 12. Aaron and Hur must survive too</td></tr>
@@ -929,8 +929,8 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </ul>
 <h2>Chapter 3: Sihon and the Amorites</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>New on the map</th><th>Goal</th></tr></thead><tbody>
-<tr><td>1. Words of Peace</td><td><b>Fords.</b> A river can be crossed only at a ford. It costs 2 movement, and anyone standing in it has −2 Defense</td><td>Bring the messengers home. They come in three groups, so keep both fords open. Each one saved brings a fighter (at least 4, up to 6)</td></tr>
-<tr><td>2. Defend the Camp</td><td><b>Barricades.</b> Enemies must break them or go around</td><td>Keep the families safe until the end of turn 12. Fight in the gaps</td></tr>
+<tr><td>1. Words of Peace</td><td><b>Fords.</b> A river can be crossed only at a ford. It costs 2 movement, and anyone standing in it has −2 Defense</td><td>Bring the messengers home. They come in three groups, so keep both fords open. Each one saved brings a fighter (at least 4, up to 6). On Hard, at least 3 of the 6 messengers must arrive</td></tr>
+<tr><td>2. Defend the Camp</td><td><b>Barricades.</b> Enemies must break them or go around</td><td>Keep the families safe until the end of turn 12. Raiders run straight for the tents, and some come from the sides, so do not charge out: fight in the gaps</td></tr>
 <tr><td>3. The Battle of Jahaz</td><td><b>War tents.</b> A new enemy comes out every few turns until the tent is destroyed</td><td>Pull down the tents, then defeat King Sihon, who arrives on turn 12. He uses a sword, so send archers</td></tr>
 <tr><td>4. The Gates of Heshbon</td><td><b>Walls and gates.</b> Archers shoot over walls. Also fords, barricades and war tents</td><td>Bring <b>Caleb</b> to the ★ city square: across the stream, through the outer gate, the street barricade and the inner gate</td></tr>
 </tbody></table></div>
@@ -971,8 +971,8 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </tbody></table></div>
 <h2>Easy, Hard at stars</h2>
 <ul>
-<li><b>Easy:</b> isang turn na mas huli ang habulan, 2 ang Cloud (3 ang Trumpet sa Chapters 3 at 4), mas mahina ang mga kalaban, at mas mataas ang HP nina Joshua at Caleb. Dito magsimula.</li>
-<li><b>Hard:</b> mas maikli ang oras, 1 Cloud (2 Trumpets), buong lakas ang mga kalaban at may dagdag na surprise enemies. Hiwalay ang stars ng bawat difficulty.</li>
+<li><b>Easy:</b> isang turn na mas huli ang habulan, mas marami ang Cloud (3 ang Trumpet sa Chapters 3 at 4), mas mahina ang mga kalaban, at mas mataas ang HP ng mga lider mo. Dito magsimula.</li>
+<li><b>Hard:</b> mas maikli ang oras, mas kaunti ang Cloud (2 Trumpets), buong lakas ang mga kalaban at mas maraming surprise enemies. Hindi sapat ang basta sugod: gamitin ang bagong feature ng bawat mapa. Kapag may inihahatid na pamilya o messengers, hindi bababa sa 3 sa 6 ang dapat makarating. Hiwalay ang stars ng bawat difficulty.</li>
 <li><b>Tatlong stars bawat level:</b> manalo, matapos sa loob ng turn limit, at magawa ang bonus objective. Makikita ang tatlo sa mission card bago ang bawat level, kasama ang isang Bible verse.</li>
 <li><b>Surprises:</b> puwedeng may lumitaw na bagong kalaban sa gitna ng level, at nagsasalita ang characters habang naglalaban. Sa <i>Through the Sea</i>, natatanggal ang gulong ng chariots (Exodus 14:25), at sa <i>The Hands of Moses</i>, susugod ang Chief kapag nakataas na ang mga kamay ni Moses.</li>
 </ul>
@@ -998,7 +998,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <ul>
 <li>2 ang bawas sa galaw ng buhangin (3 para sa chariots). Hindi madadaanan ang bato, puno at bahay.</li>
 <li>Ilang turn munang naghihintay ang mga Ehipsiyo bago humabol. Nasa chip sa itaas kung anong turn.</li>
-<li><b>Cloud</b> button (Part 4 lang): hindi makagagalaw ang mga Ehipsiyo sa susunod nilang turn (2 beses sa Easy, 1 sa Hard).</li>
+<li><b>Cloud</b> button: hindi makagagalaw ang mga Ehipsiyo sa susunod nilang turn. Part 3: 1 beses sa Easy, wala sa Hard. Part 4: 2 beses sa Easy, 1 sa Hard.</li>
 </ul>
 <h2>Chapter 2: Ang Labanan sa Amalek</h2>
 <p>Ngayon, lalaban na ang iyong mga tao. May <b>HP</b> (buhay), <b>Attack</b>, <b>Defense</b> at <b>Move</b> ang bawat mandirigma. Ang damage ay Attack bawas Defense (hindi bababa sa 1). Gumaganti ang tinamaan kung naaabot niya ang umatake.</p>
@@ -1017,7 +1017,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <p>Dapat mabuhay sina Joshua at Caleb sa bawat battle. Kapag may bumagsak sa kanila, talo ang battle.</p>
 <h3>Ang apat na battle</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>Bago sa mapa</th><th>Layunin</th></tr></thead><tbody>
-<tr><td>1. Ambush at Rephidim</td><td><b>Ang bukal.</b> Gumagaling nang 3 HP bawat turn ang mandirigmang katabi ng batong may tubig</td><td>Harangin ang raiders habang papunta ang mga pamilya sa berdeng labasan. Tatlong grupo silang darating. <b>Bawat pamilyang maililigtas ay magiging mandirigma</b> sa susunod na tatlong battle (hindi bababa sa 2, hanggang 6)</td></tr>
+<tr><td>1. Ambush at Rephidim</td><td><b>Ang bukal.</b> Gumagaling nang 3 HP bawat turn ang mandirigmang katabi ng batong may tubig</td><td>Harangin ang raiders habang papunta ang mga pamilya sa berdeng labasan. Tatlong grupo silang darating. <b>Bawat pamilyang maililigtas ay magiging mandirigma</b> sa susunod na tatlong battle (hindi bababa sa 3, hanggang 6). Sa Hard, hindi bababa sa 3 sa 6 na pamilya ang dapat makarating</td></tr>
 <tr><td>2. The Valley of Rephidim</td><td><b>Hills.</b> +2 Defense, pero 2 ang bawas sa galaw para umakyat</td><td>Talunin ang lahat ng Amalekita. May darating pa hanggang turn 12</td></tr>
 <tr><td>3. The Narrow Pass</td><td><b>Guard posts.</b> Hindi umaalis sa puwang ng pader na bato ang mga bantay na may dilaw na marka hangga't hindi ka nila abot</td><td>Lumusot at talunin ang lahat. Sa turn 12, susugod ang lahat ng bantay</td></tr>
 <tr><td>4. The Hands of Moses</td><td><b>Ang burol ni Moses at ang bato.</b> Kasama rin ang bukal, hills at guard posts</td><td>Sa turn 3, bibigat ang mga kamay ni Moses: −2 Attack at −2 Defense. Papuntahin si Aaron o si Hur sa ★ na bato at pabalikin sa tabi ni Moses, at gagaling ang bawat mandirigma at magkakaroon ng +2 at +2. Saka kumapit hanggang paglubog ng araw, sa pagtatapos ng turn 12. Dapat ding mabuhay sina Aaron at Hur</td></tr>
@@ -1029,8 +1029,8 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </ul>
 <h2>Chapter 3: Si Sihon at ang mga Amoreo</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>Bago sa mapa</th><th>Layunin</th></tr></thead><tbody>
-<tr><td>1. Words of Peace</td><td><b>Fords.</b> Sa ford lang puwedeng tumawid ng ilog. 2 ang bawas sa galaw, at −2 Defense ang sinumang nakatayo roon</td><td>Iuwi ang messengers. Tatlong grupo silang darating, kaya panatilihing bukas ang dalawang ford. Bawat maililigtas ay may dalang mandirigma (hindi bababa sa 4, hanggang 6)</td></tr>
-<tr><td>2. Defend the Camp</td><td><b>Barricades.</b> Kailangan itong sirain o ikutan ng kalaban</td><td>Panatilihing ligtas ang mga pamilya hanggang matapos ang turn 12. Sa mga puwang lumaban</td></tr>
+<tr><td>1. Words of Peace</td><td><b>Fords.</b> Sa ford lang puwedeng tumawid ng ilog. 2 ang bawas sa galaw, at −2 Defense ang sinumang nakatayo roon</td><td>Iuwi ang messengers. Tatlong grupo silang darating, kaya panatilihing bukas ang dalawang ford. Bawat maililigtas ay may dalang mandirigma (hindi bababa sa 4, hanggang 6). Sa Hard, hindi bababa sa 3 sa 6 na messengers ang dapat makarating</td></tr>
+<tr><td>2. Defend the Camp</td><td><b>Barricades.</b> Kailangan itong sirain o ikutan ng kalaban</td><td>Panatilihing ligtas ang mga pamilya hanggang matapos ang turn 12. Diretso sa mga tolda ang takbo ng raiders, at may galing pa sa gilid, kaya huwag sumugod palabas: sa mga puwang lumaban</td></tr>
 <tr><td>3. The Battle of Jahaz</td><td><b>War tents.</b> May lumalabas na bagong kalaban kada ilang turn hangga't hindi nasisira ang tent</td><td>Gibain ang tents, tapos talunin si King Sihon na darating sa turn 12. Espada ang gamit niya, kaya archers ang ipadala</td></tr>
 <tr><td>4. The Gates of Heshbon</td><td><b>Walls at gates.</b> Kayang pumana ng archers sa ibabaw ng pader. Kasama rin ang fords, barricades at war tents</td><td>Dalhin si <b>Caleb</b> sa ★ na plaza ng lungsod: tawid sa sapa, lusot sa outer gate, sa barricade sa kalye at sa inner gate</td></tr>
 </tbody></table></div>
