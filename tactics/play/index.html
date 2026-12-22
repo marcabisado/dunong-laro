@@ -198,6 +198,7 @@ const S={
  loseMsg:(a,b)=>a+' was caught by '+b+'. No one can be left behind — try again!',
  fallen:n=>n+' has fallen. Your leaders must survive — try again!',
  doorOut:[['israelite','We are ready! Thank you for coming for us!']],joseph:[['moses','Joseph made us promise: "God will surely visit you; and ye shall carry up my bones away hence with you."'],['N','"And Moses took the bones of Joseph with him." — Exodus 13:19']],
+ leftBehind:n=>n+' was still on the Egyptian side when the cloud came down. No one can be left behind — try again!',
  tooSlow:'The night is over and some families are still inside. Try again: no one may be left behind!',
  wallDown:[['N','"And the pillar of the cloud went from before their face, and stood behind them." — Exodus 14:19'],['N','The Egyptians cannot come near you all night! Now bring Moses to the ★ rock and keep him there while the east wind blows.']],
  stoneUp:[['hur','I have the stone! Now back up the hill to Moses.']],
@@ -278,10 +279,10 @@ const S={
    tips:[['moses','Go to every marked door! When a family is ready, a light shines in the window.'],['N','NEW: MARKED DOORS. A door opens when its light comes on. End a move next to an open door to bring the family out. Moses must also visit the tomb of Joseph on the far left, to take Joseph\'s bones along.'],['N','Sheep are slow. If Moses stands next to a friend, he can carry them over to his other side. Step on a 🎁 to pick up a gift.'],['N','GOAL: Bring EVERYONE to the green exit before the turn limit. No one is chasing you tonight, but Egypt wants you gone in a hurry!']]},
   {name:'Into the Wilderness',ref:'Exodus 13:17–22; 14:5–9; Psalm 105:39',cine:['God did not lead His people by the short road. He led them through the wilderness, toward the Red Sea.','The LORD went before them: by day in a pillar of cloud, and by night in a pillar of fire.','He spread the cloud over them for a covering, and He never took it away.','But in Egypt, Pharaoh\'s heart turned. "Why have we let Israel go from serving us?"','He made ready his chariot, took six hundred chosen chariots, and chased after them.','You cannot outrun chariots, Squad. Stay under the cloud!'],
    tips:[['moses','Where the cloud goes, we go. Under it, we are safe.'],['N','NEW: THE CLOUD IS A COVERING. The white area around the pillar is under the cloud. Egyptians cannot enter it, and they cannot catch anyone inside it. Anyone OUTSIDE it when your turn ends can be caught.'],['N','The cloud moves at the start of every turn. The dotted ring shows where it will be NEXT turn, so plan ahead. Sheep are slow, and sand is slower: let Moses carry them!'],['joshua','I cannot be caught, and nobody gets past me. If someone falls behind, I will stand in the way.'],['N','GOAL: Keep everyone under the cloud until it reaches the edge of the map on turn 12. Then the green exit opens.']],taunt:'Ready the chariots!'},
-  {name:'By the Sea',ref:'Exodus 14:10–21',cine:['Israel is camped beside the sea when they look up and see the Egyptians marching after them.','The people are very afraid, and they cry out to the LORD.','Moses says, "Fear ye not, stand still, and see the salvation of the LORD."','Then the pillar of cloud moves from in front of them and stands behind them, between Egypt and Israel.','It is cloud and darkness to the Egyptians, but it gives light by night to Israel.','And Moses stretches out his hand over the sea...'],
-   tips:[['moses','Bring everyone to the shore. The LORD will fight for us!'],['N','NEW: THE ROCK AND THE WIND. On turn 9 the pillar of cloud moves behind you, and the Egyptians cannot come near. Then keep Moses on the ★ rock for 3 turns while the east wind blows, and the sea will open.'],['N','GOAL: Until turn 9, keep everyone away from the Egyptians. Cross the sand: it slows chariots much more than people. Then cross the sea!']],taunt:'There they are, beside the sea!'},
+  {name:'By the Sea',ref:'Exodus 14:9–21',cine:['The Egyptians chase after them: all the horses and chariots of Pharaoh, and his army.','They overtake Israel camping beside the sea. The people look up, and they are very afraid.','Moses says, "Fear ye not, stand still, and see the salvation of the LORD."','Then the pillar of cloud moves from in front of them and stands behind them, between Egypt and Israel.','It is cloud and darkness to the Egyptians, but it gives light by night to Israel.','And Moses stretches out his hand over the sea...'],
+   tips:[['moses','The camp is scattered. Bring everyone to the shore, quickly!'],['N','NEW: THE CLOUD COMES DOWN. On turn 9 the pillar of cloud will stand along the dotted line, and the Egyptians will not be able to pass it. Anyone still on the Egyptian side of the line is lost. Until then, the Egyptians can go anywhere!'],['joshua','There are three gaps in the rocks. The middle one is fastest. The other two are deep sand: slow for us, slower for chariots.'],['N','THE ROCK AND THE WIND. After the cloud comes down, keep Moses on the ★ rock for 3 turns while the east wind blows. Then the sea opens.'],['N','GOAL: Get everyone past the dotted line by the end of turn 8 without being caught. Sheep are slow: carry them with Moses, and block with Joshua.']],taunt:'There they are, beside the sea!'},
   {name:'Through the Sea',ref:'Exodus 14:21–31',cine:['All that night the LORD drives the sea back with a strong east wind, and the waters are divided.','The children of Israel walk into the middle of the sea on dry ground. The water is a wall on their right hand and on their left.','The Egyptians follow them in: all Pharaoh\'s horses, his chariots and his horsemen.','In the morning watch, the LORD looks down from the pillar of fire and cloud, and troubles the Egyptians.','Get every family across. Then Moses will stretch out his hand over the sea once more.'],
-   tips:[['moses','Family by family, we cross. I will be the last one out.'],['N','NEW: ROCKY GROUND. Chariots cannot cross the rocky sea bed. People on foot can (2 movement). Stand deep in the rocks and chariots cannot reach you, but soldiers still can.'],['N','More families enter the sea on turns 3, 6 and 9. The cloud holds the Egyptians back at first. The ☁ Cloud button stops them for one more turn.'],['N','GOAL: Bring everyone to the green exit. When all the others are across, bring Moses to the ★ rock on the far shore.']],taunt:'The pillar of cloud still stands between Egypt and Israel.'},
+   tips:[['moses','Family by family, we cross. I will be the last one out.'],['N','NEW: ROCKY GROUND. Chariots cannot cross the rocky sea bed. People on foot can (2 movement). Stand deep in the rocks and chariots cannot reach you, but soldiers still can.'],['N','More families enter the sea on turns 2, 4 and 6. Then the cloud lifts and the Egyptians rush in. They are faster than you! The ☁ Cloud button stops them for one turn.'],['N','GOAL: Bring everyone to the green exit. The far shore is safe. When morning comes on turn 12 and all the others are across, bring Moses to the ★ rock.']],taunt:'The pillar of cloud still stands between Egypt and Israel.'},
   {name:'Ambush at Rephidim',ref:'Exodus 17:1–8; Deuteronomy 25:17–18',cine:['Israel camps at Rephidim, and there is no water for the people to drink.','The LORD tells Moses to strike the rock, and water pours out for everyone.','Then Amalek comes and fights with Israel.','They attack from behind, striking the weak and the weary at the back of the line.','Joshua! Stand between Amalek and the families!'],
    tips:[['joshua','Caleb, with me! We stand between Amalek and the families.'],['caleb','I am right beside you. Stay close to me and you fight stronger!'],['N','NEW: THE SPRING. Water flows from the rock! A fighter standing next to the spring heals 3 HP every turn. Fight near it, and you can last the whole battle.'],['N','GOAL: Get the families (no weapons) to the green exit. They come in three groups, so this battle is long. Every family you save becomes a fighter for the next battles. To fight: tap a hero, tap where to move, then tap an enemy marked in red. Joshua can attack TWICE each turn.']]},
   {name:'The Valley of Rephidim',ref:'Exodus 17:9',cine:['Moses says to Joshua, "Choose us out men, and go out, fight with Amalek."','Joshua gathers the men of Israel. Not long ago they were slaves making bricks.','Swordsmen. Archers. Axemen. Each is strong against one, and weak against another.','"Tomorrow," says Moses, "I will stand on the top of the hill with the rod of God in my hand."','Choose every fight wisely. Lead them, Joshua!'],
@@ -323,7 +324,7 @@ const S={
  <ul><li><b>Goal:</b> bring <b>everyone</b> to the green exit. If an Egyptian stops next to one of your people, you lose. There is no fighting in this chapter.</li>
  <li><b>Moves:</b> Moses 3 · Joshua 3 · Israelite 3 · Sheep 2 · Soldier 3 · Chariot 4 · Pharaoh 5. Sand costs 2 (3 for chariots).</li>
  <li><b>Moses — Carry:</b> after moving, he can lift a friend next to him to his other side. <b>Joshua</b> can't be caught, and enemies can't walk through him.</li>
- <li><b>Marked doors</b> (Part 1): end a move next to a lit door to bring the family out. <b>Pillar of cloud</b> (Part 2): it is a covering that moves each turn. Anyone outside it at the end of your turn can be caught. <b>The rock and the wind</b> (Part 3): after turn 9, keep Moses on the ★ rock for 3 turns. <b>Rocky ground</b> (Part 4): chariots cannot cross it.</li>
+ <li><b>Marked doors</b> (Part 1): end a move next to a lit door to bring the family out. <b>Pillar of cloud</b> (Part 2): it is a covering that moves each turn. Anyone outside it at the end of your turn can be caught. <b>The cloud comes down</b> (Part 3): get everyone past the dotted line before turn 9, then keep Moses on the ★ rock for 3 turns. <b>Rocky ground</b> (Part 4): chariots cannot cross it.</li>
  <li><b>Cloud</b> button (Part 4): the Egyptians lose a turn.</li></ul>
  <h3>Chapter 2 · The Battle with Amalek</h3>
  <ul><li>Every fighter has <b>HP</b> (life), <b>Attack</b>, <b>Defense</b> and <b>Move</b>. Damage = Attack − Defense. A fighter who is hit strikes back if he can reach.</li>
@@ -498,23 +499,23 @@ const LEVELS=[
   "....r......p.......E"],
   units:[['moses',6,5],['joshua',5,5],['israelite',6,4],['israelite',6,6],['sheep',5,4],['sheep',5,6],['sheep',7,5],
    ['chariot',0,3],['chariot',0,7],['soldier',0,4],['soldier',0,5],['soldier',0,6]]},
- /* 1-3 new feature: the rock and the east wind, behind the pillar of cloud */
- {ch:1,n:3,theme:'shore',wall:9,wallX:12,wind:3,cloud:0,delay:3,par:14,ai:'hunt',boss:'pharaoh',part:true,sea:1,cast:['moses','sheep','israelite','pharaoh'],map:[
-  "..r......sss..p..www",
-  ".........sss.....www",
-  "..r......sss...r.www",
-  ".....p...sss.....www",
-  ".........sss.....ooo",
-  ".........sss....Mooo",
-  ".........sss.....ooo",
-  "...p.....sss.....www",
-  "..r......sss...r.www",
-  ".........sss.....www",
-  "..r......sss..p..www"],
-  units:[['moses',5,5],['joshua',4,5],['israelite',6,2],['israelite',6,8],['israelite',7,5],['sheep',4,3],['sheep',4,7],['sheep',7,3],['sheep',7,7],
-   ['pharaoh',0,5],['chariot',0,2],['chariot',0,8],['soldier',1,4],['soldier',1,6]]},
+ /* 1-3 new feature: the cloud comes down behind Israel on turn 9 (a deadline line), then the rock and the east wind */
+ {ch:1,n:3,theme:'shore',wall:9,wallX:12,wind:3,cloud:0,delay:2,par:15,ai:'hunt',boss:'soldier',part:true,sea:1,cast:['moses','sheep','israelite','pharaoh'],map:[
+  "..r....s...r.....www",
+  "...........r..p..www",
+  "..p......ssss....www",
+  ".....r.....r.....www",
+  "...........r.....ooo",
+  "....s...........Mooo",
+  "...........r.....ooo",
+  ".....r.....r.....www",
+  "..p......ssss....www",
+  "...........r..p..www",
+  "..r....s...r.....www"],
+  units:[['moses',8,5],['joshua',9,5],['israelite',7,3],['israelite',7,7],['israelite',10,5],['sheep',5,2],['sheep',5,8],['sheep',8,3],['sheep',8,7],
+   ['soldier',0,4],['soldier',0,5],['soldier',0,6]]},
  /* 1-4 new feature: rocky ground that chariots cannot cross; plus groups arriving, the cloud and the rock */
- {ch:1,n:4,theme:'sea',finale:'sea',sea:1,close:true,shore:17,delay:9,par:16,ai:'hunt',boss:'pharaoh',cast:['moses','israelite','sheep','pharaoh','chariot'],map:[
+ {ch:1,n:4,theme:'sea',finale:'sea',sea:1,close:true,shore:17,morning:12,noEasyDelay:true,delay:7,par:17,ai:'hunt',boss:'pharaoh',cast:['moses','israelite','sheep','pharaoh','chariot'],map:[
   "wwwwwwwwwwwwwwwwwwww",
   "...s..uuu...r..u...E",
   "..r...uuu.s....u...E",
@@ -770,7 +771,7 @@ function setup(i){
  }
  units.forEach(u=>{u.multi=cnt[u.kind]>1;});
  const m=units[0];
- G={phase:'title',turn:1,delay:B?0:LV.delay+(hard()?0:1),parted:false,flood:0,pillar:B?(LV.trumpet?(hard()?2:3):0):(LV.cloud===0?0:(hard()?1:2)),doors:(LV.doors||[]).map(([x,y,t,kinds,who])=>({x,y,t,kinds,who,st:0})),gifts:new Set(),wallOn:false,wind:0,wearyOn:false,stone:false,saidD:0,blow:0,lit:false,swarm:0,ogHits:0,trumpets:0,beacons:new Set(),banners:new Set(),marks:[],ogDmg:0,rockHits:0,tentN:0,tentTurn:0,beaconTurn:0,saidB:0,nB:LV.map.join('').split('B').length-1,pillarActive:false,hands:false,handsTurn:0,usedCloud:false,carries:0,kills:{},lost:0,lastOut:'',fired:new Set(),sel:null,range:null,eRange:null,carry:null,atk:null,pops:[],danger:new Set(),cur:{x:m.x,y:m.y},busy:false,kb:false,showDanger:G?G.showDanger:true};
+ G={phase:'title',turn:1,delay:B?0:LV.delay+(hard()||LV.noEasyDelay?0:1),parted:false,flood:0,pillar:B?(LV.trumpet?(hard()?2:3):0):(LV.cloud!==undefined?LV.cloud:(hard()?1:2)),doors:(LV.doors||[]).map(([x,y,t,kinds,who])=>({x,y,t,kinds,who,st:0})),gifts:new Set(),wallOn:false,wind:0,wearyOn:false,stone:false,saidD:0,blow:0,lit:false,swarm:0,ogHits:0,trumpets:0,beacons:new Set(),banners:new Set(),marks:[],ogDmg:0,rockHits:0,tentN:0,tentTurn:0,beaconTurn:0,saidB:0,nB:LV.map.join('').split('B').length-1,pillarActive:false,hands:false,handsTurn:0,usedCloud:false,carries:0,kills:{},lost:0,lastOut:'',fired:new Set(),sel:null,range:null,eRange:null,carry:null,atk:null,pops:[],danger:new Set(),cur:{x:m.x,y:m.y},busy:false,kb:false,showDanger:G?G.showDanger:true};
 }
 const uname=u=>L().names[u.kind]+(u.multi?' '+u.n:'');
 const ch=(x,y)=>LV.map[y][x];
@@ -799,7 +800,7 @@ const leadX=()=>LV.lead?Math.min(W-1,LV.lead+G.turn):W;
 const doorAt=(x,y)=>G.doors.find(d=>d.x===x&&d.y===y);
 const doorsLeft=()=>G.doors.some(d=>d.st<2);
 const frozen=()=>G.pillarActive||G.wallOn;
-const chaseWon=()=>!doorsLeft()&&!pending()&&players().every(p=>p.safe||(LV.close&&p.kind==='moses'&&active(p)&&ch(p.x,p.y)==='M'));
+const chaseWon=()=>!doorsLeft()&&!pending()&&(!LV.morning||G.turn>=LV.morning)&&players().every(p=>p.safe||(LV.close&&p.kind==='moses'&&active(p)&&ch(p.x,p.y)==='M'));
 /* a timed wave that has not arrived yet: the battle cannot end before it */
 const pending=()=>(EV[lvIdx]||[]).some((e,n)=>typeof e.t==='number'&&!G.fired.has(n)&&(!e.d||e.d===prog.diff)&&(e.spawn||(e.hspawn&&hard())));
 const curse=()=>(LV.weary&&(!LV.stone||G.wearyOn))||(LV.fear&&G.banners.size<2);
@@ -961,14 +962,18 @@ const EV=[
   {t:12,say:[['N','The cloud has reached the edge of the wilderness. The way out is open!']]},
   {on:'firstSafe',say:[['N','"He spread a cloud for a covering; and fire to give light in the night." — Psalm 105:39']]}],
  [{t:2,say:[['israelite','Were there no graves in Egypt? Why did you bring us here to die?'],['moses','"Fear ye not, stand still, and see the salvation of the LORD." — Exodus 14:13']]},
-  {t:'chase',say:[['pharaoh','They are entangled in the land. The wilderness hath shut them in!'],['joshua','Into the sand, everyone! Their wheels sink in it.']]},
+  {t:4,say:[['chariot','They are entangled in the land. The wilderness hath shut them in!'],['joshua','Chariots! Through the gap in the rocks, everyone. I will hold it!']],spawn:[['chariot',0,2],['chariot',0,8]]},
+  {t:6,say:[['pharaoh','There they are, beside the sea. They have nowhere to go!']],spawn:[['pharaoh',0,5]],hspawn:[['chariot',0,4]]},
+  {t:7,say:[['N','The cloud is beginning to move. On turn 9 it will stand along the dotted line. Do not leave anyone on the Egyptian side!']],hspawn:[['soldier',0,1],['soldier',0,9]]},
+  {t:10,say:[['N','"It was a cloud and darkness to them, but it gave light by night to these: so that the one came not near the other all the night." — Exodus 14:20']]},
+  {t:11,say:[['israelite','Listen... the wind! It is pushing the sea back!']]},
   {on:'parted',say:[['N','"And the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land." — Exodus 14:21']]}],
- [{t:2,say:[['israelite','Walls of water on both sides... and the ground is dry!'],['moses','Keep walking. More families are coming in behind us.']]},
-  {t:3,say:[['N','Another family steps into the sea.']],spawn:[['israelite',2,3],['sheep',2,7]]},
-  {t:6,say:[['N','More families are coming. The sheep are slow. Help them!']],spawn:[['israelite',2,5],['sheep',1,2]]},
-  {t:9,say:[['N','The last family is in the sea. Now the cloud lifts... and the Egyptians can follow!']],spawn:[['israelite',2,4],['israelite',2,6]]},
+ [{t:2,say:[['israelite','Walls of water on both sides... and the ground is dry!'],['N','Another family steps into the sea behind you.']],spawn:[['israelite',2,3],['sheep',2,7]]},
+  {t:4,say:[['N','More families are coming. The sheep are slow. Help them!']],spawn:[['israelite',2,5],['sheep',1,2]]},
+  {t:6,say:[['N','The last family is in the sea. Now the cloud lifts... and the Egyptians can follow!']],spawn:[['israelite',2,4],['sheep',2,6]]},
   {t:'chase',say:[['soldier','After them! Into the sea!'],['joshua','They are coming in. Use the rocky ground. Their chariots cannot cross it!']]},
-  {t:12,fx:'wheels',say:[['N','Surprise! In the morning watch the LORD troubled the Egyptians, "and took off their chariot wheels, that they drave them heavily." — Exodus 14:25'],['chariot','Let us flee from the face of Israel; for the LORD fighteth for them!']]}],
+  {t:10,fx:'wheels',say:[['N','Surprise! In the morning watch the LORD troubled the Egyptians, "and took off their chariot wheels, that they drave them heavily." — Exodus 14:25'],['chariot','Let us flee from the face of Israel; for the LORD fighteth for them!']]},
+  {t:12,say:[['N','Morning is here. "And the sea returned to his strength when the morning appeared." Bring Moses to the ★ rock! — Exodus 14:27']]}],
  [{t:2,say:[['aaxe','Stragglers! Take everything they have!'],['joshua','You will not touch them. Caleb, hold the line by the spring!']]},
   {t:3,say:[['N','Surprise! More raiders jump out from behind the rocks!']],spawn:[['asword',2,8]]},
   {t:4,say:[['israelite','Wait for us! We are so tired...'],['N','Two more families are at the back of the line.']],spawn:[['israelite',0,2],['israelite',0,6]]},
@@ -1049,9 +1054,9 @@ const MIS=[
   v1:'"And the children of Israel journeyed from Rameses to Succoth." — Exodus 12:37',v2:'"All the hosts of the LORD went out from the land of Egypt." — Exodus 12:41'},
  {goal:'Keep everyone under the pillar of cloud as it moves. Anyone outside it can be caught. The exit opens on turn 12.',bonus:'Let Moses carry a friend at least 4 times.',ok:()=>G.carries>=4,
   v1:'"The LORD went before them by day in a pillar of a cloud." — Exodus 13:21',v2:'"He spread a cloud for a covering; and fire to give light in the night." — Psalm 105:39'},
- {goal:'Keep everyone safe until the pillar moves behind you on turn 9. Then keep Moses on the ★ rock until the sea opens, and cross.',bonus:'Joshua crosses last, guarding the back.',ok:()=>G.lastOut==='joshua',
+ {goal:'Bring everyone past the dotted line before the cloud comes down on turn 9. No one may be caught, and no one may be left behind. Then keep Moses on the ★ rock until the sea opens, and cross.',bonus:'Joshua crosses the sea last, guarding the back.',ok:()=>G.lastOut==='joshua',
   v1:'"Fear ye not, stand still, and see the salvation of the LORD." — Exodus 14:13',v2:'"The LORD shall fight for you, and ye shall hold your peace." — Exodus 14:14'},
- {goal:'Bring every family across the sea. Moses goes last: bring him to the ★ rock on the far shore.',bonus:'Finish without using the Cloud.',ok:()=>!G.usedCloud,
+ {goal:'Bring every family across the sea before the Egyptians catch them. When morning comes on turn 12 and all the others are across, bring Moses to the ★ rock on the far shore.',bonus:'Finish without using the Cloud.',ok:()=>!G.usedCloud,
   v1:'"The children of Israel walked upon dry land in the midst of the sea." — Exodus 14:29',v2:'"The LORD is my strength and song, and he is become my salvation." — Exodus 15:2'},
  {goal:'Get the families to the green exit. They come in three groups. Joshua and Caleb must survive.',bonus:'Save all 6 families.',ok:i=>!!i&&i.saved===i.total,
   v1:'"Remember what Amalek did unto thee by the way, when ye were come forth out of Egypt." — Deuteronomy 25:17',v2:'"God is our refuge and strength, a very present help in trouble." — Psalm 46:1'},
@@ -1100,7 +1105,7 @@ async function runEvents(type){
   G.fired.add(n);
   const sp=(ev.spawn||[]).concat(hard()?ev.hspawn||[]:[]);
   if(sp.length){SFX.epase();for(const s of sp)spawn(...s);await sleep(500);}
-  if(ev.fx==='wheels'){enemies().forEach(e=>{if(KINDS[e.kind].wheel){e.mv=Math.max(2,e.mv-(hard()?1:2));pop(e,'slow','#ffd166');}});SFX.hit();await sleep(500);}
+  if(ev.fx==='wheels'){enemies().forEach(e=>{if(KINDS[e.kind].wheel){e.mv=Math.max(2,e.mv-(hard()||LV.morning?1:2));pop(e,'slow','#ffd166');}});SFX.hit();await sleep(500);}
   if(ev.fx==='fire'){G.lit=true;SFX.part();await sleep(900);}
   if(ev.fx==='hornet'){G.swarm=performance.now();for(let i=0;i<8;i++)setTimeout(()=>beep(210+i%2*25,.2,'sawtooth',.03,30),i*160);await sleep(900);
    for(const e of soldiers()){const d=Math.min(e.hp-1,e.boss?6:4);if(d>0)e.hp-=d;e.atk=Math.max(1,e.atk-2);pop(e,'-'+d,'#ffd166');}await sleep(900);}
@@ -1281,6 +1286,7 @@ function render(){
    ctx.fillStyle='rgba(255,255,255,.95)';for(const[dx,dy]of DIRS)if(!inB(x+dx,y+dy)||!covered(x+dx,y+dy))ctx.fillRect(x*TS+(dx>0?15:0),y*TS+(dy>0?15:0),dx?1:16,dy?1:16);}
   for(const[a,b,w]of[[0,-3,9],[-6,2,8],[6,2,8],[0,5,10],[-3,-1,7],[4,-2,7]]){ctx.fillStyle='rgba(255,255,255,.4)';ctx.beginPath();ctx.ellipse(c[0]*TS+8+a+(F%2),c[1]*TS-7+b,w,5,0,0,7);ctx.fill();}
   if(nx[0]!==c[0]||nx[1]!==c[1]){ctx.save();ctx.setLineDash([2.5,2.5]);ctx.lineWidth=1.2;ctx.strokeStyle='#2f6fd6';ctx.beginPath();ctx.moveTo(nx[0]*TS+8,(nx[1]-rr)*TS);ctx.lineTo((nx[0]+rr+1)*TS,nx[1]*TS+8);ctx.lineTo(nx[0]*TS+8,(nx[1]+rr+1)*TS);ctx.lineTo((nx[0]-rr)*TS,nx[1]*TS+8);ctx.closePath();ctx.stroke();ctx.restore();label('☁',nx[0]*TS+8,nx[1]*TS+8,'#2f6fd6',8);}}
+ if(LV.wall&&!G.wallOn&&G.phase!=='title'){ctx.save();ctx.setLineDash([3,3]);ctx.lineWidth=1.4;ctx.strokeStyle='#2f6fd6';ctx.beginPath();ctx.moveTo(LV.wallX*TS,0);ctx.lineTo(LV.wallX*TS,H*TS);ctx.stroke();ctx.restore();label('☁ '+LV.wall,LV.wallX*TS+9,6,'#2f6fd6',6);}
  if(LV.wall&&G.wallOn)cloudCol((LV.wallX-.5)*TS+8,'70,70,90');
  drawNight();drawSwarm();
  for(const[x,y]of G.marks){const X=x*TS,Y=y*TS,o=F%2;ctx.fillStyle='rgba(120,20,10,.38)';ctx.beginPath();ctx.ellipse(X+8,Y+9,7.5-o,5.5-o,0,0,7);ctx.fill();label('✖',X+8,Y+8.5,'#ffd166',9);}
@@ -1351,6 +1357,7 @@ function chipW(){const o=[];
  if(G.doors.length)o.push('🚪 '+G.doors.filter(d=>d.st===2).length+'/'+G.doors.length+(G.gifts.size?' · 🎁 '+G.gifts.size:''));
  if(LV.cloudPath)o.push(cloudOpen()?'☁ Exit open':'☁ Exit opens turn '+LV.cloudPath.length);
  if(LV.lead)o.push(leadX()>=W-1?'☁ ✓':'☁ '+(W-1-leadX()));
+ if(LV.morning)o.push(G.turn>=LV.morning?'🌅 Morning':'🌅 Morning: turn '+LV.morning);
  if(LV.wall)o.push(G.parted?'🌊 ✓':G.wallOn?'🌬 '+G.wind+'/'+LV.wind:'☁ '+G.turn+'/'+LV.wall);
  if(LV.fear){const n=G.banners.size-2;o.push((n<0?'😨 −'+(-n)+' / −'+(-n):n>0?'💪 +'+n+' / +'+n:'💪 No fear')+' · ⚑ '+G.banners.size+'/3');}
  if(LV.night)o.push(G.lit?'🔥':'🌙 '+G.beacons.size+'/'+G.nB);
@@ -1642,7 +1649,15 @@ async function enemyPhase(){
  players().forEach(p=>{p.done=false;p.acts=p.kind==='joshua'?2:1;});
  G.phase='player';calcDanger();updateUI();await banner('player');
  await runEvents('turn');if(G.phase!=='player')return;
- if(LV.wall&&G.turn>=LV.wall&&!G.wallOn){G.wallOn=true;SFX.cloud();calcDanger();await say(L().wallDown);}
+ if(LV.wall&&G.turn>=LV.wall&&!G.wallOn){G.wallOn=true;SFX.cloud();
+  /* the cloud stands along the line: Egyptians are driven back behind it; anyone of Israel left behind is lost */
+  for(const e of enemies()){if(e.x<LV.wallX)continue;const sn=new Set([key(e.x,e.y)]),q=[[e.x,e.y]];let spot=null;
+   while(q.length){const[a,b]=q.shift();if(a<LV.wallX&&enterCost(e,a,b)<INF&&!unitAt(a,b)){spot=[a,b];break;}for(const[dx,dy]of DIRS){const x=a+dx,y=b+dy,k=key(x,y);if(inB(x,y)&&!sn.has(k)){sn.add(k);q.push([x,y]);}}}
+   if(spot){e.x=spot[0];e.y=spot[1];pop(e,'!','#fff');}}
+  calcDanger();await sleep(400);
+  const left=players().find(p=>active(p)&&p.x<LV.wallX);
+  if(left){await loseLevel(L().leftBehind(uname(left)),left.kind);return;}
+  await say(L().wallDown);}
  await cloudPush();await openDoors();await tentSpawn();blessing();markBoulders();calcDanger();
  const m=units.find(u=>u.team==='p'&&active(u)&&!u.still);if(m)G.cur={x:m.x,y:m.y};
  G.busy=false;setInfo('',curse()&&!G.hands?(LV.fear?L().fear:L().weary):'');updateUI();
