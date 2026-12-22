@@ -101,8 +101,8 @@ GUIDES = [
      'Controls, tips at paano kumuha ng mataas na score sa libreng Bible running game na Shepherd Squad.'),
     ('paano-laruin-ang-shepherd-squad-tactics',
      'How to Play Shepherd Squad: Tactics', 'Paano Laruin ang Shepherd Squad: Tactics',
-     'Controls, unit stats and battle tips for the free turn-based Bible strategy game: the Red Sea crossing and the battle with Amalek.',
-     'Controls, stats ng bawat unit at battle tips para sa libreng turn-based Bible strategy game: ang pagtawid sa Dagat na Pula at ang labanan sa Amalek.'),
+     'Controls, unit stats and battle tips for the free turn-based Bible strategy game: the Red Sea crossing, Amalek, King Sihon and Og the giant king.',
+     'Controls, stats ng bawat unit at battle tips para sa libreng turn-based Bible strategy game: ang pagtawid sa Red Sea, si Amalek, si King Sihon at si Og na higanteng hari.'),
     ('bible-game-sa-vbs-at-sunday-school',
      'How to Use a Bible Game in VBS and Sunday School', 'Paano Gamitin ang Bible Game sa VBS at Sunday School',
      'A simple plan for using Shepherd Squad in VBS or Sunday School, with daily, weekly and monthly prizes.',
@@ -256,7 +256,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <div class="grid">
 <a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/card-640.jpg" alt="Shepherd Squad: Road to Zion game screen" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/tactics/"><img src="/tactics/card-640.jpg" alt="Shepherd Squad: Tactics game screen" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.', 'Turn-based Bible strategy game. Pangunahan ang Israel sa pagtawid sa Dagat na Pula, tapos lumaban kasama sina Joshua at Caleb laban sa mga Amalekita.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/tactics/"><img src="/tactics/card-640.jpg" alt="Shepherd Squad: Tactics game screen" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game in four chapters. Cross the Red Sea, then stand with Joshua and Caleb against Amalek, King Sihon and Og the giant king.', 'Turn-based Bible strategy game na may apat na chapter. Tumawid sa Red Sea, tapos tumayo kasama sina Joshua at Caleb laban kay Amalek, King Sihon at sa higanteng si Og.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 </section>
@@ -374,53 +374,59 @@ TAC_EN = """<h2>About the game</h2>
 <table><thead><tr><th>Chapter</th><th>Story</th><th>Parts</th></tr></thead><tbody>
 <tr><td><b>Chapter 1</b></td><td>Crossing the Red Sea (Exodus 12–14)</td><td>Leaving Egypt · Into the Wilderness · By the Sea · Through the Sea</td></tr>
 <tr><td><b>Chapter 2</b></td><td>The Battle with Amalek (Exodus 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr>
-<tr><td><b>Chapter 3</b></td><td>Sihon and the Amorites (Numbers 21)</td><td>Coming soon</td></tr>
-<tr><td><b>Chapter 4</b></td><td>Og, the Giant King of Bashan (Deuteronomy 3)</td><td>Coming soon</td></tr></tbody></table>
+<tr><td><b>Chapter 3</b></td><td>Sihon and the Amorites (Numbers 21, Deuteronomy 2)</td><td>Words of Peace · Defend the Camp · The Battle of Jahaz · The Gates of Heshbon</td></tr>
+<tr><td><b>Chapter 4</b></td><td>Og, the Giant King of Bashan (Numbers 21, Deuteronomy 3)</td><td>The Road to Bashan · The Captains of Bashan · Fear Him Not · Og, the Giant King</td></tr></tbody></table>
 <h2>Easy and Hard</h2>
 <p>Choose <b>Easy</b> or <b>Hard</b> on the first screen. Easy gives more time before the chase, two Pillars of Cloud and weaker enemies. Hard gives less time, stronger enemies and extra surprise attacks. Every level has three stars: win, finish within the turn limit, and complete a bonus objective.</p>
 <h2>How to play</h2>
 <ul><li>Tap one of your people, then tap a blue tile to move there. No diagonal moves. You can also use the arrow buttons and <b>Select</b> for exact placement.</li>
 <li>When everyone has moved, the enemy takes its turn. Red striped tiles show where the enemy can reach next.</li>
-<li><b>Chapter 1:</b> bring everyone, even the sheep, to the far side of the map. Moses can carry a friend next to him, and the Pillar of Cloud stops the Egyptians for one turn.</li>
-<li><b>Chapter 2:</b> fighters have HP, Attack and Defense. Sword beats axe, axe beats archer, archer beats sword. Joshua can strike twice in one turn, and Caleb makes the friends beside him stronger.</li></ul>
+<li><b>Every chapter</b> has 4 long parts or battles of at least 12 turns. Each one adds something new to the map, and the last one uses them all.</li>
+<li><b>Chapter 1</b> (no fighting): marked doors, the pillar of cloud, the rock and the east wind, and rocky ground that stops chariots. Bring everyone across the Red Sea without being caught.</li>
+<li><b>Chapter 2:</b> fighters have HP, Attack and Defense. Sword beats axe, axe beats archer, archer beats sword. Use the spring, the hills and the guard posts, and bring the stone to Moses so his hands stay up until sunset.</li>
+<li><b>Chapters 3 and 4:</b> river fords, barricades, war tents, city gates, night beacons, oak woods, banners and Og's boulders. Eleazar the priest heals and blows the Trumpet.</li>
+<li><b>Epilogue:</b> finish Chapter 4 to open the ending of the story.</li></ul>
 <p>Rotate your phone sideways, or press ⛶, for a bigger map. The game is in English.</p>
 <h2>For VBS and Sunday School</h2>
-<p>Each part opens with the Bible story, so children can play after the lesson about the Red Sea or about Joshua, Aaron and Hur. Read the <a href="/guides/bible-game-sa-vbs-at-sunday-school/">guide for teachers</a>.</p>
+<p>Each part opens with the Bible story and shows its Bible passage, so children can play after the lesson about the Red Sea, about Joshua, Aaron and Hur, or about trusting God when the enemy looks like a giant. Read the <a href="/guides/bible-game-sa-vbs-at-sunday-school/">guide for teachers</a>.</p>
 <div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>"""
 TAC_TL = """<h2>Tungkol sa laro</h2>
 <p>Ang <b>Shepherd Squad: Tactics</b> ay libreng turn-based Bible strategy game para sa mga bata at kabataan. Isa-isa mong ginagalaw ang iyong mga tao sa mapa, tapos kalaban naman ang gagalaw. Mag-isip bago humakbang: isang maling galaw at may mahuhuli.</p>
 <table><thead><tr><th>Chapter</th><th>Kuwento</th><th>Bahagi</th></tr></thead><tbody>
-<tr><td><b>Chapter 1</b></td><td>Pagtawid sa Dagat na Pula (Exodo 12–14)</td><td>Leaving Egypt · Into the Wilderness · By the Sea · Through the Sea</td></tr>
-<tr><td><b>Chapter 2</b></td><td>Ang Labanan sa Amalek (Exodo 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr>
-<tr><td><b>Chapter 3</b></td><td>Si Sihon at ang mga Amoreo (Bilang 21)</td><td>Coming soon</td></tr>
-<tr><td><b>Chapter 4</b></td><td>Si Og, ang higanteng hari ng Bashan (Deuteronomio 3)</td><td>Coming soon</td></tr></tbody></table>
+<tr><td><b>Chapter 1</b></td><td>Pagtawid sa Red Sea (Exodus 12–14)</td><td>Leaving Egypt · Into the Wilderness · By the Sea · Through the Sea</td></tr>
+<tr><td><b>Chapter 2</b></td><td>Ang Labanan sa Amalek (Exodus 17)</td><td>Ambush at Rephidim · The Valley of Rephidim · The Narrow Pass · The Hands of Moses</td></tr>
+<tr><td><b>Chapter 3</b></td><td>Si Sihon at ang mga Amoreo (Numbers 21, Deuteronomy 2)</td><td>Words of Peace · Defend the Camp · The Battle of Jahaz · The Gates of Heshbon</td></tr>
+<tr><td><b>Chapter 4</b></td><td>Si Og, ang higanteng hari ng Bashan (Numbers 21, Deuteronomy 3)</td><td>The Road to Bashan · The Captains of Bashan · Fear Him Not · Og, the Giant King</td></tr></tbody></table>
 <h2>Easy at Hard</h2>
 <p>Pumili ng <b>Easy</b> o <b>Hard</b> sa unang screen. Sa Easy, mas mahaba ang oras bago humabol ang kalaban, dalawa ang Haligi ng Ulap at mas mahina ang kalaban. Sa Hard, mas maikli ang oras, mas malakas ang kalaban at may dagdag na surprise attacks. May tatlong stars ang bawat level: manalo, matapos sa loob ng turn limit, at magawa ang bonus objective.</p>
 <h2>Paano maglaro</h2>
 <ul><li>I-tap ang isa sa iyong mga tao, tapos i-tap ang asul na tile para pumunta roon. Bawal ang pahilis. Puwede ring gamitin ang arrow buttons at <b>Select</b> para eksakto ang puwesto.</li>
 <li>Kapag nakagalaw na ang lahat, kalaban naman ang gagalaw. Ipinapakita ng pulang guhit na tiles kung saan makakaabot ang kalaban.</li>
-<li><b>Chapter 1:</b> dalhin ang lahat, pati ang mga tupa, sa kabilang dulo ng mapa. Kayang buhatin ni Moises ang katabi niya, at pinipigilan ng Haligi ng Ulap ang mga Ehipsiyo nang isang turn.</li>
-<li><b>Chapter 2:</b> may HP, Attack at Defense ang mga mandirigma. Panalo ang sword sa axe, ang axe sa archer, at ang archer sa sword. Dalawang beses umaatake si Joshua sa isang turn, at pinalalakas ni Caleb ang mga katabi niya.</li></ul>
+<li><b>Bawat chapter</b> ay may 4 na mahabang part o battle na hindi bababa sa 12 turns. May bago sa mapa ang bawat isa, at pinagsasama ang lahat sa huli.</li>
+<li><b>Chapter 1</b> (walang labanan): marked doors, ang haligi ng ulap, ang bato at ang hanging silangan, at mabatong lupa na hindi madaanan ng chariots. Itawid ang lahat sa Red Sea nang walang nahuhuli.</li>
+<li><b>Chapter 2:</b> may HP, Attack at Defense ang mga mandirigma. Panalo ang sword sa axe, ang axe sa archer, at ang archer sa sword. Gamitin ang bukal, ang hills at ang guard posts, at dalhin ang bato kay Moses para manatiling nakataas ang mga kamay niya hanggang paglubog ng araw.</li>
+<li><b>Chapters 3 at 4:</b> fords sa ilog, barricades, war tents, city gates, beacons sa gabi, oak woods, banners at ang boulders ni Og. Nagpapagaling at humihihip ng Trumpet si Eleazar na pari.</li>
+<li><b>Epilogue:</b> tapusin ang Chapter 4 para mabuksan ang wakas ng kuwento.</li></ul>
 <p>I-rotate ang phone, o pindutin ang ⛶, para mas malaki ang mapa. English ang laro.</p>
 <h2>Para sa VBS at Sunday School</h2>
-<p>Nagsisimula ang bawat bahagi sa kuwento mula sa Biblia, kaya puwedeng laruin ito pagkatapos ng lesson tungkol sa Dagat na Pula o kina Joshua, Aaron at Hur. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>
+<p>Nagsisimula ang bawat bahagi sa kuwento mula sa Biblia at ipinapakita ang Bible passage nito, kaya puwedeng laruin ito pagkatapos ng lesson tungkol sa Red Sea, kina Joshua, Aaron at Hur, o sa pagtitiwala sa Diyos kapag parang higante ang kalaban. Basahin ang <a href="/guides/bible-game-sa-vbs-at-sunday-school/">gabay para sa teachers</a>.</p>
 <div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>"""
 page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
-     'Play Shepherd Squad: Tactics, a free turn-based Bible strategy game. Lead Israel across the Red Sea, then fight beside Joshua and Caleb against the Amalekites.',
+     'Play Shepherd Squad: Tactics, a free turn-based Bible strategy game. Cross the Red Sea, then stand with Joshua and Caleb against Amalek, King Sihon and Og the giant king.',
      f"""{crumb(('Dunong Laro', '/'), ('Tactics', '/tactics/'))}
 <a href="/tactics/play/"><picture><source media="(max-width:700px)" srcset="/tactics/card-640.jpg"><img src="/tactics/card.jpg" alt="Shepherd Squad: Tactics game screen" width="880" height="495" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/tactics/play/">▶ {T('Play Tactics', 'Laruin ang Tactics')}</a><a class="btn alt" href="/guides/paano-laruin-ang-shepherd-squad-tactics/">{T('How to play', 'Paano laruin')}</a></p>
 {B(TAC_EN, TAC_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
      hero=hero('Shepherd Squad: Tactics', 'Shepherd Squad: Tactics',
-               'A turn-based Bible strategy game. Cross the Red Sea and stand with Joshua against Amalek.',
-               'Turn-based Bible strategy game. Tumawid sa Dagat na Pula at tumayo kasama si Joshua laban sa Amalek.'),
-     og_image=SITE + '/tactics/og.png',
+               'A turn-based Bible strategy game. Cross the Red Sea, then stand with Joshua against Amalek, King Sihon and Og the giant king.',
+               'Turn-based Bible strategy game. Tumawid sa Red Sea, tapos tumayo kasama si Joshua laban kay Amalek, King Sihon at sa higanteng si Og.'),
+     og_image=SITE + '/tactics/og.jpg',
      ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Shepherd Squad: Tactics", "url": SITE + "/tactics/",
-         "image": SITE + "/tactics/og.png", "genre": ["Strategy", "Turn-based tactics", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"],
+         "image": SITE + "/tactics/og.jpg", "genre": ["Strategy", "Turn-based tactics", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"],
          "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
-         "description": "A free turn-based Bible strategy game: cross the Red Sea with Moses, then fight beside Joshua and Caleb against the Amalekites.",
+         "description": "A free turn-based Bible strategy game: cross the Red Sea with Moses, then stand with Joshua and Caleb against Amalek, King Sihon and Og, the giant king of Bashan.",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 # ---------- Bible Bakbakan (Family Feud-style survey game) ----------
@@ -857,35 +863,42 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <tr><td><b>Select and move</b></td><td>Tap one of your people (blue circle), then tap a blue tile</td></tr>
 <tr><td><b>Exact placement</b></td><td>Arrow buttons move the cursor one tile; <b>Select</b> picks, <b>Cancel</b> goes back. On a keyboard: arrow keys, Z, X</td></tr>
 <tr><td><b>End Turn</b></td><td>✓ button, or Enter. The turn also ends when everyone has acted</td></tr>
-<tr><td><b>Other keys</b></td><td>C = Cloud, D = Danger tiles, H = Help, M = Chapters, F = Full screen, S = Sound. On a computer, each button shows its key</td></tr>
+<tr><td><b>Other keys</b></td><td>C = Cloud or Trumpet, D = Danger tiles, H = Help, M = Chapters, F = Full screen, S = Sound. On a computer, each button shows its key</td></tr>
 <tr><td><b>See enemy reach</b></td><td>Tap an enemy. Red striped tiles (⚠ <b>Danger</b>) show every tile the enemy can reach next turn</td></tr>
 <tr><td><b>Full screen</b></td><td>⛶ button. On a phone, turn it sideways for a bigger map</td></tr>
 <tr><td><b>Story</b></td><td>Tap to show the next line, or <b>Skip</b></td></tr>
-<tr><td><b>Chapters</b></td><td>☰ button. Parts and battles open one at a time</td></tr>
+<tr><td><b>Chapters</b></td><td>☰ button. Parts and battles open one at a time, but the first one in every chapter is always open</td></tr>
 </tbody></table></div>
 <h2>Easy, Hard and stars</h2>
 <ul>
-<li><b>Easy:</b> the chase starts one turn later, you get 2 Clouds, Amalekites are weaker, and Joshua and Caleb have more HP. Start here.</li>
-<li><b>Hard:</b> less time, 1 Cloud, full-strength Amalekites and extra surprise enemies. Stars are kept separately for each difficulty.</li>
+<li><b>Easy:</b> the chase starts one turn later, you get 2 Clouds (3 Trumpets in Chapters 3 and 4), enemies are weaker, and Joshua and Caleb have more HP. Start here.</li>
+<li><b>Hard:</b> less time, 1 Cloud (2 Trumpets), full-strength enemies and extra surprise enemies. Stars are kept separately for each difficulty.</li>
 <li><b>Three stars per level:</b> win the level, finish within the turn limit, and complete the bonus objective. The mission card before each level shows all three, with a Bible verse.</li>
-<li><b>Surprises:</b> new enemies can appear in the middle of a level, and characters speak during the battle. In <i>Through the Sea</i> the chariot wheels come off (Exodus 14:25), and in <i>The Hands of Moses</i> the Chief charges once Moses' hands are raised.</li>
+<li><b>Surprises:</b> new enemies can appear in the middle of a level, and characters speak during the battle. In <i>Through the Sea</i> the chariot wheels come off (Exodus 14:25), and in <i>The Hands of Moses</i> the Chief charges once Moses' hands are steady.</li>
 </ul>
+<h2>How every chapter works</h2>
+<p>There are 4 chapters with 4 parts or battles each. <b>Every one lasts at least 12 turns</b>, and more people or enemies arrive while you play. Each one adds one new thing to the map, and the last one in a chapter uses them all. Every story screen shows the Bible passage it comes from (📖), so you can read it together afterwards.</p>
 <h2>Chapter 1: Crossing the Red Sea</h2>
-<p><b>Goal:</b> bring <b>everyone</b>, even the sheep, to the green arrows on the right. If an Egyptian stops next to one of your people, that person is caught and you must try again.</p>
+<p><b>Goal:</b> bring <b>everyone</b>, even the sheep, to the green arrows on the right. There is no fighting in this chapter. If an Egyptian stops next to one of your people, that person is caught and you must try again.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Unit</th><th>Moves per turn</th><th>Special</th></tr></thead><tbody>
 <tr><td>Moses</td><td>3</td><td><b>Carry:</b> after moving, he can lift a friend next to him to his other side</td></tr>
-<tr><td>Joshua</td><td>3</td><td>Can't be caught, and enemies can't walk past him</td></tr>
+<tr><td>Joshua</td><td>3</td><td>Can't be caught, and enemies can't walk through him</td></tr>
 <tr><td>Israelite</td><td>3</td><td></td></tr>
 <tr><td>Sheep</td><td>2</td><td>Slow, so let Moses carry them</td></tr>
 <tr><td>Egyptian soldier</td><td>3</td><td></td></tr>
-<tr><td>Chariot</td><td>4</td><td>Very slow in sand and mud</td></tr>
+<tr><td>Chariot</td><td>4</td><td>Very slow in sand; cannot cross rocky ground</td></tr>
 <tr><td>Pharaoh</td><td>5</td><td>The fastest of all</td></tr>
 </tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Part</th><th>New on the map</th><th>Goal</th></tr></thead><tbody>
+<tr><td>1. Leaving Egypt</td><td><b>Marked doors.</b> When a door's light comes on, end a move next to it to bring the family out. Moses must also visit Joseph's tomb</td><td>Nobody chases you, but you must bring everyone out before the turn limit (22 on Easy, 20 on Hard). The last door opens on turn 9. Pick up the 4 gifts for the bonus star</td></tr>
+<tr><td>2. Into the Wilderness</td><td><b>The pillar of cloud.</b> It moves one step each turn and nobody can walk ahead of it</td><td>The exit opens on turn 12. Until then, keep away from the chariots: use the sand and let Joshua guard the back</td></tr>
+<tr><td>3. By the Sea</td><td><b>The rock and the wind.</b> On turn 9 the pillar moves behind you and the Egyptians cannot come near. Then Moses must stand on the ★ rock for 3 turns</td><td>Cross the sand to the shore before the Egyptians reach you, wait for the sea to open, then cross</td></tr>
+<tr><td>4. Through the Sea</td><td><b>Rocky ground.</b> Chariots cannot cross it. Also families arriving in groups, the Cloud button and a ★ rock</td><td>Families enter on turns 3, 6 and 9. Bring everyone across, then bring Moses, last of all, to the ★ rock on the far shore</td></tr>
+</tbody></table></div>
 <ul>
-<li>Sand and mud cost 2 movement (3 for chariots). Rocks, trees and houses block the way.</li>
-<li>The Egyptians wait a few turns before they chase. Use that head start.</li>
-<li><b>Pillar of Cloud:</b> the Egyptians can't move on their next turn (2 uses per part on Easy, 1 on Hard). Save it for the moment someone is in danger.</li>
-<li>In <b>By the Sea</b>, bring Moses to the ★ rock first. The sea opens only then.</li>
+<li>Sand costs 2 movement (3 for chariots). Rocks, trees and houses block the way.</li>
+<li>The Egyptians wait a few turns before they chase. The chip at the top shows the turn.</li>
+<li><b>Cloud</b> button (Part 4 only): the Egyptians lose their next turn (2 uses on Easy, 1 on Hard).</li>
 </ul>
 <h2>Chapter 2: The Battle with Amalek</h2>
 <p>Now your people fight. Every fighter has <b>HP</b> (life), <b>Attack</b>, <b>Defense</b> and <b>Move</b>. Damage is Attack minus Defense (at least 1). A fighter who is hit strikes back if he can reach the attacker.</p>
@@ -903,23 +916,45 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </tbody></table></div>
 <p>Joshua and Caleb must survive every battle. If either falls, the battle is lost.</p>
 <h3>The four battles</h3>
-<ol>
-<li><b>Ambush at Rephidim.</b> The Amalekites attack the families at the back. Hold them off with Joshua and Caleb while the families run to the green exit. <b>Every family you save becomes a fighter</b> in the next three battles (at least 2, up to 6), so this battle matters a lot.</li>
-<li><b>The Valley of Rephidim.</b> Defeat every Amalekite. Hills give +2 Defense but cost 2 movement to climb.</li>
-<li><b>The Narrow Pass.</b> Guards (yellow mark) hold their posts behind a rock wall. Send swordsmen at the axemen in the gaps, and axemen at the archers on the hills.</li>
-<li><b>The Hands of Moses.</b> Your fighters start tired: −2 Attack and −2 Defense. Bring <b>Aaron and Hur</b> next to Moses on the hill. When both are beside him, every fighter heals and gets +2 Attack and +2 Defense. Then defeat the Amalekite Chief. Aaron and Hur must survive too.</li>
-</ol>
+<div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>New on the map</th><th>Goal</th></tr></thead><tbody>
+<tr><td>1. Ambush at Rephidim</td><td><b>The spring.</b> A fighter next to the rock with water heals 3 HP every turn</td><td>Hold off the raiders while the families reach the green exit. They come in three groups. <b>Every family saved becomes a fighter</b> in the next three battles (at least 2, up to 6)</td></tr>
+<tr><td>2. The Valley of Rephidim</td><td><b>Hills.</b> +2 Defense, but 2 movement to climb</td><td>Defeat every Amalekite. More keep coming until turn 12</td></tr>
+<tr><td>3. The Narrow Pass</td><td><b>Guard posts.</b> Guards with a yellow mark hold a gap in the rock wall until you come within reach</td><td>Break through and defeat everyone. On turn 12 every guard charges</td></tr>
+<tr><td>4. The Hands of Moses</td><td><b>Moses' hill and the stone.</b> Also the spring, hills and guard posts</td><td>On turn 3 Moses' hands grow heavy: −2 Attack and −2 Defense. Send Aaron or Hur to the ★ stone and back beside Moses, and every fighter heals and gets +2 and +2. Then hold on until sunset, the end of turn 12. Aaron and Hur must survive too</td></tr>
+</tbody></table></div>
+<h2>Chapters 3 and 4: Eleazar joins</h2>
+<p>Forty years later, Israel meets two kings. Your fighters are stronger now, and so are the enemies.</p>
+<ul>
+<li><b>Eleazar the priest</b> joins in Chapter 3, Battle 3. Fighters standing next to him heal 3 HP every turn. His <b>Trumpet</b> 🎺 gives every fighter 8 HP back and +2 Attack for one turn (3 uses on Easy, 2 on Hard). He must survive.</li>
+</ul>
+<h2>Chapter 3: Sihon and the Amorites</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>New on the map</th><th>Goal</th></tr></thead><tbody>
+<tr><td>1. Words of Peace</td><td><b>Fords.</b> A river can be crossed only at a ford. It costs 2 movement, and anyone standing in it has −2 Defense</td><td>Bring the messengers home. They come in three groups, so keep both fords open. Each one saved brings a fighter (at least 4, up to 6)</td></tr>
+<tr><td>2. Defend the Camp</td><td><b>Barricades.</b> Enemies must break them or go around</td><td>Keep the families safe until the end of turn 12. Fight in the gaps</td></tr>
+<tr><td>3. The Battle of Jahaz</td><td><b>War tents.</b> A new enemy comes out every few turns until the tent is destroyed</td><td>Pull down the tents, then defeat King Sihon, who arrives on turn 12. He uses a sword, so send archers</td></tr>
+<tr><td>4. The Gates of Heshbon</td><td><b>Walls and gates.</b> Archers shoot over walls. Also fords, barricades and war tents</td><td>Bring <b>Caleb</b> to the ★ city square: across the stream, through the outer gate, the street barricade and the inner gate</td></tr>
+</tbody></table></div>
+<h2>Chapter 4: Og, the Giant King of Bashan</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>New on the map</th><th>Goal</th></tr></thead><tbody>
+<tr><td>1. The Road to Bashan</td><td><b>Night and beacons.</b> You see only 3 tiles around your people and cannot attack what you cannot see. End a move next to a beacon to light it</td><td>Defeat every soldier. A surprise comes on turn 9</td></tr>
+<tr><td>2. The Captains of Bashan</td><td><b>Oak woods.</b> Arrows cannot hit anyone in the woods. They cost 2 movement</td><td>Defeat three captains. The third arrives on turn 12</td></tr>
+<tr><td>3. Fear Him Not</td><td><b>Banner posts.</b> The army starts afraid (−2 Attack, −2 Defense). Each banner raised by Joshua or Caleb heals the fighters and gives +1 and +1</td><td>Raise all 3 banners, then defeat every soldier</td></tr>
+<tr><td>4. Og, the Giant King</td><td><b>Boulders.</b> A ✖ shows where a boulder will land when you end your turn. Also night, beacons, woods and banners</td><td>Defeat Og, who comes out on turn 10. His Giant Swing hurts everyone next to his target, and his iron armor lets him lose only 40 HP each turn</td></tr>
+</tbody></table></div>
+<p>Joshua, Caleb and Eleazar must survive every battle.</p>
 <h2>Tips for a better score</h2>
 <ul>
-<li>The hero stats above are for Hard; on Easy, Joshua and Caleb have 6 more HP. In Battle 1, the second and third stars come from saving at least 4 families, then all 6.</li>
+<li>The hero stats above are for Hard; on Easy, Joshua and Caleb have 6 more HP. In Chapter 2, Battle 1, the second and third stars come from saving at least 4 families, then all 6.</li>
 <li>Turn on ⚠ <b>Danger</b> before every move. Ending a turn outside the red tiles keeps your people safe.</li>
 <li>Let enemies come to you. A fighter who waits on a hill and strikes back is stronger than one who charges.</li>
 <li>Finish an enemy off instead of hitting many a little. A defeated enemy can't strike back next turn.</li>
 <li>Keep Caleb in the middle of your line, so more friends get his Courage bonus.</li>
-<li>In Battle 4, don't attack until Aaron and Hur reach Moses. Protect them first; fight after.</li>
+<li>In Chapter 2, Battle 4, send Hur toward the ★ stone on turns 1 and 2, before Moses' hands grow heavy. Stay near the hill and the spring until the stone is back.</li>
+<li>Save the Trumpet for a turn when most of your fighters are hurt and close enough to attack.</li>
+<li>In the long battles, do not rush. More enemies are coming, so keep your fighters together, rest hurt fighters next to Eleazar, and finish each new feature (tents, beacons, banners) early.</li>
 </ul>
 <h2>For VBS and Sunday School</h2>
-<p>Every part opens with the Bible story, and Battle 4 ends with Moses building the altar <b>Yahweh Nissi</b>, "The LORD is my Banner" (Exodus 17:15). After playing, ask: "Who really won the battle: Joshua's sword, or the LORD?" The game is in English; progress is saved on the device, so no account is needed.</p>
+<p>Every part opens with the Bible story, and Chapter 2 ends with Moses building the altar <b>Yahweh Nissi</b>, "The LORD is my Banner" (Exodus 17:15). After playing, ask: "Who really won the battle: Joshua's sword, or the LORD?" After Chapter 4, read Deuteronomy 3:22 and ask: "What is your giant this week, and what has God promised you?" The game is in English; progress is saved on the device, so no account is needed.</p>
 <div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>
 ''', '''
 <p>Ang Shepherd Squad: Tactics ay turn-based strategy game. Walang gumagalaw hangga't hindi ka nagpapasya. Isa-isa mong ginagalaw ang iyong mga tao, tapos kalaban naman ang gagalaw. Dahil kita mo ang buong mapa, nanggagaling ang bawat panalo sa magandang plano, hindi sa bilis ng daliri.</p>
@@ -928,35 +963,42 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 <tr><td><b>Pumili at gumalaw</b></td><td>I-tap ang isa sa iyong mga tao (asul na bilog), tapos i-tap ang asul na tile</td></tr>
 <tr><td><b>Eksaktong puwesto</b></td><td>Inililipat ng arrow buttons ang cursor nang isang tile; <b>Select</b> para pumili, <b>Cancel</b> para umatras. Sa keyboard: arrow keys, Z, X</td></tr>
 <tr><td><b>End Turn</b></td><td>✓ button, o Enter. Natatapos din ang turn kapag nakakilos na ang lahat</td></tr>
-<tr><td><b>Iba pang keys</b></td><td>C = Cloud, D = Danger tiles, H = Help, M = Chapters, F = Full screen, S = Sound. Sa computer, nakasulat sa bawat button ang key nito</td></tr>
+<tr><td><b>Iba pang keys</b></td><td>C = Cloud o Trumpet, D = Danger tiles, H = Help, M = Chapters, F = Full screen, S = Sound. Sa computer, nakasulat sa bawat button ang key nito</td></tr>
 <tr><td><b>Abot ng kalaban</b></td><td>I-tap ang kalaban. Ipinapakita ng pulang guhit na tiles (⚠ <b>Danger</b>) kung saan makakaabot ang kalaban sa susunod na turn</td></tr>
 <tr><td><b>Full screen</b></td><td>⛶ button. Sa phone, i-rotate ito para mas malaki ang mapa</td></tr>
 <tr><td><b>Kuwento</b></td><td>Tap para sa susunod na linya, o <b>Skip</b></td></tr>
-<tr><td><b>Chapters</b></td><td>☰ button. Isa-isang nabubuksan ang parts at battles</td></tr>
+<tr><td><b>Chapters</b></td><td>☰ button. Isa-isang nabubuksan ang parts at battles, pero laging bukas ang una sa bawat chapter</td></tr>
 </tbody></table></div>
 <h2>Easy, Hard at stars</h2>
 <ul>
-<li><b>Easy:</b> isang turn na mas huli ang habulan, 2 ang Cloud, mas mahina ang mga Amalekita, at mas mataas ang HP nina Joshua at Caleb. Dito magsimula.</li>
-<li><b>Hard:</b> mas maikli ang oras, 1 Cloud, buong lakas ang mga Amalekita at may dagdag na surprise enemies. Hiwalay ang stars ng bawat difficulty.</li>
+<li><b>Easy:</b> isang turn na mas huli ang habulan, 2 ang Cloud (3 ang Trumpet sa Chapters 3 at 4), mas mahina ang mga kalaban, at mas mataas ang HP nina Joshua at Caleb. Dito magsimula.</li>
+<li><b>Hard:</b> mas maikli ang oras, 1 Cloud (2 Trumpets), buong lakas ang mga kalaban at may dagdag na surprise enemies. Hiwalay ang stars ng bawat difficulty.</li>
 <li><b>Tatlong stars bawat level:</b> manalo, matapos sa loob ng turn limit, at magawa ang bonus objective. Makikita ang tatlo sa mission card bago ang bawat level, kasama ang isang Bible verse.</li>
-<li><b>Surprises:</b> puwedeng may lumitaw na bagong kalaban sa gitna ng level, at nagsasalita ang characters habang naglalaban. Sa <i>Through the Sea</i>, natatanggal ang gulong ng chariots (Exodo 14:25), at sa <i>The Hands of Moses</i>, susugod ang Chief kapag nakataas na ang mga kamay ni Moises.</li>
+<li><b>Surprises:</b> puwedeng may lumitaw na bagong kalaban sa gitna ng level, at nagsasalita ang characters habang naglalaban. Sa <i>Through the Sea</i>, natatanggal ang gulong ng chariots (Exodus 14:25), at sa <i>The Hands of Moses</i>, susugod ang Chief kapag nakataas na ang mga kamay ni Moses.</li>
 </ul>
-<h2>Chapter 1: Pagtawid sa Dagat na Pula</h2>
-<p><b>Layunin:</b> dalhin ang <b>lahat</b>, pati ang mga tupa, sa berdeng arrows sa kanan. Kapag tumigil ang Ehipsiyo sa tabi ng isa sa iyong mga tao, nahuli siya at uulitin mo ang part.</p>
+<h2>Paano tumatakbo ang bawat chapter</h2>
+<p>May 4 na chapter, at 4 na part o battle ang bawat isa. <b>Hindi bababa sa 12 turns ang bawat isa</b>, at may dumarating pang mga tao o kalaban habang naglalaro. May isang bagong bagay sa mapa ang bawat isa, at pinagsasama ang lahat sa huli ng chapter. Nakasulat sa bawat story screen ang Bible passage na pinagkunan nito (📖), para mabasa ninyo ito nang sama-sama pagkatapos.</p>
+<h2>Chapter 1: Pagtawid sa Red Sea</h2>
+<p><b>Layunin:</b> dalhin ang <b>lahat</b>, pati ang mga tupa, sa berdeng arrows sa kanan. Walang labanan sa chapter na ito. Kapag tumigil ang isang Ehipsiyo sa tabi ng isa sa iyong mga tao, nahuli siya at uulitin mo ang part.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Unit</th><th>Galaw bawat turn</th><th>Espesyal</th></tr></thead><tbody>
-<tr><td>Moises</td><td>3</td><td><b>Buhat:</b> pagkatapos gumalaw, kaya niyang ilipat ang katabing kasama sa kabilang side niya</td></tr>
-<tr><td>Joshua</td><td>3</td><td>Hindi nahuhuli, at hindi siya nalalampasan ng kalaban</td></tr>
+<tr><td>Moses</td><td>3</td><td><b>Buhat:</b> pagkatapos gumalaw, kaya niyang ilipat ang katabing kasama sa kabilang side niya</td></tr>
+<tr><td>Joshua</td><td>3</td><td>Hindi nahuhuli, at hindi siya nalulusutan ng kalaban</td></tr>
 <tr><td>Israelita</td><td>3</td><td></td></tr>
-<tr><td>Tupa</td><td>2</td><td>Mabagal, kaya ipabuhat kay Moises</td></tr>
-<tr><td>Kawal ng Ehipto</td><td>3</td><td></td></tr>
-<tr><td>Chariot</td><td>4</td><td>Napakabagal sa buhangin at putik</td></tr>
-<tr><td>Faraon</td><td>5</td><td>Pinakamabilis sa lahat</td></tr>
+<tr><td>Tupa</td><td>2</td><td>Mabagal, kaya ipabuhat kay Moses</td></tr>
+<tr><td>Kawal ng Egypt</td><td>3</td><td></td></tr>
+<tr><td>Chariot</td><td>4</td><td>Napakabagal sa buhangin; hindi makadaan sa mabatong lupa</td></tr>
+<tr><td>Pharaoh</td><td>5</td><td>Pinakamabilis sa lahat</td></tr>
+</tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Part</th><th>Bago sa mapa</th><th>Layunin</th></tr></thead><tbody>
+<tr><td>1. Leaving Egypt</td><td><b>Marked doors.</b> Kapag umilaw ang pinto, tapusin ang galaw sa tabi nito para lumabas ang pamilya. Kailangan ding puntahan ni Moses ang libingan ni Joseph</td><td>Walang humahabol, pero kailangang mailabas ang lahat bago ang turn limit (22 sa Easy, 20 sa Hard). Sa turn 9 bubukas ang huling pinto. Kunin ang 4 na gifts para sa bonus star</td></tr>
+<tr><td>2. Into the Wilderness</td><td><b>Ang haligi ng ulap.</b> Isang hakbang ang usad nito bawat turn, at walang puwedeng mauna rito</td><td>Sa turn 12 bubukas ang labasan. Habang wala pa, umiwas sa chariots: gamitin ang buhangin at pabantayin si Joshua sa hulihan</td></tr>
+<tr><td>3. By the Sea</td><td><b>Ang bato at ang hangin.</b> Sa turn 9, lilipat ang haligi sa likuran ninyo at hindi na makakalapit ang mga Ehipsiyo. Pagkatapos, kailangang tumayo si Moses sa ★ na bato nang 3 turns</td><td>Tumawid sa buhangin papunta sa pampang bago kayo abutan, hintaying mahati ang dagat, saka tumawid</td></tr>
+<tr><td>4. Through the Sea</td><td><b>Mabatong lupa.</b> Hindi ito madadaanan ng chariots. Kasama rin ang mga pamilyang dumarating nang grupo-grupo, ang Cloud button at isang ★ na bato</td><td>Papasok ang mga pamilya sa turns 3, 6 at 9. Itawid ang lahat, tapos dalhin si Moses, pinakahuli, sa ★ na bato sa kabilang pampang</td></tr>
 </tbody></table></div>
 <ul>
-<li>2 ang bawas sa galaw ng buhangin at putik (3 para sa chariots). Hindi madadaanan ang bato, puno at bahay.</li>
-<li>Ilang turn munang naghihintay ang mga Ehipsiyo bago humabol. Samantalahin ang head start.</li>
-<li><b>Haligi ng Ulap:</b> hindi makagagalaw ang mga Ehipsiyo sa susunod nilang turn (2 beses bawat part sa Easy, 1 sa Hard). Gamitin ito kapag may nasa panganib.</li>
-<li>Sa <b>By the Sea</b>, dalhin muna si Moises sa ★ na bato. Saka lang mahahati ang dagat.</li>
+<li>2 ang bawas sa galaw ng buhangin (3 para sa chariots). Hindi madadaanan ang bato, puno at bahay.</li>
+<li>Ilang turn munang naghihintay ang mga Ehipsiyo bago humabol. Nasa chip sa itaas kung anong turn.</li>
+<li><b>Cloud</b> button (Part 4 lang): hindi makagagalaw ang mga Ehipsiyo sa susunod nilang turn (2 beses sa Easy, 1 sa Hard).</li>
 </ul>
 <h2>Chapter 2: Ang Labanan sa Amalek</h2>
 <p>Ngayon, lalaban na ang iyong mga tao. May <b>HP</b> (buhay), <b>Attack</b>, <b>Defense</b> at <b>Move</b> ang bawat mandirigma. Ang damage ay Attack bawas Defense (hindi bababa sa 1). Gumaganti ang tinamaan kung naaabot niya ang umatake.</p>
@@ -974,23 +1016,45 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </tbody></table></div>
 <p>Dapat mabuhay sina Joshua at Caleb sa bawat battle. Kapag may bumagsak sa kanila, talo ang battle.</p>
 <h3>Ang apat na battle</h3>
-<ol>
-<li><b>Ambush at Rephidim.</b> Inaatake ng mga Amalekita ang mga pamilya sa hulihan. Harangin sila nina Joshua at Caleb habang tumatakbo ang mga pamilya papunta sa berdeng labasan. <b>Bawat pamilyang maililigtas ay magiging mandirigma</b> sa susunod na tatlong battle (hindi bababa sa 2, hanggang 6), kaya napakahalaga ng battle na ito.</li>
-<li><b>The Valley of Rephidim.</b> Talunin ang lahat ng Amalekita. +2 Defense sa burol, pero 2 ang bawas sa galaw para umakyat.</li>
-<li><b>The Narrow Pass.</b> Hindi umaalis sa puwesto ang mga bantay (may dilaw na marka) sa likod ng pader na bato. Ipadala ang swordsmen sa axemen sa makikitid na daan, at ang axemen sa archers sa burol.</li>
-<li><b>The Hands of Moses.</b> Pagod ang iyong mga mandirigma sa simula: −2 Attack at −2 Defense. Dalhin sina <b>Aaron at Hur</b> sa tabi ni Moises sa burol. Kapag pareho na silang nasa tabi niya, gagaling ang bawat mandirigma at magkakaroon ng +2 Attack at +2 Defense. Saka talunin ang Amalekite Chief. Dapat ding mabuhay sina Aaron at Hur.</li>
-</ol>
+<div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>Bago sa mapa</th><th>Layunin</th></tr></thead><tbody>
+<tr><td>1. Ambush at Rephidim</td><td><b>Ang bukal.</b> Gumagaling nang 3 HP bawat turn ang mandirigmang katabi ng batong may tubig</td><td>Harangin ang raiders habang papunta ang mga pamilya sa berdeng labasan. Tatlong grupo silang darating. <b>Bawat pamilyang maililigtas ay magiging mandirigma</b> sa susunod na tatlong battle (hindi bababa sa 2, hanggang 6)</td></tr>
+<tr><td>2. The Valley of Rephidim</td><td><b>Hills.</b> +2 Defense, pero 2 ang bawas sa galaw para umakyat</td><td>Talunin ang lahat ng Amalekita. May darating pa hanggang turn 12</td></tr>
+<tr><td>3. The Narrow Pass</td><td><b>Guard posts.</b> Hindi umaalis sa puwang ng pader na bato ang mga bantay na may dilaw na marka hangga't hindi ka nila abot</td><td>Lumusot at talunin ang lahat. Sa turn 12, susugod ang lahat ng bantay</td></tr>
+<tr><td>4. The Hands of Moses</td><td><b>Ang burol ni Moses at ang bato.</b> Kasama rin ang bukal, hills at guard posts</td><td>Sa turn 3, bibigat ang mga kamay ni Moses: −2 Attack at −2 Defense. Papuntahin si Aaron o si Hur sa ★ na bato at pabalikin sa tabi ni Moses, at gagaling ang bawat mandirigma at magkakaroon ng +2 at +2. Saka kumapit hanggang paglubog ng araw, sa pagtatapos ng turn 12. Dapat ding mabuhay sina Aaron at Hur</td></tr>
+</tbody></table></div>
+<h2>Chapters 3 at 4: kasama na si Eleazar</h2>
+<p>Makalipas ang apatnapung taon, dalawang hari ang hinarap ng Israel. Mas malakas na ang iyong mga mandirigma, at ganoon din ang mga kalaban.</p>
+<ul>
+<li>Sumasama si <b>Eleazar na pari</b> simula Chapter 3, Battle 3. Gumagaling nang 3 HP bawat turn ang mga mandirigmang katabi niya. Sa kanyang <b>Trumpet</b> 🎺, may balik na 8 HP at +2 Attack sa isang turn ang bawat mandirigma (3 beses sa Easy, 2 sa Hard). Dapat siyang mabuhay.</li>
+</ul>
+<h2>Chapter 3: Si Sihon at ang mga Amoreo</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>Bago sa mapa</th><th>Layunin</th></tr></thead><tbody>
+<tr><td>1. Words of Peace</td><td><b>Fords.</b> Sa ford lang puwedeng tumawid ng ilog. 2 ang bawas sa galaw, at −2 Defense ang sinumang nakatayo roon</td><td>Iuwi ang messengers. Tatlong grupo silang darating, kaya panatilihing bukas ang dalawang ford. Bawat maililigtas ay may dalang mandirigma (hindi bababa sa 4, hanggang 6)</td></tr>
+<tr><td>2. Defend the Camp</td><td><b>Barricades.</b> Kailangan itong sirain o ikutan ng kalaban</td><td>Panatilihing ligtas ang mga pamilya hanggang matapos ang turn 12. Sa mga puwang lumaban</td></tr>
+<tr><td>3. The Battle of Jahaz</td><td><b>War tents.</b> May lumalabas na bagong kalaban kada ilang turn hangga't hindi nasisira ang tent</td><td>Gibain ang tents, tapos talunin si King Sihon na darating sa turn 12. Espada ang gamit niya, kaya archers ang ipadala</td></tr>
+<tr><td>4. The Gates of Heshbon</td><td><b>Walls at gates.</b> Kayang pumana ng archers sa ibabaw ng pader. Kasama rin ang fords, barricades at war tents</td><td>Dalhin si <b>Caleb</b> sa ★ na plaza ng lungsod: tawid sa sapa, lusot sa outer gate, sa barricade sa kalye at sa inner gate</td></tr>
+</tbody></table></div>
+<h2>Chapter 4: Si Og, ang higanteng hari ng Bashan</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Battle</th><th>Bago sa mapa</th><th>Layunin</th></tr></thead><tbody>
+<tr><td>1. The Road to Bashan</td><td><b>Gabi at beacons.</b> 3 tiles lang sa paligid ng iyong mga tao ang kita mo, at hindi mo maaatake ang hindi mo nakikita. Tapusin ang galaw sa tabi ng beacon para sindihan ito</td><td>Talunin ang lahat ng kawal. May sorpresa sa turn 9</td></tr>
+<tr><td>2. The Captains of Bashan</td><td><b>Oak woods.</b> Hindi tinatamaan ng pana ang nasa loob ng woods. 2 ang bawas sa galaw</td><td>Talunin ang tatlong captain. Darating ang ikatlo sa turn 12</td></tr>
+<tr><td>3. Fear Him Not</td><td><b>Banner posts.</b> Takot ang hukbo sa simula (−2 Attack, −2 Defense). Bawat banner na itataas ni Joshua o ni Caleb ay nagpapagaling sa mga mandirigma at nagbibigay ng +1 at +1</td><td>Itaas ang 3 banners, tapos talunin ang lahat ng kawal</td></tr>
+<tr><td>4. Og, the Giant King</td><td><b>Boulders.</b> Ipinapakita ng ✖ kung saan babagsak ang bato pagkatapos ng turn mo. Kasama rin ang gabi, beacons, woods at banners</td><td>Talunin si Og, na lalabas sa turn 10. Tinatamaan ng Giant Swing niya ang lahat ng katabi ng inaatake niya, at dahil sa iron armor niya, 40 HP lang ang nababawas sa kanya bawat turn</td></tr>
+</tbody></table></div>
+<p>Dapat mabuhay sa bawat battle sina Joshua, Caleb at Eleazar.</p>
 <h2>Tips para sa mas mataas na score</h2>
 <ul>
-<li>Para sa Hard ang hero stats sa itaas; sa Easy, dagdag na 6 HP sina Joshua at Caleb. Sa Battle 1, ang ikalawa at ikatlong star ay galing sa pagligtas ng hindi bababa sa 4 na pamilya, tapos lahat ng 6.</li>
+<li>Para sa Hard ang hero stats sa itaas; sa Easy, dagdag na 6 HP sina Joshua at Caleb. Sa Chapter 2, Battle 1, ang ikalawa at ikatlong star ay galing sa pagligtas ng hindi bababa sa 4 na pamilya, tapos lahat ng 6.</li>
 <li>Buksan ang ⚠ <b>Danger</b> bago gumalaw. Ligtas ang iyong mga tao kapag natapos ang turn sa labas ng pulang tiles.</li>
 <li>Hayaang lumapit ang kalaban. Mas malakas ang mandirigmang naghihintay sa burol at gumaganti kaysa sa sumusugod.</li>
 <li>Tapusin ang isang kalaban sa halip na tamaan nang kaunti ang marami. Hindi na makagaganti ang natalong kalaban.</li>
 <li>Ilagay si Caleb sa gitna ng linya, para mas maraming kasama ang makakuha ng Courage bonus.</li>
-<li>Sa Battle 4, huwag munang umatake hangga't hindi nakakarating sina Aaron at Hur kay Moises. Protektahan muna sila; saka lumaban.</li>
+<li>Sa Chapter 2, Battle 4, papuntahin na si Hur sa ★ na bato sa turns 1 at 2, bago bumigat ang mga kamay ni Moses. Manatili malapit sa burol at sa bukal hangga't hindi naibabalik ang bato.</li>
+<li>Itabi ang Trumpet para sa turn na karamihan sa mga mandirigma mo ay sugatan at sapat ang lapit para umatake.</li>
+<li>Sa mahahabang battle, huwag magmadali. May darating pang kalaban, kaya huwag maghiwa-hiwalay, ipahinga ang sugatan sa tabi ni Eleazar, at unahin ang bagong feature ng mapa (tents, beacons, banners).</li>
 </ul>
 <h2>Para sa VBS at Sunday School</h2>
-<p>Nagsisimula ang bawat bahagi sa kuwento mula sa Biblia, at nagtatapos ang Battle 4 sa pagtatayo ni Moises ng altar na <b>Yahweh Nissi</b>, "Ang PANGINOON ang aking Bandila" (Exodo 17:15). Pagkatapos maglaro, itanong: "Sino ba talaga ang nagpanalo sa labanan: ang espada ni Joshua, o ang PANGINOON?" English ang laro; naka-save ang progress sa device, kaya walang kailangang account.</p>
+<p>Nagsisimula ang bawat bahagi sa kuwento mula sa Biblia, at nagtatapos ang Chapter 2 sa pagtatayo ni Moses ng altar na <b>Yahweh Nissi</b>, "Ang PANGINOON ang aking Bandila" (Exodus 17:15). Pagkatapos maglaro, itanong: "Sino ba talaga ang nagpanalo sa labanan: ang espada ni Joshua, o ang PANGINOON?" Pagkatapos ng Chapter 4, basahin ang Deuteronomy 3:22 at itanong: "Ano ang higante mo ngayong linggo, at ano ang ipinangako ng Diyos sa iyo?" English ang laro; naka-save ang progress sa device, kaya walang kailangang account.</p>
 <div class="verse">“The LORD shall fight for you, and ye shall hold your peace.” (Exodus 14:14)</div>
 ''')
 G['bible-game-sa-vbs-at-sunday-school'] = ('''
