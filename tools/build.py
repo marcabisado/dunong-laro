@@ -382,7 +382,7 @@ TAC_EN = """<h2>About the game</h2>
 <ul><li>Tap one of your people, then tap a blue tile to move there. No diagonal moves. You can also use the arrow buttons and <b>Select</b> for exact placement.</li>
 <li>When everyone has moved, the enemy takes its turn. Red striped tiles show where the enemy can reach next.</li>
 <li><b>Every chapter</b> has 4 long parts or battles of at least 12 turns. Each one adds something new to the map, and the last one uses them all.</li>
-<li><b>Chapter 1</b> (no fighting): marked doors, the pillar of cloud, the rock and the east wind, and rocky ground that stops chariots. Bring everyone across the Red Sea without being caught.</li>
+<li><b>Chapter 1</b> (no fighting): marked doors, the cloud that covers you from the chariots, the rock and the east wind, and rocky ground that stops chariots. Bring everyone across the Red Sea without being caught.</li>
 <li><b>Chapter 2:</b> fighters have HP, Attack and Defense. Sword beats axe, axe beats archer, archer beats sword. Use the spring, the hills and the guard posts, and bring the stone to Moses so his hands stay up until sunset.</li>
 <li><b>Chapters 3 and 4:</b> river fords, barricades, war tents, city gates, night beacons, oak woods, banners and Og's boulders. Eleazar the priest heals and blows the Trumpet.</li>
 <li><b>Epilogue:</b> finish Chapter 4 to open the ending of the story.</li></ul>
@@ -403,7 +403,7 @@ TAC_TL = """<h2>Tungkol sa laro</h2>
 <ul><li>I-tap ang isa sa iyong mga tao, tapos i-tap ang asul na tile para pumunta roon. Bawal ang pahilis. Puwede ring gamitin ang arrow buttons at <b>Select</b> para eksakto ang puwesto.</li>
 <li>Kapag nakagalaw na ang lahat, kalaban naman ang gagalaw. Ipinapakita ng pulang guhit na tiles kung saan makakaabot ang kalaban.</li>
 <li><b>Bawat chapter</b> ay may 4 na mahabang part o battle na hindi bababa sa 12 turns. May bago sa mapa ang bawat isa, at pinagsasama ang lahat sa huli.</li>
-<li><b>Chapter 1</b> (walang labanan): marked doors, ang haligi ng ulap, ang bato at ang hanging silangan, at mabatong lupa na hindi madaanan ng chariots. Itawid ang lahat sa Red Sea nang walang nahuhuli.</li>
+<li><b>Chapter 1</b> (walang labanan): marked doors, ang ulap na panakip laban sa chariots, ang bato at ang hanging silangan, at mabatong lupa na hindi madaanan ng chariots. Itawid ang lahat sa Red Sea nang walang nahuhuli.</li>
 <li><b>Chapter 2:</b> may HP, Attack at Defense ang mga mandirigma. Panalo ang sword sa axe, ang axe sa archer, at ang archer sa sword. Gamitin ang bukal, ang hills at ang guard posts, at dalhin ang bato kay Moses para manatiling nakataas ang mga kamay niya hanggang paglubog ng araw.</li>
 <li><b>Chapters 3 at 4:</b> fords sa ilog, barricades, war tents, city gates, beacons sa gabi, oak woods, banners at ang boulders ni Og. Nagpapagaling at humihihip ng Trumpet si Eleazar na pari.</li>
 <li><b>Epilogue:</b> tapusin ang Chapter 4 para mabuksan ang wakas ng kuwento.</li></ul>
@@ -891,7 +891,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </tbody></table></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Part</th><th>New on the map</th><th>Goal</th></tr></thead><tbody>
 <tr><td>1. Leaving Egypt</td><td><b>Marked doors.</b> When a door's light comes on, end a move next to it to bring the family out. Moses must also visit Joseph's tomb</td><td>Nobody chases you, but you must bring everyone out before the turn limit (22 on Easy, 20 on Hard). The last door opens on turn 9. Pick up the 4 gifts for the bonus star</td></tr>
-<tr><td>2. Into the Wilderness</td><td><b>The pillar of cloud.</b> It moves one step each turn and nobody can walk ahead of it</td><td>The exit opens on turn 12. Until then, keep away from the chariots: use the sand and let Joshua guard the back</td></tr>
+<tr><td>2. Into the Wilderness</td><td><b>The cloud is a covering.</b> The white area around the pillar is under the cloud. Egyptians cannot enter it or catch anyone inside it. It moves every turn, and a dotted ring shows where it goes next</td><td>The chariots chase from the start and you cannot outrun them. End every turn with everyone under the cloud; anyone outside can be caught. Sheep fall behind in sand, so let Moses carry them and let Joshua block. The exit opens on turn 12. On Hard there is one more sheep</td></tr>
 <tr><td>3. By the Sea</td><td><b>The rock and the wind.</b> On turn 9 the pillar moves behind you and the Egyptians cannot come near. Then Moses must stand on the ★ rock for 3 turns</td><td>Cross the sand to the shore before the Egyptians reach you, wait for the sea to open, then cross</td></tr>
 <tr><td>4. Through the Sea</td><td><b>Rocky ground.</b> Chariots cannot cross it. Also families arriving in groups, the Cloud button and a ★ rock</td><td>Families enter on turns 3, 6 and 9. Bring everyone across, then bring Moses, last of all, to the ★ rock on the far shore</td></tr>
 </tbody></table></div>
@@ -991,7 +991,7 @@ G['paano-laruin-ang-shepherd-squad-tactics'] = ('''
 </tbody></table></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Part</th><th>Bago sa mapa</th><th>Layunin</th></tr></thead><tbody>
 <tr><td>1. Leaving Egypt</td><td><b>Marked doors.</b> Kapag umilaw ang pinto, tapusin ang galaw sa tabi nito para lumabas ang pamilya. Kailangan ding puntahan ni Moses ang libingan ni Joseph</td><td>Walang humahabol, pero kailangang mailabas ang lahat bago ang turn limit (22 sa Easy, 20 sa Hard). Sa turn 9 bubukas ang huling pinto. Kunin ang 4 na gifts para sa bonus star</td></tr>
-<tr><td>2. Into the Wilderness</td><td><b>Ang haligi ng ulap.</b> Isang hakbang ang usad nito bawat turn, at walang puwedeng mauna rito</td><td>Sa turn 12 bubukas ang labasan. Habang wala pa, umiwas sa chariots: gamitin ang buhangin at pabantayin si Joshua sa hulihan</td></tr>
+<tr><td>2. Into the Wilderness</td><td><b>Panakip ang ulap.</b> Nasa ilalim ng ulap ang puting bahagi sa paligid ng haligi. Hindi makakapasok doon ang mga Ehipsiyo, at wala silang mahuhuli sa loob. Gumagalaw ito bawat turn, at ipinapakita ng tuldok-tuldok na hugis kung saan ito susunod na pupunta</td><td>Humahabol na ang chariots sa simula pa lang, at hindi ninyo sila matatakbuhan. Tapusin ang bawat turn na nasa ilalim ng ulap ang lahat; puwedeng mahuli ang nasa labas. Naiiwan ang mga tupa sa buhangin, kaya ipabuhat sila kay Moses at ipaharang kay Joshua. Sa turn 12 bubukas ang labasan. Sa Hard, may isa pang tupa</td></tr>
 <tr><td>3. By the Sea</td><td><b>Ang bato at ang hangin.</b> Sa turn 9, lilipat ang haligi sa likuran ninyo at hindi na makakalapit ang mga Ehipsiyo. Pagkatapos, kailangang tumayo si Moses sa ★ na bato nang 3 turns</td><td>Tumawid sa buhangin papunta sa pampang bago kayo abutan, hintaying mahati ang dagat, saka tumawid</td></tr>
 <tr><td>4. Through the Sea</td><td><b>Mabatong lupa.</b> Hindi ito madadaanan ng chariots. Kasama rin ang mga pamilyang dumarating nang grupo-grupo, ang Cloud button at isang ★ na bato</td><td>Papasok ang mga pamilya sa turns 3, 6 at 9. Itawid ang lahat, tapos dalhin si Moses, pinakahuli, sa ★ na bato sa kabilang pampang</td></tr>
 </tbody></table></div>
