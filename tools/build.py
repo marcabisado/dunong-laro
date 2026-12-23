@@ -260,7 +260,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <section class="sec">{B('Shepherd Squad games for kids', 'Shepherd Squad games para sa mga bata', 'h2')}
 <div class="grid">
 <a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/card-640.jpg" alt="Shepherd Squad: Road to Zion title art" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
-<a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/training-camp/"><img src="/training-camp/card-640.jpg" alt="Shepherd Squad: Training Camp title art" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/tactics/"><img src="/tactics/card-640.jpg" alt="Shepherd Squad: Tactics game screen" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game in four chapters. Cross the Red Sea, then stand with Joshua and Caleb against Amalek, King Sihon and Og the giant king.', 'Turn-based Bible strategy game na may apat na chapter. Tumawid sa Red Sea, tapos tumayo kasama sina Joshua at Caleb laban kay Amalek, King Sihon at sa higanteng si Og.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
@@ -360,13 +360,16 @@ CAMP_TL = f"""<h2>Walong activity, apat na level bawat isa</h2>
 page('/training-camp/', 'Shepherd Squad: Training Camp | Free Bible Activities for Kids',
      'Free Bible activities from the Shepherd Squad VBS: crossword, word search, maze, spot the difference, coloring pages, memory match, verse builder and quiz, with levels for Primary, Middlers, Juniors and Teens.',
      f"""{crumb(('Dunong Laro', '/'), ('Training Camp', '/training-camp/'))}
+<a href="/training-camp/play/"><picture><source media="(max-width:700px)" srcset="/training-camp/card-640.jpg"><img src="/training-camp/card.jpg" alt="Shepherd Squad: Training Camp title art" width="880" height="495" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/training-camp/play/">▶ {T('Open Training Camp', 'Buksan ang Training Camp')}</a><a class="btn alt" href="/shepherd-squad/">{T('Play Road to Zion', 'Laruin ang Road to Zion')}</a></p>
 {B(CAMP_EN, CAMP_TL, 'article')}
 <section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
      hero=hero('Shepherd Squad: Training Camp', 'Shepherd Squad: Training Camp',
                'Bible puzzles, mazes and coloring pages from the Shepherd Squad VBS, with a level for every age from 4 to 16.',
                'Bible puzzles, mazes at coloring pages mula sa Shepherd Squad VBS, may level para sa bawat edad mula 4 hanggang 16.'),
+     og_image=SITE + '/training-camp/og.jpg',
      ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Shepherd Squad: Training Camp", "url": SITE + "/training-camp/",
+         "image": SITE + "/training-camp/og.jpg",
          "genre": ["Puzzle", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"], "applicationCategory": "Game",
          "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "typicalAgeRange": "4-16",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},

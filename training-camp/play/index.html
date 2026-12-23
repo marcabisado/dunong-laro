@@ -31,6 +31,11 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:6px 0 8px;color:var(--
 h2{font-size:22px;margin:22px 0 10px;color:var(--brown)}
 .hero{background:linear-gradient(135deg,#fff3cf,#ffe1a3);border:3px solid var(--brown);border-radius:20px;padding:18px 20px;box-shadow:0 6px 0 #c9a46a;position:relative;overflow:hidden}
 .hero p{margin:4px 0;max-width:40em}
+.hero.art{display:flex;gap:18px;align-items:center}
+.hero.art .hart{flex:none;width:44%;max-width:420px;height:auto;border-radius:14px;border:3px solid var(--brown);display:block}
+.hero.art>div{flex:1;min-width:0}
+@media (max-width:760px){.hero.art{display:block;padding:10px}.hero.art .hart{width:100%;max-width:none;margin-bottom:8px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .tag{display:inline-block;background:var(--brown);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
 .verse{background:#fff;border-left:6px solid var(--gold);border-radius:10px;padding:8px 14px;margin:10px 0;font-style:italic;max-width:46em}
 .verse b{display:block;font-style:normal;font-size:13px;color:var(--brown);text-align:right}
@@ -833,12 +838,14 @@ function renderHome(){
  document.title = 'Shepherd Squad: Training Camp | Dunong Laro';
  const day = DAYS[S.day];
  $('#app').innerHTML = `
- <section class="hero">
-  <span class="tag">🐑 Shepherd Squad</span>
-  <h1>Training Camp</h1>
+ <section class="hero art">
+  <img class="hart" src="../title-640.jpg" srcset="../title-640.jpg 640w, ../title.jpg 1280w" sizes="(max-width:760px) 100vw, 420px" width="1280" height="720" alt="Shepherd Squad: Training Camp">
+  <div>
+  <h1 class="sr">Shepherd Squad: Training Camp</h1>
   ${T('<p>Bible activities from the Shepherd Squad VBS: puzzles, mazes, coloring and more. Each activity has a level for every age group.</p>',
       '<p>Bible activities mula sa Shepherd Squad VBS: puzzles, mazes, coloring at iba pa. May level ang bawat activity para sa bawat age group.</p>')}
   <div class="verse">${esc(THEME_VERSE.text)}<b>${THEME_VERSE.ref}</b></div>
+  </div>
  </section>
  <h2>1. ${T('Who is playing?', 'Sino ang maglalaro?')}</h2>
  <div class="chips" id="grp">${GROUPS.map(g => `<button type="button" class="chip" data-g="${g.id}" aria-pressed="${S.group === g.id}"><span class="ic">${g.icon}</span><span>${g.name}<small>${g.ages} ${T('years old', 'taong gulang')}</small></span></button>`).join('')}</div>
