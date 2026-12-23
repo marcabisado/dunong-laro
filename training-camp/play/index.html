@@ -129,7 +129,8 @@ h2{font-size:22px;margin:22px 0 10px;color:var(--brown)}
 .mazewrap{display:flex;flex-direction:column;align-items:center;gap:10px}
 .mazewrap canvas{max-width:100%;touch-action:none;border-radius:12px;display:block}
 .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:6px}
-.dpad button{border:3px solid var(--brown);background:var(--gold);border-radius:14px;font-size:24px;box-shadow:0 3px 0 #a8770f}
+.dpad button{border:3px solid var(--brown);background:var(--gold);border-radius:14px;font-size:24px;box-shadow:0 3px 0 #a8770f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dpad button:active{transform:translateY(2px);box-shadow:0 1px 0 #a8770f}
 .dpad .u{grid-column:2}.dpad .l{grid-column:1;grid-row:2}.dpad .d{grid-column:2;grid-row:2}.dpad .r{grid-column:3;grid-row:2}
 /* coloring */
 .cwrap{display:flex;gap:12px;flex-wrap:wrap}
@@ -234,7 +235,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 max(3vw,12px) 20px;font-size:14p
  /* maze */
  .mazewrap{gap:8px}
  .dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,50px);gap:5px}
- @media(max-height:780px){.dpad{grid-template-columns:repeat(4,58px);grid-template-rows:50px;gap:6px}.dpad .l{grid-column:1;grid-row:1}.dpad .u{grid-column:2;grid-row:1}.dpad .d{grid-column:3;grid-row:1}.dpad .r{grid-column:4;grid-row:1}}
+ @media(max-height:780px){.dpad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,44px)}}
  /* match */
  .mgrid{gap:7px}
  .mcardx{aspect-ratio:5/6}
@@ -1073,16 +1074,28 @@ IMPL.maze = ctx => {
   if (items.has(pos)){ items.delete(pos); got++; SFX.ok(); $('#mzItems').textContent = itemE + ' ' + got + '/' + nItems; }
   if (pos === goal){ if (got < nItems){ toast(t(`Collect all ${itemE} first!`, `Kunin muna lahat ng ${itemE}!`)); } else { draw(); finish(); return false; } }
   return true; }
- function glide(k){ if (!step(k)){ draw(); return; } let guard = 0;
-  while (guard++ < 60){ const exits = [0, 1, 2, 3].filter(j => open[pos][j] && j !== (k + 2) % 4); if (exits.length !== 1 || items.has(pos) || pos === goal) break; k = exits[0]; if (!step(k)) break; }
+ // arrows and keys: one step at a time, so the sheep goes exactly where it is told
+ function walk(k){ step(k); draw(); }
+ // swipe: run straight ahead, and stop at a wall, a side opening, an item or the goal (never around a corner)
+ function glide(k){ let guard = 0, n0 = got;
+  while (guard++ < 40 && step(k)){ if (got !== n0 || pos === goal || open[pos][(k + 1) % 4] || open[pos][(k + 3) % 4]) break; }
   draw(); }
  let finished = false;
- function finish(){ if (finished) return; finished = true; clearInterval(timerI); const secs = (Date.now() - t0) / 1000, par = W * H * .35;
+ function finish(){ if (finished) return; finished = true; clearInterval(timerI); const secs = (Date.now() - t0) / 1000, par = W * H * .5;
   ctx.done(L <= 1 ? 3 : secs <= par ? 3 : secs <= par * 2 ? 2 : 1, T(`Time: ${Math.round(secs)} seconds · Steps: ${moves}`, `Oras: ${Math.round(secs)} segundo · Hakbang: ${moves}`)); }
  const keyMap = {ArrowUp:0, KeyW:0, ArrowRight:1, KeyD:1, ArrowDown:2, KeyS:2, ArrowLeft:3, KeyA:3};
- const onKey = e => { if (finished || $('#modal').classList.contains('show')) return; const k = keyMap[e.code]; if (k !== undefined){ e.preventDefault(); glide(k); } };
+ const onKey = e => { if (finished || $('#modal').classList.contains('show')) return; const k = keyMap[e.code]; if (k !== undefined){ e.preventDefault(); walk(k); } };
  window.addEventListener('keydown', onKey);
- [['u', 0], ['r', 1], ['d', 2], ['l', 3]].forEach(([c, k]) => $('.dpad .' + c, box).onclick = () => !finished && glide(k));
+ // tap = one step; hold = keep walking
+ let holdT = null, holdI = null;
+ const stopHold = () => { clearTimeout(holdT); clearInterval(holdI); holdT = holdI = null; };
+ [['u', 0], ['r', 1], ['d', 2], ['l', 3]].forEach(([c, k]) => { const b = $('.dpad .' + c, box);
+  b.addEventListener('pointerdown', e => { e.preventDefault(); stopHold(); if (finished) return; walk(k);
+   holdT = setTimeout(() => { holdI = setInterval(() => { if (finished || $('#modal').classList.contains('show')){ stopHold(); return; } walk(k); }, 140); }, 320); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stopHold));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('click', e => { if (e.detail === 0 && !finished) walk(k); }); // keyboard (Enter or Space on the button)
+ });
  let drag = false, sx = 0, sy = 0, dragMoved = false;
  cv.addEventListener('pointerdown', e => { drag = true; dragMoved = false; sx = e.clientX; sy = e.clientY; cv.setPointerCapture(e.pointerId); });
  cv.addEventListener('pointermove', e => { if (!drag || finished) return; const r = cv.getBoundingClientRect(); const cx = Math.floor((e.clientX - r.left - pad) / cs), cy = Math.floor((e.clientY - r.top - pad) / cs);
@@ -1091,7 +1104,7 @@ IMPL.maze = ctx => {
  $('#mzNew').onclick = () => route();
  const onResize = () => size(); window.addEventListener('resize', onResize);
  size();
- return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); clearInterval(timerI); };
+ return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); clearInterval(timerI); stopHold(); };
 };
 
 // ===== Coloring Pages =====
