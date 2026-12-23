@@ -188,7 +188,7 @@ GUIDE_FIRST = {
 MANIFEST = '<link rel="manifest" href="/manifest.webmanifest">'
 GAME_PATHS = {'/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/', '/pa-quiz/'}
 
-def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.png'):
+def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.jpg'):
     url = SITE + path
     head = f'''<!DOCTYPE html>
 <html lang="fil" data-lang="tl">
@@ -259,7 +259,7 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 </section>
 <section class="sec">{B('Shepherd Squad games for kids', 'Shepherd Squad games para sa mga bata', 'h2')}
 <div class="grid">
-<a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/card-640.jpg" alt="Shepherd Squad: Road to Zion game screen" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/shepherd-squad/"><img src="/shepherd-squad/card-640.jpg" alt="Shepherd Squad: Road to Zion title art" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Road to Zion</h2>{B('Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. A shared leaderboard makes daily, weekly and monthly prizes easy.', 'Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion. May shared leaderboard para sa daily, weekly at monthly prizes.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/training-camp/"><div style="aspect-ratio:16/9;border-radius:10px;background:#ffe1a3;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,56px);gap:10px">✏️🔍🌀🖍️</div><h2>Shepherd Squad: Training Camp</h2>{B('Crossword, word search, maze, spot the difference, coloring pages and more, with a level for Primary, Middlers, Juniors and Teens.', 'Crossword, word search, maze, spot the difference, coloring pages at iba pa, may level para sa Primary, Middlers, Juniors at Teens.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/tactics/"><img src="/tactics/card-640.jpg" alt="Shepherd Squad: Tactics game screen" width="640" height="360" loading="lazy"><h2>Shepherd Squad: Tactics</h2>{B('A turn-based Bible strategy game in four chapters. Cross the Red Sea, then stand with Joshua and Caleb against Amalek, King Sihon and Og the giant king.', 'Turn-based Bible strategy game na may apat na chapter. Tumawid sa Red Sea, tapos tumayo kasama sina Joshua at Caleb laban kay Amalek, King Sihon at sa higanteng si Og.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
@@ -320,7 +320,7 @@ page('/shepherd-squad/', 'Shepherd Squad: Road to Zion | Free Bible Running Game
                'A free Bible running game. Run, jump and follow the Good Shepherd all the way to Spiritual Zion.',
                'Libreng Bible running game. Tumakbo, tumalon at sundan ang Good Shepherd hanggang Spiritual Zion.'),
      ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Shepherd Squad: Road to Zion", "url": SITE + "/shepherd-squad/",
-         "image": SITE + "/shepherd-squad/og.png", "genre": ["Running game", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"],
+         "image": SITE + "/shepherd-squad/og.jpg", "genre": ["Running game", "Bible game", "Educational"], "gamePlatform": ["Web browser", "Mobile", "Tablet"],
          "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": ["en", "fil"],
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
          "description": "A free Bible running game: run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion.",
