@@ -159,6 +159,10 @@ GUIDES = [
      'Safe Online Games for Kids: A Guide for Parents and Teachers', 'Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher',
      'Practical reminders about screen time, names on the leaderboard and playing safely.',
      'Praktikal na paalala tungkol sa screen time, pangalan sa leaderboard at paglalaro nang ligtas.'),
+    ('love-of-god-youth-night-bible-games',
+     'Love of God Youth Night: A Ready Bible Games Program', 'Love of God Youth Night: Ready na Program ng Bible Games',
+     'A ready 90-minute youth night program: Sword Drill with love verses, Sino Ako? about friends in the Bible, and Bible Bakbakan with a church survey. Safe for all ages.',
+     'Ready na 90-minutong program para sa youth night: Sword Drill gamit ang love verses, Sino Ako? tungkol sa magkaibigan sa Biblia, at Bible Bakbakan gamit ang church survey. Ligtas para sa lahat ng edad.'),
 ]
 
 
@@ -171,6 +175,7 @@ GUIDE_HERO = {
 
 # Under "More guides", this guide's card comes first: slug -> related slug
 GUIDE_FIRST = {
+    'love-of-god-youth-night-bible-games': 'paano-maglaro-ng-bible-family-feud',
     'paano-maglaro-ng-bible-games-solo-mode': 'paano-gamitin-ang-phone-remote-sa-bible-games',
     'paano-gamitin-ang-phone-remote-sa-bible-games': 'paano-maglaro-ng-bible-games-solo-mode',
     'paano-gamitin-ang-bible-pa-quiz': 'paano-dumami-ang-comments-sa-church-fb-group',
@@ -1928,6 +1933,91 @@ G['bible-tanong-ng-araw-posting-plan'] = ('''
 <h2>Pagsubaybay</h2>
 <p>Naaalala ng Pa-Quiz sa device mo kung aling tanong ang nai-post mo na, kaya hindi ka mauulit. Kung dalawang leader ang nagsasalitan sa pag-post, pag-usapan kung sino ang magpo-post sa aling araw.</p>
 <div class="verse">“Thy word is a lamp unto my feet, and a light unto my path.” (Psalm 119:105)</div>
+''')
+G['love-of-god-youth-night-bible-games'] = ('''
+<p>For a Love of God Youth Night, keep the focus on <b>God’s love</b> and on friendship, not on couples. A simple plan is 90 minutes with three free Bible games: a <b>Sword Drill</b> with love verses, <b>Bible Sino Ako?</b> about friends in the Bible, and <b>Bible Bakbakan</b> with answers from your own church. Every game is team-based, so kids, teens and adults can join.</p>
+<p><a class="btn" href="/bakbakan/">▶ Open Bible Bakbakan</a><a class="btn alt" href="/sinoako/">Bible Sino Ako?</a></p>
+<div class="verse">“We love him, because he first loved us.” (1 John 4:19)</div>
+<h2>A 90-minute program</h2>
+<table><thead><tr><th>Time</th><th>Part</th><th>What happens</th></tr></thead><tbody>
+<tr><td>0:00</td><td>Welcome</td><td>Prayer, a short song, and form mixed teams (ages and groups mixed).</td></tr>
+<tr><td>0:10</td><td>Sword Drill: love verses</td><td>15 minutes on the <a href="/quizbee/">Bible Quiz Bee</a> board.</td></tr>
+<tr><td>0:25</td><td>Sino Ako?: friends in the Bible</td><td>20 minutes, 5 to 10 questions.</td></tr>
+<tr><td>0:45</td><td>Bible Bakbakan</td><td>25 minutes, 4 rounds, with answers from your church survey.</td></tr>
+<tr><td>1:10</td><td>Short message</td><td>15 minutes on God’s love (John 3:16; John 15:13).</td></tr>
+<tr><td>1:25</td><td>Closing</td><td>Prayer, prizes for the winning team, snacks.</td></tr>
+</tbody></table>
+<h2>1. Sword Drill with love verses</h2>
+<p>Use the commands from the <a href="/guides/sword-drill-sa-church/">Sword Drill guide</a> (“Attention!”, “Draw swords!”, “Charge!”). Use these references:</p>
+<ul><li>John 3:16</li><li>John 13:34</li><li>John 15:13</li><li>Romans 5:8</li><li>1 Corinthians 13:4</li><li>1 John 4:7</li><li>1 John 4:19</li></ul>
+<p>After each verse is read, ask one quick question: “What does this verse say about how God loves us?”</p>
+<h2>2. Sino Ako?: friends in the Bible</h2>
+<p>In <a href="/sinoako/play/">Bible Sino Ako?</a>, press <b>Make your own</b> in step 2 and type the answer and 5 clues, from hardest to easiest. Here is one ready example:</p>
+<div class="box"><b>Answer: Jonathan</b> (1 Samuel 14; 18:1–4; 20)<ol>
+<li>I was the son of a king, but I never became king.</li>
+<li>I climbed a cliff with my armor-bearer to fight the Philistines.</li>
+<li>I gave my friend my robe, my sword, my bow and my belt.</li>
+<li>I shot arrows in a field to warn my friend to run away.</li>
+<li>I was David’s best friend.</li></ol></div>
+<p>More friends and helpers to write about: <b>Ruth</b> and Naomi (Ruth 1:16), <b>Barnabas</b>, who stood up for Paul (Acts 9:27), <b>Dorcas</b>, who made clothes for widows (Acts 9:36–39), and the <b>Good Samaritan</b> (Luke 10:30–37).</p>
+<h2>3. Bible Bakbakan with your church’s answers</h2>
+<p>A week before, make a survey in <a href="/bakbakan/">Bible Bakbakan</a> and send the link to your youth group chat. After 20 or more answers, add the top 8 to your game. Survey questions that fit the night:</p>
+<ul><li>Name a way to show God’s love to a friend.</li>
+<li>Name a Bible person who showed love to others.</li>
+<li>Name something a good friend does.</li>
+<li>Name a Bible verse about love (book name is enough).</li></ul>
+<p>See the <a href="/guides/paano-maglaro-ng-bible-family-feud/">Bible Family Feud guide</a> for the full rules, scoring and Fast Money.</p>
+<h2>Keep it safe and right for all ages</h2>
+<ul><li>Play in teams. Skip games that pair boys and girls as couples, and skip dares.</li>
+<li>Have adult leaders in the room, and tell parents when the night starts and ends.</li>
+<li>Make it a night for everyone, including those who are single, new or shy. The point is God’s love and good friendships.</li>
+<li>If you post photos, ask permission first, and use first names only.</li></ul>
+<h2>Bible references</h2>
+<ul><li>John 3:16; John 13:34; John 15:13; Romans 5:8</li><li>1 Corinthians 13:4–7; 1 John 4:7; 1 John 4:19</li><li>1 Samuel 18:1–4; 1 Samuel 20; Ruth 1:16; Acts 9:27; Acts 9:36–39; Luke 10:30–37</li></ul>
+<p><small>Last checked: December 23, 2026. Verses quoted from the King James Version.</small></p>
+<div class="verse">“A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.” (John 13:34)</div>
+''', '''
+<p>Sa Love of God Youth Night, gawing sentro ang <b>pag-ibig ng Diyos</b> at ang pagkakaibigan, hindi ang couples. Simpleng plano: 90 minuto na may tatlong libreng Bible game, ang <b>Sword Drill</b> gamit ang love verses, ang <b>Bible Sino Ako?</b> tungkol sa magkaibigan sa Biblia, at ang <b>Bible Bakbakan</b> na ang sagot ay galing sa sarili ninyong church. Pang-team ang lahat ng laro, kaya puwedeng sumali ang kids, teens at adults.</p>
+<p><a class="btn" href="/bakbakan/">▶ Buksan ang Bible Bakbakan</a><a class="btn alt" href="/sinoako/">Bible Sino Ako?</a></p>
+<div class="verse">“We love him, because he first loved us.” (1 John 4:19)</div>
+<h2>90-minutong program</h2>
+<table><thead><tr><th>Oras</th><th>Bahagi</th><th>Ano ang gagawin</th></tr></thead><tbody>
+<tr><td>0:00</td><td>Pagbati</td><td>Panalangin, maikling kanta, at pagbuo ng teams (halo-halo ang edad at grupo).</td></tr>
+<tr><td>0:10</td><td>Sword Drill: love verses</td><td>15 minuto gamit ang <a href="/quizbee/">Bible Quiz Bee</a> board.</td></tr>
+<tr><td>0:25</td><td>Sino Ako?: magkaibigan sa Biblia</td><td>20 minuto, 5 hanggang 10 tanong.</td></tr>
+<tr><td>0:45</td><td>Bible Bakbakan</td><td>25 minuto, 4 na round, gamit ang sagot mula sa church survey ninyo.</td></tr>
+<tr><td>1:10</td><td>Maikling mensahe</td><td>15 minuto tungkol sa pag-ibig ng Diyos (John 3:16; John 15:13).</td></tr>
+<tr><td>1:25</td><td>Pagtatapos</td><td>Panalangin, prize para sa nanalong team, at merienda.</td></tr>
+</tbody></table>
+<h2>1. Sword Drill gamit ang love verses</h2>
+<p>Gamitin ang commands sa <a href="/guides/sword-drill-sa-church/">Sword Drill guide</a> (“Attention!”, “Draw swords!”, “Charge!”). Gamitin ang mga reference na ito:</p>
+<ul><li>John 3:16</li><li>John 13:34</li><li>John 15:13</li><li>Romans 5:8</li><li>1 Corinthians 13:4</li><li>1 John 4:7</li><li>1 John 4:19</li></ul>
+<p>Pagkabasa ng bawat talata, magtanong ng isang mabilis na tanong: “Ano ang sinasabi ng talatang ito tungkol sa pag-ibig ng Diyos sa atin?”</p>
+<h2>2. Sino Ako?: magkaibigan sa Biblia</h2>
+<p>Sa <a href="/sinoako/play/">Bible Sino Ako?</a>, pindutin ang <b>Make your own</b> sa step 2 at i-type ang sagot at 5 clue, mula pinakamahirap hanggang pinakamadali. Narito ang isang ready na halimbawa:</p>
+<div class="box"><b>Sagot: Jonathan</b> (1 Samuel 14; 18:1–4; 20)<ol>
+<li>Anak ako ng hari, pero hindi ako naging hari.</li>
+<li>Inakyat ko ang isang bangin kasama ang armor-bearer ko para labanan ang mga Filisteo.</li>
+<li>Ibinigay ko sa kaibigan ko ang robe, espada, pana at sinturon ko.</li>
+<li>Pumana ako ng palaso sa bukid para babalaan ang kaibigan ko na tumakas.</li>
+<li>Ako ang matalik na kaibigan ni David.</li></ol></div>
+<p>Iba pang magkaibigan at matulungin na puwedeng gawan ng clues: si <b>Ruth</b> at si Naomi (Ruth 1:16), si <b>Barnabas</b> na nagtanggol kay Paul (Acts 9:27), si <b>Dorcas</b> na nagtahi ng damit para sa mga balo (Acts 9:36–39), at ang <b>Good Samaritan</b> (Luke 10:30–37).</p>
+<h2>3. Bible Bakbakan gamit ang sagot ng church ninyo</h2>
+<p>Isang linggo bago ang event, gumawa ng survey sa <a href="/bakbakan/">Bible Bakbakan</a> at i-send ang link sa youth group chat ninyo. Kapag may 20 o higit pang sagot, idagdag ang top 8 sa laro. Survey questions na bagay sa gabi:</p>
+<ul><li>Magbigay ng paraan para ipakita ang pag-ibig ng Diyos sa kaibigan.</li>
+<li>Magbigay ng tao sa Biblia na nagpakita ng pag-ibig sa kapwa.</li>
+<li>Ano ang ginagawa ng isang mabuting kaibigan?</li>
+<li>Magbigay ng Bible verse tungkol sa pag-ibig (sapat na ang pangalan ng book).</li></ul>
+<p>Basahin ang <a href="/guides/paano-maglaro-ng-bible-family-feud/">Bible Family Feud guide</a> para sa buong rules, scoring at Fast Money.</p>
+<h2>Ligtas at angkop sa lahat ng edad</h2>
+<ul><li>Maglaro nang pa-team. Iwasan ang laro na nagpapares sa lalaki at babae bilang couple, at iwasan ang dares.</li>
+<li>Siguraduhing may adult leaders sa loob, at sabihan ang mga magulang kung anong oras magsisimula at matatapos.</li>
+<li>Gawin itong gabi para sa lahat, kasama ang single, bago o mahiyain. Ang punto ay ang pag-ibig ng Diyos at mabuting pagkakaibigan.</li>
+<li>Kung magpo-post ng photos, magpaalam muna, at first name lang ang gamitin.</li></ul>
+<h2>Bible references</h2>
+<ul><li>John 3:16; John 13:34; John 15:13; Romans 5:8</li><li>1 Corinthians 13:4–7; 1 John 4:7; 1 John 4:19</li><li>1 Samuel 18:1–4; 1 Samuel 20; Ruth 1:16; Acts 9:27; Acts 9:36–39; Luke 10:30–37</li></ul>
+<p><small>Huling na-check: December 23, 2026. Ang mga talata ay mula sa King James Version.</small></p>
+<div class="verse">“A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.” (John 13:34)</div>
 ''')
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
