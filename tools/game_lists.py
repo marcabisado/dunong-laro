@@ -284,9 +284,9 @@ def build(sg):
     def list_page(p, L):
         btn = p['buttons'] or [('/#bible-games', '▶ Open the free Bible games', '▶ Buksan ang libreng Bible games'), (f'/guides/{HUB_SLUG}/', 'All Top 15 lists', 'Lahat ng Top 15 list')]
         h = p['intro'][L]
+        h += f'<h2>{("The 15 games", "Ang 15 laro")[L]}</h2>' + toc(p['games'], L)
         h += '<p>' + ''.join(f'<a class="btn{" alt" if i else ""}" href="{b[0]}">{b[1 + L]}</a>' for i, b in enumerate(btn)) + '</p>'
         h += sg.print_tools(L, False)
-        h += f'<h2>{("The 15 games", "Ang 15 laro")[L]}</h2>' + toc(p['games'], L)
         h += ''.join(game(k, i + 1, L, p['notes'].get(k)) for i, k in enumerate(p['games']))
         h += table(p['table'], L)
         h += f'<h2>{("Tips for the host", "Tips para sa host")[L]}</h2><ul>' + ''.join(f'<li>{E(t[L])}</li>' for t in p['tips']) + '</ul>'

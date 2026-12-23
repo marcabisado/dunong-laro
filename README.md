@@ -51,6 +51,16 @@ Eleven more guides, written by `tools/game_lists.py` from the game catalog in `t
 - Question pages have **Print with answers** and **Print without answers** (`print_tools()` in `search_guides.py`; script `PRINT_JS` and the `@media print` rules in `build.py`). Printing hides the menus and footers, opens the hidden answers, and prints only the language on screen. "Without answers" adds `html.noans`.
 - Every quiz and Sino Ako? question on these pages has a link `/pa-quiz/play/#tanong=<id>` that opens that exact question in Bible Pa-Quiz, ready to share. The ids are worked out when `build.py` runs, with the same hash and rules as `pa-quiz/play/paquiz.js` (see `NODE` in `search_guides.py`). **If the way Pa-Quiz makes ids changes, change it in both places.** Pa-Quiz reads `#tanong=` next to `#sagot=`.
 
+## Layout pass (Dec 24, 2026)
+
+Done after comparing the site with Bibliaon, Ministry-To-Children and TeamBuilding.com on a phone. All of it is in `tools/build.py` (the hand-written play pages have their own headers and were not changed).
+
+- **Home page, first screen:** a short line, two buttons (Maglaro ngayon, Top 15 games) and a grid of the nine games (`HOME_QUICK`, `.quick`). Each game folder has `thumb.jpg`, its title art at 256x144; make one for a new game and add it to `HOME_QUICK`.
+- **Menu:** up to 820 px wide it is a ☰ button that opens a two-column list (`.menu-btn`, `.top.open`); from 821 to 1499 px the links sit on a second row; wider, one row. Without JavaScript the links simply show (`html.js` is set by the language script).
+- **Guides (`slim` hero):** the breadcrumb, title and the guide's own "Last checked" date are in a shorter green block; on phones the blurb is hidden there because the article starts with the same idea.
+- **Related guides:** a guide or a game page shows 6 cards (`guide_cards(..., limit=6)`: the related ones first, then the same section) and an "All guides" button. The home page shows up to 6 per section with a "see all" button.
+- **Top 15 lists:** the jump list comes right after the intro.
+
 ## English and Tagalog
 
 Every page and the game have an English | Tagalog switch. Pages hold both texts (`class="l-en"` / `class="l-tl"`; in `build.py`, `T()` for inline text and `B()` for blocks) and CSS shows one. The choice is kept in `localStorage` as `dunongLaroLang` (default Tagalog) and shared between the pages and the game, even inside the frame. In the game, `TX(en, tl)` picks the text for instructions, buttons and messages; the story, lessons and Bible verses stay in English.

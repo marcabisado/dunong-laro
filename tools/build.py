@@ -81,6 +81,18 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--acd)}d
 .gm .why{border-left:4px solid var(--gold);padding-left:10px;color:var(--soft)}.gm .app{font-weight:600}
 .toc{columns:2 16em;column-gap:28px;padding-left:1.4em}.toc li{break-inside:avoid;margin:3px 0}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+.menu-btn{display:none;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer}
+.top{flex-wrap:wrap}
+@media(max-width:1499px){.top nav{order:3;width:100%;margin-left:0;flex-wrap:wrap;gap:4px 18px;overflow:visible;padding-bottom:0}.top .lang{margin-left:auto}}
+@media(max-width:820px){.top{gap:8px;padding:10px 12px}html.js .menu-btn{display:inline-flex;align-items:center;gap:6px;order:2}html.js .top .lang{margin-left:auto;order:1}html.js .top nav{display:none}html.js .top.open nav{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border-top:1px solid var(--line);margin-top:4px}html.js .top.open nav a{padding:12px 4px;border-bottom:1px solid var(--line);white-space:normal;font-size:16px}}
+@media(max-width:480px){.menu-btn span{display:none}.menu-btn{padding:6px 11px}.top .lang button{padding:6px 8px;font-size:13px}.top>a{font-size:15px;gap:6px}.hero .cta{display:flex;gap:8px}.hero .cta .btn{font-size:15px;padding:11px 8px;margin:0;flex:1 1 auto;text-align:center;white-space:nowrap}}
+@media(max-width:345px){.top>a{font-size:0;gap:0}}
+.hero.slim{padding:18px max(5vw,16px) 56px}.hero.slim h1{font-size:clamp(27px,4.4vw,42px);margin:4px 0 8px}.hero.slim p{font-size:17px}.hero .crumb{margin:0 0 4px}.hero .upd{display:block;margin-top:8px}
+@media(max-width:640px){.hero.slim p{display:none}.hero{padding-top:22px}}
+.hero .cta{margin-top:14px}.hero .cta .btn{font-size:17px;padding:11px 18px}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none;max-width:1100px}
+.quick a{display:block;text-decoration:none;color:#1f2a14;font-size:13px;font-weight:700;line-height:1.2;text-align:center}.quick img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;margin-bottom:3px;background:#1d1408;box-shadow:0 4px 10px -6px rgba(0,0,0,.6)}
+.more{margin-top:16px}
 @media print{.top,.dfol,.dfam,.dbar,footer,.crumb,.noprint,.lang,article~.sec,.hero small{display:none!important}.hero{background:none;padding:0 0 8px}h1{font-size:26px}.hero p{font-size:14px}main{margin:0;padding:0}body{font-size:12.5pt;line-height:1.4}article{max-width:none}.box,.gm,.ql li,tr{break-inside:avoid}.box,.gm{box-shadow:none;border-color:#999;background:none}a{color:inherit;text-decoration:none}.btn{display:none}html.noans .ans,html.noans details,html.noans ol.fa{display:none!important}details>summary{display:none}}
 html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
@@ -104,7 +116,7 @@ def B(en, tl, tag='div'):
 
 
 LANG_HEAD = ("<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}"
-             "if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>")
+             "if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l);document.documentElement.classList.add('js')})()</script>")
 PRINT_JS = """<script>(function(){var r=document.documentElement,open=[];
 document.querySelectorAll('[data-print]').forEach(function(b){b.onclick=function(){r.classList.toggle('noans',b.dataset.print==='0');window.print()}});
 window.addEventListener('beforeprint',function(){open=[];document.querySelectorAll('details').forEach(function(d){if(!d.open&&d.offsetParent!==null){d.open=true;open.push(d)}})});
@@ -112,8 +124,10 @@ window.addEventListener('afterprint',function(){open.forEach(function(d){d.open=
 LANG_JS = """<script>(function(){var r=document.documentElement;function set(l){r.setAttribute('data-lang',l);
 try{localStorage.setItem('dunongLaroLang',l)}catch(e){}document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)})}
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.lang)}});set(r.getAttribute('data-lang')||'tl');
-window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.newValue==='en'||e.newValue==='tl'))set(e.newValue)})})()</script>"""
+window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.newValue==='en'||e.newValue==='tl'))set(e.newValue)});
+var mb=document.querySelector('.menu-btn'),tp=document.querySelector('.top');if(mb&&tp){mb.onclick=function(){var o=tp.classList.toggle('open');mb.setAttribute('aria-expanded',o)}}})()</script>"""
 
+import re
 import search_guides  # the guides written for Google searches; their question lists come from the games' banks
 
 # (slug, English title, Tagalog title, English blurb, Tagalog blurb)
@@ -222,7 +236,7 @@ GUIDE_FIRST.update(search_guides.RELATED)  # a slug or a list of slugs
 MANIFEST = '<link rel="manifest" href="/manifest.webmanifest">'
 GAME_PATHS = {'/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/', '/pa-quiz/'}
 
-def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.jpg'):
+def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.jpg', slim=False):
     url = SITE + path
     head = f'''<!DOCTYPE html>
 <html lang="fil" data-lang="tl">
@@ -244,9 +258,9 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30">Dunong Laro</a><nav><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/sinoako/">Bible Sino Ako?</a><a href="/pa-quiz/">Bible Pa-Quiz</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30">Dunong Laro</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰ <span>Menu</span></button><nav id="nav"><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/sinoako/">Bible Sino Ako?</a><a href="/pa-quiz/">Bible Pa-Quiz</a><a href="/guides/top-15-church-games/">Top 15 Games</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></header>
 '''
-    hero_html = f'<section class="hero">{hero}</section>\n' if hero else ''
+    hero_html = f'<section class="hero{" slim" if slim else ""}">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
 {FAMILY}
 {LANG_JS}
@@ -261,16 +275,25 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
         f.write(head + hero_html + '<main><div class="wrap">\n' + body + '\n</div></main>\n' + foot)
 
 
-def guide_cards(skip=None, first=None, only=None):
-    """Guide cards. first: slugs to show first (default: GUIDE_FIRST of the page). only: a section of the Guides page."""
+def guide_cards(skip=None, first=None, only=None, limit=None):
+    """Guide cards. first: slugs to show first (default: GUIDE_FIRST of the page). only: a section of the Guides page.
+    limit: show only this many: the related ones first, then guides of the same section."""
     first = first or GUIDE_FIRST.get(skip) or []
     first = [first] if isinstance(first, str) else list(first)
-    order = sorted(GUIDES, key=lambda g: first.index(g[0]) if g[0] in first else len(first))
+    cat = lambda g: search_guides.CATEGORY.get(g[0], 'play')
+    mine = search_guides.CATEGORY.get(skip, 'play') if skip else None
+    order = sorted(GUIDES, key=lambda g: (first.index(g[0]) if g[0] in first else len(first), cat(g) != mine))
     if only:
-        order = [g for g in order if search_guides.CATEGORY.get(g[0], 'play') == only]
+        order = [g for g in order if cat(g) == only]
+    if limit:
+        order = [g for g in order if g[0] != skip][:limit]
     return '<div class="grid">' + ''.join(
         f'<a class="card" href="/guides/{s}/"><h3>{T(html.escape(te), html.escape(tt))}</h3><p>{T(html.escape(de), html.escape(dt))}</p><span class="go">{T("Read →", "Basahin →")}</span></a>'
         for s, te, tt, de, dt in order if s != skip) + '</div>'
+
+
+def all_guides(href='/guides/', en='All guides →', tl='Lahat ng guides →'):
+    return f'<p class="more"><a class="btn alt" href="{href}">{T(en, tl)}</a></p>'
 
 
 def crumb(*parts):
@@ -282,6 +305,10 @@ def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong 
 
 
 # ---------- home ----------
+# Game shortcuts on the first screen of the home page: (link, picture, short name). thumb.jpg is the game's title art at 256x144.
+HOME_QUICK = [('/bakbakan/', '/bakbakan/thumb.jpg', 'Bakbakan'), ('/quizbee/', '/quizbee/thumb.jpg', 'Quiz Bee'), ('/climb/', '/climb/thumb.jpg', 'Climb'),
+              ('/henyo/', '/henyo/thumb.jpg', 'Henyo'), ('/sinoako/', '/sinoako/thumb.jpg', 'Sino Ako?'), ('/pa-quiz/', '/pa-quiz/thumb.jpg', 'Pa-Quiz'),
+              ('/shepherd-squad/', '/shepherd-squad/thumb.jpg', 'Road to Zion'), ('/training-camp/', '/training-camp/thumb.jpg', 'Training Camp'), ('/tactics/', '/tactics/thumb.jpg', 'Tactics')]
 page('/', 'Libreng Bible Games at Group Games para sa Church, Youth at Kids | Dunong Laro',
      'Libreng Bible games at group games para sa church, youth fellowship, Sunday School at pamilya. Free Bible group games for the projector with ready-made questions (Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo, Sino Ako?), Solo Mode for one player, and Shepherd Squad games for kids. No sign-up.',
      f'''<section class="cluster" id="bible-games">
@@ -304,13 +331,15 @@ page('/', 'Libreng Bible Games at Group Games para sa Church, Youth at Kids | Du
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 </section>
-<section class="sec">{B('Games for each group', 'Laro para sa bawat grupo', 'h2')}{guide_cards(only='who')}</section>
-<section class="sec">{B('Top 15 games by occasion', 'Top 15 games ayon sa okasyon', 'h2')}{guide_cards(only='top15')}</section>
-<section class="sec">{B('Ready-made questions with answers', 'Ready-made na tanong na may sagot', 'h2')}{guide_cards(only='ideas')}</section>
-<section class="sec">{B('Guides for church leaders, teachers and parents', 'Guides para sa church leader, teacher at magulang', 'h2')}{guide_cards(only='play')}{guide_cards(only='squad')}{guide_cards(only='fb')}{guide_cards(only='family')}<p style="margin-top:18px"><a class="btn alt" href="/guides/">{T('All guides →', 'Lahat ng guides →')}</a></p></section>''',
+<section class="sec">{B('Games for each group', 'Laro para sa bawat grupo', 'h2')}{guide_cards(only='who', limit=6)}{all_guides('/guides/#who', 'All lists by group →', 'Lahat ng listahan ayon sa grupo →')}</section>
+<section class="sec">{B('Top 15 games by occasion', 'Top 15 games ayon sa okasyon', 'h2')}{guide_cards(only='top15', limit=6)}{all_guides('/guides/top-15-church-games/', 'All Top 15 lists →', 'Lahat ng Top 15 list →')}</section>
+<section class="sec">{B('Ready-made questions with answers', 'Ready-made na tanong na may sagot', 'h2')}{guide_cards(only='ideas', limit=6)}</section>
+<section class="sec">{B('How to play, and more guides', 'Paano laruin, at iba pang guides', 'h2')}{guide_cards(only='play', limit=6)}{all_guides()}</section>''',
      hero=hero('Free Bible games and group games for church, youth and kids', 'Libreng Bible games at group games para sa church, youth at kids',
-               'Group games for the projector with ready-made questions, and games kids can play on their own. Works on phone, tablet and computer. No sign-up, no account, no password to remember.',
-               'Group games sa projector na may ready-made na tanong, at laro na kayang laruin ng bata nang mag-isa. Gumagana sa phone, tablet at computer. Walang sign-up, walang account, walang password na kailangang tandaan.'),
+               'Group games for the projector and games for one player on a phone. Free, no sign-up.',
+               'Group games sa projector at laro para sa isang player sa phone. Libre, walang sign-up.')
+     + f'<p class="cta"><a class="btn" href="#bible-games">{T("▶ Play now", "▶ Maglaro ngayon")}</a><a class="btn alt" href="/guides/top-15-church-games/">{T("Top 15 games", "Top 15 games")}</a></p>'
+     + '<ul class="quick">' + ''.join(f'<li><a href="{u}"><img src="{i}" width="256" height="144" alt="">{n}</a></li>' for u, i, n in HOME_QUICK) + '</ul>',
      ld={"@context": "https://schema.org", "@type": "WebSite", "name": "Dunong Laro", "url": SITE + "/", "inLanguage": ["en", "fil"],
          "description": "Free Bible games and group games for church, youth and kids. Libreng Bible games at group games para sa church, youth at kids.",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
@@ -378,7 +407,7 @@ page('/shepherd-squad/', 'Shepherd Squad: Road to Zion | Free Bible Running Game
 {squad_art('shepherd-squad', 'Road to Zion', 'Play Road to Zion', 'Laruin ang Road to Zion', '/guides/paano-laruin-ang-shepherd-squad/')}
 {squad_strip('/shepherd-squad/')}
 {B(SS_EN, SS_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'])}</section>''',
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'], limit=6)}{all_guides()}</section>''',
      hero=hero('Shepherd Squad: Road to Zion', 'Shepherd Squad: Road to Zion',
                'A free Bible running game. Run, jump and follow the Good Shepherd all the way to Spiritual Zion.',
                'Libreng Bible running game. Tumakbo, tumalon at sundan ang Good Shepherd hanggang Spiritual Zion.'),
@@ -426,7 +455,7 @@ page('/training-camp/', 'Shepherd Squad: Training Camp | Free Bible Activities f
 {squad_art('training-camp', 'Training Camp', 'Open Training Camp', 'Buksan ang Training Camp', '/guides/paano-gamitin-ang-shepherd-squad-training-camp/')}
 {squad_strip('/training-camp/')}
 {B(CAMP_EN, CAMP_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'], limit=6)}{all_guides()}</section>""",
      hero=hero('Shepherd Squad: Training Camp', 'Shepherd Squad: Training Camp',
                'Bible puzzles, mazes and coloring pages from the Shepherd Squad VBS, with a level for every age from 4 to 16.',
                'Bible puzzles, mazes at coloring pages mula sa Shepherd Squad VBS, may level para sa bawat edad mula 4 hanggang 16.'),
@@ -488,7 +517,7 @@ page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
 {squad_art('tactics', 'Tactics', 'Play Tactics', 'Laruin ang Tactics', '/guides/paano-laruin-ang-shepherd-squad-tactics/')}
 {squad_strip('/tactics/')}
 {B(TAC_EN, TAC_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'], limit=6)}{all_guides()}</section>""",
      hero=hero('Shepherd Squad: Tactics', 'Shepherd Squad: Tactics',
                'A turn-based Bible strategy game. Cross the Red Sea, then stand with Joshua against Amalek, King Sihon and Og the giant king.',
                'Turn-based Bible strategy game. Tumawid sa Red Sea, tapos tumayo kasama si Joshua laban kay Amalek, King Sihon at sa higanteng si Og.'),
@@ -557,7 +586,7 @@ page('/bakbakan/', 'Bible Bakbakan: Free Family Feud-Style Bible Survey Game for
 <a href="/bakbakan/play/"><picture><source media="(max-width:700px)" srcset="/bakbakan/title-640.jpg"><img src="/bakbakan/title.jpg" alt="Bible Bakbakan: Family Feud-style Bible game" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/bakbakan/play/">▶ {T('Open Bible Bakbakan', 'Buksan ang Bible Bakbakan')}</a><a class="btn alt" href="/guides/paano-maglaro-ng-bible-family-feud/">{T('How to play', 'Paano laruin')}</a><a class="btn alt" href="/bakbakan/s/">📱 {T('Answer a survey', 'Sumagot sa survey')}</a></p>
 {B(FEUD_EN, FEUD_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['bakbakan'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['bakbakan'], limit=6)}{all_guides()}</section>""",
      hero=hero('Bible Bakbakan', 'Bible Bakbakan',
                'Guess the top answers! A Family Feud-style game for church groups, youth and families. The answers come from the Bible or from a survey of your own church.',
                'Hulaan ang top sagot! Family Feud-style na laro para sa church groups, kabataan at pamilya. Galing ang mga sagot sa Biblia o sa survey ng sarili ninyong church.'),
@@ -611,7 +640,7 @@ page('/quizbee/', 'Bible Quiz Bee with Sword Drill: Free Projector Quiz for Chur
 <a href="/quizbee/play/"><picture><source media="(max-width:700px)" srcset="/quizbee/title-640.jpg"><img src="/quizbee/title.jpg" alt="Bible Quiz Bee" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/quizbee/play/">▶ {T('Open Bible Quiz Bee', 'Buksan ang Bible Quiz Bee')}</a><a class="btn alt" href="/guides/paano-gumawa-ng-bible-quiz-bee/">{T('How to run a quiz bee', 'Paano magpatakbo ng quiz bee')}</a><a class="btn alt" href="/guides/sword-drill-sa-church/">{T('Sword Drill guide', 'Gabay sa Sword Drill')}</a></p>
 {B(QB_EN, QB_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['quizbee'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['quizbee'], limit=6)}{all_guides()}</section>""",
      hero=hero('Bible Quiz Bee', 'Bible Quiz Bee',
                'Easy, Average and Difficult rounds, a Sword Drill round and a tie-breaker, ready for your church projector. New questions every month.',
                'Easy, Average at Difficult rounds, Sword Drill round at tie-breaker, handa para sa projector ng church ninyo. May bagong tanong bawat buwan.'),
@@ -665,7 +694,7 @@ page('/climb/', 'Bible Climb: Free Millionaire-Style Bible Quiz for Church',
 <a href="/climb/play/"><picture><source media="(max-width:700px)" srcset="/climb/title-640.jpg"><img src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/climb/play/">▶ {T('Open Bible Climb', 'Buksan ang Bible Climb')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-climb/">{T('How to play', 'Paano laruin')}</a></p>
 {B(AK_EN, AK_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['climb'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['climb'], limit=6)}{all_guides()}</section>""",
      hero=hero('Bible Climb', 'Bible Climb',
                'A Millionaire-style Bible quiz: climb 15 steps, use your lifelines, and reach the top of the ladder of wisdom.',
                'Millionaire-style na Bible quiz: umakyat sa 15 hakbang, gamitin ang lifelines, at abutin ang tuktok ng hagdan ng karunungan.'),
@@ -715,7 +744,7 @@ page('/henyo/', 'Bible Henyo: Free Pinoy Henyo-Style Bible Guessing Game',
 <a href="/henyo/play/"><picture><source media="(max-width:700px)" srcset="/henyo/title-640.jpg"><img src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/henyo/play/">▶ {T('Open Bible Henyo', 'Buksan ang Bible Henyo')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-henyo/">{T('How to play', 'Paano laruin')}</a></p>
 {B(HY_EN, HY_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['henyo'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['henyo'], limit=6)}{all_guides()}</section>""",
      hero=hero('Bible Henyo', 'Bible Henyo',
                'A Pinoy Henyo-style Bible guessing game: one player guesses, the partner may only answer Oo, Hindi or Pwede.',
                'Pinoy Henyo-style na Bible guessing game: isa ang manghuhula, Oo, Hindi o Pwede lang ang sagot ng partner.'),
@@ -771,7 +800,7 @@ page('/sinoako/', 'Bible Sino Ako?: Free Clue-by-Clue Bible Guessing Game',
 <a href="/sinoako/play/"><picture><source media="(max-width:700px)" srcset="/sinoako/title-640.jpg"><img src="/sinoako/title.jpg" alt="Bible Sino Ako?" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/sinoako/play/">▶ {T('Open Bible Sino Ako?', 'Buksan ang Bible Sino Ako?')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sino-ako/">{T('How to play', 'Paano laruin')}</a></p>
 {B(SA_EN, SA_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['sinoako'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['sinoako'], limit=6)}{all_guides()}</section>""",
      hero=hero('Bible Sino Ako?', 'Bible Sino Ako?',
                'A clue-by-clue Bible guessing game: guess the hidden person or thing. The earlier you guess, the more points!',
                'Clue-by-clue na Bible guessing game: hulaan ang nakatagong tao o bagay. Mas maagang hula, mas malaking points!'),
@@ -841,7 +870,7 @@ page('/pa-quiz/', 'Bible Pa-Quiz: Free Bible Quiz Post Maker for FB Groups',
 <a href="/pa-quiz/play/"><img src="/pa-quiz/title.jpg" alt="Bible Pa-Quiz: Tanong ng Araw" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/pa-quiz/play/">▶ {T('Make a post', 'Gumawa ng post')}</a><a class="btn alt" href="/guides/paano-gamitin-ang-bible-pa-quiz/">{T('How to use', 'Paano gamitin')}</a></p>
 {B(PQ_EN, PQ_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['pa-quiz'])}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['pa-quiz'], limit=6)}{all_guides()}</section>""",
      hero=hero('Bible Pa-Quiz', 'Bible Pa-Quiz',
                'Tanong ng Araw — i-comment ang sagot mo! Make a Bible quiz post for your FB group in seconds.',
                'Tanong ng Araw — i-comment ang sagot mo! Gumawa ng Bible quiz post para sa FB group mo sa ilang segundo.'),
@@ -2226,13 +2255,19 @@ G['love-of-god-youth-night-bible-games'] = ('''
 <div class="verse">“A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.” (John 13:34)</div>
 ''')
 G.update(search_guides.PAGES)
+MONTHS_TL = {'January': 'Enero', 'February': 'Pebrero', 'March': 'Marso', 'April': 'Abril', 'May': 'Mayo', 'June': 'Hunyo', 'July': 'Hulyo',
+             'August': 'Agosto', 'September': 'Setyembre', 'October': 'Oktubre', 'November': 'Nobyembre', 'December': 'Disyembre'}
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
     de, dt = GUIDE_HERO.get(slug, (de, dt))
+    # the date shown under the title is the guide's own "Last checked" date, not the build date
+    m = re.search(r'Last checked: ([A-Z][a-z]+ \d{1,2}, \d{4})', en)
+    upd = f'<small class="upd">{T("Last checked: " + m.group(1), "Huling na-check: " + m.group(1))}</small>' if m else ''
     page(f'/guides/{slug}/', f'{tt} | {te}', f'{dt} {de}',
-         crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + B(en, tl, 'article')
-         + '<section class="sec">' + B('More guides', 'Iba pang guides', 'h2') + guide_cards(slug) + '</section>',
-         hero=hero(html.escape(te), html.escape(tt), html.escape(de), html.escape(dt), '🎮 Dunong Laro • Guide', '🎮 Dunong Laro • Gabay'),
+         B(en, tl, 'article')
+         + '<section class="sec">' + B('Related guides', 'Kaugnay na guides', 'h2') + guide_cards(slug, limit=6) + all_guides() + '</section>',
+         hero=crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + hero(html.escape(te), html.escape(tt), html.escape(de), html.escape(dt), '🎮 Dunong Laro • Guide', '🎮 Dunong Laro • Gabay') + upd,
+         slim=True,
          ld=[{"@context": "https://schema.org", "@type": "Article", "headline": tt, "alternativeHeadline": te, "description": dt, "inLanguage": ["fil", "en"],
               "url": f'{SITE}/guides/{slug}/', "dateModified": TODAY, "author": {"@type": "Organization", "name": "Dunong"},
               "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}}] + search_guides.LD_EXTRA.get(slug, []))
