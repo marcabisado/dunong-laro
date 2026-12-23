@@ -80,6 +80,7 @@ If the API can't be reached, scores are saved on the device and the board shows 
 
 - Content (verses, vocabulary with clues, quiz questions per day and group) is in the `DAYS` array near the top of the script. Edit it there to change words or questions.
 - Coloring pages and spot-the-difference pictures are drawn in code (`COLORING` and `SCENES`), so they need no image files.
+- Phone layout (Dec 23, 2026): at 760px and narrower the Level and Mission day pickers fold into one line (`.pickrow`, opened by `#pickBtn`); `route()` scrolls an activity to just under the brown bar. At 640px and narrower (`NARROW()`): the maze is taller than wide (`tall`), the crossword is built for a narrow screen and turned on its side if wider than tall (`buildCrossword(words, count, narrow)`), and its current clue and keyboard stay at the bottom of the screen (`.cwdock`, `#cwCur`). Word search and crossword cell sizes are the CSS variables `--n` and `--cell`, which the print styles override so worksheets fill an A4 page; coloring pages print landscape (`.stage.land`).
 - Deep links: `#/<activity>/<day 1-4>/<P|M|J|T>`, e.g. `/training-camp/play/#/crossword/2/J`.
 - Stars stay on the device (`localStorage` key `dunongLaroCamp`). The English | Tagalog choice is shared with the rest of the site.
 

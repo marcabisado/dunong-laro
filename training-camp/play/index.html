@@ -157,7 +157,7 @@ h2{font-size:22px;margin:22px 0 10px;color:var(--brown)}
 .spotwrap .lab{font-size:13px;font-weight:bold;color:var(--soft);margin-bottom:3px}
 /* word search */
 .wswrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
-.wsgrid{display:grid;touch-action:none;user-select:none;-webkit-user-select:none;background:#fffaf0;border:3px solid var(--line);border-radius:12px;padding:6px}
+.wsgrid{display:grid;grid-template-columns:repeat(var(--n),var(--cell));grid-auto-rows:var(--cell);touch-action:none;user-select:none;-webkit-user-select:none;background:#fffaf0;border:3px solid var(--line);border-radius:12px;padding:6px}
 .wsgrid div{display:flex;align-items:center;justify-content:center;font-weight:bold;border-radius:8px;font-family:"Courier New",monospace}
 .wsgrid div.sel{background:var(--gold)!important}
 .wslist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:170px}
@@ -165,7 +165,9 @@ h2{font-size:22px;margin:22px 0 10px;color:var(--brown)}
 .wslist li.got{text-decoration:line-through;color:#9c8a6a;background:#e7f6df;border-color:#bfe3b3}
 /* crossword */
 .cwwrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
-.cwgrid{display:grid;gap:2px;user-select:none}
+.cwgrid{display:grid;grid-template-columns:repeat(var(--n),var(--cell));grid-auto-rows:var(--cell);gap:2px;user-select:none}
+.cwscroll{max-width:100%;overflow-x:auto}
+.cwcur{display:none}
 .cwgrid .c{position:relative;background:#fff;border:2px solid var(--brown);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:bold;text-transform:uppercase;cursor:pointer}
 .cwgrid .c.x{background:transparent;border-color:transparent;cursor:default}
 .cwgrid .c .n{position:absolute;top:0;left:2px;font-size:9px;line-height:1;color:var(--soft);font-weight:bold}
@@ -189,11 +191,103 @@ h2{font-size:22px;margin:22px 0 10px;color:var(--brown)}
 .bank span{background:#fff3d6;border-radius:8px;padding:3px 8px;font-weight:bold;font-size:14px}
 .bank span.got{text-decoration:line-through;opacity:.5}
 footer{max-width:1080px;margin:0 auto;padding:0 max(3vw,12px) 20px;font-size:14px;color:var(--soft)}
-@media print{
- .bar,.ghead,.opts,.tools,.kb,.dpad,.pal,footer,.dfam,.howto .np,.noprint{display:none!important}
- body{background:#fff}.stage{border:0;box-shadow:none;padding:0}main{padding:0}
- .printhead{display:block!important}
+/* phones: one small line for level and day, and every activity sized to the screen */
+.pickrow{display:none}
+@media(max-width:760px){
+ .pickrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+ .pick{flex:1;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;border:2px solid var(--line);background:#fff;border-radius:12px;padding:4px 10px;min-height:40px;font-weight:bold;font-size:14px;text-align:left}
+ .pick .pc{margin-left:auto;color:var(--soft);font-size:13px;white-space:nowrap}
+ .pick[aria-expanded=true]{border-color:var(--brown)}
+ .opts{display:none}.opts.open{display:flex}
+ .ghead{flex-wrap:nowrap;gap:8px;margin-bottom:8px}
+ .ghead h1{font-size:20px;gap:6px;line-height:1.1}
+ .ghead .gstars{display:none}
+ .back{padding:4px 10px;min-height:38px;white-space:nowrap}
 }
+@media(max-width:640px){
+ main{padding:10px 8px 32px}
+ .stage{padding:10px;border-radius:16px}
+ .howto{font-size:13.5px;line-height:1.35;margin-bottom:8px}
+ .howto .wide{display:none}
+ /* home */
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .gcard{padding:10px;border-radius:14px}
+ .gcard .gi{width:42px;height:42px;font-size:24px;border-radius:12px}
+ .gcard h3{font-size:16px;margin:8px 0 2px}
+ .gcard p,.gcard .ages{display:none}
+ .gcard .meta{flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;margin-top:4px}
+ /* verse builder */
+ .vslots{font-size:16px;gap:5px;padding:8px;min-height:0}
+ .vslot{min-width:30px;min-height:32px;padding:3px 6px}
+ .vbank{gap:7px;margin-top:10px}
+ .tile{font-size:16px;padding:6px 10px;min-height:42px;border-width:2px;box-shadow:0 3px 0 var(--brown)}
+ .tile.big{font-size:18px;padding:9px 12px}
+ /* quiz */
+ .qtext{margin:4px 0 10px}
+ .qchoices{gap:8px}
+ .qchoices button{padding:8px 12px;font-size:17px;min-height:50px}
+ /* maze */
+ .mazewrap{gap:8px}
+ .dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,50px);gap:5px}
+ @media(max-height:780px){.dpad{grid-template-columns:repeat(4,58px);grid-template-rows:50px;gap:6px}.dpad .l{grid-column:1;grid-row:1}.dpad .u{grid-column:2;grid-row:1}.dpad .d{grid-column:3;grid-row:1}.dpad .r{grid-column:4;grid-row:1}}
+ /* match */
+ .mgrid{gap:7px}
+ .mcardx{aspect-ratio:5/6}
+ .mcardx .em{font-size:28px}
+ .mgrid.txt{grid-template-columns:repeat(3,1fr)}
+ .mgrid.txt .mcardx{aspect-ratio:5/4}
+ .mcardx .fa,.mcardx .fb{padding:2px;border-radius:12px}
+ .mcardx .wd{font-size:9.5px;letter-spacing:-.2px;overflow-wrap:anywhere;max-width:100%}
+ .mcardx .cl{font-size:11px;line-height:1.2}
+ .mcardx .cw{font-size:12.5px;overflow-wrap:anywhere}
+ /* spot the difference: both pictures on one screen */
+ .spotwrap{gap:6px;justify-items:center}
+ .spotwrap>div{width:min(100%,max(210px,calc((100vh - 330px)*.6667)));width:min(100%,max(210px,calc((100dvh - 330px)*.6667)))}
+ .spotwrap .lab{display:none}
+ /* word search: words on top as small chips */
+ .wswrap{flex-direction:column;align-items:center;gap:8px;flex-wrap:nowrap}
+ .wswrap>div:last-child{order:-1;width:100%;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+ .wsgrid{padding:2px;border-width:2px}
+ .wsgrid div{border-radius:5px}
+ .wslist{flex-direction:row;flex-wrap:wrap;gap:5px;min-width:0}
+ .wslist li{font-size:13.5px;padding:1px 7px;border-radius:8px}
+ .wswrap .tools{margin:0}
+ /* crossword: clue and keyboard stay at the bottom of the screen */
+ .cwwrap{gap:10px}
+ .cwwrap>div:first-child{width:100%}
+ .cwgrid{justify-content:center}
+ .cwgrid .c{scroll-margin:70px 0 215px;border-width:1.5px}
+ .cwgrid .c .n{font-size:8px;left:1px}
+ .cwdock{position:sticky;bottom:0;z-index:6;background:#fff;margin:8px -6px 0;padding:6px 6px 8px;box-shadow:0 -8px 8px -8px rgba(43,29,14,.35)}
+ .cwcur{display:flex;gap:8px;align-items:center;min-height:42px;background:#fff3d6;border-radius:10px;padding:5px 10px;font-size:14px;line-height:1.25;font-weight:bold}
+ .cwcur b{flex:none;color:var(--brown);white-space:nowrap}
+ .cwdock .kb{margin-top:6px}
+}
+@media print{
+ .bar,.ghead,.pickrow,.opts,.tools,.kb,.cwdock,.dpad,.pal,footer,.dfam,.howto .np,.howto.np,.noprint,.confetti,.toast,.modal{display:none!important}
+ body{background:#fff}.stage{border:0;box-shadow:none;padding:0}main{padding:0;max-width:none}
+ .printhead{display:block!important;font-size:12pt;margin-bottom:5mm}
+ .howto{font-size:11pt}
+ /* worksheets fill the paper whatever screen they were opened on */
+ .wswrap{flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:8mm}
+ .wswrap>div:last-child{order:0;width:auto;display:block}
+ .wsgrid{--cell:min(15mm,calc(120mm / var(--n)))!important;font-size:calc(var(--cell)*.6)!important;padding:2mm;border-width:2px}
+ .wslist{flex-direction:column;gap:2mm}
+ .wslist li{font-size:13pt;padding:1mm 3mm}
+ .cwwrap{display:block}
+ .cwscroll{overflow:visible}
+ .cwgrid{--cell:min(11mm,calc(176mm / var(--n)))!important;font-size:calc(var(--cell)*.5)!important;justify-content:start}
+ .cwgrid .c{border-width:1.5px}
+ .cwgrid .c.w,.cwgrid .c.cur{background:#fff}
+ .clues{max-width:none;margin-top:6mm;columns:2;column-gap:10mm}
+ .clues li{font-size:11pt;break-inside:avoid;background:none!important}
+ .clues h3{font-size:12pt;break-after:avoid}
+ .bank{column-span:all}.bank span{font-size:11pt;background:none;border:1px solid #999}
+ .cwrap{display:block}
+ .cpage{width:min(100%,228mm);margin:0 auto}
+ .stage.land{page:land}
+}
+@page land{size:A4 landscape;margin:10mm}
 .printhead{display:none;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -656,6 +750,7 @@ const t = (en, tl) => LANG() === 'en' ? en : tl;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const rnd = (a, b) => a + Math.random() * (b - a);
 const letters = w => w.replace(/[^A-Z]/gi, '').toUpperCase();
+const NARROW = () => window.innerWidth <= 640;
 
 const KEY = 'dunongLaroCamp';
 let S = {group:'P', day:0, stars:{}, sound:true};
@@ -719,7 +814,8 @@ function route(){
  const g = m && GAMES.find(x => x.id === m[1]);
  if (g){ const d = m[2] ? Math.min(3, Math.max(0, +m[2] - 1)) : S.day; const l = m[3] || S.group; renderGame(g, d, l); }
  else renderHome();
- window.scrollTo(0, 0);
+ // inside an activity, start right under the brown bar so the game is on screen
+ window.scrollTo(0, g ? Math.max(0, $('main').getBoundingClientRect().top + window.scrollY - $('.bar').offsetHeight) : 0);
 }
 window.addEventListener('hashchange', route);
 $('#campBtn').onclick = () => go('#/');
@@ -776,14 +872,16 @@ function renderGame(g, d, l){
  document.documentElement.style.setProperty('--accs', day.soft);
  const note = LEVEL_NOTES[g.id][l];
  $('#app').innerHTML = `
- <div class="ghead"><button class="back" type="button" id="backBtn">← ${T('Camp', 'Camp')}</button><h1><span>${g.icon}</span>${T(g.name.en, g.name.tl)}</h1><span class="stars" style="font-size:20px">${starStr(getStars(g.id, d, l))}</span></div>
- <div class="opts">
+ <div class="ghead"><button class="back" type="button" id="backBtn">← ${T('Camp', 'Camp')}</button><h1><span>${g.icon}</span>${T(g.name.en, g.name.tl)}</h1><span class="stars gstars" style="font-size:20px">${starStr(getStars(g.id, d, l))}</span></div>
+ <div class="pickrow"><button class="pick" type="button" id="pickBtn" aria-expanded="false" aria-controls="opts"><span>${GROUPS[L].icon} ${groupName(l)}</span><span>${day.icon} ${day.leader}</span><span class="pc">${T('Change', 'Palitan')} ▾</span></button><span class="stars" style="font-size:18px">${starStr(getStars(g.id, d, l))}</span></div>
+ <div class="opts" id="opts">
   <div><div class="lbl">${T('Level (age group)', 'Level (age group)')}</div><div class="seg" id="lvls">${GROUPS.map(x => `<button type="button" data-l="${x.id}" aria-pressed="${x.id === l}" title="${x.ages}">${x.icon} ${x.name}${g.rec.includes(x.id) ? '<span class="rk" title="Recommended">⭐</span>' : ''}</button>`).join('')}</div>
    <div class="lvlnote">${T(note[0], note[1])} · ${T('⭐ = recommended', '⭐ = recommended')}</div></div>
   <div><div class="lbl">${T('Mission day', 'Mission day')}</div><div class="seg" id="dsel">${DAYS.map((x, i) => `<button type="button" data-d="${i}" aria-pressed="${i === d}">${x.icon} ${x.leader}</button>`).join('')}</div></div>
  </div>
  <div class="stage" id="stage"><div class="printhead"><b>Shepherd Squad · ${g.name.en}</b> — Day ${day.n}: ${day.leader}, ${day.title} · ${groupName(l)} · ${T('Name', 'Pangalan')}: ____________________</div><div id="gbox"></div></div>`;
  $('#backBtn').onclick = () => go('#/');
+ $('#pickBtn').onclick = () => { const o = $('#opts').classList.toggle('open'); $('#pickBtn').setAttribute('aria-expanded', o); };
  $$('#lvls button').forEach(b => b.onclick = () => go(`#/${g.id}/${d + 1}/${b.dataset.l}`));
  $$('#dsel button').forEach(b => b.onclick = () => { S.day = +b.dataset.d; save(); go(`#/${g.id}/${+b.dataset.d + 1}/${l}`); });
  const ctx = {g, d, day, l, L, box:$('#gbox'),
@@ -905,7 +1003,9 @@ IMPL.quiz = ctx => {
 // ===== Wilderness Maze =====
 IMPL.maze = ctx => {
  const {d, day, L, box} = ctx;
- const dims = [[6, 5], [9, 7], [13, 10], [19, 14]][L];
+ // on a phone held upright the maze is taller than wide, so the paths are big enough for a finger
+ const tall = NARROW() && window.innerHeight > window.innerWidth;
+ const dims = (tall ? [[5, 6], [7, 9], [10, 13], [11, 15]] : [[6, 5], [9, 7], [13, 10], [19, 14]])[L];
  const W = dims[0], H = dims[1], nItems = [0, 0, 3, 5][L], fog = L === 3;
  const goalE = ['⛰️', '🏰', '⛺', '🏠'][d], itemE = ['🍞', '🪨', '🎵', '❤️'][d];
  const goalName = [['Mount Sinai', 'Mount Sinai'], ['Jericho', 'Jericho'], ['the Tabernacle on Zion', 'Tabernacle sa Zion'], ['the Highest Home', 'Highest Home']][d];
@@ -930,14 +1030,16 @@ IMPL.maze = ctx => {
  let pos = 0, got = 0, moves = 0, t0 = 0, timerI;
  const seen = new Set([0]), trail = new Set([0]);
  box.innerHTML = `<p class="howto">${T(`Lead the sheep 🐑 to ${goalE} ${goalName[0]}.`, `Gabayan ang tupa 🐑 papunta sa ${goalE} ${goalName[1]}.`)} ${nItems ? T(`Collect all ${nItems} ${itemE} ${itemName[0]} first!`, `Kunin muna ang ${nItems} ${itemE} ${itemName[1]}!`) : ''} ${fog ? T('It is dark: you can only see near your lantern.', 'Madilim: malapit lang sa lantern ang nakikita mo.') : ''}
-  <span class="np">${T('Use the arrow keys, the buttons, or drag your finger along the path.', 'Gamitin ang arrow keys, ang buttons, o i-drag ang daliri sa daan.')}</span></p>
+  <span class="np">${tall ? T('Swipe, drag your finger along the path, or use the buttons.', 'Mag-swipe, i-drag ang daliri sa daan, o gamitin ang buttons.') : T('Use the arrow keys, the buttons, or drag your finger along the path.', 'Gamitin ang arrow keys, ang buttons, o i-drag ang daliri sa daan.')}</span></p>
   <div class="mazewrap"><div class="tools" style="margin:0"><span class="stat" id="mzItems">${nItems ? itemE + ' 0/' + nItems : '🐑 → ' + goalE}</span><span class="stat" id="mzTime">⏱ 0s</span></div>
   <canvas id="mz"></canvas>
   <div class="dpad"><button class="u" type="button" aria-label="Up">⬆️</button><button class="l" type="button" aria-label="Left">⬅️</button><button class="d" type="button" aria-label="Down">⬇️</button><button class="r" type="button" aria-label="Right">➡️</button></div></div>
   ${tools(`<button class="btn alt sm" type="button" id="mzNew">↻ ${T('New maze', 'Bagong maze')}</button>`)}`;
  const cv = $('#mz'), g = cv.getContext('2d');
- let cs, pad = 10;
- function size(){ const avail = Math.min(box.clientWidth - 8, 820), availH = Math.max(260, window.innerHeight - 330);
+ let cs, pad = tall ? 6 : 10;
+ function size(){ const avail = Math.min(box.clientWidth - (tall ? 0 : 8), 820);
+  // phone: the maze takes the room left between the header and the arrow buttons
+  const availH = tall ? Math.max(230, window.innerHeight - $('.bar').offsetHeight - (cv.getBoundingClientRect().top - $('.ghead').getBoundingClientRect().top) - $('.dpad', box).offsetHeight - 34) : Math.max(260, window.innerHeight - 330);
   cs = Math.floor(Math.min((avail - pad * 2) / W, (availH - pad * 2) / H, 70)); cs = Math.max(cs, 16);
   const dpr = window.devicePixelRatio || 1; cv.width = (W * cs + pad * 2) * dpr; cv.height = (H * cs + pad * 2) * dpr; cv.style.width = (W * cs + pad * 2) + 'px'; cv.style.height = (H * cs + pad * 2) + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
  function emo(ch, c, scale = .78){ g.font = `${Math.floor(cs * scale)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, pad + (c % W + .5) * cs, pad + (Math.floor(c / W) + .54) * cs); }
@@ -955,7 +1057,9 @@ IMPL.maze = ctx => {
   if (fog){ const px = pos % W, py = Math.floor(pos / W);
    for (let c = 0; c < W * H; c++){ const dd = Math.hypot(c % W - px, Math.floor(c / W) - py); if (dd <= 2.3) seen.add(c);
     if (dd > 2.3){ g.fillStyle = seen.has(c) ? 'rgba(26,16,6,.55)' : 'rgba(26,16,6,.96)'; g.fillRect(pad + (c % W) * cs - .5, pad + Math.floor(c / W) * cs - .5, cs + 1, cs + 1); } }
-   emo(goalE, goal, .6); }
+   // the goal glows in the dark so it can be found
+   g.fillStyle = 'rgba(242,182,50,.92)'; g.beginPath(); g.arc(pad + (goal % W + .5) * cs, pad + (Math.floor(goal / W) + .5) * cs, cs * .47, 0, Math.PI * 2); g.fill();
+   emo(goalE, goal, .7); }
  }
  function step(k){ if (!open[pos][k]) return false; if (!t0){ t0 = Date.now(); timerI = setInterval(() => { $('#mzTime') && ($('#mzTime').textContent = '⏱ ' + Math.round((Date.now() - t0) / 1000) + 's'); }, 500); }
   pos = pos + DX[k] + DY[k] * W; moves++; trail.add(pos); SFX.step();
@@ -994,6 +1098,7 @@ IMPL.coloring = ctx => {
   ${tools(`<button class="btn alt sm" type="button" id="cUndo">↶ ${T('Undo', 'Undo')}</button><button class="btn alt sm" type="button" id="cClear">🗑 ${T('Clear', 'Burahin lahat')}</button><button class="btn alt sm" type="button" id="cSave">💾 ${T('Save picture', 'I-save ang larawan')}</button><button class="btn alt sm" type="button" id="cPrint">🖨 ${T('Print', 'I-print')}</button><button class="btn" type="button" id="cDone">✓ ${T('I’m done!', 'Tapos na!')}</button>`)}
   <p class="howto np" style="margin-top:8px;font-size:13px">${T('Tip for teachers: press Clear, then Print, to get a blank page for class.', 'Tip para sa teachers: pindutin ang Burahin lahat, tapos I-print, para sa blangkong page para sa klase.')}</p>`;
  const svg = $('#cBox svg');
+ $('#stage').classList.add('land');
  $$('#cPal button').forEach(b => b.onclick = () => { cur = b.dataset.c; $$('#cPal button').forEach(x => x.setAttribute('aria-pressed', x === b)); SFX.pop(); });
  svg.addEventListener('click', e => { const el = e.target.closest('.r'); if (!el) return; const old = el.getAttribute('fill'); if (old === cur) return; undo.push([el, old]); el.setAttribute('fill', cur); SFX.pop(); });
  $('#cUndo').onclick = () => { const u = undo.pop(); if (u) u[0].setAttribute('fill', u[1]); };
@@ -1115,10 +1220,10 @@ IMPL.search = ctx => {
  const AL = 'ABCDEFGHIJKLMNOPRSTUVWY';
  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!grid[y][x]) grid[y][x] = AL[Math.floor(Math.random() * AL.length)];
  const HUES = ['#ffd6a5','#caffbf','#9bf6ff','#bdb2ff','#ffc6ff','#fdffb6','#a0c4ff','#ffadad','#d0f4de','#e4c1f9'];
- const cellPx = Math.max(24, Math.min(46, Math.floor((Math.min(box.clientWidth, 600) - 24) / N)));
+ const cellPx = Math.max(16, Math.min(46, Math.floor((Math.min(box.clientWidth, 600) - (NARROW() ? 8 : 24)) / N)));
  const t0 = Date.now();
  box.innerHTML = `<p class="howto">${T('Drag across the letters to find each word. You can also tap the first letter, then the last letter.', 'I-drag sa mga letra para mahanap ang bawat word. Puwede ring i-tap ang unang letra, tapos ang huling letra.')} ${L === 3 ? T('Words can go in any direction, even backward!', 'Puwedeng nasa kahit anong direksyon ang words, pati pabaligtad!') : ''}</p>
-  <div class="wswrap"><div class="wsgrid" id="wsG" style="grid-template-columns:repeat(${N},${cellPx}px);grid-auto-rows:${cellPx}px;font-size:${Math.round(cellPx * .55)}px">${grid.flat().map((ch, i) => `<div data-i="${i}">${ch}</div>`).join('')}</div>
+  <div class="wswrap"><div class="wsgrid" id="wsG" style="--n:${N};--cell:${cellPx}px;font-size:${Math.round(cellPx * (cellPx < 28 ? .64 : .55))}px">${grid.flat().map((ch, i) => `<div data-i="${i}">${ch}</div>`).join('')}</div>
   <div><ul class="wslist" id="wsL">${placed.map((p, i) => `<li data-i="${i}">${L <= 1 ? p.w[2] + ' ' : ''}${esc(p.w[0])}</li>`).join('')}</ul>
    <div class="tools"><span class="stat" id="wsC">0/${placed.length}</span></div></div></div>
   ${tools(`<button class="btn alt sm" type="button" id="wsNew">↻ ${T('New puzzle', 'Bagong puzzle')}</button><button class="btn alt sm" type="button" id="wsPrint">🖨 ${T('Print', 'I-print')}</button>`)}`;
@@ -1147,7 +1252,7 @@ IMPL.search = ctx => {
 };
 
 // ===== Crossword =====
-function buildCrossword(words, count){
+function buildCrossword(words, count, narrow){
  let best = null;
  for (let attempt = 0; attempt < 40; attempt++){
   const pool = shuffle(words).sort((a, b) => letters(b[0]).length - letters(a[0]).length + (Math.random() - .5) * 3);
@@ -1174,20 +1279,24 @@ function buildCrossword(words, count){
   }
   const xs = [...cells.keys()].map(k => +k.split(',')[0]), ys = [...cells.keys()].map(k => +k.split(',')[1]);
   const wdt = Math.max(...xs) - Math.min(...xs) + 1, hgt = Math.max(...ys) - Math.min(...ys) + 1;
-  const score = placed.length * 100 - (wdt * hgt) / 6 - Math.abs(wdt - hgt * 1.3) * 2;
+  // phone: the short side must fit across the screen; wider screens prefer a landscape puzzle
+  const score = placed.length * 100 - (narrow ? Math.max(0, Math.min(wdt, hgt) - 9) * 14 + (wdt * hgt) / 10 : (wdt * hgt) / 6 + Math.abs(wdt - hgt * 1.3) * 2);
   if (!best || score > best.score) best = {placed, minX:Math.min(...xs), minY:Math.min(...ys), w:wdt, h:hgt, score};
   if (placed.length >= count && attempt > 12) break;
  }
  // normalise and number
- const P = best.placed.map(p => ({...p, x:p.x - best.minX, y:p.y - best.minY}));
- const starts = [...new Set(P.map(p => p.y * best.w + p.x))].sort((a, b) => a - b);
- P.forEach(p => p.num = starts.indexOf(p.y * best.w + p.x) + 1);
- return {entries:P, W:best.w, H:best.h};
+ let P = best.placed.map(p => ({...p, x:p.x - best.minX, y:p.y - best.minY})), W = best.w, H = best.h;
+ // phone: turn a wide puzzle on its side so it is taller than wide
+ if (narrow && W > H){ P = P.map(p => ({...p, x:p.y, y:p.x, dir:1 - p.dir})); [W, H] = [H, W]; }
+ const starts = [...new Set(P.map(p => p.y * W + p.x))].sort((a, b) => a - b);
+ P.forEach(p => p.num = starts.indexOf(p.y * W + p.x) + 1);
+ return {entries:P, W, H};
 }
 IMPL.crossword = ctx => {
  const {day, l, L, box} = ctx;
  const count = [4, 6, 8, 9][L];
- const cw = buildCrossword(day.words[l], count);
+ const narrow = NARROW();
+ const cw = buildCrossword(day.words[l], count, narrow);
  const {W, H, entries} = cw;
  const sol = new Array(W * H).fill(null), num = new Array(W * H).fill(0), given = new Set();
  entries.forEach(e => { for (let k = 0; k < e.s.length; k++){ const i = (e.y + (e.dir ? k : 0)) * W + e.x + (e.dir ? 0 : k); sol[i] = e.s[k]; } num[e.y * W + e.x] = e.num; if (L === 0) given.add(e.y * W + e.x); });
@@ -1195,14 +1304,14 @@ IMPL.crossword = ctx => {
  const cellsOf = e => Array.from({length:e.s.length}, (_, k) => (e.y + (e.dir ? k : 0)) * W + e.x + (e.dir ? 0 : k));
  const good = new Set();
  let mistakes = 0, hints = 0, curE = entries[0], curI = cellsOf(entries[0]).find(i => !given.has(i)) ?? cellsOf(entries[0])[0];
- const px = Math.max(26, Math.min(44, Math.floor((Math.min(box.clientWidth, 640) - 10) / W) - 2));
+ const px = Math.max(narrow ? 16 : 26, Math.min(44, Math.floor((Math.min(box.clientWidth, 640) - (narrow ? 0 : 10)) / W) - 2));
  const usedLetters = [...new Set(entries.flatMap(e => [...e.s]))].sort();
  const kbRows = L === 0 ? [usedLetters] : ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map(r => [...r]);
  const clueLi = e => `<li data-n="${entries.indexOf(e)}"><b>${e.num}.</b>${L === 0 ? `<span class="emo">${e.w[2]}</span>` : ''}<span>${esc(e.w[1])} <small style="color:var(--soft)">(${e.s.length})</small></span></li>`;
  const across = entries.filter(e => !e.dir).sort((a, b) => a.num - b.num), down = entries.filter(e => e.dir).sort((a, b) => a.num - b.num);
  box.innerHTML = `<p class="howto">${T('Tap a square or a clue, then type the answer.', 'I-tap ang square o clue, tapos i-type ang sagot.')} ${L === 0 ? T('The first letters are already there.', 'Nandiyan na ang unang letra.') : ''}</p>
-  <div class="cwwrap"><div><div class="cwgrid" id="cwG" style="grid-template-columns:repeat(${W},${px}px);grid-auto-rows:${px}px;font-size:${Math.round(px * .55)}px">${sol.map((s, i) => s ? `<div class="c${given.has(i) ? ' given' : ''}" data-i="${i}">${num[i] ? `<span class="n">${num[i]}</span>` : ''}<span class="v">${val[i]}</span></div>` : '<div class="c x"></div>').join('')}</div>
-   <div class="kb" id="cwK">${kbRows.map(r => `<div>${r.map(ch => `<button type="button" data-k="${ch}">${ch}</button>`).join('')}${r === kbRows[kbRows.length - 1] ? '<button type="button" data-k="BS" aria-label="Backspace">⌫</button>' : ''}</div>`).join('')}</div></div>
+  <div class="cwwrap"><div><div class="cwscroll"><div class="cwgrid" id="cwG" style="--n:${W};--cell:${px}px;font-size:${Math.round(px * .55)}px">${sol.map((s, i) => s ? `<div class="c${given.has(i) ? ' given' : ''}" data-i="${i}">${num[i] ? `<span class="n">${num[i]}</span>` : ''}<span class="v">${val[i]}</span></div>` : '<div class="c x"></div>').join('')}</div></div>
+   <div class="cwdock"><div class="cwcur" id="cwCur" aria-live="polite"></div><div class="kb" id="cwK">${kbRows.map(r => `<div>${r.map(ch => `<button type="button" data-k="${ch}">${ch}</button>`).join('')}${r === kbRows[kbRows.length - 1] ? '<button type="button" data-k="BS" aria-label="Backspace">⌫</button>' : ''}</div>`).join('')}</div></div></div>
   <div class="clues">${L <= 1 ? `<h3>${T('Word bank', 'Word bank')}</h3><div class="bank">${shuffle(entries).map(e => `<span data-n="${entries.indexOf(e)}">${esc(e.w[0])}</span>`).join('')}</div>` : ''}
    ${across.length ? `<h3>${T('Across →', 'Pahalang →')}</h3><ol>${across.map(clueLi).join('')}</ol>` : ''}${down.length ? `<h3>${T('Down ↓', 'Pababa ↓')}</h3><ol>${down.map(clueLi).join('')}</ol>` : ''}
    <div class="tools noprint"><span class="stat" id="cwC">✓ 0/${entries.length}</span>${canSay() && L <= 1 ? `<button class="say" type="button" id="cwSay">🔊 ${T('Read clue', 'Basahin ang clue')}</button>` : ''}</div></div></div>
@@ -1212,8 +1321,11 @@ IMPL.crossword = ctx => {
   $$('#cwG .c[data-i]').forEach(el => { const i = +el.dataset.i; el.classList.toggle('w', cellsOf(curE).includes(i)); el.classList.toggle('cur', i === curI); el.classList.toggle('good', good.has(i)); $('.v', el).textContent = val[i]; });
   $$('.clues li').forEach(li => { const e = entries[li.dataset.n]; li.classList.toggle('on', e === curE); li.classList.toggle('got', !!e.done); });
   $$('.bank span').forEach(sp => sp.classList.toggle('got', !!entries[sp.dataset.n].done));
+  $('#cwCur').innerHTML = `<b>${curE.num} ${curE.dir ? '↓' : '→'}</b>${L === 0 ? `<span class="emo" style="font-size:22px">${curE.w[2]}</span>` : ''}<span>${esc(curE.w[1])} (${curE.s.length})</span>`;
  }
- function select(e, i){ curE = e; curI = i ?? (cellsOf(e).find(c => !val[c]) ?? cellsOf(e)[0]); paint(); }
+ // phone: bring the chosen square above the clue and keyboard
+ function reveal(){ if (narrow) cellEl(curI).scrollIntoView({block:'nearest', behavior:'smooth'}); }
+ function select(e, i){ curE = e; curI = i ?? (cellsOf(e).find(c => !val[c]) ?? cellsOf(e)[0]); paint(); reveal(); }
  function checkEntry(e){ const cs = cellsOf(e); if (e.done || cs.some(c => !val[c])) return;
   if (cs.every(c => val[c] === sol[c])){ e.done = true; cs.forEach(c => good.add(c)); SFX.ok(); toast(`✓ ${esc(e.w[0])}`); $('#cwC').textContent = '✓ ' + entries.filter(x => x.done).length + '/' + entries.length;
    if (entries.every(x => x.done)){ const pen = mistakes + hints; setTimeout(() => ctx.done(pen <= 1 ? 3 : pen <= 4 ? 2 : 1, T(`Wrong tries: ${mistakes} · Letters shown: ${hints}`, `Maling subok: ${mistakes} · Letrang ipinakita: ${hints}`)), 600); return; }
@@ -1232,7 +1344,7 @@ IMPL.crossword = ctx => {
   entries.filter(e => e !== curE && cellsOf(e).includes(cs[k])).forEach(checkEntry);
  }
  $$('#cwG .c[data-i]').forEach(el => el.onclick = () => { const i = +el.dataset.i; const es = entries.filter(e => cellsOf(e).includes(i));
-  let e = es.includes(curE) ? curE : es[0]; if (i === curI && es.length > 1) e = es.find(x => x !== curE); curE = e; curI = i; paint(); });
+  let e = es.includes(curE) ? curE : es[0]; if (i === curI && es.length > 1) e = es.find(x => x !== curE); curE = e; curI = i; paint(); reveal(); });
  $$('.clues li').forEach(li => li.onclick = () => { select(entries[li.dataset.n]); if (L <= 1) say(entries[li.dataset.n].w[1]); });
  $$('#cwK button').forEach(b => b.onclick = () => type(b.dataset.k));
  if ($('#cwSay')) $('#cwSay').onclick = () => say(curE.w[1]);
