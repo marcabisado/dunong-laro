@@ -23,7 +23,7 @@ In every Bible game (Bakbakan, Quiz Bee, Climb, Henyo, Sino Ako?, Pa-Quiz and an
 
 ## Pages
 
-`tools/build.py` writes the home page, `shepherd-squad/index.html`, `tactics/index.html` (game landing page with the game in a frame), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.
+`tools/build.py` writes the home page, `shepherd-squad/index.html`, `training-camp/index.html`, `tactics/index.html` (landing pages with the title art and a Play button), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.
 
 ## English and Tagalog
 
@@ -60,7 +60,30 @@ Group Mode has a **📱 Phone remote** button next to Two screens. The laptop sh
 
 Link: the phone and laptop start two links at once. A direct WebRTC link through PeerJS (0.peerjs.com), and a relay over free public MQTT brokers on secure WebSockets (broker.emqx.io:8084, broker.hivemq.com:8884, public.cloud.shiftr.io:443), topic `dunong-laro/r1/<code>/l` (to the laptop) and `/p` (to the phone). Every message goes through every connected broker and the receiver drops repeats by sequence number. The first link to answer is used; a direct link that opens later takes over. Add `?drdebug=1` on the laptop page to see which brokers connected.
 
+## Shepherd Squad series (Road to Zion, Training Camp, Tactics)
+
+The three games are one series, "one story, three ways to play" (owner's request, Dec 23, 2026). They share one shell, in `shepherd-squad/kit/`:
+
+- `squad.css`: colours, fonts (Baloo 2 headings, Nunito text) and the shared parts: brown series bar (`.sqbar`), the three game tabs (`.sqtabs`), title card (`.sq-hero`), numbered steps (`.sq-h`), level chips (`.sq-chip`), mission-day cards (`.sq-day`), lesson box, buttons and the series strip (`.sq-foot`). Change the look here, not in each game.
+- `squad.js` (`window.Squad`): builds those parts (`bar`, `tabs`, `hero`, `step`, `chips`, `days`, `lesson`, `foot`), and holds what must be the same everywhere:
+  - `Squad.DAYS`: the four mission days (leader, title, places, colours, the Field Manual's Lesson and Big Idea in English and Tagalog, main memory verse). Road to Zion and Training Camp read these, so they cannot drift apart. `Squad.THEME` is the theme verse (John 10:27 NKJV), shown on all three home screens.
+  - Language: the EN | TL switch (`dunongLaroLang`, shared with the site).
+  - Sound: one switch for the three games (`localStorage` `shepherdSquadSound`, `0` = off). The old `ssq_mute` and Training Camp's `sound` are read once and then no longer used.
+  - Stars: `Squad.progress()` adds up Road to Zion (`shepherdSquadSave.stars`, up to 3 a round), Training Camp (`dunongLaroCamp.stars`) and Tactics (`ssq_prog3`, best of Easy/Hard per level). The ⭐ in the bar is the total. Every level in every game gives up to 3 stars.
+- Every home screen has the same order: series bar, game tabs, title card with the theme verse, **1 level**, **2 day / battle** (**3 activity** in Training Camp), how to play, series strip. The Dunong bar, follow strip and "Bahagi ng Dunong" strip show on the home screen and hide during play.
+- Level names: Road to Zion has Little Lambs (easy), Sheep (normal), Shepherds (hard); Tactics uses Little Lambs (easy) and Shepherds (hard). Training Camp levels are the four age groups. The chips show the suggested ages.
+- Bible translations: memory verses are quoted as in the Field Manual (ESV, NKJV, NLT; note that the manual's Psalm 25:9 begins "God leads the humble", where the ESV has "He"). Tactics quotes the KJV, and every quote there ends with "(KJV)".
+- Landing pages (`build.py`): the three use `squad_art()` (title art, Play, How to play) and `squad_strip()` (the three games). None of them frames the game any more.
+- Guides: `/guides/paano-gamitin-ang-shepherd-squad-training-camp/` and the series page `/guides/shepherd-squad-isang-kuwento-tatlong-laro/` (how the three fit together, ages for each level, a four-day plan).
+- Squad Quiz choices (Dec 23, 2026): the wrong choices were rewritten so the right answer is no longer the longest one in most questions (it is now longest in 24, middle in 36 and shortest in 20 of 80). Keep that mix when adding questions.
+- Tests: `tools/squad_tests/run_bot.js` plays every Road to Zion round at every level with computer players of different reaction speed (needs `playwright-core`, Chrome and `python3 -m http.server 8765` in the repo root). `tools/tactics_sim/` plays Tactics. The game exposes `window.__game` and `window.__botTick` for this.
+
 ## Shepherd Squad: Road to Zion
+
+Home screen (Dec 23, 2026): the level, round and leaderboard choices are a normal page (`#map`, drawn by `renderMap()`), no longer a card inside the 960×540 stage, so they are readable on an upright phone. `showOnly()` adds `html.playing` while the stage is up. The result, game over, epilogue and pause cards and the leaderboard are also outside the scaled stage.
+
+Bible order in Day 1 (fixed Dec 23, 2026): nobody chases Israel out of Egypt (Exodus 12:33), so the chariots start only after `chFrom` on the road to the sea (Exodus 14:5-9); the items in Egypt and in the sea are bread for the journey (Exodus 12:34, 39) and the high treasures are the gifts of silver and gold (Exodus 12:35-36); manna, the day's goal, is gathered only in the wilderness zone (Exodus 16). Stars: finish the round, reach the day's goal, finish with 2 or more hearts.
+
 
 `shepherd-squad/play/index.html` is the whole game, one hand-written page (canvas game, no build step). Progress and best scores stay on the device (`localStorage`). Its title page links back to Dunong Laro.
 

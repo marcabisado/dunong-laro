@@ -9,75 +9,75 @@
 <link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f6ead0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/shepherd-squad/kit/squad.css?v=1">
 <style>
 /* VOICE: bright, friendly Sunday-school adventure. IDEA: a tactics board in the Exodus desert.
    PICTURE: the pixel-art battle map itself, landscape. COLOUR: sand gold ground, squad blue vs Egypt red, sea blue.
    TYPE: Baloo 2 headings + Nunito body. LAYOUT: map first; status, dialogue and actions beside it (landscape) or below (portrait). */
-:root{color-scheme:light dark;--bg:light-dark(#f6ead0,#1b1712);--card:light-dark(#fffaf0,#29231b);--ink:light-dark(#2a1f14,#f5ead7);--mute:light-dark(#7a6a55,#bfae94);
---line:light-dark(#e6d4ad,#43392b);--blue:#2f6fd6;--red:#d0402f;--gold:#e8a923;--green:#3f9b4b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Colours follow the Shepherd Squad series kit (shepherd-squad/kit/squad.css): one cream-and-brown look for the three games. */
+:root{color-scheme:light;--bg:#fdf3dc;--card:#fff8e8;--ink:#2b1d0e;--mute:#6b5232;--line:#e2cfa6;--blue:#2f6fd6;--red:#d0402f;--gold:#e8a923;--green:#3f9b4b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
 body{user-select:none;-webkit-user-select:none;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:900px;margin:0 auto;padding:10px 10px 24px;display:grid;gap:8px}
-header{display:flex;align-items:center;gap:6px}
-header h1{font:800 20px/1.05 'Baloo 2',sans-serif;margin:0;flex:1}
-header h1 small{display:block;font:700 13px Nunito;color:var(--mute)}
-.ic{height:40px;min-width:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 13px Nunito;padding:0 8px;cursor:pointer}
+header{display:flex;align-items:center;gap:6px;background:var(--sq-brown);color:#fff;border-radius:14px;padding:6px 8px 6px 12px;box-shadow:0 3px 0 var(--sq-brown-d)}
+header h1{font:800 18px/1.05 'Baloo 2',sans-serif;margin:0;flex:1}
+header h1 small{display:block;font:700 13px Nunito,system-ui,sans-serif;color:#fff;opacity:.85}
+header .ic{background:rgba(255,255,255,.16);border-color:transparent;color:#fff}
+/* home screen = the series shell; the board is hidden until a battle starts */
+body.athome .wrap{display:none}
+body:not(.athome) #home,body:not(.athome) .dbar,body:not(.athome) .dfol,body:not(.athome) .dfam{display:none!important}
+body.athome{user-select:auto;-webkit-user-select:auto}
+.ic{height:40px;min-width:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 13px Nunito,system-ui,sans-serif;padding:0 8px;cursor:pointer}
 .ic:disabled{opacity:.4}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font:800 13px Nunito;padding:4px 10px;border-radius:99px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
+.chip{font:800 13px Nunito,system-ui,sans-serif;padding:4px 10px;border-radius:99px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
 .chip.ph{color:#fff;border-color:transparent;background:var(--blue)}.chip.ph.e{background:var(--red)}.chip.ph.n{background:var(--mute)}
 .chip.warn{color:var(--red)}.chip:empty{display:none}
 .board{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 5px 0 var(--line),0 10px 26px #0002;background:#f1dca7}
 canvas{display:block;width:100%;cursor:pointer}
-.ban{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scaleY(0);padding:10px;text-align:center;font:800 clamp(18px,4vw,28px) 'Baloo 2';color:#fff;letter-spacing:1px;transition:transform .2s,opacity .2s;pointer-events:none;opacity:0}
+.ban{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scaleY(0);padding:10px;text-align:center;font:800 clamp(18px,4vw,28px) 'Baloo 2',system-ui,sans-serif;color:#fff;letter-spacing:1px;transition:transform .2s,opacity .2s;pointer-events:none;opacity:0}
 .ban.on{transform:translateY(-50%) scaleY(1);opacity:1}.ban.p{background:#2f6fd6e8}.ban.e{background:#d0402fe8}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#1b120aa8;padding:12px;z-index:8;overflow:auto}
 .ov.on{display:flex}
-.card{background:var(--card);border-radius:18px;padding:16px;text-align:center;max-width:440px;width:100%;box-shadow:0 10px 30px #0005;margin:auto}
-.card h2{font:800 26px/1.05 'Baloo 2';margin:0 0 4px}.card h2.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.card p{margin:6px 0;color:var(--mute);font-weight:700;font-size:15px}
+.card{background:var(--card);border:4px solid var(--sq-brown);border-radius:18px;padding:16px;text-align:center;max-width:440px;width:100%;box-shadow:0 10px 30px #0005;margin:auto}
+.card h2{font:800 26px/1.05 'Baloo 2',system-ui,sans-serif;margin:0 0 4px}.card h2.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.card p{margin:6px 0;color:var(--mute);font-weight:700;font-size:15px}
 .card .stars{font-size:32px;color:var(--gold);letter-spacing:4px}
-.df{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.df button{border:2px solid var(--line);background:var(--bg);color:var(--mute);border-radius:14px;padding:8px 6px;font:700 12px/1.25 Nunito;cursor:pointer}
-.df button b{display:block;font:800 17px 'Baloo 2';color:var(--ink)}
-.df button.on{border-color:var(--blue);background:var(--blue);color:#e6eeff}.df button.on b{color:#fff}
-.soon{border:2px dashed var(--line);border-radius:14px;padding:8px 10px;margin-top:6px;font:700 13px Nunito;color:var(--mute);text-align:left}
-.kick{font:800 13px Nunito!important;color:var(--gold)!important;margin:0!important}
-.obj{list-style:none;padding:0;margin:10px 0;text-align:left;font:700 14px/1.35 Nunito}
+.soon{border:2px dashed var(--line);border-radius:14px;padding:8px 10px;margin-top:6px;font:700 13px Nunito,system-ui,sans-serif;color:var(--mute);text-align:left}
+.kick{font:800 13px Nunito,system-ui,sans-serif!important;color:var(--gold)!important;margin:0!important}
+.obj{list-style:none;padding:0;margin:10px 0;text-align:left;font:700 14px/1.35 Nunito,system-ui,sans-serif}
 .obj li{padding:6px 10px;border-radius:10px;background:var(--bg);margin-top:5px;color:var(--ink)}.obj li.no{color:var(--mute)}
 .vs{font-style:italic;font-size:14px!important}
 .tease{border-top:2px dashed var(--line);padding-top:8px}
-.card.win{border:3px solid var(--gold);background:radial-gradient(120% 70% at 50% 0,light-dark(#fff1c2,#4a3a12),var(--card) 70%)}
-.vic{font:800 clamp(34px,9vw,46px)/1 'Baloo 2';color:var(--gold);letter-spacing:2px;text-shadow:0 3px 0 light-dark(#8a5d00,#000);animation:vic .7s cubic-bezier(.2,1.6,.4,1) both}
+.card.win{border:3px solid var(--gold);background:radial-gradient(120% 70% at 50% 0,#fff1c2,var(--card) 70%)}
+.vic{font:800 clamp(34px,9vw,46px)/1 'Baloo 2',system-ui,sans-serif;color:var(--gold);letter-spacing:2px;text-shadow:0 3px 0 #8a5d00;animation:vic .7s cubic-bezier(.2,1.6,.4,1) both}
 .card.win .stars span{display:inline-block;opacity:.22}.card.win .stars span.on{opacity:1;animation:vic .5s cubic-bezier(.2,1.8,.4,1) both}
 @keyframes vic{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
 [data-key]::after{display:none}.kc{display:none}
 @media (hover:hover) and (pointer:fine){
- .btn[data-key]::after{display:inline-block;content:attr(data-key);font:800 10px/1.5 Nunito;border:1.5px solid currentColor;border-radius:5px;padding:0 4px;margin-left:5px;opacity:.8}
- .ic[data-key]{position:relative}.ic[data-key]::after{display:block;content:attr(data-key);position:absolute;right:-4px;bottom:-6px;font:800 9px/1.5 Nunito;background:var(--ink);color:var(--card);border-radius:4px;padding:0 4px}
- .kc{display:flex;grid-area:2/2;align-items:center;justify-content:center;text-align:center;font:800 8px/1.1 Nunito;font-style:normal;color:var(--mute)}
+ .btn[data-key]::after{display:inline-block;content:attr(data-key);font:800 10px/1.5 Nunito,system-ui,sans-serif;border:1.5px solid currentColor;border-radius:5px;padding:0 4px;margin-left:5px;opacity:.8}
+ .ic[data-key]{position:relative}.ic[data-key]::after{display:block;content:attr(data-key);position:absolute;right:-4px;bottom:-6px;font:800 9px/1.5 Nunito,system-ui,sans-serif;background:var(--ink);color:var(--card);border-radius:4px;padding:0 4px}
+ .kc{display:flex;grid-area:2/2;align-items:center;justify-content:center;text-align:center;font:800 8px/1.1 Nunito,system-ui,sans-serif;font-style:normal;color:var(--mute)}
 }
-.home{display:inline-block;margin-top:12px;font:800 13px Nunito;color:var(--mute)}
-.chh{font:800 13px Nunito;color:var(--blue);text-align:left;margin:14px 0 0;display:flex;align-items:center;gap:7px}
-.chh .ci{flex:none;width:30px;height:30px;border-radius:10px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:17px}
+.chh{font:800 17px/1.15 'Baloo 2',sans-serif;color:var(--ink);text-align:left;margin:16px 0 0;display:flex;align-items:center;gap:8px}
+.chh .ci{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:17px}
 .chh span:nth-child(2){flex:1}.chh em{font-style:normal;color:var(--gold);white-space:nowrap}
-#tArt{aspect-ratio:16/9;object-fit:cover;background:#1b2350;display:block;width:calc(100% + 32px);margin:-16px -16px 10px;height:auto;border-radius:18px 18px 0 0}
-.cine .rf{font:700 13px Nunito;color:#f7ecd2;opacity:.8;letter-spacing:.4px;animation:cin 1.6s .45s both}
+.cine .rf{font:700 13px Nunito,system-ui,sans-serif;color:#f7ecd2;opacity:.8;letter-spacing:.4px;animation:cin 1.6s .45s both}
 .cine.c1{background:radial-gradient(120% 80% at 50% 110%,#d08a2e 0%,#6b3418 38%,#1a1020 75%,#07060c 100%)}
 .cine.c3{background:radial-gradient(120% 80% at 50% 110%,#c0563a 0%,#5a2452 40%,#170c26 78%,#07060c 100%)}
 .cine.c4{background:radial-gradient(120% 80% at 50% 110%,#3f8f52 0%,#1c4a3a 40%,#0a1a1c 78%,#05070a 100%)}
 .cine.cEnd{background:radial-gradient(120% 90% at 50% 115%,#ffe7a3 0%,#e8a923 22%,#8a4a16 52%,#1a1020 84%,#07060c 100%)}
 .cine.sea{background:radial-gradient(120% 80% at 50% 110%,#2f7fc1 0%,#173a66 40%,#0a1226 78%,#05070f 100%)}
-.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.lv button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px/1.2 Nunito;padding:6px;cursor:pointer}
-.lv button b{display:block;font:800 12px Nunito;color:var(--blue)}.lv button span{color:var(--gold);letter-spacing:2px}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+@media(max-width:760px){.lv{grid-template-columns:1fr 1fr}}
+.lv button{min-height:62px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);font:800 14px/1.2 Nunito,system-ui,sans-serif;padding:6px;cursor:pointer}
+.lv button b{display:block;font:800 12px Nunito,system-ui,sans-serif;color:var(--blue)}.lv button span{color:var(--gold);letter-spacing:2px}
 .lv button:disabled{opacity:.45}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 8px;border-radius:14px;border:none;font:800 14px Nunito;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #1d4c99;white-space:nowrap}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4c99}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 8px;border-radius:14px;border:none;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer;color:var(--sq-ink);background:var(--sq-gold);box-shadow:0 4px 0 var(--sq-gold-d);white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sq-gold-d)}
 .btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
-.btn.cl{background:#7c8aa5;box-shadow:0 4px 0 #56617a}
+.btn.cl{background:#7c8aa5;color:#fff;box-shadow:0 4px 0 #56617a}
 .btn.dg{background:var(--card);color:var(--red);border:2px solid var(--red);box-shadow:0 4px 0 #8f2a1e}.btn.dg.off{color:var(--mute);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
 .btn:disabled{opacity:.45;pointer-events:none}
 .card .btn{margin-top:10px;width:100%}
@@ -93,21 +93,21 @@ canvas{display:block;width:100%;cursor:pointer}
 @keyframes faceRing{0%{outline:0 solid #ffd166;outline-offset:0}40%{outline:6px solid #ffd166;outline-offset:2px}100%{outline:0 solid transparent;outline-offset:14px}}
 @keyframes faceNod{0%{transform:translateY(0)}40%{transform:translateY(-7px) scale(1.04)}100%{transform:none}}
 @keyframes whoIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
-.who{font:800 15px 'Baloo 2';color:var(--blue);min-height:2px}.who.e{color:var(--red)}
+.who{font:800 15px 'Baloo 2',system-ui,sans-serif;color:var(--blue);min-height:2px}.who.e{color:var(--red)}
 #txt{font-weight:700;font-size:15px;line-height:1.3;white-space:pre-line}
 .more{position:absolute;right:12px;bottom:4px;color:var(--mute);font-size:13px;animation:bl .8s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-bottom:4px}
-.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font:700 13px Nunito;color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font:700 13px Nunito,system-ui,sans-serif;color:var(--mute)}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
 .help{position:fixed;inset:0;background:#1b120a99;display:none;align-items:flex-end;justify-content:center;z-index:9}
 .help.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 18px 24px}
-.sheet h2{font:800 22px 'Baloo 2';margin:0 0 6px}.sheet h3{font:800 16px 'Baloo 2';margin:12px 0 2px;color:var(--blue)}
+.sheet h2{font:800 22px 'Baloo 2',system-ui,sans-serif;margin:0 0 6px}.sheet h3{font:800 16px 'Baloo 2',system-ui,sans-serif;margin:12px 0 2px;color:var(--blue)}
 .sheet ul{margin:0;padding-left:18px}.sheet li{margin:4px 0}
 .sheet .x{float:right}
 .rot{display:none}
-@media (orientation:portrait) and (max-width:600px){.rot{display:block;font:700 13px Nunito;color:var(--mute)}.acts{grid-template-columns:1fr 1fr}}
+@media (orientation:portrait) and (max-width:600px){.rot{display:block;font:700 13px Nunito,system-ui,sans-serif;color:var(--mute)}.acts{grid-template-columns:1fr 1fr}}
 
 .pad{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .dp{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);flex:none}
@@ -121,13 +121,13 @@ canvas{display:block;width:100%;cursor:pointer}
 .cine.on{display:flex}
 .cine::before,.cine::after{content:"";position:fixed;left:0;right:0;height:7vh;background:#000;z-index:1}
 .cine::before{top:0}.cine::after{bottom:0}
-.cine .ch{font:800 13px Nunito;letter-spacing:3px;color:#e8b923;text-transform:uppercase;animation:cin 1.2s both}
+.cine .ch{font:800 13px Nunito,system-ui,sans-serif;letter-spacing:3px;color:#e8b923;text-transform:uppercase;animation:cin 1.2s both}
 .cine h2{font:800 clamp(28px,7vw,48px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance;text-shadow:0 3px 18px #000a;animation:cin 1.6s .3s both}
 .cine canvas{height:auto;cursor:default;animation:cin 1.6s .6s both}
 .cine .ln{font:700 clamp(16px,3.6vw,21px)/1.4 Nunito,sans-serif;max-width:34em;margin:0;opacity:0;transform:translateY(10px);transition:opacity 1.1s,transform 1.1s;text-shadow:0 2px 10px #000c}
 .cine .ln.on{opacity:1;transform:none}.cine .ln.old{opacity:.5}
-.cine .go{font:800 14px Nunito;color:#e8b923;min-height:20px;animation:bl 1.2s steps(2) infinite}
-.cine .sk{position:fixed;right:14px;top:calc(7vh + 10px);z-index:2;background:#0008;color:#f7ecd2;border:1px solid #f7ecd266;border-radius:99px;font:800 13px Nunito;padding:8px 14px;cursor:pointer}
+.cine .go{font:800 14px Nunito,system-ui,sans-serif;color:#e8b923;min-height:20px;animation:bl 1.2s steps(2) infinite}
+.cine .sk{position:fixed;right:14px;top:calc(7vh + 10px);z-index:2;background:#0008;color:#f7ecd2;border:1px solid #f7ecd266;border-radius:99px;font:800 13px Nunito,system-ui,sans-serif;padding:8px 14px;cursor:pointer}
 @keyframes cin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 body.big .leg,body.big .rot,body.big header h1 small{display:none}
 @media (orientation:landscape) and (max-height:600px){
@@ -150,7 +150,15 @@ body.big .leg,body.big .rot,body.big header h1 small{display:none}
 }
 </style>
 </head>
-<body>
+<body class="athome">
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar img.dbar-w{width:auto;height:17px;border-radius:0;position:relative;top:2px}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28"><img class="dbar-w" src="https://dunong.org/assets/dunong-wordmark.svg" alt="Dunong" width="65" height="17"></a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://laro.dunong.org/" style="--dbc:#8fcf6a">Laro</a></div></nav><!-- /dunong-bar -->
+<!-- dunong-follow --><div class="dfol" id="dfol" data-site="laro" role="region" aria-label="Follow Dunong"><style>.dfol{display:block;width:100%;box-sizing:border-box;height:44px;overflow:hidden;background:#e6f7f5;border-bottom:1px solid #c4e9e3;color:#14386c;font:500 14.5px/1.2 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:0 max(5vw,16px);position:relative;z-index:4;flex:none;text-align:left}.dfol[hidden]{display:none!important}.dfol-in{max-width:1180px;height:44px;margin:0 auto;display:flex;align-items:center;gap:6px}.dfol-v{flex:1;min-width:0;height:44px;position:relative;touch-action:pan-y}.dfol-a{position:absolute;inset:0;display:flex;align-items:center;gap:10px;color:#14386c!important;text-decoration:none!important;transition:opacity .45s ease,transform .45s ease}.dfol-a[aria-hidden=true]{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}.dfol-a:focus-visible{outline:2px solid #14386c;outline-offset:-2px;border-radius:6px}.dfol-ic{flex:none;width:26px;height:26px;display:block}.dfol-t,.dfol-s{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dfol-s{display:none}.dfol-b{flex:none;margin-left:auto;background:#14386c;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}.dfol-a:hover .dfol-b{background:#0e2a52}.dfol-n,.dfol-x{flex:none;width:32px;height:32px;border:0;background:none;color:#14386c;font:400 22px/1 system-ui,sans-serif;cursor:pointer;border-radius:50%;padding:0;opacity:.65}.dfol-n:hover,.dfol-x:hover{opacity:1;background:rgba(20,56,108,.08)}.dfol-n:focus-visible,.dfol-x:focus-visible{outline:2px solid #14386c;opacity:1}.dfol-n[hidden]{display:none}@media(max-width:600px){.dfol{font-size:14px;padding:0 6px 0 12px}.dfol-t{display:none}.dfol-s{display:block}.dfol-b{padding:6px 10px}}@media(prefers-reduced-motion:reduce){.dfol-a{transition:none}}@media print{.dfol{display:none!important}}</style><div class="dfol-in"><div class="dfol-v"><a class="dfol-a" href="https://www.facebook.com/profile.php?id=61597358663423" target="_blank" rel="noopener" data-k="fb"><svg class="dfol-ic" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1877f2"/><path d="M14.3 21v-6.6h2.2l.4-2.6h-2.6v-1.6c0-.8.3-1.3 1.4-1.3h1.3V6.6a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v1.9H9.5v2.6h2.2V21z" fill="#fff"/></svg><span class="dfol-t">Follow Dunong on Facebook for new free tools and tips every day</span><span class="dfol-s">Follow us on Facebook</span><span class="dfol-b">Follow</span></a></div><button class="dfol-n" type="button" aria-label="Next" hidden>›</button><button class="dfol-x" type="button" aria-label="Close">×</button></div></div><script>(function(){var d=document.getElementById('dfol');if(!d)return;try{if(+localStorage.getItem('dfol-x')>Date.now()){d.hidden=true;return}}catch(e){}d.querySelector('.dfol-x').onclick=function(){d.hidden=true;try{localStorage.setItem('dfol-x',Date.now()+6048e5)}catch(e){}}})();</script><script src="https://dunong.org/assets/follow.js" defer></script><!-- /dunong-follow -->
+<div id="home">
+<div id="sqbar"></div>
+<div id="sqtabs"></div>
+<main class="sqmain sq" id="homeMain"></main>
+</div>
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span></a></li><li style="--dfc:#d9842f"><a class="dfam-c" href="https://damayan.dunong.org/"><b><img src="https://dunong.org/assets/strands/damayan-128.png" alt="" width="20" height="20">Dunong Damayan</b><span>Tulong-tulong sa oras ng pangangailangan: Akay burol at abuloy page, at mga gabay</span></a></li><li style="--dfc:#2f7fd0"><a class="dfam-c" href="https://presyo.dunong.org/"><b><img src="https://dunong.org/assets/strands/presyo-128.png" alt="" width="20" height="20">Dunong Presyo</b><span>Libreng tools sa presyo: gas, ₱20 na bigas, padala at papeles</span></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li><li style="--dfc:#1b6b3a"><a class="dfam-c" href="https://asenso.dunong.org/"><b><img src="https://dunong.org/assets/strands/asenso-128.png" alt="" width="20" height="20">Dunong Asenso</b><span>Libreng tools para sa negosyo, ipon at pera</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Flaro.dunong.org%2Ftactics%2F&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Flaro.dunong.org%2Ftactics%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
 <div class="wrap">
   <header>
     <h1>Shepherd Squad: Tactics<small id="sub"></small></h1>
@@ -170,6 +178,7 @@ body.big .leg,body.big .rot,body.big header h1 small{display:none}
 <div class="ov" id="ov"><div class="card" id="ovc"></div></div>
 <div class="cine" id="cine"></div>
 <div class="help" id="help"><div class="sheet" id="sheet"></div></div>
+<script src="/shepherd-squad/kit/squad.js?v=1"></script>
 <script>
 'use strict';
 {
@@ -182,7 +191,7 @@ const key=(x,y)=>x+','+y;
 const unkey=k=>k.split(',').map(Number);
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-let muted=store('ssq_mute')==='1';
+let muted=!Squad.sound();
 /* ================= TEXT ================= */
 const S={
  turn:'Turn',you:'Your turn',foe:'Enemy',out:'Crossed',savedC:'Saved',foesC:'Enemies',
@@ -197,10 +206,10 @@ const S={
  clear:'Everyone escaped!',victory:'Victory!',lose:'Defeat',caughtT:'Caught!',
  loseMsg:(a,b)=>a+' was caught by '+b+'. No one can be left behind — try again!',
  fallen:n=>n+' has fallen. Your leaders must survive — try again!',
- doorOut:[['israelite','We are ready! Thank you for coming for us!']],joseph:[['moses','Joseph made us promise: "God will surely visit you; and ye shall carry up my bones away hence with you."'],['N','"And Moses took the bones of Joseph with him." — Exodus 13:19']],
+ doorOut:[['israelite','We are ready! Thank you for coming for us!']],joseph:[['moses','Joseph made us promise: "God will surely visit you; and ye shall carry up my bones away hence with you."'],['N','"And Moses took the bones of Joseph with him." — Exodus 13:19 (KJV)']],
  leftBehind:n=>n+' was still on the Egyptian side when the cloud came down. No one can be left behind — try again!',
  tooSlow:'The night is over and some families are still inside. Try again: no one may be left behind!',
- wallDown:[['N','"And the pillar of the cloud went from before their face, and stood behind them." — Exodus 14:19'],['N','The Egyptians cannot come near you all night! Now bring Moses to the ★ rock and keep him there while the east wind blows.']],
+ wallDown:[['N','"And the pillar of the cloud went from before their face, and stood behind them." — Exodus 14:19 (KJV)'],['N','The Egyptians cannot come near you all night! Now bring Moses to the ★ rock and keep him there while the east wind blows.']],
  stoneUp:[['hur','I have the stone! Now back up the hill to Moses.']],
  noneSaved:'None of the families reached the camp. Try again!',
  tooFew:(n,t,m)=>'Too many '+(m?'messengers':'families')+' were lost. On Hard, at least '+n+' of the '+t+' must reach the camp. Try again!',
@@ -223,7 +232,7 @@ const S={
  pillarBlock:'The cloud is dark to the Egyptians — they can\'t come near!',
  win1:'The whole squad crossed on dry ground!',
  win2:'Moses stretched out his hand again... and the sea came back over the Egyptians!',
- verse:'"The LORD shall fight for you, and ye shall hold your peace." — Exodus 14:14',
+ verse:'"The LORD shall fight for you, and ye shall hold your peace." — Exodus 14:14 (KJV)',
  weary:'Moses\' arms are heavy. Israel\'s fighters are weak (−2 Attack, −2 Defense) until Aaron and Hur reach him!',
  hands:[['aaron','Sit on the stone, Moses. Hur, take that side! We will hold up his hands.'],['moses','The LORD is our strength!'],['N','Moses\' hands are steady! Every Israelite fighter is healed and grows stronger: +2 Attack and +2 Defense. Now hold on until sunset!']],
  fear:'The army is afraid of Og: −2 Attack and −2 Defense. Each banner that Joshua or Caleb raises gives +1 Attack and +1 Defense.',
@@ -239,7 +248,7 @@ const S={
  won4:'Amalek is running away! The LORD has given us the victory!',
  epi:['Aaron and Hur held up Moses\' hands, one on each side, until the going down of the sun.','And Joshua defeated Amalek and his people.','Then Moses built an altar and called it Jehovah-nissi: "The LORD is my Banner."','The LORD said, "Write this for a memorial in a book, and rehearse it in the ears of Joshua."','The journey is long. Years later, at the edge of the promised land, two kings will stand in the way: Sihon, king of the Amorites, and Og, the giant king of Bashan.','But the LORD who fought for Israel today will fight for them again.'],
  epiS:['Israel saw the great work which the LORD did. The people feared the LORD, and believed the LORD and His servant Moses.','Then Moses and the children of Israel sang: "The LORD is my strength and song, and he is become my salvation."','Miriam took a timbrel in her hand, and all the women went out after her with timbrels and with dances.','But the wilderness is wide, and the people will soon be thirsty.','At a place called Rephidim, a new enemy is waiting...'],
- fin3:[{title:'The Shepherd of Israel',ref:'Psalm 77:20; 136:10–22',cast:['moses','aaron','israelite','sheep','eleazar'],lines:['From Egypt to the Red Sea. From Rephidim to Bashan.','At the sea, Israel only had to walk. At Rephidim, they won while Moses\' hands were lifted up to God.','Sihon and Og were stronger than Israel. But the battle was never theirs to win. It was the LORD\'s.','For hundreds of years Israel sang about these days: "To him which smote great kings: for his mercy endureth for ever."','"Thou leddest thy people like a flock by the hand of Moses and Aaron." — Psalm 77:20']},
+ fin3:[{title:'The Shepherd of Israel',ref:'Psalm 77:20; 136:10–22',cast:['moses','aaron','israelite','sheep','eleazar'],lines:['From Egypt to the Red Sea. From Rephidim to Bashan.','At the sea, Israel only had to walk. At Rephidim, they won while Moses\' hands were lifted up to God.','Sihon and Og were stronger than Israel. But the battle was never theirs to win. It was the LORD\'s.','For hundreds of years Israel sang about these days: "To him which smote great kings: for his mercy endureth for ever."','"Thou leddest thy people like a flock by the hand of Moses and Aaron." — Psalm 77:20 (KJV)']},
   {title:'Be Strong and of a Good Courage',ref:'Deuteronomy 31:7–8; 34:1–9; Joshua 14:10–12',cast:['moses','joshua','caleb','eleazar'],lines:['Moses was a hundred and twenty years old. His eye was not dim, and his strength was not gone.','From the top of Mount Nebo, the LORD showed him all the promised land.','Moses laid his hands on Joshua, and Joshua was full of the spirit of wisdom.','"Be strong and of a good courage," Moses told him. "The LORD, he it is that doth go before thee; he will be with thee."','Joshua led Israel across the Jordan. And Caleb, at eighty-five years old, still said, "Give me this mountain!"']},
   {title:'The Good Shepherd',ref:'Psalm 23:1; John 10:11',cast:['israelite','sheep','joshua','sheep','israelite'],lines:['Many years later a shepherd boy named David sang, "The LORD is my shepherd; I shall not want."','And from David\'s family, when the time had fully come, Jesus was born.','He said, "I am the good shepherd: the good shepherd giveth his life for the sheep."','He died on the cross for our sins, and He rose again. Everyone who believes in Him is saved, and becomes part of His flock.','He still goes before His people today. Follow Him, Shepherd Squad!']}],
  rot:'Tip: rotate your phone (landscape) for a bigger map.',
@@ -748,7 +757,7 @@ const Z8=()=>LEVELS.map(()=>0);
 let prog={e:Z8(),h:Z8(),army:{e:3,h:3},army2:{e:4,h:4},diff:'e'};
 try{const p=JSON.parse(store('ssq_prog3'));if(p&&Array.isArray(p.e)&&Array.isArray(p.h)&&p.e.length>=8){while(p.e.length<LEVELS.length)p.e.push(0);while(p.h.length<LEVELS.length)p.h.push(0);p.army=p.army||{e:3,h:3};p.army2=p.army2||{e:4,h:4};prog=p;}
  else{const o=JSON.parse(store('ssq_prog2'));if(o&&Array.isArray(o.s)&&o.s.length===8){prog.h=o.s.concat(Array(LEVELS.length-8).fill(0));prog.army.h=o.army||3;prog.diff='h';}}}catch(e){}
-const saveProg=()=>store('ssq_prog3',JSON.stringify(prog));
+const saveProg=()=>{store('ssq_prog3',JSON.stringify(prog));Squad.refreshStars();};
 const hard=()=>prog.diff==='h';
 const battle=()=>LV.mode==='battle';
 const best=i=>Math.max(prog.e[i]||0,prog.h[i]||0);
@@ -956,28 +965,28 @@ async function checkHands(){
 /* ================= SURPRISES AND MID-BATTLE LINES ================= */
 const EV=[
  [{t:2,say:[['israelite','Is it true? Are we really leaving tonight?'],['moses','The LORD has brought us out with a mighty hand. Get everyone ready!']]},
-  {t:5,say:[['N','"And the Egyptians were urgent upon the people, that they might send them out of the land in haste." — Exodus 12:33']]},
+  {t:5,say:[['N','"And the Egyptians were urgent upon the people, that they might send them out of the land in haste." — Exodus 12:33 (KJV)']]},
   {t:9,say:[['N','The last door is open, far across the city. Do not leave that family behind!']]},
-  {on:'firstSafe',say:[['N','"All the hosts of the LORD went out from the land of Egypt." — Exodus 12:41']]}],
+  {on:'firstSafe',say:[['N','"All the hosts of the LORD went out from the land of Egypt." — Exodus 12:41 (KJV)']]}],
  [{t:2,say:[['israelite','Chariots! They are so fast... we cannot outrun them!'],['moses','We do not need to. Stay under the cloud. The LORD covers us!']]},
   {t:'chase',say:[['chariot','Pharaoh says: "Why have we done this, that we have let Israel go from serving us?"'],['joshua','Here they come! Everyone under the cloud. I will stand outside and block them.']]},
   {t:5,say:[['N','Surprise! More chariots race in from the south!']],spawn:[['chariot',10,10]],hspawn:[['chariot',19,10]]},
   {t:8,say:[['soldier','They are somewhere in that cloud. Go around it!']],spawn:[['chariot',12,0]],hspawn:[['soldier',12,10]]},
   {t:12,say:[['N','The cloud has reached the edge of the wilderness. The way out is open!']]},
-  {on:'firstSafe',say:[['N','"He spread a cloud for a covering; and fire to give light in the night." — Psalm 105:39']]}],
- [{t:2,say:[['israelite','Were there no graves in Egypt? Why did you bring us here to die?'],['moses','"Fear ye not, stand still, and see the salvation of the LORD." — Exodus 14:13']]},
+  {on:'firstSafe',say:[['N','"He spread a cloud for a covering; and fire to give light in the night." — Psalm 105:39 (KJV)']]}],
+ [{t:2,say:[['israelite','Were there no graves in Egypt? Why did you bring us here to die?'],['moses','"Fear ye not, stand still, and see the salvation of the LORD." — Exodus 14:13 (KJV)']]},
   {t:4,say:[['chariot','They are entangled in the land. The wilderness hath shut them in!'],['joshua','Chariots! Through the gap in the rocks, everyone. I will hold it!']],spawn:[['chariot',0,2],['chariot',0,8]]},
   {t:6,say:[['pharaoh','There they are, beside the sea. They have nowhere to go!']],spawn:[['pharaoh',0,5]],hspawn:[['chariot',0,4]]},
   {t:7,say:[['N','The cloud is beginning to move. On turn 9 it will stand along the dotted line. Do not leave anyone on the Egyptian side!']],hspawn:[['soldier',0,1],['soldier',0,9]]},
-  {t:10,say:[['N','"It was a cloud and darkness to them, but it gave light by night to these: so that the one came not near the other all the night." — Exodus 14:20']]},
+  {t:10,say:[['N','"It was a cloud and darkness to them, but it gave light by night to these: so that the one came not near the other all the night." — Exodus 14:20 (KJV)']]},
   {t:11,say:[['israelite','Listen... the wind! It is pushing the sea back!']]},
-  {on:'parted',say:[['N','"And the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land." — Exodus 14:21']]}],
+  {on:'parted',say:[['N','"And the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land." — Exodus 14:21 (KJV)']]}],
  [{t:2,say:[['israelite','Walls of water on both sides... and the ground is dry!'],['N','Another family steps into the sea behind you.']],spawn:[['israelite',2,3],['sheep',2,7]]},
   {t:4,say:[['N','More families are coming. The sheep are slow. Help them!']],spawn:[['israelite',2,5],['sheep',1,2]]},
   {t:6,say:[['N','The last family is in the sea. Now the cloud lifts... and the Egyptians can follow!']],spawn:[['israelite',2,4],['sheep',2,6]]},
   {t:'chase',say:[['soldier','After them! Into the sea!'],['joshua','They are coming in. Use the rocky ground. Their chariots cannot cross it!']]},
-  {t:10,fx:'wheels',say:[['N','Surprise! In the morning watch the LORD troubled the Egyptians, "and took off their chariot wheels, that they drave them heavily." — Exodus 14:25'],['chariot','Let us flee from the face of Israel; for the LORD fighteth for them!']]},
-  {t:12,say:[['N','Morning is here. "And the sea returned to his strength when the morning appeared." Bring Moses to the ★ rock! — Exodus 14:27']]}],
+  {t:10,fx:'wheels',say:[['N','Surprise! In the morning watch the LORD troubled the Egyptians, "and took off their chariot wheels, that they drave them heavily." — Exodus 14:25 (KJV)'],['chariot','Let us flee from the face of Israel; for the LORD fighteth for them!']]},
+  {t:12,say:[['N','Morning is here. "And the sea returned to his strength when the morning appeared." Bring Moses to the ★ rock! — Exodus 14:27 (KJV)']]}],
  [{t:2,say:[['aaxe','Stragglers! Take everything they have!'],['joshua','You will not touch them. Caleb, hold the line by the spring!']]},
   {t:3,say:[['N','Surprise! More raiders jump out from behind the rocks!']],spawn:[['asword',2,8]]},
   {t:4,say:[['israelite','Wait for us! We are so tired...'],['N','Two more families are at the back of the line.']],spawn:[['israelite',0,2],['israelite',0,6]],hspawn:[['aarcher',2,0]]},
@@ -985,7 +994,7 @@ const EV=[
   {t:8,say:[['N','The last and weakest families are still far behind!']],spawn:[['israelite',0,3],['israelite',0,5]],hspawn:[['aaxe',1,8]]},
   {t:9,say:[['asword','Do not let them reach the camp!']],spawn:[['asword',4,0,'raid'],['aarcher',4,8]]},
   {t:12,say:[['N','Surprise! One last band of raiders rushes in!']],spawn:[['aaxe',0,4,'raid']],hspawn:[['asword',0,1,'raid']]},
-  {on:'firstSafe',say:[['israelite','We made it to the camp! Thank you, Joshua!'],['N','"God is our refuge and strength, a very present help in trouble." — Psalm 46:1']]}],
+  {on:'firstSafe',say:[['israelite','We made it to the camp! Thank you, Joshua!'],['N','"God is our refuge and strength, a very present help in trouble." — Psalm 46:1 (KJV)']]}],
  [{t:2,say:[['asword','So this is Israel\'s army? Shepherds and brick-makers!'],['joshua','We do not fight alone. Take the hills!']]},
   {t:3,say:[['N','More Amalekites come down the valley!']],spawn:[['aaxe',15,3]],hspawn:[['asword',15,5]]},
   {t:6,say:[['caleb','Joshua, behind us! They were hiding in the rocks!']],spawn:[['asword',0,0],['aarcher',15,4]],hspawn:[['aarcher',0,1]]},
@@ -997,7 +1006,7 @@ const EV=[
   {t:8,say:[['N','More Amalekites come through the pass!']],spawn:[['asword',15,8]]},
   {t:12,fx:'charge',say:[['N','Surprise! Every guard leaves his post for one last charge!']],spawn:[['aaxe',15,4]],hspawn:[['asword',15,3]]}],
  [{t:2,say:[['chief','Look at their old man on the hill, waving a stick! Attack!'],['joshua','While his hands are up, we stand. Hold the line!']]},
-  {t:3,fx:'weary',say:[['N','"When Moses held up his hand... Israel prevailed: and when he let down his hand, Amalek prevailed." — Exodus 17:11'],['aaron','His hands are so heavy! Hur, he needs a stone to sit on.'],['N','Moses\' hands are coming down: your fighters now have −2 Attack and −2 Defense. Send Aaron or Hur to the ★ stone, then bring him back beside Moses!']]},
+  {t:3,fx:'weary',say:[['N','"When Moses held up his hand... Israel prevailed: and when he let down his hand, Amalek prevailed." — Exodus 17:11 (KJV)'],['aaron','His hands are so heavy! Hur, he needs a stone to sit on.'],['N','Moses\' hands are coming down: your fighters now have −2 Attack and −2 Defense. Send Aaron or Hur to the ★ stone, then bring him back beside Moses!']]},
   {t:4,spawn:[['asword',19,2]],say:[['N','More Amalekites arrive!']]},
   {t:6,spawn:[['aaxe',19,8]],say:[['chief','Keep coming! They are getting weaker!']]},
   {t:8,spawn:[['asword',19,0]],say:[['N','They are coming from both sides!']]},
@@ -1012,7 +1021,7 @@ const EV=[
   {t:8,say:[['N','The last two messengers have escaped from Sihon\'s court. They are far behind!']],spawn:[['messenger',0,3],['messenger',0,5]],hspawn:[['amaxe',2,4]]},
   {t:9,say:[['amsword','Do not let even one of them reach the river!']],spawn:[['amsword',6,0,'raid'],['amaxe',6,8]],hspawn:[['amarcher',0,4]]},
   {t:12,say:[['N','Surprise! Sihon sends his last riders after them!']],spawn:[['amsword',0,4,'raid']],hspawn:[['amaxe',0,1,'raid']]},
-  {on:'firstSafe',say:[['messenger','Moses! Sihon said no. His whole army is coming!'],['N','"Sihon would not suffer Israel to pass through his border." — Numbers 21:23']]}],
+  {on:'firstSafe',say:[['messenger','Moses! Sihon said no. His whole army is coming!'],['N','"Sihon would not suffer Israel to pass through his border." — Numbers 21:23 (KJV)']]}],
  [{t:2,say:[['amsword','Look, only tents and shepherds. This will be easy!'],['joshua','Hold the gaps. Nobody gets past the barricades!']]},
   {t:3,say:[['N','A second wave comes over the hill!'],['amaxe','Forget the soldiers. Run for the tents!'],['N','Raiders run straight for the families. Do not let them through the gaps!']],spawn:[['amaxe',15,1,'raid'],['amarcher',15,7],['amsword',9,0,'raid']]},
   {t:5,say:[['israelite','Joshua, there are more of them!'],['caleb','Let them come. Remember the Lord, and fight for your families!']],spawn:[['amsword',15,4],['amsword',15,0,'raid'],['amaxe',9,8,'raid']],hspawn:[['amaxe',12,8,'raid']]},
@@ -1023,16 +1032,16 @@ const EV=[
   {t:5,say:[['N','Surprise! More of Sihon\'s soldiers arrive from Jahaz!']],spawn:[['amsword',15,2]]},
   {t:8,say:[['amaxe','The king is on his way. Hold them here!']],spawn:[['amaxe',15,6],['amarcher',15,3]]},
   {t:12,say:[['sihon','I am Sihon! I took this land from the king of Moab. Who are you to stand before me?'],['joshua','We come in the name of the LORD.'],['caleb','He fights with a sword. Archers, he is yours!']],spawn:[['sihon',15,4],['amsword',15,3],['amaxe',15,5]],hspawn:[['amarcher',14,4]]},
-  {on:'half',say:[['sihon','How? They are only shepherds!'],['N','"And the LORD our God delivered him before us." — Deuteronomy 2:33']]}],
+  {on:'half',say:[['sihon','How? They are only shepherds!'],['N','"And the LORD our God delivered him before us." — Deuteronomy 2:33 (KJV)']]}],
  [{t:2,say:[['amarcher','No one has ever broken these gates. Go back to your desert!'],['caleb','I have heard that before. It was not true then either.']]},
   {t:5,say:[['N','Surprise! A patrol comes back to the city behind you!']],spawn:[['amsword',0,10]]},
   {t:9,say:[['N','Surprise! Another patrol returns from the fields!']],spawn:[['amaxe',0,0]],hspawn:[['amsword',0,10]]},
-  {on:'gate',say:[['joshua','The gate is down! Into the city! Caleb, the square is yours!'],['N','"There was not one city too strong for us." — Deuteronomy 2:36']]}],
+  {on:'gate',say:[['joshua','The gate is down! Into the city! Caleb, the square is yours!'],['N','"There was not one city too strong for us." — Deuteronomy 2:36 (KJV)']]}],
  /* Chapter 4 */
  [{t:2,say:[['iaxe','I heard something in the grass...'],['joshua','Light the beacons. The LORD sees in the dark, even when we cannot.']]},
   {t:3,say:[['N','Surprise! Something moves in the dark behind you!']],spawn:[['bsword',5,8]],hspawn:[['baxe',0,0]]},
   {t:6,say:[['bsword','They are lighting the beacons! Stop them!']],spawn:[['baxe',9,0],['bsword',3,0]],hspawn:[['barcher',0,8]]},
-  {t:9,fx:'fire',say:[['N','Surprise! A pillar of fire lights up the whole valley! "By night in a pillar of fire, to give them light." — Exodus 13:21'],['caleb','There they are! Now we can see every one of them!']],spawn:[['bsword',15,2],['barcher',15,6]],hspawn:[['baxe',15,8]]},
+  {t:9,fx:'fire',say:[['N','Surprise! A pillar of fire lights up the whole valley! "By night in a pillar of fire, to give them light." — Exodus 13:21 (KJV)'],['caleb','There they are! Now we can see every one of them!']],spawn:[['bsword',15,2],['barcher',15,6]],hspawn:[['baxe',15,8]]},
   {t:12,fx:'charge',say:[['bsword','Everyone, out of the trees! Attack!']],spawn:[['baxe',15,4],['bsword',15,5]],hspawn:[['barcher',15,3]]}],
  [{t:2,say:[['capaxe','Shepherds! Did you lose your sheep?'],['joshua','No. Our Shepherd never loses His.']]},
   {t:4,say:[['N','A guard runs in from the road!']],spawn:[['baxe',15,8]]},
@@ -1051,41 +1060,41 @@ const EV=[
   {t:7,spawn:[['baxe',19,4],['barcher',19,6]],say:[['caleb','Use the oak woods! Their arrows cannot reach us there.']]},
   {t:10,fx:'fire',say:[['N','Surprise! The pillar of fire lights up Edrei... and the giant king walks out of the gate!'],['og','ENOUGH! I WILL CRUSH YOU MYSELF!'],['joshua','You are tall, Og. But you are not taller than the LORD.'],['N','IRON ARMOR: Og can lose only 40 HP each turn. Keep your fighters apart, and keep going!']],spawn:[['og',19,5],['bsword',18,4]]},
   {t:12,d:'h',say:[['og','GUARDS! COME OUT OF THE CITY!']],spawn:[['bsword',19,4]]},
-  {on:'half',fx:'hornet',say:[['N','Surprise! A great swarm of hornets flies at the army of Bashan! "And I sent the hornet before you." — Joshua 24:12'],['og','AAGH! WHAT IS THIS? GET THEM OFF ME!'],['caleb','The LORD fights for us! Now, everyone, now!']]}]
+  {on:'half',fx:'hornet',say:[['N','Surprise! A great swarm of hornets flies at the army of Bashan! "And I sent the hornet before you." — Joshua 24:12 (KJV)'],['og','AAGH! WHAT IS THIS? GET THEM OFF ME!'],['caleb','The LORD fights for us! Now, everyone, now!']]}]
 ];
 const MIS=[
  {goal:'Bring out every family and reach the green exit before the turn limit.',bonus:'Pick up all 4 gifts.',ok:()=>G.gifts.size>=4,
-  v1:'"And the children of Israel journeyed from Rameses to Succoth." — Exodus 12:37',v2:'"All the hosts of the LORD went out from the land of Egypt." — Exodus 12:41'},
+  v1:'"And the children of Israel journeyed from Rameses to Succoth." — Exodus 12:37 (KJV)',v2:'"All the hosts of the LORD went out from the land of Egypt." — Exodus 12:41 (KJV)'},
  {goal:'Keep everyone under the pillar of cloud as it moves. Anyone outside it can be caught. The exit opens on turn 12.',bonus:'Let Moses carry a friend at least 4 times.',ok:()=>G.carries>=4,
-  v1:'"The LORD went before them by day in a pillar of a cloud." — Exodus 13:21',v2:'"He spread a cloud for a covering; and fire to give light in the night." — Psalm 105:39'},
+  v1:'"The LORD went before them by day in a pillar of a cloud." — Exodus 13:21 (KJV)',v2:'"He spread a cloud for a covering; and fire to give light in the night." — Psalm 105:39 (KJV)'},
  {goal:'Bring everyone past the dotted line before the cloud comes down on turn 9. No one may be caught, and no one may be left behind. Then keep Moses on the ★ rock until the sea opens, and cross.',bonus:'Joshua crosses the sea last, guarding the back.',ok:()=>G.lastOut==='joshua',
-  v1:'"Fear ye not, stand still, and see the salvation of the LORD." — Exodus 14:13',v2:'"The LORD shall fight for you, and ye shall hold your peace." — Exodus 14:14'},
+  v1:'"Fear ye not, stand still, and see the salvation of the LORD." — Exodus 14:13 (KJV)',v2:'"The LORD shall fight for you, and ye shall hold your peace." — Exodus 14:14 (KJV)'},
  {goal:'Bring every family across the sea before the Egyptians catch them. When morning comes on turn 12 and all the others are across, bring Moses to the ★ rock on the far shore.',bonus:'Finish without using the Cloud.',ok:()=>!G.usedCloud,
-  v1:'"The children of Israel walked upon dry land in the midst of the sea." — Exodus 14:29',v2:'"The LORD is my strength and song, and he is become my salvation." — Exodus 15:2'},
+  v1:'"The children of Israel walked upon dry land in the midst of the sea." — Exodus 14:29 (KJV)',v2:'"The LORD is my strength and song, and he is become my salvation." — Exodus 15:2 (KJV)'},
  {goal:'Get the families to the green exit. They come in three groups. Joshua and Caleb must survive.',bonus:'Save all 6 families.',ok:i=>!!i&&i.saved===i.total,
-  v1:'"Remember what Amalek did unto thee by the way, when ye were come forth out of Egypt." — Deuteronomy 25:17',v2:'"God is our refuge and strength, a very present help in trouble." — Psalm 46:1'},
+  v1:'"Remember what Amalek did unto thee by the way, when ye were come forth out of Egypt." — Deuteronomy 25:17 (KJV)',v2:'"God is our refuge and strength, a very present help in trouble." — Psalm 46:1 (KJV)'},
  {goal:'Defeat every Amalekite. More will come until turn 12. Joshua and Caleb must survive.',bonus:'Lose no more than one fighter.',ok:()=>G.lost<=1,
-  v1:'"Choose us out men, and go out, fight with Amalek." — Exodus 17:9',v2:'"For thou hast girded me with strength unto the battle." — Psalm 18:39'},
+  v1:'"Choose us out men, and go out, fight with Amalek." — Exodus 17:9 (KJV)',v2:'"For thou hast girded me with strength unto the battle." — Psalm 18:39 (KJV)'},
  {goal:'Break through the guard posts and defeat every Amalekite. Joshua and Caleb must survive.',bonus:'Caleb defeats at least 3 enemies.',ok:()=>(G.kills.caleb||0)>=3,
-  v1:'"So Joshua did as Moses had said to him, and fought with Amalek." — Exodus 17:10',v2:'"Be strong and of a good courage; be not afraid." — Joshua 1:9'},
+  v1:'"So Joshua did as Moses had said to him, and fought with Amalek." — Exodus 17:10 (KJV)',v2:'"Be strong and of a good courage; be not afraid." — Joshua 1:9 (KJV)'},
  {goal:'Bring the ★ stone to Moses so his hands stay up, and hold on until sunset (the end of turn 12). Joshua, Caleb, Aaron and Hur must survive.',bonus:'Defeat the Amalekite Chief.',ok:()=>!units.some(u=>u.kind==='chief'&&u.alive),
-  v1:'"Two are better than one... for if they fall, the one will lift up his fellow." — Ecclesiastes 4:9-10',v2:'"And Moses built an altar, and called the name of it Jehovahnissi." — Exodus 17:15'},
+  v1:'"Two are better than one... for if they fall, the one will lift up his fellow." — Ecclesiastes 4:9-10',v2:'"And Moses built an altar, and called the name of it Jehovahnissi." — Exodus 17:15 (KJV)'},
  {goal:'Get the messengers across the river to the green exit. They come in three groups. Joshua and Caleb must survive.',bonus:'Bring back all 6 messengers.',ok:i=>!!i&&i.saved===i.total,
-  v1:'"And I sent messengers... unto Sihon king of Heshbon with words of peace." — Deuteronomy 2:26',v2:'"A soft answer turneth away wrath: but grievous words stir up anger." — Proverbs 15:1'},
+  v1:'"And I sent messengers... unto Sihon king of Heshbon with words of peace." — Deuteronomy 2:26 (KJV)',v2:'"A soft answer turneth away wrath: but grievous words stir up anger." — Proverbs 15:1 (KJV)'},
  {goal:'Protect the families until the end of turn 12. Joshua and Caleb must survive.',bonus:'Keep all 4 families safe.',ok:i=>!!i&&i.saved===i.total,
-  v1:'"Remember the Lord, which is great and terrible, and fight for your brethren." — Nehemiah 4:14',v2:'"The LORD is thy keeper: the LORD is thy shade upon thy right hand." — Psalm 121:5'},
+  v1:'"Remember the Lord, which is great and terrible, and fight for your brethren." — Nehemiah 4:14 (KJV)',v2:'"The LORD is thy keeper: the LORD is thy shade upon thy right hand." — Psalm 121:5 (KJV)'},
  {goal:'Destroy the war tents, then defeat King Sihon when he arrives. Joshua, Caleb and Eleazar must survive.',bonus:'Destroy all 3 war tents before Sihon arrives on turn 12.',ok:()=>G.tentTurn>0&&G.tentTurn<12,
-  v1:'"Ye shall blow an alarm with the trumpets; and ye shall be remembered before the LORD your God." — Numbers 10:9',v2:'"And the LORD our God delivered him before us." — Deuteronomy 2:33'},
+  v1:'"Ye shall blow an alarm with the trumpets; and ye shall be remembered before the LORD your God." — Numbers 10:9 (KJV)',v2:'"And the LORD our God delivered him before us." — Deuteronomy 2:33 (KJV)'},
  {goal:'Cross the stream, break the gates and bring Caleb to the ★ city square. Joshua, Caleb and Eleazar must survive.',bonus:'Lose no more than 2 fighters.',ok:()=>G.lost<=2,
-  v1:'"All these cities were fenced with high walls, gates, and bars." — Deuteronomy 3:5',v2:'"There was not one city too strong for us: the LORD our God delivered all unto us." — Deuteronomy 2:36'},
+  v1:'"All these cities were fenced with high walls, gates, and bars." — Deuteronomy 3:5 (KJV)',v2:'"There was not one city too strong for us: the LORD our God delivered all unto us." — Deuteronomy 2:36 (KJV)'},
  {goal:'Light the beacons and defeat every soldier hiding in the dark. Joshua, Caleb and Eleazar must survive.',bonus:'Light all 4 beacons before turn 9.',ok:()=>G.beaconTurn>0&&G.beaconTurn<9,
-  v1:'"The LORD is my light and my salvation; whom shall I fear?" — Psalm 27:1',v2:'"Yea, the darkness hideth not from thee; but the night shineth as the day." — Psalm 139:12'},
+  v1:'"The LORD is my light and my salvation; whom shall I fear?" — Psalm 27:1 (KJV)',v2:'"Yea, the darkness hideth not from thee; but the night shineth as the day." — Psalm 139:12 (KJV)'},
  {goal:'Defeat all three Captains. The third one arrives on turn 12. Joshua, Caleb and Eleazar must survive.',bonus:'Win with at least one Trumpet left.',ok:()=>G.pillar>0,
-  v1:'"Some trust in chariots, and some in horses: but we will remember the name of the LORD our God." — Psalm 20:7',v2:'"It is God that girdeth me with strength, and maketh my way perfect." — Psalm 18:32'},
+  v1:'"Some trust in chariots, and some in horses: but we will remember the name of the LORD our God." — Psalm 20:7 (KJV)',v2:'"It is God that girdeth me with strength, and maketh my way perfect." — Psalm 18:32 (KJV)'},
  {goal:'Raise all 3 banners with Joshua or Caleb, then defeat every soldier. Joshua, Caleb and Eleazar must survive.',bonus:'Raise all 3 banners by turn 8.',ok:()=>G.handsTurn>0&&G.handsTurn<=8,
-  v1:'"Fear him not: for I will deliver him, and all his people, and his land, into thy hand." — Deuteronomy 3:2',v2:'"In the name of our God we will set up our banners." — Psalm 20:5'},
+  v1:'"Fear him not: for I will deliver him, and all his people, and his land, into thy hand." — Deuteronomy 3:2 (KJV)',v2:'"In the name of our God we will set up our banners." — Psalm 20:5 (KJV)'},
  {goal:'Defeat Og, the giant king. Joshua, Caleb and Eleazar must survive.',bonus:'Boulders hit no more than 2 of your people.',ok:()=>G.rockHits<=2,
-  v1:'"Ye shall not fear them: for the LORD your God he shall fight for you." — Deuteronomy 3:22',v2:'"And Og the king of Bashan: for his mercy endureth for ever." — Psalm 136:20'}
+  v1:'"Ye shall not fear them: for the LORD your God he shall fight for you." — Deuteronomy 3:22 (KJV)',v2:'"And Og the king of Bashan: for his mercy endureth for ever." — Psalm 136:20 (KJV)'}
 ];
 const star2=i=>LEVELS[i].s2t?LEVELS[i].s2t:LEVELS[i].goal==='escape'?'Save at least 4 families.':'Finish in '+LEVELS[i].par+' turns or fewer.';
 function spawn(k,x,y,flag){
@@ -1314,27 +1323,35 @@ async function banner(kind){
 }
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const lvTag=l=>(l.ch===1?L().part:L().battle)+' '+l.n;
+const DIFF_CHIPS=[{v:'e',icon:'🐑',name:'Little Lambs',sub:['Easy · more time, weaker enemies · ages 8–12','Madali · mas maraming oras, mas mahinang kalaban · edad 8–12']},
+ {v:'h',icon:'🧑‍🌾',name:'Shepherds',sub:['Hard · less time, more surprises · ages 13 and up','Mahirap · mas kaunting oras, mas maraming sorpresa · edad 13 pataas']}];
+const diffName=()=>hard()?'Shepherds · Hard':'Little Lambs · Easy';
 function showTitle(){
- const P=L();G.phase='title';ov.classList.add('on');
- ovc.className='card';
- const chStars=c=>LEVELS.reduce((a,l,i)=>a+(l.ch===c?(prog[prog.diff][i]||0):0),0);
- ovc.innerHTML='<img id="tArt" src="../title-640.jpg" srcset="../title-640.jpg 640w, ../title.jpg 1280w" sizes="(max-width:480px) 100vw, 440px" width="1280" height="720" alt="Shepherd Squad: Tactics"><h2 class="sr">Shepherd Squad: Tactics</h2><p>'+P.pitch+'</p><div class="df"><button data-d="e" class="'+(hard()?'':'on')+'"><b>Easy</b>More time, weaker enemies</button><button data-d="h" class="'+(hard()?'on':'')+'"><b>Hard</b>Less time, more surprises</button></div>'
+ const P=L(),T=Squad.T;G.phase='title';ov.classList.remove('on');document.body.classList.add('athome');
+ const chStars=c=>LEVELS.reduce((a,l,i)=>a+(l.ch===c?(prog[prog.diff][i]||0):0),0),done=best(LEVELS.length-1)>0;
+ $('sqtabs').innerHTML=Squad.tabs('tactics');
+ $('homeMain').innerHTML=Squad.hero('tactics')
+  +Squad.step(1,'Choose your level','Piliin ang level mo')+'<div id="diff">'+Squad.chips(DIFF_CHIPS,prog.diff,'data-d')+'</div>'
+  +Squad.step(2,'Choose a battle','Pumili ng laban')
   +[1,2,3,4].map(c=>'<div class="chh"><span class="ci">'+P.chIcon[c]+'</span><span>'+P.chapter+' '+c+' · '+P.chName[c]+'</span><em>★ '+chStars(c)+'/12</em></div><div class="lv">'+
   LEVELS.map((l,i)=>l.ch!==c?'':'<button data-l="'+i+'"'+(unlocked(i)?'':' disabled')+'><b>'+lvTag(l)+'</b>'+P.lv[i].name+'<br><span>'+(unlocked(i)?starStr(prog[prog.diff][i]||0):P.locked)+'</span></button>').join('')+'</div>').join('')
-  +'<button class="btn alt" id="bEpi"'+(best(LEVELS.length-1)>0?'':' disabled')+'>📖 Epilogue'+(best(LEVELS.length-1)>0?'':' 🔒')+'</button>'
-  +'<a class="home" href="/" target="_top">← Dunong Laro</a>';
- $('bEpi').onclick=()=>{SFX.sel();finale();};
- ovc.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SFX.sel();startLevel(+b.dataset.l);});
- ovc.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{prog.diff=b.dataset.d;saveProg();SFX.sel();setup(lvIdx);showTitle();});
- updateUI();
+  +'<div class="sq-box">'+T('<b>How to play:</b> tap one of your people, then tap a blue square to move. When everyone has moved, the enemy moves. Every battle shows its Bible passage (📖) and teaches one new thing. <b>Stars:</b> ★ win · ★ finish within the turn limit · ★ the bonus goal. Stars are kept for each level.',
+    '<b>Paano laruin:</b> i-tap ang isa sa mga tao mo, tapos i-tap ang blue na square para gumalaw. Kapag nakagalaw na ang lahat, kalaban naman. May Bible passage (📖) at isang bagong matututunan ang bawat laban. <b>Stars:</b> ★ manalo · ★ matapos sa loob ng turn limit · ★ ang bonus goal. Hiwalay ang stars ng bawat level.')+'</div>'
+  +'<div class="sq-row"><button class="sq-btn alt" id="bEpi" type="button"'+(done?'':' disabled')+'>📖 Epilogue'+(done?'':' 🔒')+'</button><button class="sq-btn alt" id="hHelp" type="button">❓ '+T('All the rules','Lahat ng rules')+'</button><a class="sq-btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="/guides/paano-laruin-ang-shepherd-squad-tactics/">📖 '+T('Guide','Gabay')+'</a></div>'
+  +Squad.foot('tactics');
+ $('bEpi').onclick=()=>{SFX.sel();finale();};$('hHelp').onclick=openHelp;
+ $('homeMain').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SFX.sel();startLevel(+b.dataset.l);});
+ $('homeMain').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{prog.diff=b.dataset.d;saveProg();SFX.sel();setup(lvIdx);showTitle();});
+ updateUI();Squad.sync();
 }
+const leaveHome=()=>{document.body.classList.remove('athome');scrollTo(0,0);};
 function showEnd(html,btns,cls){
  ov.classList.add('on');ovc.className='card'+(cls?' '+cls:'');ovc.innerHTML=html+btns.map((b,i)=>'<button class="btn'+(i?' alt':'')+'"'+(i?'':' data-key="Enter"')+' id="eb'+i+'">'+b[0]+'</button>').join('');
  btns.forEach((b,i)=>$('eb'+i).onclick=()=>{SFX.sel();b[1]();});
 }
 function mission(i){return new Promise(res=>{const P=L(),M=MIS[i];
  ov.classList.add('on');ovc.className='card';
- ovc.innerHTML='<p class="kick">'+P.chapter+' '+LV.ch+' · '+lvTag(LV)+' · '+(hard()?'Hard':'Easy')+'</p><h2>'+P.lv[i].name+'</h2><ul class="obj"><li>★ <b>Goal:</b> '+M.goal+(needN()>1?' <b>On Hard, at least '+needN()+' of the '+LV.total+' must arrive.</b>':'')+'</li><li>★ '+star2(i)+'</li><li>★ <b>Bonus:</b> '+M.bonus+'</li></ul><p class="vs">'+M.v1+'</p><button class="btn" id="mGo" data-key="Enter">▶ Start</button>';
+ ovc.innerHTML='<p class="kick">'+P.chapter+' '+LV.ch+' · '+lvTag(LV)+' · '+diffName()+'</p><h2>'+P.lv[i].name+'</h2><ul class="obj"><li>★ <b>Goal:</b> '+M.goal+(needN()>1?' <b>On Hard, at least '+needN()+' of the '+LV.total+' must arrive.</b>':'')+'</li><li>★ '+star2(i)+'</li><li>★ <b>Bonus:</b> '+M.bonus+'</li></ul><p class="vs">'+M.v1+'</p><button class="btn" id="mGo" data-key="Enter">▶ Start</button>';
  $('mGo').onclick=()=>{SFX.sel();ov.classList.remove('on');ovc.innerHTML='';res();};});}
 let CREF='',CTH='';
 function cine(kick,title,lines,cast,sea){return new Promise(res=>{const ref=CREF;CREF='';
@@ -1368,7 +1385,7 @@ function chipW(){const o=[];
  return o.join(' · ');}
 function updateUI(){
  const P=L(),B=battle();
- $('sub').textContent=P.chapter+' '+LV.ch+' · '+lvTag(LV)+' · '+P.lv[lvIdx].name+' · '+(hard()?'Hard':'Easy');
+ $('sub').textContent=P.chapter+' '+LV.ch+' · '+lvTag(LV)+' · '+P.lv[lvIdx].name+' · '+diffName();
  $('stL').textContent=P.turn+' '+G.turn;
  const m=$('stM');m.className='chip ph '+(G.phase==='enemy'?'e':G.phase==='player'?'':'n');
  m.textContent=G.phase==='enemy'?P.foe:(G.phase==='player'?P.you:'—');
@@ -1395,7 +1412,8 @@ $('bMenu').onclick=()=>{if(G.phase==='player'&&!G.busy&&!dlg){SFX.sel();clearSel
 function openHelp(){SFX.sel();$('help').classList.add('on');}
 function closeHelp(){SFX.cancel();$('help').classList.remove('on');}
 $('help').addEventListener('pointerdown',e=>{if(e.target.id==='help')closeHelp();});
-$('bMute').onclick=()=>{muted=!muted;store('ssq_mute',muted?'1':'0');updateUI();};
+$('bMute').onclick=()=>Squad.setSound(muted);
+Squad.onSound(on=>{muted=!on;$('bMute').textContent=muted?'🔇':'🔊';});
 
 /* ================= PLAYER INPUT ================= */
 function clearSel(){G.sel=null;G.range=null;}
@@ -1678,7 +1696,7 @@ async function autoTurn(skipHelpers){
 
 /* ================= LEVEL FLOW ================= */
 async function startLevel(i){
- setup(i);ov.classList.remove('on');
+ setup(i);ov.classList.remove('on');leaveHome();
  G.phase='intro';setInfo('','');updateUI();
  const P=L();
  CREF=P.lv[i].ref||'';CTH='c'+LV.ch;
@@ -1719,7 +1737,7 @@ async function winLevel(info){
  const fin=LV.finale&&P.fin[LV.finale];setInfo('N',M.v2);
  const row=(ok,t)=>'<li class="'+(ok?'':'no')+'">'+(ok?'★':'☆')+' '+t+'</li>';
  const body='<div class="vic">VICTORY!</div><div class="stars">'+[0,1,2].map(n=>'<span class="'+(n<st?'on':'')+'" style="animation-delay:'+(.3+n*.3)+'s">★</span>').join('')+'</div>'
-  +'<p><b>'+(fin?fin[0]:P.lv[i].name)+'</b><br>'+(hard()?'Hard':'Easy')+' · '+P.turns(G.turn)+'</p>'
+  +'<p><b>'+(fin?fin[0]:P.lv[i].name)+'</b><br>'+diffName()+' · '+P.turns(G.turn)+'</p>'
   +(info?'<p>'+(LV.goal==='hold'?P.famSaved(info.saved,info.total):LV.ch>2?P.msgSaved(info.saved,info.total,prog.army2[d]):P.savedMsg(info.saved,info.total,prog.army[d]))+'</p>':'')
   +'<ul class="obj">'+row(true,'Mission complete.')+row(s2,star2(i))+row(s3,M.bonus)+'</ul><p class="vs">'+M.v2+'</p>';
  const btns=[];if(i+1<LEVELS.length)btns.push(['▶ '+(LEVELS[i+1].ch!==LV.ch?P.chapter+' '+LEVELS[i+1].ch:P.next),()=>startLevel(i+1)]);
@@ -1728,16 +1746,16 @@ async function winLevel(info){
  showEnd(body,btns,'win');
 }
 async function finale(){
- ov.classList.remove('on');CTH='cEnd';
+ ov.classList.remove('on');leaveHome();CTH='cEnd';
  for(const f of L().fin3){CREF=f.ref;await cine(L().epilogue,f.title,f.lines,f.cast);}
  CTH='';const tot=d=>prog[d].reduce((a,b)=>a+(b||0),0),mx=LEVELS.length*3;SFX.win();
- showEnd('<div class="vic">THE END</div><p><b>Shepherd Squad: Tactics</b><br>From Egypt to the edge of the promised land</p><div class="stars">★</div><p>Easy: ★ '+tot('e')+' / '+mx+'<br>Hard: ★ '+tot('h')+' / '+mx+'</p><p class="vs">"The LORD is my shepherd; I shall not want." — Psalm 23:1</p>',[[L().menu,showTitle]],'win');
+ showEnd('<div class="vic">THE END</div><p><b>Shepherd Squad: Tactics</b><br>From Egypt to the edge of the promised land</p><div class="stars">★</div><p>Easy: ★ '+tot('e')+' / '+mx+'<br>Hard: ★ '+tot('h')+' / '+mx+'</p><p class="vs">"The LORD is my shepherd; I shall not want." — Psalm 23:1 (KJV)</p>',[[L().menu,showTitle]],'win');
 }
 async function loseLevel(msg,who,caught){
  G.phase='lose';G.busy=false;G.atk=null;SFX.lose();updateUI();
  const P=L();setInfo(who,msg);
  await sleep(700);const i=lvIdx;
- showEnd('<h2>'+(caught?P.caughtT:P.lose)+'</h2><p>'+msg+'</p><p class="vs">"Be strong and of a good courage; be not afraid." — Joshua 1:9</p>',[['↻ '+P.again,()=>startLevel(i)],[P.menu,showTitle]]);
+ showEnd('<h2>'+(caught?P.caughtT:P.lose)+'</h2><p>'+msg+'</p><p class="vs">"Be strong and of a good courage; be not afraid." — Joshua 1:9 (KJV)</p>',[['↻ '+P.again,()=>startLevel(i)],[P.menu,showTitle]]);
 }
 
 /* ================= CONTROLS ================= */
@@ -1776,6 +1794,8 @@ document.addEventListener('keydown',e=>{
  if(m){e.preventDefault();press(m);}
 });
 
+$('sqbar').innerHTML=Squad.bar('tactics');
+Squad.onHome(()=>{if(G.phase==='title')scrollTo(0,0);});
 setup(0);
 showTitle();
 requestAnimationFrame(loop);
