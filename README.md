@@ -25,6 +25,16 @@ In every Bible game (Bakbakan, Quiz Bee, Climb, Henyo, Sino Ako?, Pa-Quiz and an
 
 `tools/build.py` writes the home page, `shepherd-squad/index.html`, `training-camp/index.html`, `tactics/index.html` (landing pages with the title art and a Play button), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.
 
+## Search pages (guides written for Google searches, Dec 23, 2026)
+
+`tools/search_guides.py` holds eight guides aimed at what people type into Google, not at our game names: `bible-games-para-sa-youth-fellowship`, `group-games-sa-church`, `christmas-party-games-sa-church`, `bible-family-feud-questions-na-may-sagot`, `bible-quiz-bee-questions-na-may-sagot`, `bible-trivia-questions-tagalog`, `bible-sino-ako-questions-na-may-sagot` and `bible-henyo-words`. `build.py` imports it and puts these guides first.
+
+- The five list pages and the Christmas page take their questions and words **from the games' own banks** when `build.py` runs (needs Node), so nothing is typed twice and every item has already passed the doctrine rule. What is picked is fixed by the numbers at the top of the file (first 50 Bakbakan questions in the pack order `FEUD_ORDER`, 20 Quiz Bee questions per level, 25 Bible Climb questions per level that are not in the Quiz Bee bank, 40 Sino Ako?, 120 Henyo words). The counts in the titles come from the lists. Because new bank items are added at the end, the monthly updates do not change these pages unless a pack in `FEUD_ORDER` grows.
+- The picked items are saved in `tools/search_guides_data.json`. Without Node, `build.py` uses that saved copy.
+- The Christmas page takes every bank item whose first reference is in Luke 1 to 2:38, Matthew 1:16 to 2, Isaiah 7:14, Isaiah 9:6 or Micah 5:2 (`_xmas`).
+- The Guides page is in sections (`SECTIONS`, `CATEGORY`); a new guide goes under "How to play each Bible game" unless `CATEGORY` says otherwise. `RELATED` sets which guides come first under "More guides", and `GAME_FIRST` which come first on each game's own page.
+- The home page title and main heading say "Bible games at group games para sa church, youth at kids". The games section is still "Bible Games" (now "Bible Games: pang-grupo at pang-solo"); its id is `bible-games`.
+
 ## English and Tagalog
 
 Every page and the game have an English | Tagalog switch. Pages hold both texts (`class="l-en"` / `class="l-tl"`; in `build.py`, `T()` for inline text and `B()` for blocks) and CSS shows one. The choice is kept in `localStorage` as `dunongLaroLang` (default Tagalog) and shared between the pages and the game, even inside the frame. In the game, `TX(en, tl)` picks the text for instructions, buttons and messages; the story, lessons and Bible verses stay in English.

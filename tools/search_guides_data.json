@@ -1,0 +1,9314 @@
+{
+"feud": [
+{
+"id": "bible",
+"name": [
+"Bible Basics (all ages)",
+"Bible Basics (lahat ng edad)"
+],
+"items": [
+{
+"q": [
+"Name an animal that went into Noah's ark.",
+"Magbigay ng hayop na sumakay sa arko ni Noah."
+],
+"a": [
+[
+"Lion",
+"Leon",
+30
+],
+[
+"Elephant",
+"Elepante",
+22
+],
+[
+"Giraffe",
+"Giraffe",
+14
+],
+[
+"Dove",
+"Kalapati",
+12
+],
+[
+"Sheep",
+"Tupa",
+8
+],
+[
+"Monkey",
+"Unggoy",
+6
+],
+[
+"Snake",
+"Ahas",
+5
+]
+]
+},
+{
+"q": [
+"Name one of Jesus' twelve disciples.",
+"Magbigay ng isa sa labindalawang alagad ni Jesus."
+],
+"a": [
+[
+"Peter",
+"Peter",
+35
+],
+[
+"John",
+"John",
+18
+],
+[
+"Judas",
+"Judas",
+14
+],
+[
+"Thomas",
+"Thomas",
+10
+],
+[
+"Andrew",
+"Andrew",
+8
+],
+[
+"James",
+"James",
+7
+],
+[
+"Matthew",
+"Matthew",
+6
+]
+]
+},
+{
+"q": [
+"Name a book of the Bible.",
+"Magbigay ng isang aklat ng Biblia."
+],
+"a": [
+[
+"Genesis",
+"Genesis",
+30
+],
+[
+"Psalms",
+"Psalms",
+18
+],
+[
+"Matthew",
+"Matthew",
+14
+],
+[
+"John",
+"John",
+12
+],
+[
+"Revelation",
+"Revelation",
+10
+],
+[
+"Exodus",
+"Exodus",
+8
+],
+[
+"Proverbs",
+"Proverbs",
+6
+]
+]
+},
+{
+"q": [
+"Name a miracle of Jesus.",
+"Magbigay ng isang himala ni Jesus."
+],
+"a": [
+[
+"Walked on water",
+"Lumakad sa tubig",
+26
+],
+[
+"Fed the 5,000",
+"Pinakain ang 5,000",
+22
+],
+[
+"Turned water into wine",
+"Ginawang alak ang tubig",
+18
+],
+[
+"Healed the blind",
+"Pinagaling ang bulag",
+14
+],
+[
+"Raised Lazarus",
+"Binuhay si Lazarus",
+10
+],
+[
+"Calmed the storm",
+"Pinatahimik ang bagyo",
+6
+]
+]
+},
+{
+"q": [
+"Name a food mentioned in the Bible.",
+"Magbigay ng pagkaing binanggit sa Biblia."
+],
+"a": [
+[
+"Bread",
+"Tinapay",
+34
+],
+[
+"Fish",
+"Isda",
+22
+],
+[
+"Manna",
+"Manna",
+16
+],
+[
+"Honey",
+"Pulot",
+10
+],
+[
+"Figs",
+"Igos",
+7
+],
+[
+"Grapes",
+"Ubas",
+6
+],
+[
+"Lamb",
+"Kordero",
+5
+]
+]
+},
+{
+"q": [
+"Name a king in the Bible.",
+"Magbigay ng isang hari sa Biblia."
+],
+"a": [
+[
+"David",
+"David",
+38
+],
+[
+"Solomon",
+"Solomon",
+24
+],
+[
+"Saul",
+"Saul",
+15
+],
+[
+"Herod",
+"Herod",
+9
+],
+[
+"Nebuchadnezzar",
+"Nebuchadnezzar",
+6
+],
+[
+"Hezekiah",
+"Hezekiah",
+4
+],
+[
+"Josiah",
+"Josiah",
+4
+]
+]
+},
+{
+"q": [
+"Name a woman in the Bible.",
+"Magbigay ng isang babae sa Biblia."
+],
+"a": [
+[
+"Mary",
+"Mary",
+33
+],
+[
+"Eve",
+"Eve",
+20
+],
+[
+"Ruth",
+"Ruth",
+13
+],
+[
+"Esther",
+"Esther",
+12
+],
+[
+"Sarah",
+"Sarah",
+9
+],
+[
+"Martha",
+"Martha",
+5
+],
+[
+"Deborah",
+"Deborah",
+4
+]
+]
+},
+{
+"q": [
+"Name a place in the Bible.",
+"Magbigay ng isang lugar sa Biblia."
+],
+"a": [
+[
+"Jerusalem",
+"Jerusalem",
+34
+],
+[
+"Bethlehem",
+"Bethlehem",
+24
+],
+[
+"Egypt",
+"Egypt",
+14
+],
+[
+"Nazareth",
+"Nazareth",
+10
+],
+[
+"Garden of Eden",
+"Halamanan ng Eden",
+8
+],
+[
+"Galilee",
+"Galilee",
+6
+],
+[
+"Babylon",
+"Babylon",
+4
+]
+]
+},
+{
+"q": [
+"Name a fruit of the Spirit.",
+"Magbigay ng isang bunga ng Espiritu."
+],
+"a": [
+[
+"Love",
+"Pag-ibig",
+32
+],
+[
+"Joy",
+"Kagalakan",
+20
+],
+[
+"Peace",
+"Kapayapaan",
+16
+],
+[
+"Patience",
+"Pagtitiyaga",
+12
+],
+[
+"Kindness",
+"Kabaitan",
+8
+],
+[
+"Faithfulness",
+"Katapatan",
+6
+],
+[
+"Self-control",
+"Pagpipigil sa sarili",
+6
+]
+]
+},
+{
+"q": [
+"Name one of the plagues of Egypt.",
+"Magbigay ng isa sa mga salot sa Egypt."
+],
+"a": [
+[
+"Frogs",
+"Palaka",
+30
+],
+[
+"Locusts",
+"Balang",
+18
+],
+[
+"Water into blood",
+"Tubig na naging dugo",
+16
+],
+[
+"Darkness",
+"Kadiliman",
+12
+],
+[
+"Flies",
+"Langaw",
+10
+],
+[
+"Hail",
+"Yelo (granizo)",
+8
+],
+[
+"Death of the firstborn",
+"Kamatayan ng panganay",
+6
+]
+]
+},
+{
+"q": [
+"Name a brave hero of the Bible.",
+"Magbigay ng isang matapang na bayani sa Biblia."
+],
+"a": [
+[
+"David",
+"David",
+34
+],
+[
+"Daniel",
+"Daniel",
+20
+],
+[
+"Esther",
+"Esther",
+14
+],
+[
+"Moses",
+"Moses",
+12
+],
+[
+"Joshua",
+"Joshua",
+10
+],
+[
+"Gideon",
+"Gideon",
+6
+],
+[
+"Samson",
+"Samson",
+4
+]
+]
+}
+]
+},
+{
+"id": "ot",
+"name": [
+"Old Testament Stories",
+"Mga Kuwento sa Lumang Tipan"
+],
+"items": [
+{
+"q": [
+"Name something Moses did.",
+"Magbigay ng ginawa ni Moses."
+],
+"a": [
+[
+"Parted the Red Sea",
+"Hinati ang Red Sea",
+34
+],
+[
+"Received the Ten Commandments",
+"Tinanggap ang Sampung Utos",
+24
+],
+[
+"Led Israel out of Egypt",
+"Inilabas ang Israel sa Egypt",
+16
+],
+[
+"Talked with God at the burning bush",
+"Kinausap ng Diyos sa nagliliyab na puno",
+10
+],
+[
+"Struck the rock for water",
+"Pinalo ang bato para may tubig",
+8
+],
+[
+"Lifted up the bronze snake",
+"Itinaas ang tansong ahas",
+4
+]
+]
+},
+{
+"q": [
+"Name something David is known for.",
+"Magbigay ng kilalang ginawa ni David."
+],
+"a": [
+[
+"Killed Goliath",
+"Pinatay si Goliath",
+40
+],
+[
+"Became king",
+"Naging hari",
+20
+],
+[
+"Shepherd boy",
+"Batang pastol",
+12
+],
+[
+"Wrote psalms",
+"Sumulat ng psalms",
+12
+],
+[
+"Played the harp",
+"Tumugtog ng alpa",
+10
+],
+[
+"Danced before the Lord",
+"Sumayaw sa harap ng Panginoon",
+4
+]
+]
+},
+{
+"q": [
+"Name something in the story of Daniel.",
+"Magbigay ng makikita sa kuwento ni Daniel."
+],
+"a": [
+[
+"Lions' den",
+"Yungib ng mga leon",
+44
+],
+[
+"Prayed three times a day",
+"Nagdasal nang tatlong beses araw-araw",
+16
+],
+[
+"Fiery furnace",
+"Nagniningas na hurno",
+14
+],
+[
+"Explained dreams",
+"Ipinaliwanag ang panaginip",
+10
+],
+[
+"Writing on the wall",
+"Sulat sa pader",
+8
+],
+[
+"Refused the king's food",
+"Tumanggi sa pagkain ng hari",
+6
+]
+]
+},
+{
+"q": [
+"Name something in the story of Noah.",
+"Magbigay ng makikita sa kuwento ni Noah."
+],
+"a": [
+[
+"Ark",
+"Arko",
+36
+],
+[
+"Flood",
+"Baha",
+24
+],
+[
+"Rainbow",
+"Bahaghari",
+16
+],
+[
+"Animals two by two",
+"Hayop na dala-dalawa",
+10
+],
+[
+"Dove",
+"Kalapati",
+8
+],
+[
+"40 days of rain",
+"40 araw na ulan",
+6
+]
+]
+},
+{
+"q": [
+"Name a son of Jacob (a tribe of Israel).",
+"Magbigay ng anak ni Jacob (lipi ng Israel)."
+],
+"a": [
+[
+"Joseph",
+"Joseph",
+32
+],
+[
+"Judah",
+"Judah",
+18
+],
+[
+"Benjamin",
+"Benjamin",
+16
+],
+[
+"Levi",
+"Levi",
+12
+],
+[
+"Reuben",
+"Reuben",
+8
+],
+[
+"Simeon",
+"Simeon",
+6
+],
+[
+"Dan",
+"Dan",
+4
+]
+]
+},
+{
+"q": [
+"Name one of the Ten Commandments.",
+"Magbigay ng isa sa Sampung Utos."
+],
+"a": [
+[
+"Do not kill",
+"Huwag kang papatay",
+26
+],
+[
+"Honor your father and mother",
+"Igalang mo ang iyong ama at ina",
+22
+],
+[
+"Do not steal",
+"Huwag kang magnanakaw",
+18
+],
+[
+"Do not lie",
+"Huwag kang magsinungaling",
+12
+],
+[
+"No other gods",
+"Walang ibang diyos",
+10
+],
+[
+"Keep the Sabbath holy",
+"Ingatang banal ang Sabbath",
+6
+],
+[
+"Do not covet",
+"Huwag kang mag-imbot",
+4
+],
+[
+"Do not make idols",
+"Huwag kang gagawa ng diyus-diyosan",
+2
+]
+]
+}
+]
+},
+{
+"id": "nt",
+"name": [
+"Jesus and the New Testament",
+"Si Jesus at ang Bagong Tipan"
+],
+"items": [
+{
+"q": [
+"Name a parable Jesus told.",
+"Magbigay ng talinghagang ikinuwento ni Jesus."
+],
+"a": [
+[
+"Prodigal son",
+"Alibughang anak",
+30
+],
+[
+"Good Samaritan",
+"Mabuting Samaritano",
+24
+],
+[
+"Lost sheep",
+"Nawawalang tupa",
+18
+],
+[
+"The sower",
+"Manghahasik",
+12
+],
+[
+"Mustard seed",
+"Buto ng mustasa",
+8
+],
+[
+"Ten virgins",
+"Sampung dalaga",
+4
+],
+[
+"The talents",
+"Mga talento",
+4
+]
+]
+},
+{
+"q": [
+"Name a person Jesus healed or raised from the dead.",
+"Magbigay ng taong pinagaling o binuhay ni Jesus."
+],
+"a": [
+[
+"Lazarus",
+"Lazarus",
+30
+],
+[
+"Blind Bartimaeus",
+"Bulag na si Bartimaeus",
+20
+],
+[
+"Jairus' daughter",
+"Anak ni Jairus",
+14
+],
+[
+"A man with leprosy",
+"Isang ketongin",
+12
+],
+[
+"The paralyzed man",
+"Ang paralitiko",
+10
+],
+[
+"Woman who touched his cloak",
+"Babaeng humawak sa damit niya",
+8
+],
+[
+"Peter's mother-in-law",
+"Biyenan ni Peter",
+6
+]
+]
+},
+{
+"q": [
+"Name something that happened the night before Jesus died.",
+"Magbigay ng nangyari noong gabi bago namatay si Jesus."
+],
+"a": [
+[
+"Last Supper",
+"Huling Hapunan",
+34
+],
+[
+"Prayed in Gethsemane",
+"Nanalangin sa Gethsemane",
+22
+],
+[
+"Judas betrayed him",
+"Ipinagkanulo ni Judas",
+18
+],
+[
+"Peter denied him",
+"Ikinaila ni Peter",
+12
+],
+[
+"Washed the disciples' feet",
+"Hinugasan ang paa ng mga alagad",
+10
+],
+[
+"He was arrested",
+"Inaresto siya",
+4
+]
+]
+},
+{
+"q": [
+"Name a place where Jesus went.",
+"Magbigay ng lugar na pinuntahan ni Jesus."
+],
+"a": [
+[
+"Jerusalem",
+"Jerusalem",
+30
+],
+[
+"Galilee",
+"Galilee",
+20
+],
+[
+"Nazareth",
+"Nazareth",
+16
+],
+[
+"Bethlehem",
+"Bethlehem",
+10
+],
+[
+"Bethany",
+"Bethany",
+8
+],
+[
+"Capernaum",
+"Capernaum",
+8
+],
+[
+"Jordan River",
+"Ilog Jordan",
+8
+]
+]
+},
+{
+"q": [
+"Name a writer of a New Testament book.",
+"Magbigay ng sumulat ng aklat sa Bagong Tipan."
+],
+"a": [
+[
+"Paul",
+"Paul",
+40
+],
+[
+"John",
+"John",
+18
+],
+[
+"Peter",
+"Peter",
+14
+],
+[
+"Luke",
+"Luke",
+10
+],
+[
+"Matthew",
+"Matthew",
+8
+],
+[
+"Mark",
+"Mark",
+6
+],
+[
+"James",
+"James",
+4
+]
+]
+},
+{
+"q": [
+"Name something Paul did.",
+"Magbigay ng ginawa ni Paul."
+],
+"a": [
+[
+"Wrote letters",
+"Sumulat ng mga sulat",
+30
+],
+[
+"Was blinded on the road to Damascus",
+"Nabulag sa daan papuntang Damascus",
+20
+],
+[
+"Went on mission trips",
+"Nag-mission trip",
+18
+],
+[
+"Was put in prison",
+"Nakulong",
+14
+],
+[
+"Was shipwrecked",
+"Nawasak ang barkong sinakyan",
+10
+],
+[
+"Made tents",
+"Gumawa ng tolda",
+8
+]
+]
+}
+]
+},
+{
+"id": "easter",
+"name": [
+"Easter",
+"Pasko ng Pagkabuhay"
+],
+"items": [
+{
+"q": [
+"Name something that happened on the day Jesus died.",
+"Magbigay ng nangyari sa araw na namatay si Jesus."
+],
+"a": [
+[
+"He was crucified",
+"Ipinako sa krus",
+34
+],
+[
+"Crown of thorns",
+"Koronang tinik",
+18
+],
+[
+"The sky went dark",
+"Dumilim",
+14
+],
+[
+"Temple curtain tore",
+"Napunit ang tabing ng templo",
+12
+],
+[
+"Earthquake",
+"Lumindol",
+10
+],
+[
+"Soldiers cast lots",
+"Nagpalabunutan ang mga sundalo",
+6
+]
+]
+},
+{
+"q": [
+"Name someone who saw Jesus after he rose.",
+"Magbigay ng nakakita kay Jesus pagkatapos niyang mabuhay muli."
+],
+"a": [
+[
+"Mary Magdalene",
+"Mary Magdalene",
+32
+],
+[
+"Peter",
+"Peter",
+20
+],
+[
+"Thomas",
+"Thomas",
+16
+],
+[
+"The disciples",
+"Ang mga alagad",
+14
+],
+[
+"Two on the road to Emmaus",
+"Dalawa sa daan papuntang Emmaus",
+10
+],
+[
+"John",
+"John",
+8
+]
+]
+},
+{
+"q": [
+"Name something at the empty tomb.",
+"Magbigay ng makikita sa walang lamang libingan."
+],
+"a": [
+[
+"Angel",
+"Anghel",
+30
+],
+[
+"Burial cloths",
+"Telang pinambalot",
+24
+],
+[
+"Stone rolled away",
+"Batong naigulong",
+22
+],
+[
+"Women",
+"Mga babae",
+14
+],
+[
+"Guards",
+"Mga bantay",
+10
+]
+]
+},
+{
+"q": [
+"Name a word you think of on Easter Sunday.",
+"Magbigay ng salitang naiisip mo tuwing Easter Sunday."
+],
+"a": [
+[
+"Resurrection",
+"Muling pagkabuhay",
+34
+],
+[
+"Joy",
+"Kagalakan",
+18
+],
+[
+"Victory",
+"Tagumpay",
+14
+],
+[
+"New life",
+"Bagong buhay",
+12
+],
+[
+"Hope",
+"Pag-asa",
+12
+],
+[
+"Sunrise service",
+"Sunrise service",
+10
+]
+]
+},
+{
+"q": [
+"Name something Jesus said or did on the cross.",
+"Magbigay ng sinabi o ginawa ni Jesus sa krus."
+],
+"a": [
+[
+"\"Father, forgive them\"",
+"\"Ama, patawarin mo sila\"",
+30
+],
+[
+"\"It is finished\"",
+"\"Naganap na\"",
+24
+],
+[
+"\"I am thirsty\"",
+"\"Nauuhaw ako\"",
+14
+],
+[
+"Promised paradise to the thief",
+"Nangako ng paraiso sa magnanakaw",
+14
+],
+[
+"Gave his spirit to the Father",
+"Ipinagkatiwala ang espiritu sa Ama",
+10
+],
+[
+"Cared for his mother",
+"Ipinagbilin ang kanyang ina",
+8
+]
+]
+},
+{
+"q": [
+"Name someone at the cross or the burial of Jesus.",
+"Magbigay ng taong nasa krus o libing ni Jesus."
+],
+"a": [
+[
+"Mary, his mother",
+"Mary na kanyang ina",
+28
+],
+[
+"John",
+"John",
+20
+],
+[
+"Mary Magdalene",
+"Mary Magdalene",
+18
+],
+[
+"Roman soldier",
+"Sundalong Romano",
+14
+],
+[
+"Joseph of Arimathea",
+"Joseph ng Arimathea",
+12
+],
+[
+"Nicodemus",
+"Nicodemus",
+8
+]
+]
+},
+{
+"q": [
+"Name something that happened on Palm Sunday.",
+"Magbigay ng nangyari noong Linggo ng Palaspas."
+],
+"a": [
+[
+"People waved palm branches",
+"Nagwagayway ng palaspas",
+34
+],
+[
+"Jesus rode a donkey",
+"Sumakay si Jesus sa asno",
+26
+],
+[
+"People shouted \"Hosanna!\"",
+"Sumigaw ng \"Hosanna!\"",
+20
+],
+[
+"Cloaks spread on the road",
+"Inilatag ang balabal sa daan",
+12
+],
+[
+"Jesus cleared the temple",
+"Nilinis ni Jesus ang templo",
+8
+]
+]
+},
+{
+"q": [
+"Name a way a church celebrates Easter.",
+"Magbigay ng paraan ng pagdiriwang ng church tuwing Easter."
+],
+"a": [
+[
+"Sunrise service",
+"Sunrise service",
+30
+],
+[
+"Special worship",
+"Special worship",
+22
+],
+[
+"Fellowship meal",
+"Salu-salo",
+18
+],
+[
+"Baptism",
+"Bautismo",
+14
+],
+[
+"Easter egg hunt",
+"Easter egg hunt",
+10
+],
+[
+"Drama or play",
+"Drama",
+6
+]
+]
+}
+]
+},
+{
+"id": "christmas",
+"name": [
+"Christmas",
+"Pasko"
+],
+"items": [
+{
+"q": [
+"Name someone in the Christmas story.",
+"Magbigay ng tauhan sa kuwento ng Pasko."
+],
+"a": [
+[
+"Mary",
+"Mary",
+30
+],
+[
+"Joseph",
+"Joseph",
+22
+],
+[
+"Baby Jesus",
+"Sanggol na si Jesus",
+20
+],
+[
+"Shepherds",
+"Mga pastol",
+10
+],
+[
+"Wise men",
+"Mga pantas",
+9
+],
+[
+"Angel Gabriel",
+"Anghel Gabriel",
+6
+],
+[
+"Herod",
+"Herod",
+3
+]
+]
+},
+{
+"q": [
+"Name a gift the wise men brought, or another thing in the manger scene.",
+"Magbigay ng regalo ng mga pantas, o ibang bagay sa belen."
+],
+"a": [
+[
+"Gold",
+"Ginto",
+28
+],
+[
+"Star",
+"Bituin",
+20
+],
+[
+"Frankincense",
+"Kamanyang",
+16
+],
+[
+"Myrrh",
+"Mira",
+14
+],
+[
+"Manger",
+"Sabsaban",
+10
+],
+[
+"Sheep",
+"Tupa",
+6
+],
+[
+"Donkey",
+"Asno",
+4
+]
+]
+},
+{
+"q": [
+"Name something Filipinos do at Christmas.",
+"Magbigay ng ginagawa ng mga Pinoy tuwing Pasko."
+],
+"a": [
+[
+"Noche Buena",
+"Noche Buena",
+28
+],
+[
+"Christmas program at church",
+"Christmas program sa church",
+22
+],
+[
+"Exchange gifts",
+"Exchange gift",
+16
+],
+[
+"Christmas party",
+"Christmas party",
+12
+],
+[
+"Put up a parol",
+"Magsabit ng parol",
+10
+],
+[
+"Caroling",
+"Mangaroling",
+8
+]
+]
+},
+{
+"q": [
+"Name a Christmas song.",
+"Magbigay ng Christmas song."
+],
+"a": [
+[
+"Silent Night",
+"Silent Night",
+30
+],
+[
+"Joy to the World",
+"Joy to the World",
+22
+],
+[
+"Ang Pasko ay Sumapit",
+"Ang Pasko ay Sumapit",
+18
+],
+[
+"Jingle Bells",
+"Jingle Bells",
+14
+],
+[
+"O Holy Night",
+"O Holy Night",
+10
+],
+[
+"Away in a Manger",
+"Away in a Manger",
+6
+]
+]
+},
+{
+"q": [
+"Name a Christmas decoration.",
+"Magbigay ng Christmas decoration."
+],
+"a": [
+[
+"Parol",
+"Parol",
+32
+],
+[
+"Christmas tree",
+"Christmas tree",
+24
+],
+[
+"Christmas lights",
+"Christmas lights",
+18
+],
+[
+"Belen (manger scene)",
+"Belen",
+12
+],
+[
+"Star",
+"Bituin",
+8
+],
+[
+"Wreath",
+"Wreath",
+6
+]
+]
+},
+{
+"q": [
+"Name a food on the Noche Buena table.",
+"Magbigay ng pagkain sa mesa tuwing Noche Buena."
+],
+"a": [
+[
+"Ham",
+"Hamon",
+30
+],
+[
+"Queso de bola",
+"Queso de bola",
+22
+],
+[
+"Spaghetti",
+"Spaghetti",
+16
+],
+[
+"Fruit salad",
+"Fruit salad",
+14
+],
+[
+"Lechon",
+"Lechon",
+10
+],
+[
+"Puto bumbong",
+"Puto bumbong",
+8
+]
+]
+},
+{
+"q": [
+"Name a place in the Christmas story.",
+"Magbigay ng lugar sa kuwento ng Pasko."
+],
+"a": [
+[
+"Bethlehem",
+"Bethlehem",
+40
+],
+[
+"The stable / manger",
+"Sabsaban",
+22
+],
+[
+"Nazareth",
+"Nazareth",
+14
+],
+[
+"Egypt",
+"Egypt",
+10
+],
+[
+"Jerusalem",
+"Jerusalem",
+8
+],
+[
+"Fields of the shepherds",
+"Bukid ng mga pastol",
+6
+]
+]
+},
+{
+"q": [
+"Name something people give as a Christmas gift.",
+"Magbigay ng karaniwang iniregalo tuwing Pasko."
+],
+"a": [
+[
+"Money",
+"Pera",
+26
+],
+[
+"Clothes",
+"Damit",
+22
+],
+[
+"Toys",
+"Laruan",
+18
+],
+[
+"Food or groceries",
+"Pagkain o grocery",
+14
+],
+[
+"Mug",
+"Mug",
+10
+],
+[
+"Bible",
+"Bible",
+10
+]
+]
+}
+]
+},
+{
+"id": "kids",
+"name": [
+"For Kids",
+"Para sa mga Bata"
+],
+"items": [
+{
+"q": [
+"Name an animal in the Bible.",
+"Magbigay ng hayop sa Biblia."
+],
+"a": [
+[
+"Lion",
+"Leon",
+28
+],
+[
+"Sheep",
+"Tupa",
+22
+],
+[
+"Snake",
+"Ahas",
+14
+],
+[
+"Donkey",
+"Asno",
+12
+],
+[
+"Big fish",
+"Malaking isda",
+10
+],
+[
+"Dove",
+"Kalapati",
+8
+],
+[
+"Camel",
+"Kamelyo",
+6
+]
+]
+},
+{
+"q": [
+"Name something God created.",
+"Magbigay ng nilikha ng Diyos."
+],
+"a": [
+[
+"Sun",
+"Araw",
+24
+],
+[
+"Animals",
+"Hayop",
+20
+],
+[
+"People",
+"Tao",
+18
+],
+[
+"Trees",
+"Puno",
+12
+],
+[
+"Sea",
+"Dagat",
+10
+],
+[
+"Stars",
+"Bituin",
+8
+],
+[
+"Moon",
+"Buwan",
+8
+]
+]
+},
+{
+"q": [
+"Name something you do in Sunday School.",
+"Magbigay ng ginagawa sa Sunday School."
+],
+"a": [
+[
+"Sing",
+"Kumanta",
+30
+],
+[
+"Listen to a Bible story",
+"Makinig ng Bible story",
+24
+],
+[
+"Pray",
+"Manalangin",
+16
+],
+[
+"Color",
+"Magkulay",
+12
+],
+[
+"Memory verse",
+"Memory verse",
+10
+],
+[
+"Eat snacks",
+"Kumain ng snacks",
+8
+]
+]
+},
+{
+"q": [
+"Name a way to obey your parents.",
+"Magbigay ng paraan ng pagsunod sa magulang."
+],
+"a": [
+[
+"Clean your room",
+"Maglinis ng kuwarto",
+26
+],
+[
+"Do your homework",
+"Gumawa ng homework",
+20
+],
+[
+"Sleep on time",
+"Matulog sa tamang oras",
+16
+],
+[
+"Help with chores",
+"Tumulong sa gawaing-bahay",
+16
+],
+[
+"Eat your vegetables",
+"Kumain ng gulay",
+12
+],
+[
+"Say \"po\" and \"opo\"",
+"Sumagot ng \"po\" at \"opo\"",
+10
+]
+]
+},
+{
+"q": [
+"Name a Bible person who was a child or very young.",
+"Magbigay ng tauhan sa Biblia na bata pa noon."
+],
+"a": [
+[
+"David",
+"David",
+30
+],
+[
+"Samuel",
+"Samuel",
+22
+],
+[
+"Joseph",
+"Joseph",
+14
+],
+[
+"Baby Moses",
+"Sanggol na si Moses",
+12
+],
+[
+"Jesus at age 12",
+"Si Jesus noong 12 taon",
+12
+],
+[
+"Boy with the loaves and fish",
+"Batang may tinapay at isda",
+10
+]
+]
+},
+{
+"q": [
+"Name something you thank God for.",
+"Magbigay ng ipinagpapasalamat mo sa Diyos."
+],
+"a": [
+[
+"Family",
+"Pamilya",
+34
+],
+[
+"Food",
+"Pagkain",
+22
+],
+[
+"Life",
+"Buhay",
+14
+],
+[
+"Friends",
+"Kaibigan",
+12
+],
+[
+"Home",
+"Bahay",
+10
+],
+[
+"School",
+"Paaralan",
+8
+]
+]
+}
+]
+},
+{
+"id": "church",
+"name": [
+"Church Life (Pinoy)",
+"Buhay Simbahan (Pinoy)"
+],
+"items": [
+{
+"q": [
+"Name something you bring to church on Sunday.",
+"Magbigay ng dinadala mo sa church tuwing Linggo."
+],
+"a": [
+[
+"Bible",
+"Bible",
+45
+],
+[
+"Offering",
+"Handog / offering",
+22
+],
+[
+"Notebook and pen",
+"Notebook at ballpen",
+10
+],
+[
+"Fan",
+"Pamaypay",
+8
+],
+[
+"Umbrella",
+"Payong",
+6
+],
+[
+"Water bottle",
+"Tubig",
+5
+],
+[
+"Snacks",
+"Baon / snacks",
+4
+]
+]
+},
+{
+"q": [
+"Name something kids do during a long sermon.",
+"Magbigay ng ginagawa ng mga bata kapag mahaba ang sermon."
+],
+"a": [
+[
+"Sleep",
+"Matulog",
+32
+],
+[
+"Draw",
+"Mag-drawing",
+20
+],
+[
+"Play with a phone",
+"Mag-cellphone",
+16
+],
+[
+"Eat snacks",
+"Kumain ng snacks",
+12
+],
+[
+"Go to the CR",
+"Pumunta sa CR",
+10
+],
+[
+"Whisper",
+"Magbulungan / makipagkuwentuhan",
+6
+]
+]
+},
+{
+"q": [
+"Name something found inside a church.",
+"Magbigay ng makikita sa loob ng church."
+],
+"a": [
+[
+"Pulpit",
+"Pulpito",
+28
+],
+[
+"Chairs",
+"Upuan",
+22
+],
+[
+"Cross",
+"Krus",
+18
+],
+[
+"Piano or keyboard",
+"Piano o keyboard",
+12
+],
+[
+"Bible",
+"Bible",
+10
+],
+[
+"Sound system",
+"Sound system",
+6
+],
+[
+"Electric fan",
+"Electric fan",
+4
+]
+]
+},
+{
+"q": [
+"Name something a pastor does.",
+"Magbigay ng ginagawa ng pastor."
+],
+"a": [
+[
+"Preach",
+"Mangaral",
+40
+],
+[
+"Pray",
+"Manalangin",
+25
+],
+[
+"Visit members",
+"Bumisita sa members",
+12
+],
+[
+"Officiate weddings",
+"Magkasal",
+8
+],
+[
+"Baptize",
+"Magbautismo",
+7
+],
+[
+"Counsel",
+"Magpayo",
+5
+]
+]
+},
+{
+"q": [
+"Name a food served at a church fellowship.",
+"Magbigay ng pagkaing hinahain sa church fellowship."
+],
+"a": [
+[
+"Pancit",
+"Pancit",
+30
+],
+[
+"Spaghetti",
+"Spaghetti",
+20
+],
+[
+"Rice",
+"Kanin",
+14
+],
+[
+"Fried chicken",
+"Fried chicken",
+12
+],
+[
+"Lumpia",
+"Lumpia",
+10
+],
+[
+"Kakanin",
+"Kakanin",
+8
+],
+[
+"Soft drinks",
+"Softdrinks",
+6
+]
+]
+}
+]
+}
+],
+"qb": {
+"easy": [
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who built the ark?",
+"Sino ang gumawa ng arko?"
+],
+"r": "Genesis 6:14",
+"c": [
+[
+"Noah",
+"Noah"
+],
+[
+"Moses",
+"Moses"
+],
+[
+"David",
+"David"
+],
+[
+"Abraham",
+"Abraham"
+]
+],
+"i": 0,
+"a": [
+"Noah",
+"Noah"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who was the first man God created?",
+"Sino ang unang lalaking nilikha ng Diyos?"
+],
+"r": "Genesis 2:7, 19",
+"c": [
+[
+"Abel",
+"Abel"
+],
+[
+"Adam",
+"Adam"
+],
+[
+"Noah",
+"Noah"
+],
+[
+"Cain",
+"Cain"
+]
+],
+"i": 1,
+"a": [
+"Adam",
+"Adam"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What did God create on the first day?",
+"Ano ang nilikha ng Diyos sa unang araw?"
+],
+"r": "Genesis 1:3–5",
+"c": [
+[
+"Animals",
+"Mga hayop"
+],
+[
+"The sun",
+"Ang araw"
+],
+[
+"Light",
+"Liwanag"
+],
+[
+"People",
+"Mga tao"
+]
+],
+"i": 2,
+"a": [
+"Light",
+"Liwanag"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who was swallowed by a great fish?",
+"Sino ang nilamon ng malaking isda?"
+],
+"r": "Jonah 1:17",
+"c": [
+[
+"Peter",
+"Peter"
+],
+[
+"Elijah",
+"Elijah"
+],
+[
+"Paul",
+"Paul"
+],
+[
+"Jonah",
+"Jonah"
+]
+],
+"i": 3,
+"a": [
+"Jonah",
+"Jonah"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"In what town was Jesus born?",
+"Saang bayan ipinanganak si Jesus?"
+],
+"r": "Luke 2:4–7",
+"c": [
+[
+"Nazareth",
+"Nazareth"
+],
+[
+"Bethlehem",
+"Bethlehem"
+],
+[
+"Jerusalem",
+"Jerusalem"
+],
+[
+"Capernaum",
+"Capernaum"
+]
+],
+"i": 1,
+"a": [
+"Bethlehem",
+"Bethlehem"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who defeated the giant Goliath?",
+"Sino ang tumalo sa higanteng si Goliath?"
+],
+"r": "1 Samuel 17:50",
+"c": [
+[
+"Saul",
+"Saul"
+],
+[
+"Samson",
+"Samson"
+],
+[
+"David",
+"David"
+],
+[
+"Joshua",
+"Joshua"
+]
+],
+"i": 2,
+"a": [
+"David",
+"David"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What is the first book of the Bible?",
+"Ano ang unang aklat ng Biblia?"
+],
+"r": "Genesis 1:1",
+"c": [
+[
+"Genesis",
+"Genesis"
+],
+[
+"Exodus",
+"Exodus"
+],
+[
+"Psalms",
+"Psalms"
+],
+[
+"Matthew",
+"Matthew"
+]
+],
+"i": 0,
+"a": [
+"Genesis",
+"Genesis"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What is the last book of the Bible?",
+"Ano ang huling aklat ng Biblia?"
+],
+"r": "Revelation 22:21",
+"c": [
+[
+"Jude",
+"Jude"
+],
+[
+"Malachi",
+"Malachi"
+],
+[
+"Revelation",
+"Revelation"
+],
+[
+"Acts",
+"Acts"
+]
+],
+"i": 2,
+"a": [
+"Revelation",
+"Revelation"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"How many disciples (apostles) did Jesus choose?",
+"Ilan ang alagad (apostol) na pinili ni Jesus?"
+],
+"r": "Luke 6:13",
+"c": [
+[
+"7",
+"7"
+],
+[
+"10",
+"10"
+],
+[
+"12",
+"12"
+],
+[
+"40",
+"40"
+]
+],
+"i": 2,
+"a": [
+"12",
+"12"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who led the people of Israel out of Egypt?",
+"Sino ang nanguna sa Israel palabas ng Egypt?"
+],
+"r": "Exodus 3:10",
+"c": [
+[
+"Moses",
+"Moses"
+],
+[
+"Joseph",
+"Joseph"
+],
+[
+"Jacob",
+"Jacob"
+],
+[
+"Gideon",
+"Gideon"
+]
+],
+"i": 0,
+"a": [
+"Moses",
+"Moses"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Daniel was thrown into a den of what animals?",
+"Sa kulungan ng anong hayop itinapon si Daniel?"
+],
+"r": "Daniel 6:16",
+"c": [
+[
+"Bears",
+"Oso"
+],
+[
+"Lions",
+"Leon"
+],
+[
+"Wolves",
+"Lobo"
+],
+[
+"Snakes",
+"Ahas"
+]
+],
+"i": 1,
+"a": [
+"Lions",
+"Leon"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who betrayed Jesus?",
+"Sino ang nagkanulo kay Jesus?"
+],
+"r": "Matthew 26:14–16",
+"c": [
+[
+"Peter",
+"Peter"
+],
+[
+"Thomas",
+"Thomas"
+],
+[
+"John",
+"John"
+],
+[
+"Judas Iscariot",
+"Judas Iscariot"
+]
+],
+"i": 3,
+"a": [
+"Judas Iscariot",
+"Judas Iscariot"
+]
+},
+{
+"lv": "easy",
+"t": "tf",
+"q": [
+"Jesus turned water into wine at a wedding in Cana.",
+"Ginawang alak ni Jesus ang tubig sa isang kasalan sa Cana."
+],
+"r": "John 2:1–11",
+"a": [
+"True",
+"Tama"
+]
+},
+{
+"lv": "easy",
+"t": "tf",
+"q": [
+"Jesus had 10 disciples.",
+"Sampu ang alagad ni Jesus."
+],
+"r": "Luke 6:13 (twelve)",
+"a": [
+"False",
+"Mali"
+]
+},
+{
+"lv": "easy",
+"t": "tf",
+"q": [
+"God gave the Ten Commandments to Moses on Mount Sinai.",
+"Ibinigay ng Diyos kay Moses ang Sampung Utos sa Bundok ng Sinai."
+],
+"r": "Exodus 31:18",
+"a": [
+"True",
+"Tama"
+]
+},
+{
+"lv": "easy",
+"t": "tf",
+"q": [
+"Noah sent out a raven and a dove from the ark.",
+"Nagpalabas si Noah ng uwak at kalapati mula sa arko."
+],
+"r": "Genesis 8:7–8",
+"a": [
+"True",
+"Tama"
+]
+},
+{
+"lv": "easy",
+"t": "tf",
+"q": [
+"Baby Moses was hidden in a basket among the reeds by the river.",
+"Itinago ang sanggol na si Moses sa basket sa gitna ng mga talahib sa tabi ng ilog."
+],
+"r": "Exodus 2:3",
+"a": [
+"True",
+"Tama"
+]
+},
+{
+"lv": "easy",
+"t": "id",
+"q": [
+"Finish the verse: “For God so loved the ___ ...”",
+"Tapusin ang talata: “Sapagkat gayon na lamang ang pag-ibig ng Diyos sa ___ ...”"
+],
+"r": "John 3:16",
+"a": [
+"World",
+"Sanlibutan"
+]
+},
+{
+"lv": "easy",
+"t": "id",
+"q": [
+"Finish the verse: “In the beginning God created the heavens and the ___.”",
+"Tapusin ang talata: “Sa pasimula ay nilikha ng Diyos ang langit at ang ___.”"
+],
+"r": "Genesis 1:1",
+"a": [
+"Earth",
+"Lupa"
+]
+},
+{
+"lv": "easy",
+"t": "id",
+"q": [
+"Jesus said, “You are the ___ of the earth.”",
+"Sinabi ni Jesus, “Kayo ang ___ ng sanlibutan.”"
+],
+"r": "Matthew 5:13",
+"a": [
+"Salt",
+"Asin"
+]
+}
+],
+"average": [
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which prophet said, “Here am I. Send me!”?",
+"Sinong propeta ang nagsabing, “Narito ako, suguin mo ako!”?"
+],
+"r": "Isaiah 6:8",
+"c": [
+[
+"Jonah",
+"Jonah"
+],
+[
+"Isaiah",
+"Isaiah"
+],
+[
+"Jeremiah",
+"Jeremiah"
+],
+[
+"Amos",
+"Amos"
+]
+],
+"i": 1,
+"a": [
+"Isaiah",
+"Isaiah"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Whom did Ruth marry in Bethlehem?",
+"Sino ang pinakasalan ni Ruth sa Bethlehem?"
+],
+"r": "Ruth 4:13",
+"c": [
+[
+"Obed",
+"Obed"
+],
+[
+"Jesse",
+"Jesse"
+],
+[
+"Boaz",
+"Boaz"
+],
+[
+"Elimelech",
+"Elimelech"
+]
+],
+"i": 2,
+"a": [
+"Boaz",
+"Boaz"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"What did the younger son ask his father for in the parable of the lost son?",
+"Ano ang hiningi ng nakababatang anak sa kanyang ama sa talinghaga ng alibughang anak?"
+],
+"r": "Luke 15:12",
+"c": [
+[
+"A new robe",
+"Bagong balabal"
+],
+[
+"A job on the farm",
+"Trabaho sa bukid"
+],
+[
+"A fattened calf",
+"Pinatabang guya"
+],
+[
+"His share of the property",
+"Ang kanyang bahagi ng mana"
+]
+],
+"i": 3,
+"a": [
+"His share of the property",
+"Ang kanyang bahagi ng mana"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who was Jacob’s twin brother?",
+"Sino ang kakambal ni Jacob?"
+],
+"r": "Genesis 25:24–26",
+"c": [
+[
+"Esau",
+"Esau"
+],
+[
+"Laban",
+"Laban"
+],
+[
+"Reuben",
+"Reuben"
+],
+[
+"Ishmael",
+"Ishmael"
+]
+],
+"i": 0,
+"a": [
+"Esau",
+"Esau"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"What did Moses put on a pole so that people bitten by snakes could look and live?",
+"Ano ang inilagay ni Moses sa isang tikin para mabuhay ang mga taong natuklaw ng ahas kapag tumingin?"
+],
+"r": "Numbers 21:8–9",
+"c": [
+[
+"A golden calf",
+"Gintong guya"
+],
+[
+"A bronze snake",
+"Tansong ahas"
+],
+[
+"Aaron’s staff",
+"Tungkod ni Aaron"
+],
+[
+"A clay jar",
+"Banga"
+]
+],
+"i": 1,
+"a": [
+"A bronze snake",
+"Tansong ahas"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"What happened to Saul (Paul) when Jesus appeared to him on the road?",
+"Ano ang nangyari kay Saul (Paul) nang magpakita sa kanya si Jesus sa daan?"
+],
+"r": "Acts 9:8–9",
+"c": [
+[
+"He lost his voice",
+"Nawalan siya ng boses"
+],
+[
+"He fell into a river",
+"Nahulog siya sa ilog"
+],
+[
+"He became blind for three days",
+"Nabulag siya nang tatlong araw"
+],
+[
+"His horse ran away",
+"Tumakbo ang kanyang kabayo"
+]
+],
+"i": 2,
+"a": [
+"He became blind for three days",
+"Nabulag siya nang tatlong araw"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who wrote the Book of Acts?",
+"Sino ang sumulat ng Aklat ng Acts?"
+],
+"r": "Acts 1:1; Luke 1:3",
+"c": [
+[
+"Paul",
+"Paul"
+],
+[
+"Peter",
+"Peter"
+],
+[
+"John",
+"John"
+],
+[
+"Luke",
+"Luke"
+]
+],
+"i": 3,
+"a": [
+"Luke",
+"Luke"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which disciple cut off a servant’s ear when Jesus was arrested?",
+"Sinong alagad ang tumagpas sa tainga ng isang alipin nang hulihin si Jesus?"
+],
+"r": "John 18:10",
+"c": [
+[
+"Peter",
+"Peter"
+],
+[
+"John",
+"John"
+],
+[
+"Thomas",
+"Thomas"
+],
+[
+"Judas",
+"Judas"
+]
+],
+"i": 0,
+"a": [
+"Peter",
+"Peter"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"Who was the oldest man in the Bible?",
+"Sino ang pinakamatandang tao sa Biblia?"
+],
+"r": "Genesis 5:27",
+"a": [
+"Methuselah",
+"Methuselah"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"What was the name of Abraham’s wife?",
+"Ano ang pangalan ng asawa ni Abraham?"
+],
+"r": "Genesis 17:15",
+"a": [
+"Sarah (Sarai)",
+"Sarah (Sarai)"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"Which disciple denied Jesus three times?",
+"Aling alagad ang tatlong beses na nagkaila kay Jesus?"
+],
+"r": "Luke 22:61",
+"a": [
+"Peter",
+"Peter"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"What was the apostle Paul’s name before it was changed?",
+"Ano ang pangalan ni apostol Paul bago ito napalitan?"
+],
+"r": "Acts 13:9",
+"a": [
+"Saul",
+"Saul"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"Who was the first king of Israel?",
+"Sino ang unang hari ng Israel?"
+],
+"r": "1 Samuel 10:1, 24",
+"a": [
+"Saul",
+"Saul"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"Who explained Pharaoh’s dreams about the cows and the grain?",
+"Sino ang nagpaliwanag ng panaginip ni Pharaoh tungkol sa mga baka at uhay?"
+],
+"r": "Genesis 41:25",
+"a": [
+"Joseph",
+"Joseph"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"On what mountain did Elijah face the prophets of Baal?",
+"Sa anong bundok hinarap ni Elijah ang mga propeta ni Baal?"
+],
+"r": "1 Kings 18:19",
+"a": [
+"Mount Carmel",
+"Bundok Carmel"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"Which tax collector climbed a tree to see Jesus?",
+"Aling maniningil ng buwis ang umakyat sa puno para makita si Jesus?"
+],
+"r": "Luke 19:2–4",
+"a": [
+"Zacchaeus",
+"Zacchaeus"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"What did Esau sell to Jacob for a bowl of stew?",
+"Ano ang ipinagbili ni Esau kay Jacob kapalit ng isang mangkok na nilaga?"
+],
+"r": "Genesis 25:33",
+"a": [
+"His birthright",
+"Ang kanyang pagkapanganay"
+]
+},
+{
+"lv": "average",
+"t": "tf",
+"q": [
+"Abraham was 100 years old when Isaac was born.",
+"100 taong gulang si Abraham nang ipanganak si Isaac."
+],
+"r": "Genesis 21:5",
+"a": [
+"True",
+"Tama"
+]
+},
+{
+"lv": "average",
+"t": "tf",
+"q": [
+"The Book of Psalms is in the New Testament.",
+"Nasa Bagong Tipan ang Aklat ng Psalms."
+],
+"r": "Psalms is in the Old Testament",
+"a": [
+"False",
+"Mali"
+]
+},
+{
+"lv": "average",
+"t": "tf",
+"q": [
+"Daniel prayed three times a day, even when it was against the king’s law.",
+"Nanalangin si Daniel nang tatlong beses isang araw, kahit labag ito sa batas ng hari."
+],
+"r": "Daniel 6:10",
+"a": [
+"True",
+"Tama"
+]
+}
+],
+"difficult": [
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Shamgar struck down 600 Philistines with what?",
+"Pinabagsak ni Shamgar ang 600 Filisteo gamit ang ano?"
+],
+"r": "Judges 3:31",
+"c": [
+[
+"A jawbone",
+"Panga ng asno"
+],
+[
+"A sling",
+"Tirador"
+],
+[
+"An ox goad",
+"Panundot ng baka"
+],
+[
+"A tent peg",
+"Tulos ng tolda"
+]
+],
+"i": 2,
+"a": [
+"An ox goad",
+"Panundot ng baka"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which prophet foretold that the Messiah would be born in Bethlehem?",
+"Sinong propeta ang nagpahayag na ipanganganak ang Mesiyas sa Bethlehem?"
+],
+"r": "Micah 5:2",
+"c": [
+[
+"Malachi",
+"Malachi"
+],
+[
+"Zechariah",
+"Zechariah"
+],
+[
+"Hosea",
+"Hosea"
+],
+[
+"Micah",
+"Micah"
+]
+],
+"i": 3,
+"a": [
+"Micah",
+"Micah"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who advised Moses to choose able men to help him judge the people?",
+"Sino ang nagpayo kay Moses na pumili ng mahuhusay na lalaki para tumulong sa paghatol sa bayan?"
+],
+"r": "Exodus 18:13–24",
+"c": [
+[
+"Jethro, his father-in-law",
+"Si Jethro, ang kanyang biyenan"
+],
+[
+"Aaron, his brother",
+"Si Aaron, ang kanyang kapatid"
+],
+[
+"Joshua, his helper",
+"Si Joshua, ang kanyang katulong"
+],
+[
+"Caleb, the spy",
+"Si Caleb, ang espiya"
+]
+],
+"i": 0,
+"a": [
+"Jethro, his father-in-law",
+"Si Jethro, ang kanyang biyenan"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who was the mother of Moses?",
+"Sino ang ina ni Moses?"
+],
+"r": "Exodus 6:20",
+"c": [
+[
+"Miriam",
+"Miriam"
+],
+[
+"Jochebed",
+"Jochebed"
+],
+[
+"Zipporah",
+"Zipporah"
+],
+[
+"Elisheba",
+"Elisheba"
+]
+],
+"i": 1,
+"a": [
+"Jochebed",
+"Jochebed"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"What did Jacob name the place where he dreamed of a stairway to heaven?",
+"Ano ang ipinangalan ni Jacob sa lugar kung saan siya nanaginip ng hagdan papuntang langit?"
+],
+"r": "Genesis 28:12, 19",
+"c": [
+[
+"Peniel",
+"Peniel"
+],
+[
+"Beersheba",
+"Beersheba"
+],
+[
+"Bethel",
+"Bethel"
+],
+[
+"Shiloh",
+"Shiloh"
+]
+],
+"i": 2,
+"a": [
+"Bethel",
+"Bethel"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"From which tribe of Israel did Jesus come?",
+"Mula sa aling lipi ng Israel nagmula si Jesus?"
+],
+"r": "Hebrews 7:14",
+"c": [
+[
+"Levi",
+"Levi"
+],
+[
+"Benjamin",
+"Benjamin"
+],
+[
+"Ephraim",
+"Ephraim"
+],
+[
+"Judah",
+"Judah"
+]
+],
+"i": 3,
+"a": [
+"Judah",
+"Judah"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"From which tribe of Israel was the apostle Paul?",
+"Mula sa aling lipi ng Israel si Apostol Paul?"
+],
+"r": "Philippians 3:5",
+"c": [
+[
+"Benjamin",
+"Benjamin"
+],
+[
+"Judah",
+"Judah"
+],
+[
+"Levi",
+"Levi"
+],
+[
+"Reuben",
+"Reuben"
+]
+],
+"i": 0,
+"a": [
+"Benjamin",
+"Benjamin"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"In which city was Paul born?",
+"Saang lungsod ipinanganak si Paul?"
+],
+"r": "Acts 22:3",
+"c": [
+[
+"Damascus",
+"Damascus"
+],
+[
+"Tarsus",
+"Tarsus"
+],
+[
+"Antioch",
+"Antioch"
+],
+[
+"Corinth",
+"Corinth"
+]
+],
+"i": 1,
+"a": [
+"Tarsus",
+"Tarsus"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"How old was Methuselah when he died?",
+"Ilang taon si Methuselah nang mamatay?"
+],
+"r": "Genesis 5:27",
+"a": [
+"969 years",
+"969 taon"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"Who was the father of John the Baptist?",
+"Sino ang ama ni John the Baptist?"
+],
+"r": "Luke 1:13",
+"a": [
+"Zacharias (Zechariah)",
+"Zechariah"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"Who was the high priest at the trial of Jesus?",
+"Sino ang punong saserdote noong nilitis si Jesus?"
+],
+"r": "Matthew 26:57",
+"a": [
+"Caiaphas",
+"Caiaphas"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"Which king saw a hand writing on the wall during a feast?",
+"Aling hari ang nakakita ng kamay na sumusulat sa pader habang nagpipista?"
+],
+"r": "Daniel 5:1, 5",
+"a": [
+"Belshazzar",
+"Belshazzar"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"How many years did Israel wander in the wilderness?",
+"Ilang taon naglakbay ang Israel sa ilang?"
+],
+"r": "Numbers 14:33",
+"a": [
+"40 years",
+"40 taon"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"Which left-handed judge killed King Eglon of Moab?",
+"Aling kaliweteng hukom ang pumatay kay Haring Eglon ng Moab?"
+],
+"r": "Judges 3:15–21",
+"a": [
+"Ehud",
+"Ehud"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"What was the name of Moses’ father-in-law, the priest of Midian?",
+"Ano ang pangalan ng biyenan ni Moses, ang saserdote ng Midian?"
+],
+"r": "Exodus 3:1; 2:18",
+"a": [
+"Jethro (also called Reuel)",
+"Jethro (tinatawag ding Reuel)"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"On what island was John when he received the visions of Revelation?",
+"Sa anong pulo naroon si John nang tanggapin niya ang mga pangitain sa Revelation?"
+],
+"r": "Revelation 1:9",
+"a": [
+"Patmos",
+"Patmos"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"What was the name of the servant whose ear Peter cut off?",
+"Ano ang pangalan ng alipin na tinagpas ni Peter ang tainga?"
+],
+"r": "John 18:10",
+"a": [
+"Malchus",
+"Malchus"
+]
+},
+{
+"lv": "difficult",
+"t": "tf",
+"q": [
+"Elijah raised the son of the widow of Zarephath.",
+"Binuhay ni Elijah ang anak ng balo sa Zarephath."
+],
+"r": "1 Kings 17:22–23",
+"a": [
+"True",
+"Tama"
+]
+},
+{
+"lv": "difficult",
+"t": "tf",
+"q": [
+"The name Barnabas means “son of encouragement.”",
+"Ang pangalang Barnabas ay nangangahulugang “anak ng pagpapalakas-loob.”"
+],
+"r": "Acts 4:36",
+"a": [
+"True",
+"Tama"
+]
+},
+{
+"lv": "difficult",
+"t": "tf",
+"q": [
+"Jonah tried to run away to Tarshish.",
+"Sinubukang tumakas ni Jonah papuntang Tarshish."
+],
+"r": "Jonah 1:3",
+"a": [
+"True",
+"Tama"
+]
+}
+]
+},
+"qb_total": 300,
+"trivia": {
+"easy": [
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"How many apostles did Jesus choose?",
+"Ilang apostol ang pinili ni Jesus?"
+],
+"r": "Luke 6:13",
+"c": [
+[
+"Seven",
+"Pito"
+],
+[
+"Ten",
+"Sampu"
+],
+[
+"Twelve",
+"Labindalawa"
+],
+[
+"Fourteen",
+"Labing-apat"
+]
+],
+"i": 2,
+"a": [
+"Twelve",
+"Labindalawa"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who led Israel out of Egypt?",
+"Sino ang nanguna sa Israel palabas ng Egypt?"
+],
+"r": "Exodus 3:10",
+"c": [
+[
+"Joseph",
+"Joseph"
+],
+[
+"Joshua",
+"Joshua"
+],
+[
+"Moses",
+"Moses"
+],
+[
+"Jacob",
+"Jacob"
+]
+],
+"i": 2,
+"a": [
+"Moses",
+"Moses"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who was sold by his brothers and later ruled in Egypt?",
+"Sino ang ipinagbili ng mga kapatid at kalaunan ay namuno sa Egypt?"
+],
+"r": "Genesis 37:28; 41:41",
+"c": [
+[
+"Benjamin",
+"Benjamin"
+],
+[
+"Joseph",
+"Joseph"
+],
+[
+"Reuben",
+"Reuben"
+],
+[
+"Judah",
+"Judah"
+]
+],
+"i": 1,
+"a": [
+"Joseph",
+"Joseph"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Which king asked God for wisdom?",
+"Aling hari ang humingi ng karunungan sa Diyos?"
+],
+"r": "1 Kings 3:9–12",
+"c": [
+[
+"Saul",
+"Saul"
+],
+[
+"Ahab",
+"Ahab"
+],
+[
+"Solomon",
+"Solomon"
+],
+[
+"Herod",
+"Herod"
+]
+],
+"i": 2,
+"a": [
+"Solomon",
+"Solomon"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What sea did God part for Israel to cross?",
+"Anong dagat ang hinati ng Diyos para makatawid ang Israel?"
+],
+"r": "Exodus 14:21–22; 15:4",
+"c": [
+[
+"The Dead Sea",
+"Dead Sea"
+],
+[
+"The Sea of Galilee",
+"Sea of Galilee"
+],
+[
+"The Red Sea",
+"Red Sea"
+],
+[
+"The Great Sea",
+"Malaking Dagat"
+]
+],
+"i": 2,
+"a": [
+"The Red Sea",
+"Red Sea"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"On which day did God rest after creation?",
+"Sa anong araw nagpahinga ang Diyos pagkatapos ng paglikha?"
+],
+"r": "Genesis 2:2",
+"c": [
+[
+"The seventh day",
+"Ikapitong araw"
+],
+[
+"The first day",
+"Unang araw"
+],
+[
+"The third day",
+"Ikatlong araw"
+],
+[
+"The tenth day",
+"Ikasampung araw"
+]
+],
+"i": 0,
+"a": [
+"The seventh day",
+"Ikapitong araw"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What did a boy give that Jesus used to feed 5,000 men?",
+"Ano ang ibinigay ng isang bata na ginamit ni Jesus para pakainin ang 5,000 lalaki?"
+],
+"r": "John 6:9–10",
+"c": [
+[
+"Seven loaves and a few fish",
+"Pitong tinapay at ilang isda"
+],
+[
+"Five loaves and two fish",
+"Limang tinapay at dalawang isda"
+],
+[
+"Two loaves and five fish",
+"Dalawang tinapay at limang isda"
+],
+[
+"Five loaves and five fish",
+"Limang tinapay at limang isda"
+]
+],
+"i": 1,
+"a": [
+"Five loaves and two fish",
+"Limang tinapay at dalawang isda"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What animal tempted Eve in the garden?",
+"Anong hayop ang tumukso kay Eve sa halamanan?"
+],
+"r": "Genesis 3:1",
+"c": [
+[
+"A lion",
+"Isang leon"
+],
+[
+"A fox",
+"Isang sorra"
+],
+[
+"An eagle",
+"Isang agila"
+],
+[
+"A serpent",
+"Ahas"
+]
+],
+"i": 3,
+"a": [
+"A serpent",
+"Ahas"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"On what day did Jesus rise from the dead?",
+"Sa anong araw muling nabuhay si Jesus?"
+],
+"r": "1 Corinthians 15:4",
+"c": [
+[
+"The third day",
+"Ikatlong araw"
+],
+[
+"The second day",
+"Sa ikalawang araw"
+],
+[
+"The seventh day",
+"Sa ikapitong araw"
+],
+[
+"The fortieth day",
+"Sa ikaapatnapung araw"
+]
+],
+"i": 0,
+"a": [
+"The third day",
+"Ikatlong araw"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who were the first two sons of Adam and Eve?",
+"Sino ang unang dalawang anak nina Adam at Eve?"
+],
+"r": "Genesis 4:1–2",
+"c": [
+[
+"Jacob and Esau",
+"Jacob at Esau"
+],
+[
+"Isaac and Ishmael",
+"Isaac at Ishmael"
+],
+[
+"Moses and Aaron",
+"Moses at Aaron"
+],
+[
+"Cain and Abel",
+"Cain at Abel"
+]
+],
+"i": 3,
+"a": [
+"Cain and Abel",
+"Cain at Abel"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who killed his brother Abel?",
+"Sino ang pumatay sa kapatid niyang si Abel?"
+],
+"r": "Genesis 4:8",
+"c": [
+[
+"Cain",
+"Cain"
+],
+[
+"Seth",
+"Seth"
+],
+[
+"Esau",
+"Esau"
+],
+[
+"Lamech",
+"Lamech"
+]
+],
+"i": 0,
+"a": [
+"Cain",
+"Cain"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Which strong man lost his strength when his hair was cut?",
+"Aling malakas na lalaki ang nawalan ng lakas nang gupitin ang buhok niya?"
+],
+"r": "Judges 16:17–19",
+"c": [
+[
+"Goliath",
+"Goliath"
+],
+[
+"Samson",
+"Samson"
+],
+[
+"Gideon",
+"Gideon"
+],
+[
+"David",
+"David"
+]
+],
+"i": 1,
+"a": [
+"Samson",
+"Samson"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"At a wedding in Cana, Jesus turned water into what?",
+"Sa isang kasalan sa Cana, ginawa ni Jesus ang tubig na maging ano?"
+],
+"r": "John 2:9",
+"c": [
+[
+"Milk",
+"Gatas"
+],
+[
+"Oil",
+"Langis"
+],
+[
+"Wine",
+"Alak"
+],
+[
+"Honey",
+"Pulot"
+]
+],
+"i": 2,
+"a": [
+"Wine",
+"Alak"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Which disciple betrayed Jesus?",
+"Aling alagad ang nagkanulo kay Jesus?"
+],
+"r": "Matthew 26:14–16",
+"c": [
+[
+"Peter",
+"Peter"
+],
+[
+"Thomas",
+"Thomas"
+],
+[
+"Matthew",
+"Matthew"
+],
+[
+"Judas Iscariot",
+"Judas Iscariot"
+]
+],
+"i": 3,
+"a": [
+"Judas Iscariot",
+"Judas Iscariot"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"How many commandments did God write on the stone tablets?",
+"Ilang utos ang isinulat ng Diyos sa mga tapyas na bato?"
+],
+"r": "Deuteronomy 4:13",
+"c": [
+[
+"Ten",
+"Sampu"
+],
+[
+"Five",
+"Lima"
+],
+[
+"Seven",
+"Pito"
+],
+[
+"Twelve",
+"Labindalawa"
+]
+],
+"i": 0,
+"a": [
+"Ten",
+"Sampu"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What was David’s work when he was a boy?",
+"Ano ang trabaho ni David noong bata pa siya?"
+],
+"r": "1 Samuel 16:11",
+"c": [
+[
+"Fisherman",
+"Mangingisda"
+],
+[
+"Shepherd",
+"Pastol"
+],
+[
+"Carpenter",
+"Karpintero"
+],
+[
+"Tax collector",
+"Maniningil ng buwis"
+]
+],
+"i": 1,
+"a": [
+"Shepherd",
+"Pastol"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What did David use to bring down Goliath?",
+"Ano ang ginamit ni David para pabagsakin si Goliath?"
+],
+"r": "1 Samuel 17:49–50",
+"c": [
+[
+"A sword",
+"Espada"
+],
+[
+"A spear",
+"Sibat"
+],
+[
+"A sling and a stone",
+"Panghilagpos at bato"
+],
+[
+"A bow and arrow",
+"Pana at palaso"
+]
+],
+"i": 2,
+"a": [
+"A sling and a stone",
+"Panghilagpos at bato"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who was the father of Isaac?",
+"Sino ang ama ni Isaac?"
+],
+"r": "Genesis 21:3",
+"c": [
+[
+"Jacob",
+"Jacob"
+],
+[
+"Noah",
+"Noah"
+],
+[
+"Lot",
+"Lot"
+],
+[
+"Abraham",
+"Abraham"
+]
+],
+"i": 3,
+"a": [
+"Abraham",
+"Abraham"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What was the work of Joseph, the husband of Mary?",
+"Ano ang trabaho ni Joseph, ang asawa ni Mary?"
+],
+"r": "Matthew 13:55",
+"c": [
+[
+"Carpenter",
+"Karpintero"
+],
+[
+"Fisherman",
+"Mangingisda"
+],
+[
+"Shepherd",
+"Pastol"
+],
+[
+"Soldier",
+"Sundalo"
+]
+],
+"i": 0,
+"a": [
+"Carpenter",
+"Karpintero"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"From what did God speak to Moses in the wilderness?",
+"Mula saan nagsalita ang Diyos kay Moses sa ilang?"
+],
+"r": "Exodus 3:2–4",
+"c": [
+[
+"A whirlwind",
+"Isang ipu-ipo"
+],
+[
+"A burning bush",
+"Isang nagliliyab na puno"
+],
+[
+"A tall tree",
+"Isang mataas na puno"
+],
+[
+"A flaming torch",
+"Isang nagliliyab na sulo"
+]
+],
+"i": 1,
+"a": [
+"A burning bush",
+"Isang nagliliyab na puno"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"In what town did Jesus grow up?",
+"Saang bayan lumaki si Jesus?"
+],
+"r": "Luke 2:39–40",
+"c": [
+[
+"Bethlehem",
+"Bethlehem"
+],
+[
+"Capernaum",
+"Capernaum"
+],
+[
+"Nazareth",
+"Nazareth"
+],
+[
+"Jerusalem",
+"Jerusalem"
+]
+],
+"i": 2,
+"a": [
+"Nazareth",
+"Nazareth"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What was Peter’s work before he followed Jesus?",
+"Ano ang trabaho ni Peter bago siya sumunod kay Jesus?"
+],
+"r": "Matthew 4:18",
+"c": [
+[
+"Carpenter",
+"Karpintero"
+],
+[
+"Tax collector",
+"Maniningil ng buwis"
+],
+[
+"Soldier",
+"Sundalo"
+],
+[
+"Fisherman",
+"Mangingisda"
+]
+],
+"i": 3,
+"a": [
+"Fisherman",
+"Mangingisda"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What did God create on the sixth day?",
+"Ano ang nilikha ng Diyos sa ikaanim na araw?"
+],
+"r": "Genesis 1:26–31",
+"c": [
+[
+"Fish and birds",
+"Isda at ibon"
+],
+[
+"Man",
+"Ang tao"
+],
+[
+"The sun and moon",
+"Araw at buwan"
+],
+[
+"Plants",
+"Mga halaman"
+]
+],
+"i": 1,
+"a": [
+"Man",
+"Ang tao"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What do we call the prayer that begins “Our Father which art in heaven”?",
+"Ano ang tawag sa panalanging nagsisimula sa “Ama namin, na nasa langit”?"
+],
+"r": "Matthew 6:9–13",
+"c": [
+[
+"Psalm 23",
+"Psalm 23"
+],
+[
+"The Beatitudes",
+"Ang Beatitudes"
+],
+[
+"The Lord’s Prayer",
+"Panalangin ng Panginoon"
+],
+[
+"The Ten Commandments",
+"Ang Sampung Utos"
+]
+],
+"i": 2,
+"a": [
+"The Lord’s Prayer",
+"Panalangin ng Panginoon"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Which psalm begins “The LORD is my shepherd”?",
+"Aling awit ang nagsisimula sa “Ang PANGINOON ang aking pastol”?"
+],
+"r": "Psalm 23:1",
+"c": [
+[
+"Psalm 1",
+"Psalm 1"
+],
+[
+"Psalm 51",
+"Psalm 51"
+],
+[
+"Psalm 119",
+"Psalm 119"
+],
+[
+"Psalm 23",
+"Psalm 23"
+]
+],
+"i": 3,
+"a": [
+"Psalm 23",
+"Psalm 23"
+]
+}
+],
+"average": [
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"What was Paul’s name before it was changed?",
+"Ano ang pangalan ni Paul bago ito napalitan?"
+],
+"r": "Acts 13:9",
+"c": [
+[
+"Silas",
+"Silas"
+],
+[
+"Simon",
+"Simon"
+],
+[
+"Stephen",
+"Stephen"
+],
+[
+"Saul",
+"Saul"
+]
+],
+"i": 3,
+"a": [
+"Saul",
+"Saul"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Whose walls fell after Israel marched around the city?",
+"Aling lungsod ang gumuho ang pader matapos itong ikutan ng Israel?"
+],
+"r": "Joshua 6:20",
+"c": [
+[
+"Ai",
+"Ai"
+],
+[
+"Gibeon",
+"Gibeon"
+],
+[
+"Jericho",
+"Jericho"
+],
+[
+"Bethel",
+"Bethel"
+]
+],
+"i": 2,
+"a": [
+"Jericho",
+"Jericho"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Jacob was given what new name by God?",
+"Anong bagong pangalan ang ibinigay ng Diyos kay Jacob?"
+],
+"r": "Genesis 32:28",
+"c": [
+[
+"Edom",
+"Edom"
+],
+[
+"Judah",
+"Judah"
+],
+[
+"Ephraim",
+"Ephraim"
+],
+[
+"Israel",
+"Israel"
+]
+],
+"i": 3,
+"a": [
+"Israel",
+"Israel"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who was the brother of Moses?",
+"Sino ang kapatid na lalaki ni Moses?"
+],
+"r": "Exodus 4:14",
+"c": [
+[
+"Joshua",
+"Joshua"
+],
+[
+"Aaron",
+"Aaron"
+],
+[
+"Caleb",
+"Caleb"
+],
+[
+"Levi",
+"Levi"
+]
+],
+"i": 1,
+"a": [
+"Aaron",
+"Aaron"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which queen risked her life to save her people, the Jews?",
+"Aling reyna ang nagbuwis ng buhay para iligtas ang kanyang bayan, ang mga Judio?"
+],
+"r": "Esther 4:16",
+"c": [
+[
+"Jezebel",
+"Jezebel"
+],
+[
+"Vashti",
+"Vashti"
+],
+[
+"Esther",
+"Esther"
+],
+[
+"Bathsheba",
+"Bathsheba"
+]
+],
+"i": 2,
+"a": [
+"Esther",
+"Esther"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"With how many men did Gideon defeat the Midianites?",
+"Ilang lalaki ang ginamit ni Gideon para talunin ang mga Midianita?"
+],
+"r": "Judges 7:7",
+"c": [
+[
+"300",
+"300"
+],
+[
+"3,000",
+"3,000"
+],
+[
+"10,000",
+"10,000"
+],
+[
+"32,000",
+"32,000"
+]
+],
+"i": 0,
+"a": [
+"300",
+"300"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which prophet was fed by ravens by a brook?",
+"Aling propeta ang pinakain ng mga uwak sa tabi ng batis?"
+],
+"r": "1 Kings 17:4–6",
+"c": [
+[
+"Jonah",
+"Jonah"
+],
+[
+"Elijah",
+"Elijah"
+],
+[
+"Elisha",
+"Elisha"
+],
+[
+"Daniel",
+"Daniel"
+]
+],
+"i": 1,
+"a": [
+"Elijah",
+"Elijah"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which apostle would not believe until he saw the risen Jesus’ wounds?",
+"Aling apostol ang hindi naniwala hangga’t hindi nakikita ang mga sugat ng nabuhay na si Jesus?"
+],
+"r": "John 20:25–27",
+"c": [
+[
+"Philip",
+"Philip"
+],
+[
+"James",
+"James"
+],
+[
+"Thomas",
+"Thomas"
+],
+[
+"Andrew",
+"Andrew"
+]
+],
+"i": 2,
+"a": [
+"Thomas",
+"Thomas"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"What did Esau sell his birthright for?",
+"Kapalit ng ano ipinagbili ni Esau ang kanyang pagkapanganay?"
+],
+"r": "Genesis 25:33–34",
+"c": [
+[
+"A bowl of stew",
+"Isang mangkok na nilaga"
+],
+[
+"A flock of goats",
+"Isang kawan ng kambing"
+],
+[
+"A new robe",
+"Isang bagong balabal"
+],
+[
+"Thirty pieces of silver",
+"Tatlumpung pirasong pilak"
+]
+],
+"i": 0,
+"a": [
+"A bowl of stew",
+"Isang mangkok na nilaga"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who wrote most of the letters in the New Testament?",
+"Sino ang sumulat ng karamihan sa mga sulat sa Bagong Tipan?"
+],
+"r": "Romans–Philemon",
+"c": [
+[
+"Peter",
+"Peter"
+],
+[
+"Paul",
+"Paul"
+],
+[
+"John",
+"John"
+],
+[
+"James",
+"James"
+]
+],
+"i": 1,
+"a": [
+"Paul",
+"Paul"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Whose donkey spoke to him?",
+"Kaninong asno ang nagsalita sa kanya?"
+],
+"r": "Numbers 22:28",
+"c": [
+[
+"Balak",
+"Balak"
+],
+[
+"Gideon",
+"Gideon"
+],
+[
+"Balaam",
+"Balaam"
+],
+[
+"Samson",
+"Samson"
+]
+],
+"i": 2,
+"a": [
+"Balaam",
+"Balaam"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which nephew of Abraham escaped from Sodom?",
+"Aling pamangkin ni Abraham ang nakatakas mula sa Sodom?"
+],
+"r": "Genesis 19:15–16",
+"c": [
+[
+"Laban",
+"Laban"
+],
+[
+"Isaac",
+"Isaac"
+],
+[
+"Ishmael",
+"Ishmael"
+],
+[
+"Lot",
+"Lot"
+]
+],
+"i": 3,
+"a": [
+"Lot",
+"Lot"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Lot’s wife looked back and became what?",
+"Lumingon ang asawa ni Lot at naging ano?"
+],
+"r": "Genesis 19:26",
+"c": [
+[
+"A pillar of salt",
+"Haligi ng asin"
+],
+[
+"A pillar of stone",
+"Isang haliging bato"
+],
+[
+"A pile of ashes",
+"Isang bunton ng abo"
+],
+[
+"A pillar of sand",
+"Isang haliging buhangin"
+]
+],
+"i": 0,
+"a": [
+"A pillar of salt",
+"Haligi ng asin"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who explained the dreams of Pharaoh?",
+"Sino ang nagpaliwanag ng mga panaginip ni Pharaoh?"
+],
+"r": "Genesis 41:25",
+"c": [
+[
+"Daniel",
+"Daniel"
+],
+[
+"Joseph",
+"Joseph"
+],
+[
+"Moses",
+"Moses"
+],
+[
+"Aaron",
+"Aaron"
+]
+],
+"i": 1,
+"a": [
+"Joseph",
+"Joseph"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"How many sons did Jacob have?",
+"Ilan ang anak na lalaki ni Jacob?"
+],
+"r": "Genesis 35:22",
+"c": [
+[
+"Ten",
+"Sampu"
+],
+[
+"Seven",
+"Pito"
+],
+[
+"Twelve",
+"Labindalawa"
+],
+[
+"Thirteen",
+"Labintatlo"
+]
+],
+"i": 2,
+"a": [
+"Twelve",
+"Labindalawa"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"What idol did Israel worship while Moses was on Mount Sinai?",
+"Anong diyus-diyosan ang sinamba ng Israel habang nasa Bundok Sinai si Moses?"
+],
+"r": "Exodus 32:4",
+"c": [
+[
+"A bronze snake",
+"Tansong ahas"
+],
+[
+"A silver lion",
+"Pilak na leon"
+],
+[
+"A wooden eagle",
+"Kahoy na agila"
+],
+[
+"A golden calf",
+"Gintong guya"
+]
+],
+"i": 3,
+"a": [
+"A golden calf",
+"Gintong guya"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which prophetess and judge led Israel with Barak?",
+"Aling propetisa at hukom ang namuno sa Israel kasama si Barak?"
+],
+"r": "Judges 4:4–6",
+"c": [
+[
+"Deborah",
+"Deborah"
+],
+[
+"Miriam",
+"Miriam"
+],
+[
+"Jael",
+"Jael"
+],
+[
+"Huldah",
+"Huldah"
+]
+],
+"i": 0,
+"a": [
+"Deborah",
+"Deborah"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who were the three friends thrown into the fiery furnace?",
+"Sino ang tatlong magkakaibigang itinapon sa nagliliyab na hurno?"
+],
+"r": "Daniel 3:20–23",
+"c": [
+[
+"Peter, James and John",
+"Peter, James at John"
+],
+[
+"Shadrach, Meshach and Abednego",
+"Shadrach, Meshach at Abednego"
+],
+[
+"Shem, Ham and Japheth",
+"Shem, Ham at Japheth"
+],
+[
+"Aaron, Hur and Joshua",
+"Aaron, Hur at Joshua"
+]
+],
+"i": 1,
+"a": [
+"Shadrach, Meshach and Abednego",
+"Shadrach, Meshach at Abednego"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which prophet anointed David as king?",
+"Aling propeta ang nagpahid ng langis kay David bilang hari?"
+],
+"r": "1 Samuel 16:13",
+"c": [
+[
+"Nathan",
+"Nathan"
+],
+[
+"Elijah",
+"Elijah"
+],
+[
+"Samuel",
+"Samuel"
+],
+[
+"Eli",
+"Eli"
+]
+],
+"i": 2,
+"a": [
+"Samuel",
+"Samuel"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who was David’s close friend, the son of King Saul?",
+"Sino ang matalik na kaibigan ni David, ang anak ni Haring Saul?"
+],
+"r": "1 Samuel 18:1",
+"c": [
+[
+"Absalom",
+"Absalom"
+],
+[
+"Abner",
+"Abner"
+],
+[
+"Joab",
+"Joab"
+],
+[
+"Jonathan",
+"Jonathan"
+]
+],
+"i": 3,
+"a": [
+"Jonathan",
+"Jonathan"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which son of David rebelled against him?",
+"Aling anak ni David ang naghimagsik laban sa kanya?"
+],
+"r": "2 Samuel 15:10–14",
+"c": [
+[
+"Absalom",
+"Absalom"
+],
+[
+"Solomon",
+"Solomon"
+],
+[
+"Jonathan",
+"Jonathan"
+],
+[
+"Nathan",
+"Nathan"
+]
+],
+"i": 0,
+"a": [
+"Absalom",
+"Absalom"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who was the Moabite woman who married Boaz?",
+"Sino ang babaeng Moabita na napangasawa ni Boaz?"
+],
+"r": "Ruth 4:13",
+"c": [
+[
+"Orpah",
+"Orpah"
+],
+[
+"Ruth",
+"Ruth"
+],
+[
+"Naomi",
+"Naomi"
+],
+[
+"Rahab",
+"Rahab"
+]
+],
+"i": 1,
+"a": [
+"Ruth",
+"Ruth"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who hid the two Israelite spies in Jericho?",
+"Sino ang nagtago sa dalawang espiya ng Israel sa Jericho?"
+],
+"r": "Joshua 2:1–6",
+"c": [
+[
+"Ruth",
+"Ruth"
+],
+[
+"Deborah",
+"Deborah"
+],
+[
+"Rahab",
+"Rahab"
+],
+[
+"Miriam",
+"Miriam"
+]
+],
+"i": 2,
+"a": [
+"Rahab",
+"Rahab"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Who went with Paul on his first missionary journey?",
+"Sino ang kasama ni Paul sa una niyang paglalakbay bilang misyonero?"
+],
+"r": "Acts 13:2–4",
+"c": [
+[
+"Barnabas",
+"Barnabas"
+],
+[
+"Silas",
+"Silas"
+],
+[
+"Timothy",
+"Timothy"
+],
+[
+"Luke",
+"Luke"
+]
+],
+"i": 0,
+"a": [
+"Barnabas",
+"Barnabas"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which apostle was a tax collector also called Levi?",
+"Aling apostol ang maniningil ng buwis na tinawag ding Levi?"
+],
+"r": "Mark 2:14; Matthew 9:9",
+"c": [
+[
+"Andrew",
+"Andrew"
+],
+[
+"Matthew",
+"Matthew"
+],
+[
+"Philip",
+"Philip"
+],
+[
+"Bartholomew",
+"Bartholomew"
+]
+],
+"i": 1,
+"a": [
+"Matthew",
+"Matthew"
+]
+}
+],
+"difficult": [
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who was Moses’ father-in-law, the priest of Midian?",
+"Sino ang biyenan ni Moses, ang saserdote ng Midian?"
+],
+"r": "Exodus 3:1",
+"c": [
+[
+"Jethro",
+"Jethro"
+],
+[
+"Laban",
+"Laban"
+],
+[
+"Balaam",
+"Balaam"
+],
+[
+"Eliezer",
+"Eliezer"
+]
+],
+"i": 0,
+"a": [
+"Jethro",
+"Jethro"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Melchizedek was king of what city?",
+"Hari ng anong lungsod si Melchizedek?"
+],
+"r": "Genesis 14:18",
+"c": [
+[
+"Salem",
+"Salem"
+],
+[
+"Sodom",
+"Sodom"
+],
+[
+"Ur",
+"Ur"
+],
+[
+"Hebron",
+"Hebron"
+]
+],
+"i": 0,
+"a": [
+"Salem",
+"Salem"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which young man fell from a window while Paul was preaching?",
+"Aling binata ang nahulog sa bintana habang nangangaral si Paul?"
+],
+"r": "Acts 20:9",
+"c": [
+[
+"Timothy",
+"Timothy"
+],
+[
+"Onesimus",
+"Onesimus"
+],
+[
+"Mark",
+"Mark"
+],
+[
+"Eutychus",
+"Eutychus"
+]
+],
+"i": 3,
+"a": [
+"Eutychus",
+"Eutychus"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who was the father of Methuselah?",
+"Sino ang ama ni Methuselah?"
+],
+"r": "Genesis 5:21",
+"c": [
+[
+"Lamech",
+"Lamech"
+],
+[
+"Enoch",
+"Enoch"
+],
+[
+"Jared",
+"Jared"
+],
+[
+"Seth",
+"Seth"
+]
+],
+"i": 1,
+"a": [
+"Enoch",
+"Enoch"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which Persian king first allowed the Jews to return and rebuild the temple?",
+"Aling hari ng Persia ang unang nagpahintulot sa mga Judio na bumalik at itayo ang templo?"
+],
+"r": "Ezra 1:1–3",
+"c": [
+[
+"Cyrus",
+"Cyrus"
+],
+[
+"Darius",
+"Darius"
+],
+[
+"Artaxerxes",
+"Artaxerxes"
+],
+[
+"Ahasuerus",
+"Ahasuerus"
+]
+],
+"i": 0,
+"a": [
+"Cyrus",
+"Cyrus"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which husband and wife lied about the price of their land?",
+"Aling mag-asawa ang nagsinungaling tungkol sa halaga ng kanilang lupa?"
+],
+"r": "Acts 5:1–10",
+"c": [
+[
+"Aquila and Priscilla",
+"Aquila at Priscilla"
+],
+[
+"Ananias and Sapphira",
+"Ananias at Sapphira"
+],
+[
+"Ahab and Jezebel",
+"Ahab at Jezebel"
+],
+[
+"Zacharias and Elizabeth",
+"Zacharias at Elizabeth"
+]
+],
+"i": 1,
+"a": [
+"Ananias and Sapphira",
+"Ananias at Sapphira"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"How many times did Naaman dip in the Jordan to be healed?",
+"Ilang beses lumubog si Naaman sa Jordan para gumaling?"
+],
+"r": "2 Kings 5:14",
+"c": [
+[
+"Three",
+"Tatlo"
+],
+[
+"Ten",
+"Sampu"
+],
+[
+"Twelve",
+"Labindalawa"
+],
+[
+"Seven",
+"Pito"
+]
+],
+"i": 3,
+"a": [
+"Seven",
+"Pito"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"How many books are in the Old Testament of the Protestant Bible?",
+"Ilan ang aklat sa Lumang Tipan ng Protestant Bible?"
+],
+"r": "Genesis–Malachi",
+"c": [
+[
+"27",
+"27"
+],
+[
+"36",
+"36"
+],
+[
+"39",
+"39"
+],
+[
+"40",
+"40"
+]
+],
+"i": 2,
+"a": [
+"39",
+"39"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"How many loaves did Jesus use to feed the 4,000?",
+"Ilang tinapay ang ginamit ni Jesus para pakainin ang 4,000?"
+],
+"r": "Matthew 15:34–38",
+"c": [
+[
+"Five",
+"Lima"
+],
+[
+"Twelve",
+"Labindalawa"
+],
+[
+"Three",
+"Tatlo"
+],
+[
+"Seven",
+"Pito"
+]
+],
+"i": 3,
+"a": [
+"Seven",
+"Pito"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which couple were tentmakers who worked with Paul?",
+"Aling mag-asawa ang gumagawa ng tolda at kasamang nagtrabaho ni Paul?"
+],
+"r": "Acts 18:2–3",
+"c": [
+[
+"Aquila and Priscilla",
+"Aquila at Priscilla"
+],
+[
+"Ananias and Sapphira",
+"Ananias at Sapphira"
+],
+[
+"Philemon and Apphia",
+"Philemon at Apphia"
+],
+[
+"Andronicus and Junia",
+"Andronicus at Junia"
+]
+],
+"i": 0,
+"a": [
+"Aquila and Priscilla",
+"Aquila at Priscilla"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who was the firstborn son of Jacob?",
+"Sino ang panganay na anak ni Jacob?"
+],
+"r": "Genesis 29:32",
+"c": [
+[
+"Judah",
+"Judah"
+],
+[
+"Reuben",
+"Reuben"
+],
+[
+"Levi",
+"Levi"
+],
+[
+"Simeon",
+"Simeon"
+]
+],
+"i": 1,
+"a": [
+"Reuben",
+"Reuben"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"The priests of Israel came from which tribe?",
+"Sa aling lipi nagmula ang mga saserdote ng Israel?"
+],
+"r": "Numbers 3:6–10",
+"c": [
+[
+"Judah",
+"Judah"
+],
+[
+"Benjamin",
+"Benjamin"
+],
+[
+"Levi",
+"Levi"
+],
+[
+"Dan",
+"Dan"
+]
+],
+"i": 2,
+"a": [
+"Levi",
+"Levi"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who was the father of King David?",
+"Sino ang ama ni Haring David?"
+],
+"r": "1 Samuel 16:18–19",
+"c": [
+[
+"Obed",
+"Obed"
+],
+[
+"Boaz",
+"Boaz"
+],
+[
+"Nathan",
+"Nathan"
+],
+[
+"Jesse",
+"Jesse"
+]
+],
+"i": 3,
+"a": [
+"Jesse",
+"Jesse"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who killed the army commander Sisera with a tent peg?",
+"Sino ang pumatay sa pinuno ng hukbong si Sisera gamit ang tulos ng tolda?"
+],
+"r": "Judges 4:21",
+"c": [
+[
+"Jael",
+"Jael"
+],
+[
+"Deborah",
+"Deborah"
+],
+[
+"Delilah",
+"Delilah"
+],
+[
+"Abigail",
+"Abigail"
+]
+],
+"i": 0,
+"a": [
+"Jael",
+"Jael"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which prophet told David the story of the poor man’s lamb?",
+"Aling propeta ang nagkuwento kay David tungkol sa kordero ng mahirap na lalaki?"
+],
+"r": "2 Samuel 12:1–7",
+"c": [
+[
+"Gad",
+"Gad"
+],
+[
+"Nathan",
+"Nathan"
+],
+[
+"Samuel",
+"Samuel"
+],
+[
+"Elijah",
+"Elijah"
+]
+],
+"i": 1,
+"a": [
+"Nathan",
+"Nathan"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which young king found the Book of the Law in the temple?",
+"Aling batang hari ang nakatagpo ng Aklat ng Kautusan sa templo?"
+],
+"r": "2 Kings 22:1, 8",
+"c": [
+[
+"Hezekiah",
+"Hezekiah"
+],
+[
+"Uzziah",
+"Uzziah"
+],
+[
+"Josiah",
+"Josiah"
+],
+[
+"Manasseh",
+"Manasseh"
+]
+],
+"i": 2,
+"a": [
+"Josiah",
+"Josiah"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which king was given 15 more years of life?",
+"Aling hari ang binigyan ng dagdag na 15 taon ng buhay?"
+],
+"r": "2 Kings 20:6",
+"c": [
+[
+"Josiah",
+"Josiah"
+],
+[
+"Asa",
+"Asa"
+],
+[
+"Jehoshaphat",
+"Jehoshaphat"
+],
+[
+"Hezekiah",
+"Hezekiah"
+]
+],
+"i": 3,
+"a": [
+"Hezekiah",
+"Hezekiah"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which prophet saw a valley of dry bones come to life?",
+"Aling propeta ang nakakita ng lambak ng tuyong buto na nabuhay?"
+],
+"r": "Ezekiel 37:1–10",
+"c": [
+[
+"Ezekiel",
+"Ezekiel"
+],
+[
+"Jeremiah",
+"Jeremiah"
+],
+[
+"Daniel",
+"Daniel"
+],
+[
+"Isaiah",
+"Isaiah"
+]
+],
+"i": 0,
+"a": [
+"Ezekiel",
+"Ezekiel"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who explained the Scriptures to the Ethiopian official and baptized him?",
+"Sino ang nagpaliwanag ng Kasulatan sa opisyal na taga-Ethiopia at nagbautismo sa kanya?"
+],
+"r": "Acts 8:26–38",
+"c": [
+[
+"Peter",
+"Peter"
+],
+[
+"Philip",
+"Philip"
+],
+[
+"Stephen",
+"Stephen"
+],
+[
+"Paul",
+"Paul"
+]
+],
+"i": 1,
+"a": [
+"Philip",
+"Philip"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which woman did Peter raise from the dead in Joppa?",
+"Aling babae ang binuhay ni Peter sa Joppa?"
+],
+"r": "Acts 9:36–41",
+"c": [
+[
+"Lydia",
+"Lydia"
+],
+[
+"Rhoda",
+"Rhoda"
+],
+[
+"Dorcas",
+"Dorcas"
+],
+[
+"Eunice",
+"Eunice"
+]
+],
+"i": 2,
+"a": [
+"Dorcas",
+"Dorcas"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which seller of purple cloth believed in Philippi?",
+"Aling nagtitinda ng telang kulay-ube ang sumampalataya sa Philippi?"
+],
+"r": "Acts 16:14",
+"c": [
+[
+"Dorcas",
+"Dorcas"
+],
+[
+"Priscilla",
+"Priscilla"
+],
+[
+"Phoebe",
+"Phoebe"
+],
+[
+"Lydia",
+"Lydia"
+]
+],
+"i": 3,
+"a": [
+"Lydia",
+"Lydia"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"What was the name of Timothy’s grandmother?",
+"Ano ang pangalan ng lola ni Timothy?"
+],
+"r": "2 Timothy 1:5",
+"c": [
+[
+"Lois",
+"Lois"
+],
+[
+"Eunice",
+"Eunice"
+],
+[
+"Lydia",
+"Lydia"
+],
+[
+"Priscilla",
+"Priscilla"
+]
+],
+"i": 0,
+"a": [
+"Lois",
+"Lois"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Who was the mother of Ishmael?",
+"Sino ang ina ni Ishmael?"
+],
+"r": "Genesis 16:15",
+"c": [
+[
+"Keturah",
+"Keturah"
+],
+[
+"Hagar",
+"Hagar"
+],
+[
+"Bilhah",
+"Bilhah"
+],
+[
+"Zilpah",
+"Zilpah"
+]
+],
+"i": 1,
+"a": [
+"Hagar",
+"Hagar"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"How many years did Jacob work for Laban to marry Leah and Rachel?",
+"Ilang taon nagtrabaho si Jacob kay Laban para mapangasawa sina Leah at Rachel?"
+],
+"r": "Genesis 29:20, 27–30",
+"c": [
+[
+"7",
+"7"
+],
+[
+"20",
+"20"
+],
+[
+"14",
+"14"
+],
+[
+"21",
+"21"
+]
+],
+"i": 2,
+"a": [
+"14",
+"14"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which is the shortest book in the Old Testament?",
+"Alin ang pinakamaikling aklat sa Lumang Tipan?"
+],
+"r": "Obadiah 1:1–21",
+"c": [
+[
+"Jonah",
+"Jonah"
+],
+[
+"Haggai",
+"Haggai"
+],
+[
+"Ruth",
+"Ruth"
+],
+[
+"Obadiah",
+"Obadiah"
+]
+],
+"i": 3,
+"a": [
+"Obadiah",
+"Obadiah"
+]
+}
+]
+},
+"ak_total": 300,
+"sino": {
+"easy": {
+"who": [
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Noah",
+"Noah"
+],
+"r": "Genesis 6–9",
+"c": [
+[
+"I lived for 950 years.",
+"Nabuhay ako nang 950 taon."
+],
+[
+"God told me the whole earth would be covered with water.",
+"Sinabi sa akin ng Diyos na matatakpan ng tubig ang buong mundo."
+],
+[
+"My three sons were Shem, Ham and Japheth.",
+"Ang tatlo kong anak na lalaki ay sina Shem, Ham at Japheth."
+],
+[
+"I sent out a raven and a dove through a window.",
+"Nagpalipad ako ng uwak at kalapati mula sa bintana."
+],
+[
+"I built a huge ark and brought the animals in, two by two.",
+"Gumawa ako ng malaking arko at pinasakay ang mga hayop nang dala-dalawa."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Adam",
+"Adam"
+],
+"r": "Genesis 2–3",
+"c": [
+[
+"I never had a mother or a father.",
+"Wala akong naging ina o ama."
+],
+[
+"I worked in a beautiful garden and took care of it.",
+"Nagtrabaho ako at nag-alaga sa isang magandang halamanan."
+],
+[
+"I gave names to all the animals.",
+"Ako ang nagbigay ng pangalan sa lahat ng hayop."
+],
+[
+"God made my wife from one of my ribs.",
+"Ginawa ng Diyos ang asawa ko mula sa isa kong tadyang."
+],
+[
+"I was the very first man God made, from the dust of the ground.",
+"Ako ang pinakaunang lalaking ginawa ng Diyos, mula sa alabok ng lupa."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Eve",
+"Eve"
+],
+"r": "Genesis 2–3",
+"c": [
+[
+"My name means “living”.",
+"Ang ibig sabihin ng pangalan ko ay “buháy”."
+],
+[
+"I am the mother of Cain, Abel and Seth.",
+"Ako ang ina nina Cain, Abel at Seth."
+],
+[
+"A serpent talked to me in the garden.",
+"Kinausap ako ng ahas sa halamanan."
+],
+[
+"I ate the fruit God said not to eat, and gave some to my husband.",
+"Kinain ko ang bungang ipinagbawal ng Diyos, at binigyan ko rin ang asawa ko."
+],
+[
+"I was the first woman, made from Adam’s rib.",
+"Ako ang unang babae, ginawa mula sa tadyang ni Adam."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Abraham",
+"Abraham"
+],
+"r": "Genesis 12–22",
+"c": [
+[
+"God told me to leave my country and go to a land He would show me.",
+"Sinabi ng Diyos na iwan ko ang bayan ko at pumunta sa lupaing ipapakita Niya."
+],
+[
+"God said my children would be as many as the stars.",
+"Sinabi ng Diyos na magiging kasindami ng mga bituin ang lahi ko."
+],
+[
+"My name was changed from Abram.",
+"Pinalitan ang pangalan ko mula sa Abram."
+],
+[
+"I had my son when I was 100 years old.",
+"Nagkaanak ako noong 100 taon na ako."
+],
+[
+"I am the father of Isaac and the husband of Sarah.",
+"Ako ang ama ni Isaac at asawa ni Sarah."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Isaac",
+"Isaac"
+],
+"r": "Genesis 21–27",
+"c": [
+[
+"My name means “he laughs”.",
+"Ang ibig sabihin ng pangalan ko ay “tumatawa siya”."
+],
+[
+"I married Rebekah.",
+"Napangasawa ko si Rebekah."
+],
+[
+"I had twin sons, Esau and Jacob.",
+"Kambal ang mga anak kong lalaki, sina Esau at Jacob."
+],
+[
+"When I was young, God provided a ram in my place on the altar.",
+"Noong bata pa ako, naglaan ang Diyos ng lalaking tupa bilang kapalit ko sa dambana."
+],
+[
+"I am the son Abraham and Sarah waited for until they were very old.",
+"Ako ang anak na hinintay nina Abraham at Sarah hanggang tumanda sila."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Jacob",
+"Jacob"
+],
+"r": "Genesis 25–35",
+"c": [
+[
+"I was born holding my twin brother’s heel.",
+"Ipinanganak akong hawak ang sakong ng kakambal ko."
+],
+[
+"I dreamed of a ladder reaching to heaven.",
+"Napanaginipan ko ang isang hagdang abot hanggang langit."
+],
+[
+"I worked many years for Laban to marry Rachel.",
+"Maraming taon akong nagtrabaho kay Laban para mapangasawa si Rachel."
+],
+[
+"God changed my name to Israel.",
+"Pinalitan ng Diyos ang pangalan ko ng Israel."
+],
+[
+"I had twelve sons, and Joseph was my favorite.",
+"Labindalawa ang anak kong lalaki, at si Joseph ang paborito ko."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Joseph, son of Jacob",
+"Joseph, anak ni Jacob"
+],
+"r": "Genesis 37–50",
+"c": [
+[
+"I dreamed that my brothers’ bundles of grain bowed down to mine.",
+"Napanaginipan kong yumukod ang mga bigkis ng trigo ng mga kapatid ko sa bigkis ko."
+],
+[
+"I was thrown into a pit and later into prison.",
+"Inihulog ako sa balon at kalaunan ay ikinulong sa bilangguan."
+],
+[
+"I explained Pharaoh’s dreams about cows and grain.",
+"Ipinaliwanag ko ang mga panaginip ni Pharaoh tungkol sa mga baka at trigo."
+],
+[
+"My brothers sold me, but I became a ruler in Egypt.",
+"Ipinagbili ako ng mga kapatid ko, pero naging pinuno ako sa Egypt."
+],
+[
+"My father gave me a coat of many colors.",
+"Binigyan ako ng tatay ko ng makulay na balabal."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Moses",
+"Moses"
+],
+"r": "Exodus 2–20",
+"c": [
+[
+"I grew up in the palace of Egypt.",
+"Lumaki ako sa palasyo ng Egypt."
+],
+[
+"My brother Aaron spoke for me.",
+"Ang kapatid kong si Aaron ang nagsalita para sa akin."
+],
+[
+"God spoke to me from a burning bush.",
+"Kinausap ako ng Diyos mula sa nagliliyab na puno."
+],
+[
+"I received the Ten Commandments on Mount Sinai.",
+"Tinanggap ko ang Sampung Utos sa Bundok Sinai."
+],
+[
+"As a baby I was put in a basket on the Nile; later I led Israel out of Egypt.",
+"Noong sanggol ako, inilagay ako sa basket sa Ilog Nile; kalaunan ay pinangunahan ko ang Israel palabas ng Egypt."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Aaron",
+"Aaron"
+],
+"r": "Exodus 4–32",
+"c": [
+[
+"I was the first high priest of Israel.",
+"Ako ang unang punong saserdote ng Israel."
+],
+[
+"My rod budded, blossomed and grew almonds.",
+"Sumibol, namulaklak at namunga ng almendras ang tungkod ko."
+],
+[
+"I made a golden calf when the people asked for a god.",
+"Gumawa ako ng gintong guya nang humingi ang mga tao ng diyos."
+],
+[
+"I spoke to Pharaoh for my younger brother.",
+"Nagsalita ako kay Pharaoh para sa nakababata kong kapatid."
+],
+[
+"I am the older brother of Moses and Miriam.",
+"Ako ang nakatatandang kapatid nina Moses at Miriam."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Joshua",
+"Joshua"
+],
+"r": "Joshua 1–6",
+"c": [
+[
+"I was one of the twelve spies sent into Canaan.",
+"Isa ako sa labindalawang espiyang ipinadala sa Canaan."
+],
+[
+"I was Moses’ helper for many years.",
+"Maraming taon akong naging katulong ni Moses."
+],
+[
+"God told me, “Be strong and courageous.”",
+"Sinabi sa akin ng Diyos, “Magpakalakas ka at magpakatapang.”"
+],
+[
+"I led Israel across the Jordan River into the Promised Land.",
+"Pinangunahan ko ang Israel sa pagtawid sa Ilog Jordan papunta sa Lupang Pangako."
+],
+[
+"We marched around Jericho, and its walls fell down.",
+"Nilibot namin ang Jericho, at gumuho ang mga pader nito."
+]
+]
+}
+],
+"what": [
+{
+"t": "easy",
+"m": "what",
+"a": [
+"Noah’s ark",
+"Arko ni Noah"
+],
+"r": "Genesis 6–8",
+"c": [
+[
+"I was made of gopher wood and covered with pitch inside and out.",
+"Gawa ako sa kahoy na gofer at pinahiran ng alkitran sa loob at labas."
+],
+[
+"I had three decks and one door on the side.",
+"May tatlo akong palapag at isang pinto sa tagiliran."
+],
+[
+"I floated on the water for many months.",
+"Lumutang ako sa tubig nang maraming buwan."
+],
+[
+"I came to rest on the mountains of Ararat.",
+"Huminto ako sa kabundukan ng Ararat."
+],
+[
+"I carried a family of eight and animals two by two.",
+"Isinakay ko ang isang pamilyang walo katao at mga hayop nang dala-dalawa."
+]
+]
+},
+{
+"t": "easy",
+"m": "what",
+"a": [
+"Rainbow",
+"Bahaghari"
+],
+"r": "Genesis 9:12–17",
+"c": [
+[
+"God first showed me after a great flood.",
+"Unang ipinakita ako ng Diyos pagkatapos ng malaking baha."
+],
+[
+"I appear in the clouds.",
+"Lumilitaw ako sa mga ulap."
+],
+[
+"I am a sign of a promise between God and every living thing.",
+"Isa akong tanda ng pangako sa pagitan ng Diyos at ng bawat may buhay."
+],
+[
+"When you see me, remember God will never again flood the whole earth.",
+"Kapag nakita mo ako, alalahaning hindi na muling babahain ng Diyos ang buong mundo."
+],
+[
+"I am a bow of many colors in the sky.",
+"Isa akong arko ng maraming kulay sa langit."
+]
+]
+},
+{
+"t": "easy",
+"m": "what",
+"a": [
+"Manna",
+"Manna"
+],
+"r": "Exodus 16; John 6:31",
+"c": [
+[
+"My name means “What is it?”",
+"Ang ibig sabihin ng pangalan ko ay “Ano ito?”"
+],
+[
+"I tasted like wafers made with honey.",
+"Lasa akong manipis na tinapay na may pulot."
+],
+[
+"If people kept me until the next day, I got worms and smelled bad.",
+"Kapag itinabi ako hanggang kinabukasan, inuuod ako at bumabaho."
+],
+[
+"I appeared on the ground every morning except the Sabbath.",
+"Lumilitaw ako sa lupa tuwing umaga maliban sa Sabbath."
+],
+[
+"I was bread from heaven that fed Israel in the wilderness.",
+"Ako ang tinapay mula sa langit na nagpakain sa Israel sa ilang."
+]
+]
+},
+{
+"t": "easy",
+"m": "what",
+"a": [
+"Burning bush",
+"Nagliliyab na puno"
+],
+"r": "Exodus 3:1–6",
+"c": [
+[
+"I was on Mount Horeb, the mountain of God.",
+"Nasa Bundok Horeb ako, ang bundok ng Diyos."
+],
+[
+"A shepherd turned aside to see me.",
+"Lumihis ang isang pastol para tingnan ako."
+],
+[
+"He was told to take off his sandals, because the ground near me was holy.",
+"Pinahubad siya ng sandalyas, dahil banal ang lupang malapit sa akin."
+],
+[
+"I was on fire, but I did not burn up.",
+"Nagliliyab ako, pero hindi ako natutupok."
+],
+[
+"God spoke to Moses from inside me.",
+"Nagsalita ang Diyos kay Moses mula sa loob ko."
+]
+]
+}
+]
+},
+"average": {
+"who": [
+{
+"t": "average",
+"m": "who",
+"a": [
+"Sarah",
+"Sarah"
+],
+"r": "Genesis 17–21",
+"c": [
+[
+"My name was changed from Sarai.",
+"Pinalitan ang pangalan ko mula sa Sarai."
+],
+[
+"I gave my servant Hagar to my husband.",
+"Ibinigay ko sa asawa ko ang alipin kong si Hagar."
+],
+[
+"I laughed when I heard I would have a baby in my old age.",
+"Natawa ako nang marinig kong magkakaanak ako sa katandaan ko."
+],
+[
+"I had my first child when I was 90 years old.",
+"Nagkaanak ako sa unang pagkakataon noong 90 taon na ako."
+],
+[
+"I am Abraham’s wife and Isaac’s mother.",
+"Ako ang asawa ni Abraham at ina ni Isaac."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Rebekah",
+"Rebekah"
+],
+"r": "Genesis 24–27",
+"c": [
+[
+"Abraham’s servant met me at a well.",
+"Nakilala ako ng alipin ni Abraham sa tabi ng balon."
+],
+[
+"I gave water to the servant and all his camels.",
+"Pinainom ko ang alipin at ang lahat ng kamelyo niya."
+],
+[
+"I left my family to marry a man I had never met.",
+"Iniwan ko ang pamilya ko para pakasalan ang lalaking hindi ko pa nakikilala."
+],
+[
+"I helped my younger son get his father’s blessing.",
+"Tinulungan ko ang nakababata kong anak na makuha ang basbas ng ama niya."
+],
+[
+"I am Isaac’s wife and the mother of Esau and Jacob.",
+"Ako ang asawa ni Isaac at ina nina Esau at Jacob."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Rachel",
+"Rachel"
+],
+"r": "Genesis 29–35",
+"c": [
+[
+"I was a shepherdess who took care of my father’s sheep.",
+"Isa akong pastora na nag-aalaga sa mga tupa ng tatay ko."
+],
+[
+"My father Laban tricked my husband into marrying my older sister first.",
+"Nilinlang ng tatay kong si Laban ang asawa ko para mapangasawa muna ang ate ko."
+],
+[
+"My husband worked seven years for me, and it seemed like only a few days.",
+"Pitong taong nagtrabaho para sa akin ang asawa ko, at parang ilang araw lang iyon sa kanya."
+],
+[
+"I died giving birth to Benjamin.",
+"Namatay ako nang isilang ko si Benjamin."
+],
+[
+"I am Jacob’s beloved wife and Joseph’s mother.",
+"Ako ang minamahal na asawa ni Jacob at ina ni Joseph."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Lot",
+"Lot"
+],
+"r": "Genesis 13; 19",
+"c": [
+[
+"I chose the well-watered plain of the Jordan.",
+"Pinili ko ang matubig na kapatagan ng Jordan."
+],
+[
+"I lived in the city of Sodom.",
+"Nanirahan ako sa lungsod ng Sodom."
+],
+[
+"Two angels pulled me out of the city by the hand.",
+"Hinila ako ng dalawang anghel palabas ng lungsod sa kamay."
+],
+[
+"My wife looked back and became a pillar of salt.",
+"Lumingon ang asawa ko at naging haligi ng asin."
+],
+[
+"I am Abraham’s nephew.",
+"Ako ang pamangkin ni Abraham."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Laban",
+"Laban"
+],
+"r": "Genesis 24; 29–31",
+"c": [
+[
+"I lived in Haran.",
+"Nanirahan ako sa Haran."
+],
+[
+"My sister Rebekah married Isaac.",
+"Napangasawa ni Isaac ang kapatid kong si Rebekah."
+],
+[
+"I changed Jacob’s wages ten times.",
+"Sampung beses kong binago ang sahod ni Jacob."
+],
+[
+"I gave Leah to Jacob instead of Rachel.",
+"Ibinigay ko si Leah kay Jacob sa halip na si Rachel."
+],
+[
+"I am the father of Leah and Rachel.",
+"Ako ang ama nina Leah at Rachel."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Miriam",
+"Miriam"
+],
+"r": "Exodus 2; 15",
+"c": [
+[
+"I watched over my baby brother’s basket in the river.",
+"Binantayan ko ang basket ng kapatid kong sanggol sa ilog."
+],
+[
+"I offered to find a Hebrew nurse for the baby.",
+"Nag-alok akong maghanap ng Hebreong mag-aalaga sa sanggol."
+],
+[
+"I was called a prophetess.",
+"Tinawag akong propetisa."
+],
+[
+"After crossing the Red Sea, I danced with a tambourine.",
+"Pagkatawid sa Red Sea, sumayaw ako na may pandereta."
+],
+[
+"I am the sister of Moses and Aaron.",
+"Ako ang kapatid nina Moses at Aaron."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Caleb",
+"Caleb"
+],
+"r": "Numbers 13–14; Joshua 14",
+"c": [
+[
+"I was from the tribe of Judah.",
+"Nagmula ako sa lipi ni Judah."
+],
+[
+"I was one of the twelve spies sent into Canaan.",
+"Isa ako sa labindalawang espiyang ipinadala sa Canaan."
+],
+[
+"With Joshua, I said, “We can surely take the land.”",
+"Kasama ni Joshua, sinabi ko, “Kaya nating sakupin ang lupain.”"
+],
+[
+"At 85 years old, I said, “Give me this mountain.”",
+"Sa edad na 85, sinabi ko, “Ibigay mo sa akin ang bundok na ito.”"
+],
+[
+"God said I had “a different spirit” and followed Him fully.",
+"Sinabi ng Diyos na may “ibang espiritu” ako at buong-pusong sumunod sa Kanya."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Rahab",
+"Rahab"
+],
+"r": "Joshua 2; 6",
+"c": [
+[
+"My house was built into the wall of a city.",
+"Nakatayo ang bahay ko sa pader ng isang lungsod."
+],
+[
+"I hid two spies under stalks of flax on my roof.",
+"Itinago ko ang dalawang espiya sa ilalim ng tangkay ng lino sa bubong ko."
+],
+[
+"I let the spies down through a window with a rope.",
+"Ibinaba ko ang mga espiya sa bintana gamit ang lubid."
+],
+[
+"A scarlet cord in my window saved my family.",
+"Isang pulang lubid sa bintana ko ang nagligtas sa pamilya ko."
+],
+[
+"I lived in Jericho and helped Joshua’s spies escape.",
+"Nakatira ako sa Jericho at tinulungan kong makatakas ang mga espiya ni Joshua."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Deborah",
+"Deborah"
+],
+"r": "Judges 4–5",
+"c": [
+[
+"I sat under a palm tree to settle disputes.",
+"Umuupo ako sa ilalim ng puno ng palma para ayusin ang mga alitan."
+],
+[
+"I sang a victory song after a battle.",
+"Umawit ako ng awit ng tagumpay pagkatapos ng labanan."
+],
+[
+"Barak would not go to battle unless I went with him.",
+"Ayaw lumaban ni Barak maliban kung sasama ako."
+],
+[
+"I said the honor would go to a woman, and Jael defeated Sisera.",
+"Sinabi kong mapupunta ang karangalan sa isang babae, at tinalo ni Jael si Sisera."
+],
+[
+"I was a prophetess and the only woman judge of Israel.",
+"Isa akong propetisa at ang nag-iisang babaeng hukom ng Israel."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Naomi",
+"Naomi"
+],
+"r": "Ruth 1–4",
+"c": [
+[
+"My husband was Elimelech from Bethlehem.",
+"Si Elimelech mula sa Bethlehem ang asawa ko."
+],
+[
+"My husband and two sons died in Moab.",
+"Namatay sa Moab ang asawa ko at ang dalawa kong anak na lalaki."
+],
+[
+"I told the women of Bethlehem to call me Mara, which means “bitter.”",
+"Sinabi ko sa mga babae ng Bethlehem na tawagin akong Mara, na ang ibig sabihin ay “mapait.”"
+],
+[
+"I helped my daughter-in-law marry Boaz.",
+"Tinulungan ko ang manugang ko na mapangasawa si Boaz."
+],
+[
+"I am Ruth’s mother-in-law.",
+"Ako ang biyenan ni Ruth."
+]
+]
+}
+],
+"what": [
+{
+"t": "average",
+"m": "what",
+"a": [
+"Golden calf",
+"Gintong guya"
+],
+"r": "Exodus 32",
+"c": [
+[
+"I was made while Moses was on the mountain for forty days.",
+"Ginawa ako habang nasa bundok si Moses nang apatnapung araw."
+],
+[
+"People gave their gold earrings to make me.",
+"Ibinigay ng mga tao ang mga gintong hikaw nila para gawin ako."
+],
+[
+"Aaron shaped me with a tool.",
+"Hinubog ako ni Aaron gamit ang isang kasangkapan."
+],
+[
+"Moses burned me, ground me to powder and put me in water.",
+"Sinunog ako ni Moses, dinurog hanggang maging pulbos at inilagay sa tubig."
+],
+[
+"I was an idol shaped like a young cow.",
+"Isa akong diyus-diyosang hugis batang baka."
+]
+]
+},
+{
+"t": "average",
+"m": "what",
+"a": [
+"Ark of the Covenant",
+"Kaban ng Tipan"
+],
+"r": "Exodus 25; Joshua 3; 1 Samuel 5",
+"c": [
+[
+"I was made of acacia wood covered with gold.",
+"Gawa ako sa kahoy na akasya na nababalutan ng ginto."
+],
+[
+"Two golden cherubim faced each other on my lid.",
+"Dalawang gintong kerubin ang magkaharap sa takip ko."
+],
+[
+"The Philistines captured me, and their idol Dagon fell before me.",
+"Nakuha ako ng mga Filisteo, at bumagsak sa harap ko ang diyus-diyosan nilang si Dagon."
+],
+[
+"King David danced as I was brought into Jerusalem.",
+"Sumayaw si Haring David habang dinadala ako sa Jerusalem."
+],
+[
+"I held the stone tablets of the Ten Commandments.",
+"Nasa loob ko ang tapyas na bato ng Sampung Utos."
+]
+]
+},
+{
+"t": "average",
+"m": "what",
+"a": [
+"Bronze serpent",
+"Tansong ahas"
+],
+"r": "Numbers 21:4–9; John 3:14",
+"c": [
+[
+"The people complained about the food in the wilderness.",
+"Nagreklamo ang mga tao tungkol sa pagkain sa ilang."
+],
+[
+"Poisonous snakes bit many people.",
+"Maraming tao ang tinuklaw ng makamandag na ahas."
+],
+[
+"Moses made me and put me on a pole.",
+"Ginawa ako ni Moses at inilagay sa isang tikin."
+],
+[
+"Anyone who was bitten and looked at me lived.",
+"Ang sinumang natuklaw at tumingin sa akin ay nabuhay."
+],
+[
+"Jesus said He would be lifted up just as I was lifted up in the wilderness.",
+"Sinabi ni Jesus na itataas Siya gaya ng pagkakataas sa akin sa ilang."
+]
+]
+}
+]
+},
+"difficult": {
+"who": [
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Methuselah",
+"Methuselah"
+],
+"r": "Genesis 5:21–27",
+"c": [
+[
+"My father was Enoch.",
+"Si Enoch ang ama ko."
+],
+[
+"My grandson was Noah.",
+"Si Noah ang apo ko."
+],
+[
+"My son was Lamech.",
+"Si Lamech ang anak ko."
+],
+[
+"I lived for 969 years.",
+"Nabuhay ako nang 969 taon."
+],
+[
+"I am the oldest man in the Bible.",
+"Ako ang pinakamatandang tao sa Biblia."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Enoch",
+"Enoch"
+],
+"r": "Genesis 5:18–24; Hebrews 11:5",
+"c": [
+[
+"I was the seventh generation from Adam.",
+"Ako ang ikapitong salinlahi mula kay Adam."
+],
+[
+"My son lived longer than anyone else in the Bible.",
+"Ang anak ko ang may pinakamahabang buhay sa Biblia."
+],
+[
+"I lived 365 years on earth.",
+"Nabuhay ako nang 365 taon sa lupa."
+],
+[
+"I walked with God.",
+"Lumakad ako kasama ng Diyos."
+],
+[
+"I did not die; God took me away.",
+"Hindi ako namatay; kinuha ako ng Diyos."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Melchizedek",
+"Melchizedek"
+],
+"r": "Genesis 14:18–20; Hebrews 7",
+"c": [
+[
+"I have no recorded father, mother or family line.",
+"Walang nakatalang ama, ina o lahi ko."
+],
+[
+"My name means “king of righteousness.”",
+"Ang ibig sabihin ng pangalan ko ay “hari ng katuwiran.”"
+],
+[
+"I brought out bread and wine to Abram.",
+"Naglabas ako ng tinapay at alak para kay Abram."
+],
+[
+"Abram gave me a tenth of everything.",
+"Ibinigay sa akin ni Abram ang ikasampung bahagi ng lahat."
+],
+[
+"I was king of Salem and priest of God Most High.",
+"Ako ang hari ng Salem at saserdote ng Kataas-taasang Diyos."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Jethro",
+"Jethro"
+],
+"r": "Exodus 2–3; 18",
+"c": [
+[
+"I was a priest of Midian.",
+"Isa akong saserdote ng Midian."
+],
+[
+"I had seven daughters who watered their flocks at a well.",
+"May pito akong anak na babae na nagpapainom ng kawan sa isang balon."
+],
+[
+"My daughters said an Egyptian man had helped them, and I gave him my daughter Zipporah.",
+"Sinabi ng mga anak ko na tinulungan sila ng isang Egipcio, at ibinigay ko sa kanya ang anak kong si Zipporah."
+],
+[
+"I advised my son-in-law to choose helpers to judge small cases.",
+"Pinayuhan ko ang manugang ko na pumili ng mga katulong para humatol sa maliliit na kaso."
+],
+[
+"I am Moses’ father-in-law.",
+"Ako ang biyenan ni Moses."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Hur",
+"Hur"
+],
+"r": "Exodus 17:10–12; 24:14",
+"c": [
+[
+"I went up a hill with Moses and Aaron during a battle.",
+"Umakyat ako sa isang burol kasama nina Moses at Aaron noong may labanan."
+],
+[
+"When Moses’ hands were raised, Israel was winning.",
+"Kapag nakataas ang mga kamay ni Moses, nananalo ang Israel."
+],
+[
+"We put a stone under Moses so he could sit.",
+"Naglagay kami ng bato sa ilalim ni Moses para makaupo siya."
+],
+[
+"Moses left me and Aaron in charge while he went up the mountain.",
+"Iniwan kami ni Aaron ni Moses para mamahala habang umaakyat siya sa bundok."
+],
+[
+"With Aaron, I held up Moses’ hands in the battle against Amalek.",
+"Kasama ni Aaron, itinaas ko ang mga kamay ni Moses sa labanan laban sa Amalek."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Jochebed",
+"Jochebed"
+],
+"r": "Exodus 2:1–10; 6:20",
+"c": [
+[
+"I was from the tribe of Levi.",
+"Nagmula ako sa lipi ni Levi."
+],
+[
+"I hid my baby for three months.",
+"Itinago ko ang sanggol ko nang tatlong buwan."
+],
+[
+"I covered a basket with tar and pitch.",
+"Pinahiran ko ng alkitran at aspalto ang isang basket."
+],
+[
+"Pharaoh’s daughter paid me to nurse my own son.",
+"Binayaran ako ng anak ni Pharaoh para alagaan ang sarili kong anak."
+],
+[
+"I am the mother of Moses, Aaron and Miriam.",
+"Ako ang ina nina Moses, Aaron at Miriam."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Zipporah",
+"Zipporah"
+],
+"r": "Exodus 2:16–22; 4:24–26",
+"c": [
+[
+"I was one of seven sisters.",
+"Isa ako sa pitong magkakapatid na babae."
+],
+[
+"A stranger helped us water our flock when shepherds drove us away.",
+"Tinulungan kami ng isang estranghero na painumin ang kawan nang itaboy kami ng mga pastol."
+],
+[
+"My father was a priest of Midian.",
+"Saserdote ng Midian ang tatay ko."
+],
+[
+"My son was named Gershom.",
+"Gershom ang pangalan ng anak ko."
+],
+[
+"I am the wife of Moses.",
+"Ako ang asawa ni Moses."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Korah",
+"Korah"
+],
+"r": "Numbers 16",
+"c": [
+[
+"I was a Levite, a cousin of Moses.",
+"Isa akong Levita, pinsan ni Moses."
+],
+[
+"I gathered 250 leaders against Moses and Aaron.",
+"Nagtipon ako ng 250 pinuno laban kina Moses at Aaron."
+],
+[
+"I said, “All the people are holy. Why do you lift yourselves up?”",
+"Sinabi ko, “Banal ang lahat ng tao. Bakit kayo nagmamataas?”"
+],
+[
+"The next day the people had incense burners and fire.",
+"Kinabukasan, may dalang insensaryo at apoy ang mga tao."
+],
+[
+"The ground opened and swallowed me and my followers.",
+"Bumuka ang lupa at nilamon ako at ang mga tagasunod ko."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Achan",
+"Achan"
+],
+"r": "Joshua 7",
+"c": [
+[
+"I was from the tribe of Judah.",
+"Nagmula ako sa lipi ni Judah."
+],
+[
+"Israel lost the battle at Ai because of my sin.",
+"Natalo ang Israel sa labanan sa Ai dahil sa kasalanan ko."
+],
+[
+"I saw, I wanted, and I took.",
+"Nakita ko, ninasa ko, at kinuha ko."
+],
+[
+"Lots were cast until I was found out.",
+"Nagpalabunutan hanggang sa mahuli ako."
+],
+[
+"I hid a robe, silver and gold from Jericho under my tent.",
+"Itinago ko sa ilalim ng tolda ko ang balabal, pilak at ginto mula sa Jericho."
+]
+]
+},
+{
+"t": "difficult",
+"m": "who",
+"a": [
+"Ehud",
+"Ehud"
+],
+"r": "Judges 3:12–30",
+"c": [
+[
+"I was from the tribe of Benjamin.",
+"Nagmula ako sa lipi ni Benjamin."
+],
+[
+"I made a double-edged sword about a foot and a half long.",
+"Gumawa ako ng espadang magkabila ang talim, mga isa’t kalahating talampakan ang haba."
+],
+[
+"I said, “I have a secret message for you, O king.”",
+"Sinabi ko, “May lihim akong mensahe para sa iyo, O hari.”"
+],
+[
+"I was a left-handed judge of Israel.",
+"Isa akong kaliweteng hukom ng Israel."
+],
+[
+"I killed the very fat King Eglon of Moab.",
+"Pinatay ko si Haring Eglon ng Moab na napakataba."
+]
+]
+}
+],
+"what": [
+{
+"t": "difficult",
+"m": "what",
+"a": [
+"Mountains of Ararat",
+"Kabundukan ng Ararat"
+],
+"r": "Genesis 8:4",
+"c": [
+[
+"I am a mountain range in the far north.",
+"Isa akong kabundukan sa malayong hilaga."
+],
+[
+"My name is also the name of an ancient kingdom.",
+"Ang pangalan ko ay pangalan din ng isang sinaunang kaharian."
+],
+[
+"The waters went down until my tops could be seen.",
+"Humupa ang tubig hanggang makita ang mga tuktok ko."
+],
+[
+"A great boat came to rest on me in the seventh month.",
+"Huminto sa akin ang isang malaking sasakyang-dagat sa ikapitong buwan."
+],
+[
+"Noah’s ark landed on me.",
+"Lumapag sa akin ang arko ni Noah."
+]
+]
+},
+{
+"t": "difficult",
+"m": "what",
+"a": [
+"Patmos",
+"Patmos"
+],
+"r": "Revelation 1:9",
+"c": [
+[
+"I am a small rocky island in the Aegean Sea.",
+"Isa akong maliit at mabatong pulo sa Dagat Aegean."
+],
+[
+"The Romans sent people to me as punishment.",
+"Ipinapadala sa akin ng mga Romano ang mga tao bilang parusa."
+],
+[
+"A man was on me “because of the word of God.”",
+"May isang lalaking nasa akin “dahil sa salita ng Diyos.”"
+],
+[
+"On me, a man heard a loud voice like a trumpet on the Lord’s Day.",
+"Sa akin, nakarinig ang isang lalaki ng malakas na tinig na parang trumpeta sa Araw ng Panginoon."
+],
+[
+"The apostle John received the visions of Revelation on me.",
+"Tinanggap ni apostol John ang mga pangitain ng Revelation sa akin."
+]
+]
+},
+{
+"t": "difficult",
+"m": "what",
+"a": [
+"Mount Carmel",
+"Bundok Carmel"
+],
+"r": "1 Kings 18:19–46",
+"c": [
+[
+"My name means “garden land” or “fruitful field.”",
+"Ang ibig sabihin ng pangalan ko ay “lupang halamanan” o “mabungang bukid.”"
+],
+[
+"I stand near the Mediterranean Sea.",
+"Nakatayo ako malapit sa Dagat Mediterranean."
+],
+[
+"450 prophets of Baal called on their god on me all day.",
+"450 propeta ni Baal ang tumawag sa diyos nila sa akin buong araw."
+],
+[
+"Water was poured three times on an altar on me.",
+"Tatlong beses binuhusan ng tubig ang isang dambana sa akin."
+],
+[
+"Fire fell from heaven when Elijah prayed on me.",
+"Bumaba ang apoy mula sa langit nang manalangin si Elijah sa akin."
+]
+]
+}
+]
+}
+},
+"sa_total": 200,
+"henyo": {
+"easy": {
+"person": [
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Adam",
+"Adam"
+],
+"r": "Genesis 2:7"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Eve",
+"Eve"
+],
+"r": "Genesis 3:20"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Noah",
+"Noah"
+],
+"r": "Genesis 6:9"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Abraham",
+"Abraham"
+],
+"r": "Genesis 12:1"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Moses",
+"Moses"
+],
+"r": "Exodus 3:10"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"David",
+"David"
+],
+"r": "1 Samuel 17"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Goliath",
+"Goliath"
+],
+"r": "1 Samuel 17:4"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Jonah",
+"Jonah"
+],
+"r": "Jonah 1:17"
+}
+],
+"place": [
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Bethlehem",
+"Bethlehem"
+],
+"r": "Luke 2:4"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Jerusalem",
+"Jerusalem"
+],
+"r": "Psalm 122"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Egypt",
+"Egypt"
+],
+"r": "Exodus 1"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Garden of Eden",
+"Halamanan ng Eden"
+],
+"r": "Genesis 2:8"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Red Sea",
+"Red Sea"
+],
+"r": "Exodus 14"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Jordan River",
+"Ilog Jordan"
+],
+"r": "Matthew 3:13"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Nazareth",
+"Nazareth"
+],
+"r": "Luke 2:51"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Jericho",
+"Jericho"
+],
+"r": "Joshua 6"
+}
+],
+"thing": [
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Noah’s ark",
+"Arko ni Noah"
+],
+"r": "Genesis 6:14"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Rainbow",
+"Bahaghari"
+],
+"r": "Genesis 9:13"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Manna",
+"Manna"
+],
+"r": "Exodus 16"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Sling",
+"Panghilagpos"
+],
+"r": "1 Samuel 17:40"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Ten Commandments",
+"Sampung Utos"
+],
+"r": "Exodus 20"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Cross",
+"Krus"
+],
+"r": "John 19"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Manger",
+"Sabsaban"
+],
+"r": "Luke 2:7"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Crown of thorns",
+"Koronang tinik"
+],
+"r": "Matthew 27:29"
+}
+],
+"animal": [
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Lion",
+"Leon"
+],
+"r": "Daniel 6"
+},
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Great fish",
+"Malaking isda"
+],
+"r": "Jonah 1:17"
+},
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Serpent",
+"Ahas"
+],
+"r": "Genesis 3:1"
+},
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Dove",
+"Kalapati"
+],
+"r": "Genesis 8:11"
+},
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Donkey",
+"Asno"
+],
+"r": "John 12:14"
+},
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Sheep",
+"Tupa"
+],
+"r": "Psalm 23"
+},
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Camel",
+"Kamelyo"
+],
+"r": "Matthew 19:24"
+},
+{
+"t": "easy",
+"k": "animal",
+"w": [
+"Raven",
+"Uwak"
+],
+"r": "1 Kings 17:4"
+}
+],
+"event": [
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Creation",
+"Paglalang"
+],
+"r": "Genesis 1"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"The Flood",
+"Ang Baha"
+],
+"r": "Genesis 7"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Birth of Jesus",
+"Kapanganakan ni Jesus"
+],
+"r": "Luke 2"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Crucifixion",
+"Pagpapako sa krus"
+],
+"r": "John 19"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Resurrection",
+"Muling pagkabuhay"
+],
+"r": "Matthew 28"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Last Supper",
+"Huling Hapunan"
+],
+"r": "Luke 22"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Feeding of the 5,000",
+"Pagpapakain sa 5,000"
+],
+"r": "John 6"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Parting of the Red Sea",
+"Paghati sa Red Sea"
+],
+"r": "Exodus 14:21"
+}
+]
+},
+"average": {
+"person": [
+{
+"t": "average",
+"k": "person",
+"w": [
+"Isaac",
+"Isaac"
+],
+"r": "Genesis 21"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Jacob",
+"Jacob"
+],
+"r": "Genesis 25"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Esau",
+"Esau"
+],
+"r": "Genesis 25"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Joshua",
+"Joshua"
+],
+"r": "Joshua 1"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Gideon",
+"Gideon"
+],
+"r": "Judges 6"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Elijah",
+"Elijah"
+],
+"r": "1 Kings 18"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Elisha",
+"Elisha"
+],
+"r": "2 Kings 2"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Samuel",
+"Samuel"
+],
+"r": "1 Samuel 3"
+}
+],
+"place": [
+{
+"t": "average",
+"k": "place",
+"w": [
+"Mount Sinai",
+"Bundok Sinai"
+],
+"r": "Exodus 19"
+},
+{
+"t": "average",
+"k": "place",
+"w": [
+"Galilee",
+"Galilee"
+],
+"r": "Matthew 4:23"
+},
+{
+"t": "average",
+"k": "place",
+"w": [
+"Sodom and Gomorrah",
+"Sodom at Gomorrah"
+],
+"r": "Genesis 19"
+},
+{
+"t": "average",
+"k": "place",
+"w": [
+"Babylon",
+"Babylon"
+],
+"r": "Daniel 1"
+},
+{
+"t": "average",
+"k": "place",
+"w": [
+"Nineveh",
+"Nineveh"
+],
+"r": "Jonah 3"
+},
+{
+"t": "average",
+"k": "place",
+"w": [
+"Gethsemane",
+"Gethsemane"
+],
+"r": "Matthew 26:36"
+},
+{
+"t": "average",
+"k": "place",
+"w": [
+"Damascus",
+"Damascus"
+],
+"r": "Acts 9"
+},
+{
+"t": "average",
+"k": "place",
+"w": [
+"Golgotha",
+"Golgotha"
+],
+"r": "John 19:17"
+}
+],
+"thing": [
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Tower of Babel",
+"Tore ng Babel"
+],
+"r": "Genesis 11"
+},
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Golden calf",
+"Gintong guya"
+],
+"r": "Exodus 32"
+},
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Ark of the Covenant",
+"Kaban ng Tipan"
+],
+"r": "Exodus 25:10"
+},
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Thirty pieces of silver",
+"Tatlumpung pirasong pilak"
+],
+"r": "Matthew 26:15"
+},
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Trumpet",
+"Trumpeta"
+],
+"r": "Joshua 6:20"
+},
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Fiery furnace",
+"Nagliliyab na hurno"
+],
+"r": "Daniel 3"
+},
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Oil lamp",
+"Ilawan"
+],
+"r": "Matthew 25:1–13"
+},
+{
+"t": "average",
+"k": "thing",
+"w": [
+"Mustard seed",
+"Butil ng mustasa"
+],
+"r": "Matthew 13:31"
+}
+],
+"animal": [
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Ram caught in a thicket",
+"Lalaking tupa sa kasukalan"
+],
+"r": "Genesis 22:13"
+},
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Quail",
+"Pugo"
+],
+"r": "Exodus 16:13"
+},
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Locust",
+"Balang"
+],
+"r": "Exodus 10"
+},
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Frog",
+"Palaka"
+],
+"r": "Exodus 8"
+},
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Bear",
+"Oso"
+],
+"r": "2 Kings 2:24"
+},
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Pig",
+"Baboy"
+],
+"r": "Luke 15:15"
+},
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Lamb",
+"Kordero"
+],
+"r": "John 1:29"
+},
+{
+"t": "average",
+"k": "animal",
+"w": [
+"Fattened calf",
+"Pinatabang guya"
+],
+"r": "Luke 15:23"
+}
+],
+"event": [
+{
+"t": "average",
+"k": "event",
+"w": [
+"Ten Plagues",
+"Sampung Salot"
+],
+"r": "Exodus 7–12"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Passover",
+"Passover"
+],
+"r": "Exodus 12"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Pentecost",
+"Pentecost"
+],
+"r": "Acts 2"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Prodigal Son",
+"Alibughang Anak"
+],
+"r": "Luke 15:11–32"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Good Samaritan",
+"Mabuting Samaritano"
+],
+"r": "Luke 10:30–37"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Fall of Jericho",
+"Pagbagsak ng Jericho"
+],
+"r": "Joshua 6:20"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Abraham offers Isaac",
+"Paghahandog ni Abraham kay Isaac"
+],
+"r": "Genesis 22:9–13"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Jacob steals the blessing",
+"Pagkuha ni Jacob sa basbas"
+],
+"r": "Genesis 27:27"
+}
+]
+},
+"difficult": {
+"person": [
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Methuselah",
+"Methuselah"
+],
+"r": "Genesis 5:27"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Melchizedek",
+"Melchizedek"
+],
+"r": "Genesis 14:18"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Enoch",
+"Enoch"
+],
+"r": "Genesis 5:24"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Jethro",
+"Jethro"
+],
+"r": "Exodus 3:1"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Caleb",
+"Caleb"
+],
+"r": "Numbers 14:24"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Miriam",
+"Miriam"
+],
+"r": "Exodus 15:20"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Hannah",
+"Hannah"
+],
+"r": "1 Samuel 1"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Eli the priest",
+"Saserdoteng Eli"
+],
+"r": "1 Samuel 1:9"
+}
+],
+"place": [
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Mount Carmel",
+"Bundok Carmel"
+],
+"r": "1 Kings 18:19"
+},
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Patmos",
+"Patmos"
+],
+"r": "Revelation 1:9"
+},
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Ur of the Chaldeans",
+"Ur ng mga Caldeo"
+],
+"r": "Genesis 11:31"
+},
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Shiloh",
+"Shiloh"
+],
+"r": "1 Samuel 1:3"
+},
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Bethany",
+"Bethany"
+],
+"r": "John 11:1"
+},
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Emmaus",
+"Emmaus"
+],
+"r": "Luke 24:13"
+},
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Antioch",
+"Antioch"
+],
+"r": "Acts 11:26"
+},
+{
+"t": "difficult",
+"k": "place",
+"w": [
+"Corinth",
+"Corinth"
+],
+"r": "Acts 18:1"
+}
+],
+"thing": [
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Ephod",
+"Epod"
+],
+"r": "Exodus 28:6"
+},
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Altar",
+"Dambana"
+],
+"r": "Genesis 8:20"
+},
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Golden lampstand",
+"Gintong kandelero"
+],
+"r": "Exodus 25:31"
+},
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Gideon’s fleece",
+"Balahibo ng tupa ni Gideon"
+],
+"r": "Judges 6:37"
+},
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Elijah’s mantle",
+"Balabal ni Elijah"
+],
+"r": "2 Kings 2:13"
+},
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Jars and torches",
+"Banga at sulo"
+],
+"r": "Judges 7:16"
+},
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Writing on the wall",
+"Sulat sa pader"
+],
+"r": "Daniel 5:5"
+},
+{
+"t": "difficult",
+"k": "thing",
+"w": [
+"Thorn in the flesh",
+"Tinik sa laman"
+],
+"r": "2 Corinthians 12:7"
+}
+],
+"animal": [
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Leviathan",
+"Leviathan"
+],
+"r": "Job 41:1"
+},
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Behemoth",
+"Behemoth"
+],
+"r": "Job 40:15"
+},
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Eagle",
+"Agila"
+],
+"r": "Isaiah 40:31"
+},
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Balaam’s donkey",
+"Asno ni Balaam"
+],
+"r": "Numbers 22:28"
+},
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Scapegoat",
+"Kambing na pantubos"
+],
+"r": "Leviticus 16:10"
+},
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Wolf in sheep’s clothing",
+"Lobong nakadamit-tupa"
+],
+"r": "Matthew 7:15"
+},
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Hornets",
+"Putakti"
+],
+"r": "Exodus 23:28"
+},
+{
+"t": "difficult",
+"k": "animal",
+"w": [
+"Gnats",
+"Niknik"
+],
+"r": "Exodus 8:16"
+}
+],
+"event": [
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Jacob wrestling with God",
+"Pakikipagbuno ni Jacob"
+],
+"r": "Genesis 32:24"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Transfiguration",
+"Pagbabagong-anyo ni Jesus"
+],
+"r": "Matthew 17:2"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Ascension",
+"Pag-akyat ni Jesus sa langit"
+],
+"r": "Acts 1:9"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Day of Atonement",
+"Day of Atonement"
+],
+"r": "Leviticus 16"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Conversion of Saul",
+"Pagbabagong-loob ni Saul"
+],
+"r": "Acts 9"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Year of Jubilee",
+"Year of Jubilee"
+],
+"r": "Leviticus 25:10"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Paul’s shipwreck",
+"Pagkalunod ng barko ni Paul"
+],
+"r": "Acts 27"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Joseph reveals himself",
+"Pagpapakilala ni Joseph sa mga kapatid niya"
+],
+"r": "Genesis 45:1–3"
+}
+]
+}
+},
+"hy_total": 540,
+"xmas_quiz": [
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"In what town was Jesus born?",
+"Saang bayan ipinanganak si Jesus?"
+],
+"r": "Luke 2:4–7",
+"c": [
+[
+"Nazareth",
+"Nazareth"
+],
+[
+"Bethlehem",
+"Bethlehem"
+],
+[
+"Jerusalem",
+"Jerusalem"
+],
+[
+"Capernaum",
+"Capernaum"
+]
+],
+"i": 1,
+"a": [
+"Bethlehem",
+"Bethlehem"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who was the mother of Jesus?",
+"Sino ang ina ni Jesus?"
+],
+"r": "Luke 1:30–31",
+"c": [
+[
+"Martha",
+"Martha"
+],
+[
+"Elizabeth",
+"Elizabeth"
+],
+[
+"Mary",
+"Mary"
+],
+[
+"Sarah",
+"Sarah"
+]
+],
+"i": 2,
+"a": [
+"Mary",
+"Mary"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Where was baby Jesus laid after He was born?",
+"Saan inihiga ang sanggol na si Jesus pagkasilang?"
+],
+"r": "Luke 2:7",
+"c": [
+[
+"In a bed",
+"Sa kama"
+],
+[
+"In a manger",
+"Sa sabsaban"
+],
+[
+"In a basket",
+"Sa basket"
+],
+[
+"In a boat",
+"Sa bangka"
+]
+],
+"i": 1,
+"a": [
+"In a manger",
+"Sa sabsaban"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who followed a star to find baby Jesus?",
+"Sino ang sumunod sa bituin para hanapin ang sanggol na si Jesus?"
+],
+"r": "Matthew 2:1–2, 9",
+"c": [
+[
+"Shepherds",
+"Mga pastol"
+],
+[
+"Wise men",
+"Mga pantas"
+],
+[
+"Soldiers",
+"Mga sundalo"
+],
+[
+"Fishermen",
+"Mga mangingisda"
+]
+],
+"i": 1,
+"a": [
+"Wise men",
+"Mga pantas"
+]
+},
+{
+"lv": "easy",
+"t": "tf",
+"q": [
+"Jesus was born in Nazareth.",
+"Ipinanganak si Jesus sa Nazareth."
+],
+"r": "Matthew 2:1 (in Bethlehem)",
+"a": [
+"False",
+"Mali"
+]
+},
+{
+"lv": "easy",
+"t": "id",
+"q": [
+"Who was the mother of John the Baptist?",
+"Sino ang ina ni John the Baptist?"
+],
+"r": "Luke 1:57–60",
+"a": [
+"Elizabeth",
+"Elizabeth"
+]
+},
+{
+"lv": "easy",
+"t": "tf",
+"q": [
+"Jesus was born in a king’s palace.",
+"Ipinanganak si Jesus sa palasyo ng hari."
+],
+"r": "Luke 2:7 (He was laid in a manger)",
+"a": [
+"False",
+"Mali"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What did the shepherds do after the angels went back to heaven?",
+"Ano ang ginawa ng mga pastol pagkabalik ng mga anghel sa langit?"
+],
+"r": "Luke 2:15–16",
+"c": [
+[
+"They hurried to Bethlehem to see the baby",
+"Nagmadali sila sa Bethlehem para makita ang sanggol"
+],
+[
+"They went back to sleep",
+"Bumalik sila sa pagtulog"
+],
+[
+"They told King Herod",
+"Sinabi nila kay Haring Herod"
+],
+[
+"They moved their sheep away",
+"Inilipat nila ang kanilang mga tupa"
+]
+],
+"i": 0,
+"a": [
+"They hurried to Bethlehem to see the baby",
+"Nagmadali sila sa Bethlehem para makita ang sanggol"
+]
+},
+{
+"lv": "easy",
+"t": "id",
+"q": [
+"The angels sang, “Glory to God in the highest, and on earth ___.”",
+"Umawit ang mga anghel, “Papuri sa Diyos sa kaitaasan, at sa lupa ay ___.”"
+],
+"r": "Luke 2:14",
+"a": [
+"Peace",
+"Kapayapaan"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What was the name of Mary’s husband?",
+"Ano ang pangalan ng asawa ni Mary?"
+],
+"r": "Matthew 1:16",
+"c": [
+[
+"Zacharias",
+"Zacharias"
+],
+[
+"Joseph",
+"Joseph"
+],
+[
+"Simeon",
+"Simeon"
+],
+[
+"Peter",
+"Peter"
+]
+],
+"i": 1,
+"a": [
+"Joseph",
+"Joseph"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Who told the shepherds that Jesus was born?",
+"Sino ang nagsabi sa mga pastol na ipinanganak na si Jesus?"
+],
+"r": "Luke 2:8–11",
+"c": [
+[
+"Mary’s cousin",
+"Ang pinsan ni Mary"
+],
+[
+"King Herod",
+"Si Haring Herod"
+],
+[
+"A wise man",
+"Isang pantas"
+],
+[
+"An angel of the Lord",
+"Isang anghel ng Panginoon"
+]
+],
+"i": 3,
+"a": [
+"An angel of the Lord",
+"Isang anghel ng Panginoon"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"What gifts did the wise men bring to Jesus?",
+"Anong mga regalo ang dinala ng mga pantas kay Jesus?"
+],
+"r": "Matthew 2:11",
+"c": [
+[
+"Robes, sandals and jewels",
+"Balabal, sandalyas at alahas"
+],
+[
+"Gold, frankincense and myrrh",
+"Ginto, kamangyan at mira"
+],
+[
+"Silver, bread and wine",
+"Pilak, tinapay at alak"
+],
+[
+"A lamb, a dove and oil",
+"Isang tupa, isang kalapati at langis"
+]
+],
+"i": 1,
+"a": [
+"Gold, frankincense and myrrh",
+"Ginto, kamangyan at mira"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"Which king tried to kill baby Jesus?",
+"Sinong hari ang nagtangkang patayin ang sanggol na si Jesus?"
+],
+"r": "Matthew 2:13, 16",
+"c": [
+[
+"Pharaoh",
+"Pharaoh"
+],
+[
+"Nebuchadnezzar",
+"Nebuchadnezzar"
+],
+[
+"Herod",
+"Herod"
+],
+[
+"David",
+"David"
+]
+],
+"i": 2,
+"a": [
+"Herod",
+"Herod"
+]
+},
+{
+"lv": "easy",
+"t": "mc",
+"q": [
+"To what country did Joseph and Mary flee with baby Jesus?",
+"Saang bansa tumakas sina Joseph at Mary kasama ang sanggol na si Jesus?"
+],
+"r": "Matthew 2:13–14",
+"c": [
+[
+"Greece",
+"Greece"
+],
+[
+"Persia",
+"Persia"
+],
+[
+"Babylon",
+"Babylon"
+],
+[
+"Egypt",
+"Egypt"
+]
+],
+"i": 3,
+"a": [
+"Egypt",
+"Egypt"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which angel told Mary that she would be the mother of Jesus?",
+"Sinong anghel ang nagsabi kay Mary na siya ang magiging ina ni Jesus?"
+],
+"r": "Luke 1:26–31",
+"c": [
+[
+"Gabriel",
+"Gabriel"
+],
+[
+"Michael",
+"Michael"
+],
+[
+"A cherub",
+"Isang kerubin"
+],
+[
+"A seraph",
+"Isang serapin"
+]
+],
+"i": 0,
+"a": [
+"Gabriel",
+"Gabriel"
+]
+},
+{
+"lv": "average",
+"t": "id",
+"q": [
+"What does the name “Immanuel” mean?",
+"Ano ang ibig sabihin ng pangalang “Immanuel”?"
+],
+"r": "Matthew 1:23",
+"a": [
+"God with us",
+"Kasama natin ang Diyos"
+]
+},
+{
+"lv": "average",
+"t": "mc",
+"q": [
+"Which Roman emperor ordered the census when Jesus was born?",
+"Sinong Romanong emperador ang nag-utos ng sensus nang ipanganak si Jesus?"
+],
+"r": "Luke 2:1",
+"c": [
+[
+"Nero",
+"Nero"
+],
+[
+"Tiberius",
+"Tiberius"
+],
+[
+"Claudius",
+"Claudius"
+],
+[
+"Caesar Augustus",
+"Caesar Augustus"
+]
+],
+"i": 3,
+"a": [
+"Caesar Augustus",
+"Caesar Augustus"
+]
+},
+{
+"lv": "difficult",
+"t": "id",
+"q": [
+"Who was the father of John the Baptist?",
+"Sino ang ama ni John the Baptist?"
+],
+"r": "Luke 1:13",
+"a": [
+"Zacharias (Zechariah)",
+"Zechariah"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which prophet foretold that the Messiah would be born in Bethlehem?",
+"Sinong propeta ang nagpahayag na ipanganganak ang Mesiyas sa Bethlehem?"
+],
+"r": "Micah 5:2",
+"c": [
+[
+"Malachi",
+"Malachi"
+],
+[
+"Zechariah",
+"Zechariah"
+],
+[
+"Hosea",
+"Hosea"
+],
+[
+"Micah",
+"Micah"
+]
+],
+"i": 3,
+"a": [
+"Micah",
+"Micah"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which old prophetess thanked God when she saw baby Jesus in the temple?",
+"Sinong matandang propetisa ang nagpasalamat sa Diyos nang makita ang sanggol na si Jesus sa templo?"
+],
+"r": "Luke 2:36–38",
+"c": [
+[
+"Deborah",
+"Deborah"
+],
+[
+"Huldah",
+"Huldah"
+],
+[
+"Elizabeth",
+"Elizabeth"
+],
+[
+"Anna",
+"Anna"
+]
+],
+"i": 3,
+"a": [
+"Anna",
+"Anna"
+]
+},
+{
+"lv": "difficult",
+"t": "mc",
+"q": [
+"Which righteous man held baby Jesus in the temple and praised God?",
+"Sinong matuwid na lalaki ang kumarga sa sanggol na si Jesus sa templo at nagpuri sa Diyos?"
+],
+"r": "Luke 2:25–28",
+"c": [
+[
+"Simeon",
+"Simeon"
+],
+[
+"Caiaphas",
+"Caiaphas"
+],
+[
+"Zacharias",
+"Zacharias"
+],
+[
+"Nicodemus",
+"Nicodemus"
+]
+],
+"i": 0,
+"a": [
+"Simeon",
+"Simeon"
+]
+}
+],
+"xmas_sino": [
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Mary, mother of Jesus",
+"Mary, ina ni Jesus"
+],
+"r": "Luke 1–2",
+"c": [
+[
+"I lived in Nazareth and was engaged to a carpenter.",
+"Nakatira ako sa Nazareth at nakatakdang ikasal sa isang karpintero."
+],
+[
+"My relative Elizabeth was the mother of John the Baptist.",
+"Ang kamag-anak kong si Elizabeth ay ina ni John the Baptist."
+],
+[
+"I said, “I am the Lord’s servant. Let it be as you have said.”",
+"Sinabi ko, “Ako ang lingkod ng Panginoon. Mangyari nawa sa akin ang sinabi mo.”"
+],
+[
+"The angel Gabriel told me I would have a son.",
+"Sinabi sa akin ng anghel na si Gabriel na magkakaanak ako ng lalaki."
+],
+[
+"I gave birth to Jesus in Bethlehem and laid Him in a manger.",
+"Isinilang ko si Jesus sa Bethlehem at inihiga Siya sa sabsaban."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Joseph, husband of Mary",
+"Joseph, asawa ni Mary"
+],
+"r": "Matthew 1–2",
+"c": [
+[
+"I was from the family line of King David.",
+"Nagmula ako sa lahi ni Haring David."
+],
+[
+"An angel spoke to me in dreams more than once.",
+"Higit sa isang beses akong kinausap ng anghel sa panaginip."
+],
+[
+"I took my family to Egypt to escape King Herod.",
+"Dinala ko ang pamilya ko sa Egypt para makatakas kay Haring Herod."
+],
+[
+"I was a carpenter.",
+"Isa akong karpintero."
+],
+[
+"I was engaged to Mary and raised Jesus as my son.",
+"Nakatakda akong ikasal kay Mary at pinalaki ko si Jesus na parang sariling anak."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"King Herod the Great",
+"Haring Herod"
+],
+"r": "Matthew 2",
+"c": [
+[
+"I was king of Judea when Jesus was born.",
+"Ako ang hari ng Judea nang isilang si Jesus."
+],
+[
+"Wise men from the east came to my palace.",
+"Dumating sa palasyo ko ang mga pantas mula sa silangan."
+],
+[
+"I asked the wise men to come back and tell me where the child was.",
+"Pinakiusapan ko ang mga pantas na bumalik at sabihin sa akin kung nasaan ang bata."
+],
+[
+"The wise men went home another way.",
+"Ibang daan ang dinaanan ng mga pantas pauwi."
+],
+[
+"I ordered the killing of the baby boys in Bethlehem.",
+"Ipinag-utos kong patayin ang mga sanggol na lalaki sa Bethlehem."
+]
+]
+},
+{
+"t": "easy",
+"m": "who",
+"a": [
+"Angel Gabriel",
+"Anghel Gabriel"
+],
+"r": "Luke 1; Daniel 8:16",
+"c": [
+[
+"I appeared to Daniel to explain a vision.",
+"Nagpakita ako kay Daniel para ipaliwanag ang isang pangitain."
+],
+[
+"I stand in the presence of God.",
+"Nakatayo ako sa harapan ng Diyos."
+],
+[
+"I told Zechariah he would have a son named John.",
+"Sinabi ko kay Zechariah na magkakaanak siya ng lalaking tatawaging John."
+],
+[
+"I said, “Do not be afraid, Mary.”",
+"Sinabi ko, “Huwag kang matakot, Mary.”"
+],
+[
+"I am the angel who told Mary she would be the mother of Jesus.",
+"Ako ang anghel na nagsabi kay Mary na siya ang magiging ina ni Jesus."
+]
+]
+},
+{
+"t": "average",
+"m": "who",
+"a": [
+"Zechariah, father of John",
+"Zechariah, ama ni John"
+],
+"r": "Luke 1",
+"c": [
+[
+"I was a priest serving in the temple.",
+"Isa akong saserdoteng naglilingkod sa templo."
+],
+[
+"An angel appeared to me beside the altar of incense.",
+"Nagpakita sa akin ang anghel sa tabi ng dambana ng insenso."
+],
+[
+"I could not speak because I did not believe the angel.",
+"Hindi ako nakapagsalita dahil hindi ako naniwala sa anghel."
+],
+[
+"I wrote on a tablet, “His name is John.”",
+"Isinulat ko sa isang sulatan, “John ang pangalan niya.”"
+],
+[
+"I am the husband of Elizabeth and the father of John the Baptist.",
+"Ako ang asawa ni Elizabeth at ama ni John the Baptist."
+]
+]
+},
+{
+"t": "easy",
+"m": "what",
+"a": [
+"Manger",
+"Sabsaban"
+],
+"r": "Luke 2:7–16",
+"c": [
+[
+"Animals usually eat from me.",
+"Karaniwang kumakain ang mga hayop mula sa akin."
+],
+[
+"I was in Bethlehem.",
+"Nasa Bethlehem ako."
+],
+[
+"There was no room at the inn, so I was used as a bed.",
+"Walang lugar sa bahay-panuluyan, kaya ginamit ako bilang higaan."
+],
+[
+"The shepherds found a baby wrapped in cloths lying in me.",
+"Natagpuan ng mga pastol ang isang sanggol na nababalot ng lampin at nakahiga sa akin."
+],
+[
+"Baby Jesus was laid in me.",
+"Inihiga sa akin ang sanggol na si Jesus."
+]
+]
+},
+{
+"t": "easy",
+"m": "what",
+"a": [
+"Star of Bethlehem",
+"Bituin ng Bethlehem"
+],
+"r": "Matthew 2:1–11",
+"c": [
+[
+"I rose in the east.",
+"Lumitaw ako sa silangan."
+],
+[
+"King Herod asked the wise men exactly when I appeared.",
+"Tinanong ni Haring Herod sa mga pantas kung kailan eksaktong lumitaw ako."
+],
+[
+"I went ahead of the wise men.",
+"Nauna ako sa mga pantas."
+],
+[
+"I stopped over the place where the child was.",
+"Huminto ako sa itaas ng lugar kung nasaan ang bata."
+],
+[
+"I led the wise men to baby Jesus.",
+"Inakay ko ang mga pantas papunta sa sanggol na si Jesus."
+]
+]
+},
+{
+"t": "easy",
+"m": "what",
+"a": [
+"Bethlehem",
+"Bethlehem"
+],
+"r": "Micah 5:2; Ruth 1; Luke 2",
+"c": [
+[
+"My name means “house of bread.”",
+"Ang ibig sabihin ng pangalan ko ay “bahay ng tinapay.”"
+],
+[
+"Naomi and Ruth came to me during the barley harvest.",
+"Dumating sa akin sina Naomi at Ruth noong anihan ng sebada."
+],
+[
+"King David was born and grew up in me.",
+"Ipinanganak at lumaki sa akin si Haring David."
+],
+[
+"The prophet Micah said a ruler would come from me.",
+"Sinabi ni propeta Micah na may isang pinunong magmumula sa akin."
+],
+[
+"I am the small town where Jesus was born.",
+"Ako ang maliit na bayan kung saan isinilang si Jesus."
+]
+]
+}
+],
+"xmas_henyo": [
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Mary, the mother of Jesus",
+"Mary, ina ni Jesus"
+],
+"r": "Luke 1:30–31"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Bethlehem",
+"Bethlehem"
+],
+"r": "Luke 2:4"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Manger",
+"Sabsaban"
+],
+"r": "Luke 2:7"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Star of Bethlehem",
+"Bituin ng Bethlehem"
+],
+"r": "Matthew 2:9"
+},
+{
+"t": "easy",
+"k": "event",
+"w": [
+"Birth of Jesus",
+"Kapanganakan ni Jesus"
+],
+"r": "Luke 2"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"King Herod",
+"Haring Herod"
+],
+"r": "Matthew 2"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Joseph, husband of Mary",
+"Joseph, asawa ni Mary"
+],
+"r": "Matthew 1:19"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Elizabeth",
+"Elizabeth"
+],
+"r": "Luke 1:5"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Angel Gabriel",
+"Anghel Gabriel"
+],
+"r": "Luke 1:26"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Wise Men",
+"Mga Pantas"
+],
+"r": "Matthew 2:1"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Shepherds of Bethlehem",
+"Mga pastol sa Bethlehem"
+],
+"r": "Luke 2:8"
+},
+{
+"t": "easy",
+"k": "person",
+"w": [
+"Angels",
+"Mga anghel"
+],
+"r": "Luke 2:13"
+},
+{
+"t": "easy",
+"k": "place",
+"w": [
+"Inn in Bethlehem",
+"Bahay-panuluyan sa Bethlehem"
+],
+"r": "Luke 2:7"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Gold, frankincense and myrrh",
+"Ginto, kamangyan at mira"
+],
+"r": "Matthew 2:11"
+},
+{
+"t": "easy",
+"k": "thing",
+"w": [
+"Swaddling cloths",
+"Lampin"
+],
+"r": "Luke 2:7"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Zechariah, father of John",
+"Zechariah, ama ni John"
+],
+"r": "Luke 1:13"
+},
+{
+"t": "average",
+"k": "person",
+"w": [
+"Simeon",
+"Simeon"
+],
+"r": "Luke 2:25"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Angel visits Mary",
+"Pagdalaw ng anghel kay Mary"
+],
+"r": "Luke 1:26–38"
+},
+{
+"t": "average",
+"k": "event",
+"w": [
+"Flight to Egypt",
+"Pagtakas patungong Egypt"
+],
+"r": "Matthew 2:14"
+},
+{
+"t": "difficult",
+"k": "person",
+"w": [
+"Anna the prophetess",
+"Propetisang Anna"
+],
+"r": "Luke 2:36"
+},
+{
+"t": "difficult",
+"k": "event",
+"w": [
+"Presentation of Jesus in the temple",
+"Paghahandog kay Jesus sa templo"
+],
+"r": "Luke 2:22"
+}
+],
+"xmas_feud": [
+{
+"q": [
+"Name someone in the Christmas story.",
+"Magbigay ng tauhan sa kuwento ng Pasko."
+],
+"a": [
+[
+"Mary",
+"Mary",
+30
+],
+[
+"Joseph",
+"Joseph",
+22
+],
+[
+"Baby Jesus",
+"Sanggol na si Jesus",
+20
+],
+[
+"Shepherds",
+"Mga pastol",
+10
+],
+[
+"Wise men",
+"Mga pantas",
+9
+],
+[
+"Angel Gabriel",
+"Anghel Gabriel",
+6
+],
+[
+"Herod",
+"Herod",
+3
+]
+]
+},
+{
+"q": [
+"Name a gift the wise men brought, or another thing in the manger scene.",
+"Magbigay ng regalo ng mga pantas, o ibang bagay sa belen."
+],
+"a": [
+[
+"Gold",
+"Ginto",
+28
+],
+[
+"Star",
+"Bituin",
+20
+],
+[
+"Frankincense",
+"Kamanyang",
+16
+],
+[
+"Myrrh",
+"Mira",
+14
+],
+[
+"Manger",
+"Sabsaban",
+10
+],
+[
+"Sheep",
+"Tupa",
+6
+],
+[
+"Donkey",
+"Asno",
+4
+]
+]
+},
+{
+"q": [
+"Name a place in the Christmas story.",
+"Magbigay ng lugar sa kuwento ng Pasko."
+],
+"a": [
+[
+"Bethlehem",
+"Bethlehem",
+40
+],
+[
+"The stable / manger",
+"Sabsaban",
+22
+],
+[
+"Nazareth",
+"Nazareth",
+14
+],
+[
+"Egypt",
+"Egypt",
+10
+],
+[
+"Jerusalem",
+"Jerusalem",
+8
+],
+[
+"Fields of the shepherds",
+"Bukid ng mga pastol",
+6
+]
+]
+}
+]
+}

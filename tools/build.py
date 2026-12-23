@@ -70,6 +70,10 @@ td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 .crumb{font-size:15px;margin:0 0 6px}
 .crumb a{color:#1f2a14}
 footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.pts{float:right;font-weight:700;color:var(--soft)}.box ol{margin:8px 0 0}
+.ql li{margin:14px 0}.ans{color:var(--soft)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--acd)}details p{margin:6px 0 0}
+.gsec{margin-top:40px}.gsec>h2{font-size:26px;margin:0 0 4px}.gsec>p{margin:0 0 14px;color:var(--soft);max-width:44em}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
 html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
@@ -99,8 +103,10 @@ try{localStorage.setItem('dunongLaroLang',l)}catch(e){}document.querySelectorAll
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.lang)}});set(r.getAttribute('data-lang')||'tl');
 window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.newValue==='en'||e.newValue==='tl'))set(e.newValue)})})()</script>"""
 
+import search_guides  # the guides written for Google searches; their question lists come from the games' banks
+
 # (slug, English title, Tagalog title, English blurb, Tagalog blurb)
-GUIDES = [
+GUIDES = search_guides.GUIDES + [
     ('paano-laruin-ang-shepherd-squad',
      'How to Play Shepherd Squad: Road to Zion', 'Paano Laruin ang Shepherd Squad: Road to Zion',
      'Controls, tips and how to get a high score in the free Bible running game Shepherd Squad.',
@@ -196,6 +202,7 @@ GUIDE_FIRST = {
     'paano-dumami-ang-comments-sa-church-fb-group': 'bible-tanong-ng-araw-posting-plan',
     'bible-tanong-ng-araw-posting-plan': 'paano-gamitin-ang-bible-pa-quiz',
 }
+GUIDE_FIRST.update(search_guides.RELATED)  # a slug or a list of slugs
 
 # The web app manifest (manifest.webmanifest, so the site can be installed) is linked from the home page and the game pages.
 # The games' own play pages (e.g. bakbakan/play/index.html) are hand-edited and carry the same link.
@@ -240,9 +247,13 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
         f.write(head + hero_html + '<main><div class="wrap">\n' + body + '\n</div></main>\n' + foot)
 
 
-def guide_cards(skip=None):
-    first = GUIDE_FIRST.get(skip)
-    order = sorted(GUIDES, key=lambda g: g[0] != first)
+def guide_cards(skip=None, first=None, only=None):
+    """Guide cards. first: slugs to show first (default: GUIDE_FIRST of the page). only: a section of the Guides page."""
+    first = first or GUIDE_FIRST.get(skip) or []
+    first = [first] if isinstance(first, str) else list(first)
+    order = sorted(GUIDES, key=lambda g: first.index(g[0]) if g[0] in first else len(first))
+    if only:
+        order = [g for g in order if search_guides.CATEGORY.get(g[0], 'play') == only]
     return '<div class="grid">' + ''.join(
         f'<a class="card" href="/guides/{s}/"><h3>{T(html.escape(te), html.escape(tt))}</h3><p>{T(html.escape(de), html.escape(dt))}</p><span class="go">{T("Read →", "Basahin →")}</span></a>'
         for s, te, tt, de, dt in order if s != skip) + '</div>'
@@ -257,10 +268,10 @@ def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong 
 
 
 # ---------- home ----------
-page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games for Kids',
-     'Libreng Bible games para sa mga bata at kabataan. Free Bible games for kids, youth and church groups: Bible Games with Group Mode for the projector and Solo Mode for one player (Bible Bakbakan, Bible Quiz Bee, Bible Climb, Bible Henyo, Bible Sino Ako?) and Shepherd Squad games for kids. No sign-up.',
-     f'''<section class="cluster">
-<div class="cl-head"><span class="cl-tag">{T('👥 Group Mode · 🙋 Solo Mode', '👥 Group Mode · 🙋 Solo Mode')}</span>{B('Bible Games', 'Bible Games', 'h2')}{B('Play together on a projector or TV in Group Mode, for church groups, youth, kids and families. Or play by yourself in Solo Mode and type your answers on a phone, tablet or laptop. Free, with ready-made questions and new ones every month.', 'Sabay-sabay na laro sa projector o TV sa Group Mode para sa church groups, kabataan, bata at pamilya. O maglaro nang mag-isa sa Solo Mode at i-type ang sagot sa phone, tablet o laptop. Libre, may ready-made na tanong at may bago bawat buwan.', 'p')}</div>
+page('/', 'Libreng Bible Games at Group Games para sa Church, Youth at Kids | Dunong Laro',
+     'Libreng Bible games at group games para sa church, youth fellowship, Sunday School at pamilya. Free Bible group games for the projector with ready-made questions (Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo, Sino Ako?), Solo Mode for one player, and Shepherd Squad games for kids. No sign-up.',
+     f'''<section class="cluster" id="bible-games">
+<div class="cl-head"><span class="cl-tag">{T('👥 Group Mode · 🙋 Solo Mode', '👥 Group Mode · 🙋 Solo Mode')}</span>{B('Bible Games for groups and solo play', 'Bible Games: pang-grupo at pang-solo', 'h2')}{B('Play together on a projector or TV in Group Mode, for church groups, youth fellowship, kids and families. Or play by yourself in Solo Mode and type your answers on a phone, tablet or laptop. Free, with ready-made questions and new ones every month.', 'Sabay-sabay na laro sa projector o TV sa Group Mode para sa church groups, youth fellowship, bata at pamilya. O maglaro nang mag-isa sa Solo Mode at i-type ang sagot sa phone, tablet o laptop. Libre, may ready-made na tanong at may bago bawat buwan.', 'p')}</div>
 <div class="grid">
 <!-- Bible Games: add new games here -->
 <a class="card" href="/bakbakan/"><img src="/bakbakan/title-640.jpg" width="640" height="360" alt="Bible Bakbakan game show title" loading="lazy"><h3>Bible Bakbakan</h3>{B('A Family Feud-style survey game for church groups, youth and families. Survey your church on their phones, then play the top answers on a projector.', 'Family Feud-style na survey game para sa church groups, kabataan at pamilya. I-survey ang church sa phone nila, tapos laruin ang top answers sa projector.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
@@ -279,12 +290,13 @@ page('/', 'Dunong Laro: Libreng Bible Games para sa mga Bata | Free Bible Games 
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 </section>
-<section class="sec">{B('Guides for parents and teachers', 'Guides para sa magulang at teacher', 'h2')}{guide_cards()}</section>''',
-     hero=hero('Free Bible games for children and youth', 'Libreng Bible games para sa mga bata at kabataan',
-               'Games that teach lessons from the Bible. Works on phone, tablet and computer. No sign-up, no account, no password to remember.',
-               'Laro na may aral mula sa Biblia. Gumagana sa phone, tablet at computer. Walang sign-up, walang account, walang password na kailangang tandaan.'),
+<section class="sec">{B('Game ideas and ready-made questions', 'Game ideas at ready-made na tanong', 'h2')}{guide_cards(only='ideas')}</section>
+<section class="sec">{B('Guides for church leaders, teachers and parents', 'Guides para sa church leader, teacher at magulang', 'h2')}{guide_cards(only='play')}{guide_cards(only='squad')}{guide_cards(only='fb')}{guide_cards(only='family')}<p style="margin-top:18px"><a class="btn alt" href="/guides/">{T('All guides →', 'Lahat ng guides →')}</a></p></section>''',
+     hero=hero('Free Bible games and group games for church, youth and kids', 'Libreng Bible games at group games para sa church, youth at kids',
+               'Group games for the projector with ready-made questions, and games kids can play on their own. Works on phone, tablet and computer. No sign-up, no account, no password to remember.',
+               'Group games sa projector na may ready-made na tanong, at laro na kayang laruin ng bata nang mag-isa. Gumagana sa phone, tablet at computer. Walang sign-up, walang account, walang password na kailangang tandaan.'),
      ld={"@context": "https://schema.org", "@type": "WebSite", "name": "Dunong Laro", "url": SITE + "/", "inLanguage": ["en", "fil"],
-         "description": "Free Bible games for children and youth. Libreng Bible games para sa mga bata at kabataan.",
+         "description": "Free Bible games and group games for church, youth and kids. Libreng Bible games at group games para sa church, youth at kids.",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 # ---------- Shepherd Squad ----------
@@ -350,7 +362,7 @@ page('/shepherd-squad/', 'Shepherd Squad: Road to Zion | Free Bible Running Game
 {squad_art('shepherd-squad', 'Road to Zion', 'Play Road to Zion', 'Laruin ang Road to Zion', '/guides/paano-laruin-ang-shepherd-squad/')}
 {squad_strip('/shepherd-squad/')}
 {B(SS_EN, SS_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>''',
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'])}</section>''',
      hero=hero('Shepherd Squad: Road to Zion', 'Shepherd Squad: Road to Zion',
                'A free Bible running game. Run, jump and follow the Good Shepherd all the way to Spiritual Zion.',
                'Libreng Bible running game. Tumakbo, tumalon at sundan ang Good Shepherd hanggang Spiritual Zion.'),
@@ -398,7 +410,7 @@ page('/training-camp/', 'Shepherd Squad: Training Camp | Free Bible Activities f
 {squad_art('training-camp', 'Training Camp', 'Open Training Camp', 'Buksan ang Training Camp', '/guides/paano-gamitin-ang-shepherd-squad-training-camp/')}
 {squad_strip('/training-camp/')}
 {B(CAMP_EN, CAMP_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'])}</section>""",
      hero=hero('Shepherd Squad: Training Camp', 'Shepherd Squad: Training Camp',
                'Bible puzzles, mazes and coloring pages from the Shepherd Squad VBS, with a level for every age from 4 to 16.',
                'Bible puzzles, mazes at coloring pages mula sa Shepherd Squad VBS, may level para sa bawat edad mula 4 hanggang 16.'),
@@ -460,7 +472,7 @@ page('/tactics/', 'Shepherd Squad: Tactics | Free Bible Strategy Game',
 {squad_art('tactics', 'Tactics', 'Play Tactics', 'Laruin ang Tactics', '/guides/paano-laruin-ang-shepherd-squad-tactics/')}
 {squad_strip('/tactics/')}
 {B(TAC_EN, TAC_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['squad'])}</section>""",
      hero=hero('Shepherd Squad: Tactics', 'Shepherd Squad: Tactics',
                'A turn-based Bible strategy game. Cross the Red Sea, then stand with Joshua against Amalek, King Sihon and Og the giant king.',
                'Turn-based Bible strategy game. Tumawid sa Red Sea, tapos tumayo kasama si Joshua laban kay Amalek, King Sihon at sa higanteng si Og.'),
@@ -529,7 +541,7 @@ page('/bakbakan/', 'Bible Bakbakan: Free Family Feud-Style Bible Survey Game for
 <a href="/bakbakan/play/"><picture><source media="(max-width:700px)" srcset="/bakbakan/title-640.jpg"><img src="/bakbakan/title.jpg" alt="Bible Bakbakan: Family Feud-style Bible game" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/bakbakan/play/">▶ {T('Open Bible Bakbakan', 'Buksan ang Bible Bakbakan')}</a><a class="btn alt" href="/guides/paano-maglaro-ng-bible-family-feud/">{T('How to play', 'Paano laruin')}</a><a class="btn alt" href="/bakbakan/s/">📱 {T('Answer a survey', 'Sumagot sa survey')}</a></p>
 {B(FEUD_EN, FEUD_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['bakbakan'])}</section>""",
      hero=hero('Bible Bakbakan', 'Bible Bakbakan',
                'Guess the top answers! A Family Feud-style game for church groups, youth and families. The answers come from the Bible or from a survey of your own church.',
                'Hulaan ang top sagot! Family Feud-style na laro para sa church groups, kabataan at pamilya. Galing ang mga sagot sa Biblia o sa survey ng sarili ninyong church.'),
@@ -583,7 +595,7 @@ page('/quizbee/', 'Bible Quiz Bee with Sword Drill: Free Projector Quiz for Chur
 <a href="/quizbee/play/"><picture><source media="(max-width:700px)" srcset="/quizbee/title-640.jpg"><img src="/quizbee/title.jpg" alt="Bible Quiz Bee" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/quizbee/play/">▶ {T('Open Bible Quiz Bee', 'Buksan ang Bible Quiz Bee')}</a><a class="btn alt" href="/guides/paano-gumawa-ng-bible-quiz-bee/">{T('How to run a quiz bee', 'Paano magpatakbo ng quiz bee')}</a><a class="btn alt" href="/guides/sword-drill-sa-church/">{T('Sword Drill guide', 'Gabay sa Sword Drill')}</a></p>
 {B(QB_EN, QB_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['quizbee'])}</section>""",
      hero=hero('Bible Quiz Bee', 'Bible Quiz Bee',
                'Easy, Average and Difficult rounds, a Sword Drill round and a tie-breaker, ready for your church projector. New questions every month.',
                'Easy, Average at Difficult rounds, Sword Drill round at tie-breaker, handa para sa projector ng church ninyo. May bagong tanong bawat buwan.'),
@@ -637,7 +649,7 @@ page('/climb/', 'Bible Climb: Free Millionaire-Style Bible Quiz for Church',
 <a href="/climb/play/"><picture><source media="(max-width:700px)" srcset="/climb/title-640.jpg"><img src="/climb/title.jpg" alt="Bible Climb" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/climb/play/">▶ {T('Open Bible Climb', 'Buksan ang Bible Climb')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-climb/">{T('How to play', 'Paano laruin')}</a></p>
 {B(AK_EN, AK_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['climb'])}</section>""",
      hero=hero('Bible Climb', 'Bible Climb',
                'A Millionaire-style Bible quiz: climb 15 steps, use your lifelines, and reach the top of the ladder of wisdom.',
                'Millionaire-style na Bible quiz: umakyat sa 15 hakbang, gamitin ang lifelines, at abutin ang tuktok ng hagdan ng karunungan.'),
@@ -687,7 +699,7 @@ page('/henyo/', 'Bible Henyo: Free Pinoy Henyo-Style Bible Guessing Game',
 <a href="/henyo/play/"><picture><source media="(max-width:700px)" srcset="/henyo/title-640.jpg"><img src="/henyo/title.jpg" alt="Bible Henyo" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/henyo/play/">▶ {T('Open Bible Henyo', 'Buksan ang Bible Henyo')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-henyo/">{T('How to play', 'Paano laruin')}</a></p>
 {B(HY_EN, HY_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['henyo'])}</section>""",
      hero=hero('Bible Henyo', 'Bible Henyo',
                'A Pinoy Henyo-style Bible guessing game: one player guesses, the partner may only answer Oo, Hindi or Pwede.',
                'Pinoy Henyo-style na Bible guessing game: isa ang manghuhula, Oo, Hindi o Pwede lang ang sagot ng partner.'),
@@ -743,7 +755,7 @@ page('/sinoako/', 'Bible Sino Ako?: Free Clue-by-Clue Bible Guessing Game',
 <a href="/sinoako/play/"><picture><source media="(max-width:700px)" srcset="/sinoako/title-640.jpg"><img src="/sinoako/title.jpg" alt="Bible Sino Ako?" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
 <p><a class="btn" href="/sinoako/play/">▶ {T('Open Bible Sino Ako?', 'Buksan ang Bible Sino Ako?')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sino-ako/">{T('How to play', 'Paano laruin')}</a></p>
 {B(SA_EN, SA_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['sinoako'])}</section>""",
      hero=hero('Bible Sino Ako?', 'Bible Sino Ako?',
                'A clue-by-clue Bible guessing game: guess the hidden person or thing. The earlier you guess, the more points!',
                'Clue-by-clue na Bible guessing game: hulaan ang nakatagong tao o bagay. Mas maagang hula, mas malaking points!'),
@@ -813,7 +825,7 @@ page('/pa-quiz/', 'Bible Pa-Quiz: Free Bible Quiz Post Maker for FB Groups',
 <a href="/pa-quiz/play/"><img src="/pa-quiz/title.jpg" alt="Bible Pa-Quiz: Tanong ng Araw" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></a>
 <p><a class="btn" href="/pa-quiz/play/">▶ {T('Make a post', 'Gumawa ng post')}</a><a class="btn alt" href="/guides/paano-gamitin-ang-bible-pa-quiz/">{T('How to use', 'Paano gamitin')}</a></p>
 {B(PQ_EN, PQ_TL, 'article')}
-<section class="sec"><h2>Guides</h2>{guide_cards()}</section>""",
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['pa-quiz'])}</section>""",
      hero=hero('Bible Pa-Quiz', 'Bible Pa-Quiz',
                'Tanong ng Araw — i-comment ang sagot mo! Make a Bible quiz post for your FB group in seconds.',
                'Tanong ng Araw — i-comment ang sagot mo! Gumawa ng Bible quiz post para sa FB group mo sa ilang segundo.'),
@@ -826,12 +838,20 @@ page('/pa-quiz/', 'Bible Pa-Quiz: Free Bible Quiz Post Maker for FB Groups',
      og_image=SITE + '/pa-quiz/og.jpg')
 
 # ---------- guides ----------
-page('/guides/', 'Guides: Bible Games for Kids | Dunong Laro',
-     'Guides for parents, teachers and VBS workers: how to play Shepherd Squad: Road to Zion and Tactics, using it in VBS and Sunday School, and safe play. Mga gabay sa English at Tagalog.',
-     crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + guide_cards(),
-     hero=hero('Guides', 'Guides',
-               'For parents, teachers and VBS workers who want to make the most of our Bible games.',
-               'Para sa magulang, teacher at VBS worker na gustong gamitin nang maayos ang aming Bible games.'))
+def guide_sections():
+    return ''.join(f'<section class="gsec" id="{k}">{B(html.escape(he), html.escape(ht), "h2")}{B(html.escape(pe), html.escape(pt), "p")}{guide_cards(only=k)}</section>'
+                   for k, he, ht, pe, pt in search_guides.SECTIONS)
+
+
+page('/guides/', 'Bible Game Guides: Group Games, Rules at Ready-made na Tanong | Dunong Laro',
+     'Guides para sa church leader, youth leader, teacher at magulang: Bible games para sa youth fellowship, group games sa church, Bible quiz bee at Family Feud-style questions na may sagot, at paano laruin ang bawat laro. Guides in English and Tagalog.',
+     crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + guide_sections(),
+     hero=hero('Bible game guides and ready-made questions', 'Bible game guides at ready-made na tanong',
+               'For church leaders, youth leaders, teachers and parents: game ideas, lists of questions with answers, and how to play each game.',
+               'Para sa church leader, youth leader, teacher at magulang: game ideas, listahan ng tanong na may sagot, at paano laruin ang bawat laro.'),
+     ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Bible game guides and ready-made questions", "url": SITE + "/guides/", "inLanguage": ["fil", "en"],
+         "hasPart": [{"@type": "Article", "headline": g[2], "url": f"{SITE}/guides/{g[0]}/"} for g in GUIDES],
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
 
 G = {}
 G['paano-laruin-ang-shepherd-squad'] = ('''
@@ -2189,6 +2209,7 @@ G['love-of-god-youth-night-bible-games'] = ('''
 <p><small>Huling na-check: December 23, 2026. Ang mga talata ay mula sa King James Version.</small></p>
 <div class="verse">“A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.” (John 13:34)</div>
 ''')
+G.update(search_guides.PAGES)
 for slug, te, tt, de, dt in GUIDES:
     en, tl = G[slug]
     de, dt = GUIDE_HERO.get(slug, (de, dt))
