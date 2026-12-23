@@ -35,6 +35,22 @@ In every Bible game (Bakbakan, Quiz Bee, Climb, Henyo, Sino Ako?, Pa-Quiz and an
 - The Guides page is in sections (`SECTIONS`, `CATEGORY`); a new guide goes under "How to play each Bible game" unless `CATEGORY` says otherwise. `RELATED` sets which guides come first under "More guides", and `GAME_FIRST` which come first on each game's own page.
 - The home page title and main heading say "Bible games at group games para sa church, youth at kids". The games section is still "Bible Games" (now "Bible Games: pang-grupo at pang-solo"); its id is `bible-games`.
 
+## Audience pages and Top 15 lists (Dec 24, 2026)
+
+Eleven more guides, written by `tools/game_lists.py` from the game catalog in `tools/game_catalog.py`:
+`top-15-church-games` (the hub: every list, and all games A to Z), `bible-games-para-sa-bata`, `icebreakers-sa-church`, `games-para-sa-ladies-fellowship`, `bible-quiz-para-sa-adults`, and the Top 15 lists `top-15-games-christmas-break`, `-workers-retreat`, `-church-camp`, `-family-day`, `-church-anniversary` and `-cell-group`.
+
+- **Owner's rule: no games made up from scratch.** Every game in the catalog is a well-known game (a classic church game, a Pinoy parlor game, or one of our own Bible games) changed only a little: a Bible example, a verse, or a link to one of our apps. Each entry has `base`, the known game it comes from. Keep that when adding games. No dares, and no games that pair boys and girls as couples.
+- A new list is one more `spec(...)` in `LISTS` (slug, titles, blurbs, intro, 15 game keys, a program table, tips, tools, verse, related guides, optional notes per game). A slug that starts with `top-15` goes under "Top 15 games by occasion" on the Guides page; others under "Games for each group". Add it to `OCCASIONS` or `GROUPS` so the hub lists it.
+- A game links to our apps through `app` (key in `APPS`) and `more` (a guide slug). `TOOLS` are the Dunong tools in each page's "Dunong tools that help" box, including the Agapay tools (Raffle Draw Maker, ID Maker, Certificate Maker, Registration Form, Memory Verse Maker, Bible Illustrations, Awitan).
+- The adults page takes its questions from the Quiz Bee bank: the next Average and Difficult questions after the ones on the quiz bee page (`ADULT_MIX`), and the "finish the verse" items.
+- Each list page has ItemList data for Google (`LD_EXTRA`), a jump list, and a print button.
+
+### Print buttons and "Post this in your FB group"
+
+- Question pages have **Print with answers** and **Print without answers** (`print_tools()` in `search_guides.py`; script `PRINT_JS` and the `@media print` rules in `build.py`). Printing hides the menus and footers, opens the hidden answers, and prints only the language on screen. "Without answers" adds `html.noans`.
+- Every quiz and Sino Ako? question on these pages has a link `/pa-quiz/play/#tanong=<id>` that opens that exact question in Bible Pa-Quiz, ready to share. The ids are worked out when `build.py` runs, with the same hash and rules as `pa-quiz/play/paquiz.js` (see `NODE` in `search_guides.py`). **If the way Pa-Quiz makes ids changes, change it in both places.** Pa-Quiz reads `#tanong=` next to `#sagot=`.
+
 ## English and Tagalog
 
 Every page and the game have an English | Tagalog switch. Pages hold both texts (`class="l-en"` / `class="l-tl"`; in `build.py`, `T()` for inline text and `B()` for blocks) and CSS shows one. The choice is kept in `localStorage` as `dunongLaroLang` (default Tagalog) and shared between the pages and the game, even inside the frame. In the game, `TX(en, tl)` picks the text for instructions, buttons and messages; the story, lessons and Bible verses stay in English.

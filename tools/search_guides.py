@@ -30,6 +30,14 @@ NODE = r"""
 global.window = {};
 for (const f of ['bakbakan/play/packs.js', 'quizbee/play/bank.js', 'climb/play/bank.js', 'sinoako/play/bank.js', 'henyo/play/bank.js']) require(process.argv[1] + '/' + f);
 const w = window;
+// Bible Pa-Quiz ids (same hash and rules as pa-quiz/play/paquiz.js), so a page can open one question there
+function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+w.AK_BANK.forEach(x => { x.pq = 'paquiz-' + hash('ak|' + x.q[0]); });
+w.QB_BANK.forEach(x => {
+  var f = x.t === 'mc' ? 'paquiz' : x.t === 'tf' ? 'tama' : x.q[0].indexOf('___') >= 0 ? 'verse' : /^(How (many|old)|For how many)\b/i.test(x.q[0]) ? 'ilan' : 'quick';
+  x.pq = f + '-' + hash('qb|' + x.q[0]);
+});
+w.SA_BANK.forEach(x => { if (x.c && x.c.length >= 5) x.pq = (x.m === 'what' ? 'ano' : 'sino') + '-' + hash('sa|' + x.a[0]); });
 process.stdout.write(JSON.stringify({feud: w.FEUD_PACKS, qb: w.QB_BANK, ak: w.AK_BANK, sa: w.SA_BANK, hy: w.HY_BANK}));
 """
 
@@ -38,6 +46,8 @@ FEUD_ORDER = ['bible', 'ot', 'nt', 'easter', 'christmas', 'kids', 'church', 'you
 FEUD_MAX = 50
 QB_MIX = {'easy': {'mc': 12, 'tf': 5, 'id': 3}, 'average': {'mc': 8, 'id': 9, 'tf': 3}, 'difficult': {'mc': 8, 'id': 9, 'tf': 3}}
 TRIVIA_PER_LEVEL = 25
+ADULT_MIX = (13, 12)  # per level: multiple choice, identification
+FINISH_MAX = 15
 SINO_MIX = {'easy': (10, 4), 'average': (10, 3), 'difficult': (10, 3)}  # (Sino Ako?, Ano Ako?)
 HENYO_PER_CAT = 8
 HENYO_CATS = ['person', 'place', 'thing', 'animal', 'event']
@@ -67,7 +77,7 @@ def _xmas(ref):
 def _quiz(q, level):
     """One quiz question in the shape the pages use."""
     t = q.get('t') if q.get('t') in ('mc', 'tf', 'id') else 'mc'
-    out = {'lv': level, 't': t, 'q': q['q'], 'r': q['r']}
+    out = {'lv': level, 't': t, 'q': q['q'], 'r': q['r'], 'pq': q.get('pq', '')}
     if t == 'mc':
         out['c'] = q['c']
         out['i'] = q['a']
@@ -101,6 +111,11 @@ def select(b):
         qb[lv] = picked
     d['qb'] = qb
     d['qb_total'] = len(b['qb'])
+    used = {z['q'][0] for lv in LEVELS for z in qb[lv]}
+    rest = [q for q in b['qb'] if q['q'][0] not in used and '___' not in q['q'][0]]
+    d['adult'] = {lv: ([_quiz(q, lv) for q in rest if q['lv'] == lv and q['t'] == 'mc'][:ADULT_MIX[0]]
+                       + [_quiz(q, lv) for q in rest if q['lv'] == lv and q['t'] == 'id'][:ADULT_MIX[1]]) for lv in ('average', 'difficult')}
+    d['finish'] = [_quiz(q, q['lv']) for q in b['qb'] if q['t'] == 'id' and '___' in q['q'][0]][:FINISH_MAX]
     # Trivia: Bible Climb questions that are not also in the Quiz Bee bank
     in_qb = {q['q'][0] for q in b['qb']}
     d['trivia'] = {lv: [_quiz(dict(q, t='mc'), lv) for q in b['ak'] if q['t'] == lv and q['q'][0] not in in_qb][:TRIVIA_PER_LEVEL] for lv in LEVELS}
@@ -157,8 +172,25 @@ LV = {'easy': ('Easy', 'Easy'), 'average': ('Average', 'Average'), 'difficult': 
 ANS = ('Answer', 'Sagot')
 
 
+PQ_TXT = ('📲 Post this in your FB group', '📲 I-post ito sa FB group')
+
+
+def pq_link(pq, L):
+    """Opens this exact question in Bible Pa-Quiz, ready to share as a question photo."""
+    return f' <a class="pq noprint" href="/pa-quiz/play/#tanong={pq}">{PQ_TXT[L]}</a>' if pq else ''
+
+
+def print_tools(L, answers=True):
+    """Print buttons (the script and print styles are in build.py)."""
+    one = ('🖨 Print this page', '🖨 I-print ang page na ito')[L]
+    if not answers:
+        return f'<p class="tools noprint"><button type="button" class="btn alt" data-print="1">{one}</button></p>'
+    return ('<p class="tools noprint"><button type="button" class="btn alt" data-print="1">' + ('🖨 Print with answers', '🖨 I-print na may sagot')[L]
+            + '</button><button type="button" class="btn alt" data-print="0">' + ('🖨 Print without answers', '🖨 I-print na walang sagot')[L] + '</button></p>')
+
+
 def feud_box(i, item, L):
-    return (f'<div class="box"><b>{i}. {E(item["q"][L])}</b><ol>'
+    return (f'<div class="box"><b>{i}. {E(item["q"][L])}</b><ol class="fa">'
             + ''.join(f'<li>{E(a[L])} <span class="pts">{a[2]}</span></li>' for a in item['a']) + '</ol></div>')
 
 
@@ -174,14 +206,14 @@ def quiz_list(items, L, start=1):
             ans = E(z['a'][L])
         else:
             ans = E(z['a'][L])
-        out.append(line + f'<br><span class="ans">{ANS[L]}: <b>{ans}</b> ({E(z["r"])})</span></li>')
+        out.append(line + f'<br><span class="ans">{ANS[L]}: <b>{ans}</b> ({E(z["r"])})</span>{pq_link(z.get("pq"), L)}</li>')
     return ''.join(out) + '</ol>'
 
 
 def sino_box(i, q, L):
     kind = (('Who am I?', 'Sino Ako?'), ('What am I?', 'Ano Ako?'))[q['m'] == 'what'][L]
     return (f'<div class="box"><b>{i}. {kind}</b><ol>' + ''.join(f'<li>{E(c[L])}</li>' for c in q['c'])
-            + f'</ol><details><summary>{("Show the answer", "Ipakita ang sagot")[L]}</summary><p><b>{E(q["a"][L])}</b> ({E(q["r"])})</p></details></div>')
+            + f'</ol><details><summary>{("Show the answer", "Ipakita ang sagot")[L]}</summary><p><b>{E(q["a"][L])}</b> ({E(q["r"])})</p></details>{pq_link(q.get("pq"), L)}</div>')
 
 
 def words(items, L):
@@ -453,6 +485,8 @@ def christmas(L):
     return t(f'''
 <p>For a church Christmas party, the best games point back to the birth of Jesus in Luke 1–2 and Matthew 1–2. Here are <b>7 Christmas Bible games</b> for kids, youth and adults, with ready questions, clues and words, so the host has almost nothing to prepare.</p>
 <p><a class="btn" href="/bakbakan/">▶ Open Bible Bakbakan</a><a class="btn alt" href="/quizbee/">Bible Quiz Bee</a></p>
+{print_tools(L)}
+<p class="noprint"><small>Tap <b>📲 Post this in your FB group</b> under a question to open it in Bible Pa-Quiz as a ready question photo, with the answer photo for later.</small></p>
 <div class="verse">“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” (Luke 2:11)</div>
 <h2>1. Christmas Bible Bakbakan</h2>
 <p>A Family Feud-style round. Two teams guess the most popular answers. In <a href="/bakbakan/">Bible Bakbakan</a>, open <b>Ready-made questions</b> and tick the Christmas pack. Three questions from the pack:</p>
@@ -501,6 +535,8 @@ def christmas(L):
 ''', f'''
 <p>Sa Christmas party ng church, ang pinakamagandang laro ay ang bumabalik sa kapanganakan ni Jesus sa Luke 1–2 at Matthew 1–2. Narito ang <b>7 Christmas Bible games</b> para sa kids, youth at adults, may ready na tanong, clues at words, kaya halos wala nang ihahanda ang host.</p>
 <p><a class="btn" href="/bakbakan/">▶ Buksan ang Bible Bakbakan</a><a class="btn alt" href="/quizbee/">Bible Quiz Bee</a></p>
+{print_tools(L)}
+<p class="noprint"><small>I-tap ang <b>📲 I-post ito sa FB group</b> sa ilalim ng tanong para buksan ito sa Bible Pa-Quiz bilang ready na Tanong photo, may Sagot photo para mamaya.</small></p>
 <div class="verse">“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” (Luke 2:11)</div>
 <h2>1. Christmas Bible Bakbakan</h2>
 <p>Family Feud-style na round. Huhulaan ng dalawang team ang pinakasikat na sagot. Sa <a href="/bakbakan/">Bible Bakbakan</a>, buksan ang <b>Ready-made questions</b> at i-tick ang Christmas pack. Tatlong tanong mula sa pack:</p>
@@ -566,6 +602,7 @@ def feud_page(L):
     return t(f'''
 <p>Here are <b>{N_FEUD} ready Family Feud-style Bible questions with answers and points</b>, for youth fellowship, family day, a Christmas party or Sunday School. Read them from this page, or play them free in Bible Bakbakan, which already has the board, strikes, scores and a Fast Money round.</p>
 <p><a class="btn" href="/bakbakan/">▶ Play these in Bible Bakbakan</a><a class="btn alt" href="/guides/paano-maglaro-ng-bible-family-feud/">Full rules</a></p>
+{print_tools(L)}
 <div class="box"><b>About the points.</b> The points are sample answers written by Dunong, not a real survey of 100 people. For the real answers of your own church, make a survey in Bible Bakbakan and let members answer on their phones.</div>
 <h2>How to play in one minute</h2>
 <ol><li>Form two teams. Read the question.</li>
@@ -582,6 +619,7 @@ def feud_page(L):
 ''', f'''
 <p>Narito ang <b>{N_FEUD} ready na Family Feud-style na Bible questions na may sagot at points</b>, para sa youth fellowship, family day, Christmas party o Sunday School. Puwedeng basahin mula sa page na ito, o laruin nang libre sa Bible Bakbakan, na may board, strikes, scores at Fast Money round na.</p>
 <p><a class="btn" href="/bakbakan/">▶ Laruin sa Bible Bakbakan</a><a class="btn alt" href="/guides/paano-maglaro-ng-bible-family-feud/">Buong rules</a></p>
+{print_tools(L)}
 <div class="box"><b>Tungkol sa points.</b> Sample na sagot lang ang points na isinulat ng Dunong, hindi galing sa totoong survey ng 100 tao. Para sa totoong sagot ng sarili ninyong church, gumawa ng survey sa Bible Bakbakan at pasagutin ang members sa phone nila.</div>
 <h2>Paano laruin sa isang minuto</h2>
 <ol><li>Bumuo ng dalawang team. Basahin ang tanong.</li>
@@ -618,6 +656,8 @@ def qb_page(L):
     return t(f'''
 <p>Here are <b>{N_QB} Bible quiz bee questions with answers and Bible references</b>, sorted into Easy, Average and Difficult. Use them for a church quiz bee, Sunday School review, youth fellowship or family devotion. Every answer has its verse, so the quiz master can check it on the spot.</p>
 <p><a class="btn" href="/quizbee/">▶ Play on the projector</a><a class="btn alt" href="/guides/paano-gumawa-ng-bible-quiz-bee/">How to run a quiz bee</a></p>
+{print_tools(L)}
+<p class="noprint"><small>Tap <b>📲 Post this in your FB group</b> under a question to open it in Bible Pa-Quiz as a ready question photo, with the answer photo for later.</small></p>
 <div class="box"><b>Want more?</b> Bible Quiz Bee has {D['qb_total']} ready-made questions in English and Tagalog, with a timer, scoreboard, Sword Drill round and Clincher. New questions are added every month. Free, no sign-up.</div>
 <h2>Suggested scoring</h2>
 <table><tbody><tr><td><b>Easy</b></td><td>1 point, 15 seconds</td></tr><tr><td><b>Average</b></td><td>3 points, 30 seconds</td></tr><tr><td><b>Difficult</b></td><td>5 points, 60 seconds</td></tr></tbody></table>
@@ -631,6 +671,8 @@ def qb_page(L):
 ''', f'''
 <p>Narito ang <b>{N_QB} Bible quiz bee questions na may sagot at Bible reference</b>, hinati sa Easy, Average at Difficult. Gamitin sa quiz bee ng church, review sa Sunday School, youth fellowship o family devotion. May talata ang bawat sagot, kaya mache-check agad ng quiz master.</p>
 <p><a class="btn" href="/quizbee/">▶ Laruin sa projector</a><a class="btn alt" href="/guides/paano-gumawa-ng-bible-quiz-bee/">Paano magpatakbo ng quiz bee</a></p>
+{print_tools(L)}
+<p class="noprint"><small>I-tap ang <b>📲 I-post ito sa FB group</b> sa ilalim ng tanong para buksan ito sa Bible Pa-Quiz bilang ready na Tanong photo, may Sagot photo para mamaya.</small></p>
 <div class="box"><b>Kulang pa?</b> May {D['qb_total']} ready-made na tanong sa English at Tagalog ang Bible Quiz Bee, may timer, scoreboard, Sword Drill round at Clincher. May bagong tanong bawat buwan. Libre, walang sign-up.</div>
 <h2>Suggested na scoring</h2>
 <table><tbody><tr><td><b>Easy</b></td><td>1 point, 15 segundo</td></tr><tr><td><b>Average</b></td><td>3 points, 30 segundo</td></tr><tr><td><b>Difficult</b></td><td>5 points, 60 segundo</td></tr></tbody></table>
@@ -652,6 +694,8 @@ def trivia_page(L):
     return t(f'''
 <p>Here are <b>{N_TRIVIA} multiple-choice Bible trivia questions with answers</b>, in English and Tagalog (use the language switch at the top). They are sorted into Easy, Average and Difficult, and every answer has its Bible reference. Use them for a game night, a Sunday School review, a group chat quiz or your own Bible review.</p>
 <p><a class="btn" href="/climb/">▶ Play as Bible Climb</a><a class="btn alt" href="/guides/bible-quiz-bee-questions-na-may-sagot/">Quiz bee questions</a></p>
+{print_tools(L)}
+<p class="noprint"><small>Tap <b>📲 Post this in your FB group</b> under a question to open it in Bible Pa-Quiz as a ready question photo, with the answer photo for later.</small></p>
 <div class="box"><b>Three ways to use these questions.</b> Play them on a projector as <a href="/climb/">Bible Climb</a>, a Millionaire-style quiz with lifelines ({D['ak_total']} questions). Answer them by yourself in <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Solo Mode</a> on your phone. Or post one a day in your church FB group with <a href="/pa-quiz/">Bible Pa-Quiz</a>.</div>
 {leveled(D['trivia'], L)}
 <h2>Tips</h2>
@@ -662,6 +706,8 @@ def trivia_page(L):
 ''', f'''
 <p>Narito ang <b>{N_TRIVIA} multiple-choice na Bible trivia questions na may sagot</b>, sa Tagalog at English (gamitin ang language switch sa itaas). Hinati sa Easy, Average at Difficult, at may Bible reference ang bawat sagot. Gamitin sa game night, review sa Sunday School, quiz sa group chat o sarili mong Bible review.</p>
 <p><a class="btn" href="/climb/">▶ Laruin bilang Bible Climb</a><a class="btn alt" href="/guides/bible-quiz-bee-questions-na-may-sagot/">Quiz bee questions</a></p>
+{print_tools(L)}
+<p class="noprint"><small>I-tap ang <b>📲 I-post ito sa FB group</b> sa ilalim ng tanong para buksan ito sa Bible Pa-Quiz bilang ready na Tanong photo, may Sagot photo para mamaya.</small></p>
 <div class="box"><b>Tatlong paraan para gamitin ang mga tanong.</b> Laruin sa projector bilang <a href="/climb/">Bible Climb</a>, Millionaire-style na quiz na may lifelines ({D['ak_total']} tanong). Sagutin nang mag-isa sa <a href="/guides/paano-maglaro-ng-bible-games-solo-mode/">Solo Mode</a> sa phone mo. O mag-post ng isa bawat araw sa church FB group ninyo gamit ang <a href="/pa-quiz/">Bible Pa-Quiz</a>.</div>
 {leveled(D['trivia'], L)}
 <h2>Tips</h2>
@@ -690,6 +736,8 @@ def sino_page(L):
     return t(f'''
 <p>Here are <b>{N_SINO} Bible “Who Am I?” questions with five clues each and the answers</b>. The clues go from hardest to easiest, so read them one at a time and let teams guess after each clue. Some are “What Am I?” questions about a thing, place or event in the Bible. Tap <b>Show the answer</b> to see the answer and its Bible reference.</p>
 <p><a class="btn" href="/sinoako/">▶ Play on the projector</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sino-ako/">Rules and scoring</a></p>
+{print_tools(L)}
+<p class="noprint"><small>Tap <b>📲 Post this in your FB group</b> under a question to open it in Bible Pa-Quiz as a ready question photo, with the answer photo for later.</small></p>
 <div class="box"><b>How to score.</b> A correct guess scores 5 points after Clue 1, 4 after Clue 2, 3 after Clue 3, 2 after Clue 4 and 1 after Clue 5. <a href="/sinoako/">Bible Sino Ako?</a> has {D['sa_total']} questions and keeps the score for you. Free, no sign-up.</div>
 {body}
 <h2>Write your own</h2>
@@ -699,6 +747,8 @@ def sino_page(L):
 ''', f'''
 <p>Narito ang <b>{N_SINO} Bible “Sino Ako?” questions na may tig-limang clue at sagot</b>. Mula pinakamahirap hanggang pinakamadali ang clues, kaya basahin nang paisa-isa at pahulain ang teams pagkatapos ng bawat clue. May ilang “Ano Ako?” tungkol sa bagay, lugar o pangyayari sa Biblia. I-tap ang <b>Ipakita ang sagot</b> para makita ang sagot at ang Bible reference nito.</p>
 <p><a class="btn" href="/sinoako/">▶ Laruin sa projector</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sino-ako/">Rules at scoring</a></p>
+{print_tools(L)}
+<p class="noprint"><small>I-tap ang <b>📲 I-post ito sa FB group</b> sa ilalim ng tanong para buksan ito sa Bible Pa-Quiz bilang ready na Tanong photo, may Sagot photo para mamaya.</small></p>
 <div class="box"><b>Paano mag-score.</b> Ang tamang hula ay 5 points sa Clue 1, 4 sa Clue 2, 3 sa Clue 3, 2 sa Clue 4 at 1 sa Clue 5. May {D['sa_total']} tanong ang <a href="/sinoako/">Bible Sino Ako?</a> at ito na ang magbibilang ng score. Libre, walang sign-up.</div>
 {body}
 <h2>Gumawa ng sarili mong tanong</h2>
@@ -726,6 +776,7 @@ def henyo_page(L):
     return t(f'''
 <p>Here are <b>{N_HENYO} Bible words for a Pinoy Henyo-style guessing game</b>, sorted into Easy, Average and Difficult and grouped as people, places, things, animals and events. Every word has a Bible reference, so the host can settle any question. Use them for youth fellowship, family day, camp or a Christmas party.</p>
 <p><a class="btn" href="/henyo/">▶ Play Bible Henyo</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-henyo/">Rules and scoring</a></p>
+{print_tools(L, False)}
 <div class="box"><b>How to play.</b> One player holds the word above the forehead without seeing it and asks questions. The partner may only answer <b>Oo</b>, <b>Hindi</b> or <b>Pwede</b>. Start with the category (“Tao ba?”), then narrow it down. The pair with the fastest time wins. <a href="/henyo/">Bible Henyo</a> has {D['hy_total']} words, a timer and scores, so you do not need to write anything on paper.</div>
 {body}
 <h2>Tips for the host</h2>
@@ -737,6 +788,7 @@ def henyo_page(L):
 ''', f'''
 <p>Narito ang <b>{N_HENYO} Bible words para sa Pinoy Henyo-style na hulaan</b>, hinati sa Easy, Average at Difficult at pinagsama-sama bilang tao, lugar, bagay, hayop at pangyayari. May Bible reference ang bawat salita, kaya kayang sagutin ng host ang anumang tanong. Gamitin sa youth fellowship, family day, camp o Christmas party.</p>
 <p><a class="btn" href="/henyo/">▶ Laruin ang Bible Henyo</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-henyo/">Rules at scoring</a></p>
+{print_tools(L, False)}
 <div class="box"><b>Paano laruin.</b> Hawak ng isang player ang salita sa ibabaw ng noo niya nang hindi ito nakikita, at siya ang magtatanong. <b>Oo</b>, <b>Hindi</b> o <b>Pwede</b> lang ang puwedeng isagot ng partner. Magsimula sa category (“Tao ba?”), tapos paliitin nang paliitin. Panalo ang magka-partner na pinakamabilis. May {D['hy_total']} salita, timer at scores ang <a href="/henyo/">Bible Henyo</a>, kaya wala ka nang isusulat sa papel.</div>
 {body}
 <h2>Tips para sa host</h2>
@@ -789,7 +841,8 @@ GUIDES = [
 # Section of each guide on the Guides page (guides not listed here go under "play")
 CATEGORY = {g[0]: 'ideas' for g in GUIDES}
 CATEGORY.update({
-    'love-of-god-youth-night-bible-games': 'ideas',
+    'bible-games-para-sa-youth-fellowship': 'who', 'group-games-sa-church': 'who',
+    'christmas-party-games-sa-church': 'top15', 'love-of-god-youth-night-bible-games': 'top15',
     'paano-laruin-ang-shepherd-squad': 'squad', 'paano-laruin-ang-shepherd-squad-tactics': 'squad',
     'paano-gamitin-ang-shepherd-squad-training-camp': 'squad', 'shepherd-squad-isang-kuwento-tatlong-laro': 'squad',
     'bible-game-sa-vbs-at-sunday-school': 'squad',
@@ -797,9 +850,15 @@ CATEGORY.update({
     'ligtas-na-online-games-para-sa-bata': 'family', 'bible-quiz-sa-phone-para-sa-sarili': 'family',
 })
 SECTIONS = [  # (key, English heading, Tagalog heading, English line, Tagalog line)
-    ('ideas', 'Game ideas and ready-made questions', 'Game ideas at ready-made na tanong',
-     'Games for youth fellowship, church groups and Christmas parties, plus lists of questions with answers that you can use right away.',
-     'Laro para sa youth fellowship, church groups at Christmas party, at listahan ng tanong na may sagot na magagamit agad.'),
+    ('who', 'Games for each group', 'Laro para sa bawat grupo',
+     'Kids, youth, ladies, adults and mixed groups: well-known games with a Bible twist, and icebreakers for new groups.',
+     'Kids, youth, ladies, adults at halo-halong grupo: kilalang laro na may Bible twist, at icebreakers para sa bagong grupo.'),
+    ('top15', 'Top 15 games and ready programs by occasion', 'Top 15 games at ready na program ayon sa okasyon',
+     'Christmas break, workers’ retreat, camp, family day, anniversary, cell group, Christmas party and youth night.',
+     'Christmas break, workers’ retreat, camp, family day, anniversary, cell group, Christmas party at youth night.'),
+    ('ideas', 'Ready-made questions with answers', 'Ready-made na tanong na may sagot',
+     'Lists you can read aloud or print: Family Feud-style questions, quiz bee and trivia questions, Sino Ako? clues and Henyo words.',
+     'Listahang puwedeng basahin o i-print: Family Feud-style questions, quiz bee at trivia questions, Sino Ako? clues at Henyo words.'),
     ('play', 'How to play each Bible game', 'Paano laruin ang bawat Bible game',
      'Rules, setup, scoring and hosting tips for Bible Bakbakan, Quiz Bee, Sword Drill, Bible Climb, Bible Henyo and Bible Sino Ako?.',
      'Rules, setup, scoring at tips sa pag-host ng Bible Bakbakan, Quiz Bee, Sword Drill, Bible Climb, Bible Henyo at Bible Sino Ako?.'),
@@ -841,3 +900,33 @@ GAME_FIRST = {
     'pa-quiz': ['paano-gamitin-ang-bible-pa-quiz', 'paano-dumami-ang-comments-sa-church-fb-group', 'bible-tanong-ng-araw-posting-plan', 'bible-trivia-questions-tagalog'],
     'squad': ['paano-laruin-ang-shepherd-squad', 'paano-gamitin-ang-shepherd-squad-training-camp', 'paano-laruin-ang-shepherd-squad-tactics', 'shepherd-squad-isang-kuwento-tatlong-laro', 'bible-game-sa-vbs-at-sunday-school'],
 }
+
+# ---------- audience pages and Top 15 lists (tools/game_lists.py, tools/game_catalog.py) ----------
+LD_EXTRA = {}  # slug -> extra JSON-LD blocks (ItemList) for build.py
+OLDER = []
+
+
+def add_game_lists(older):
+    """Called once by build.py with its own (older) guides, so the new pages can link to them by title."""
+    import sys
+    import game_lists
+    global OLDER
+    OLDER = list(older)
+    guides, pages, category, rel, ld = game_lists.build(sys.modules[__name__])
+    GUIDES[:0] = guides
+    PAGES.update(pages)
+    CATEGORY.update(category)
+    for k, v in rel.items():
+        RELATED[k] = v
+    LD_EXTRA.update(ld)
+    # the earlier search pages now point to the new lists too
+    RELATED['bible-games-para-sa-youth-fellowship'] = ['top-15-games-church-camp', 'icebreakers-sa-church', 'group-games-sa-church', 'bible-family-feud-questions-na-may-sagot']
+    RELATED['group-games-sa-church'] = ['top-15-church-games', 'icebreakers-sa-church', 'bible-games-para-sa-bata', 'bible-games-para-sa-youth-fellowship']
+    RELATED['christmas-party-games-sa-church'] = ['top-15-games-christmas-break', 'group-games-sa-church', 'bible-family-feud-questions-na-may-sagot']
+    RELATED['bible-quiz-bee-questions-na-may-sagot'] = ['bible-quiz-para-sa-adults', 'paano-gumawa-ng-bible-quiz-bee', 'bible-trivia-questions-tagalog']
+    RELATED['bible-trivia-questions-tagalog'] = ['bible-quiz-para-sa-adults', 'bible-quiz-bee-questions-na-may-sagot', 'paano-laruin-ang-bible-climb']
+    RELATED['bible-game-sa-vbs-at-sunday-school'] = ['bible-games-para-sa-bata', 'top-15-games-church-camp']
+    RELATED['ligtas-na-online-games-para-sa-bata'] = ['bible-games-para-sa-bata']
+    for k in ('bakbakan', 'quizbee', 'climb', 'henyo', 'sinoako'):
+        GAME_FIRST[k] = GAME_FIRST[k][:2] + ['top-15-church-games', 'bible-games-para-sa-youth-fellowship']
+    GAME_FIRST['squad'] = GAME_FIRST['squad'] + ['bible-games-para-sa-bata']

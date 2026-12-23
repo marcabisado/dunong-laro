@@ -74,7 +74,14 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 .ql li{margin:14px 0}.ans{color:var(--soft)}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--acd)}details p{margin:6px 0 0}
 .gsec{margin-top:40px}.gsec>h2{font-size:26px;margin:0 0 4px}.gsec>p{margin:0 0 14px;color:var(--soft);max-width:44em}
+.pq{display:inline-block;margin-top:6px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--card)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tools .btn{font:inherit;font-weight:700;font-size:16px;padding:10px 16px;margin:0;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0;list-style:none}.chips li{margin:0;font-size:14px;font-weight:600;background:light-dark(#f2faea,#1a2511);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.gm{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--card);scroll-margin-top:12px}.gm h3{margin:0 0 4px;font-size:21px;line-height:1.25}.gm p{margin:8px 0}.gm .rk{display:inline-block;min-width:1.9em;text-align:center;background:var(--gold);color:#2b1d0e;border-radius:999px;padding:0 8px;margin-right:6px;font-weight:700}
+.gm .why{border-left:4px solid var(--gold);padding-left:10px;color:var(--soft)}.gm .app{font-weight:600}
+.toc{columns:2 16em;column-gap:28px;padding-left:1.4em}.toc li{break-inside:avoid;margin:3px 0}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+@media print{.top,.dfol,.dfam,.dbar,footer,.crumb,.noprint,.lang,article~.sec,.hero small{display:none!important}.hero{background:none;padding:0 0 8px}h1{font-size:26px}.hero p{font-size:14px}main{margin:0;padding:0}body{font-size:12.5pt;line-height:1.4}article{max-width:none}.box,.gm,.ql li,tr{break-inside:avoid}.box,.gm{box-shadow:none;border-color:#999;background:none}a{color:inherit;text-decoration:none}.btn{display:none}html.noans .ans,html.noans details,html.noans ol.fa{display:none!important}details>summary{display:none}}
 html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
 .lang button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer}
@@ -98,6 +105,10 @@ def B(en, tl, tag='div'):
 
 LANG_HEAD = ("<script>(function(){var l;try{l=localStorage.getItem('dunongLaroLang')}catch(e){}"
              "if(l!=='en'&&l!=='tl')l='tl';document.documentElement.setAttribute('data-lang',l)})()</script>")
+PRINT_JS = """<script>(function(){var r=document.documentElement,open=[];
+document.querySelectorAll('[data-print]').forEach(function(b){b.onclick=function(){r.classList.toggle('noans',b.dataset.print==='0');window.print()}});
+window.addEventListener('beforeprint',function(){open=[];document.querySelectorAll('details').forEach(function(d){if(!d.open&&d.offsetParent!==null){d.open=true;open.push(d)}})});
+window.addEventListener('afterprint',function(){open.forEach(function(d){d.open=false});r.classList.remove('noans')})})()</script>"""
 LANG_JS = """<script>(function(){var r=document.documentElement;function set(l){r.setAttribute('data-lang',l);
 try{localStorage.setItem('dunongLaroLang',l)}catch(e){}document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)})}
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.lang)}});set(r.getAttribute('data-lang')||'tl');
@@ -106,7 +117,7 @@ window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.ne
 import search_guides  # the guides written for Google searches; their question lists come from the games' banks
 
 # (slug, English title, Tagalog title, English blurb, Tagalog blurb)
-GUIDES = search_guides.GUIDES + [
+GUIDES_OLD = [
     ('paano-laruin-ang-shepherd-squad',
      'How to Play Shepherd Squad: Road to Zion', 'Paano Laruin ang Shepherd Squad: Road to Zion',
      'Controls, tips and how to get a high score in the free Bible running game Shepherd Squad.',
@@ -184,6 +195,8 @@ GUIDES = search_guides.GUIDES + [
      'A ready 90-minute youth night program: Sword Drill with love verses, Sino Ako? about friends in the Bible, and Bible Bakbakan with a church survey. Safe for all ages.',
      'Ready na 90-minutong program para sa youth night: Sword Drill gamit ang love verses, Sino Ako? tungkol sa magkaibigan sa Biblia, at Bible Bakbakan gamit ang church survey. Ligtas para sa lahat ng edad.'),
 ]
+search_guides.add_game_lists(GUIDES_OLD)  # audience pages and Top 15 lists (tools/game_lists.py)
+GUIDES = search_guides.GUIDES + GUIDES_OLD
 
 
 # A guide whose hero and page description differ from its card blurb: slug -> (English, Tagalog)
@@ -237,6 +250,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
 {FAMILY}
 {LANG_JS}
+{PRINT_JS if 'data-print' in body else ''}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -290,7 +304,9 @@ page('/', 'Libreng Bible Games at Group Games para sa Church, Youth at Kids | Du
 <div class="card soon">{B('More games soon', 'Mas maraming laro, soon', 'h2')}{B('We are making more Bible games for children and youth. Come back soon!', 'Gumagawa pa kami ng iba pang Bible games para sa mga bata at kabataan. Balikan mo kami!', 'p')}</div>
 </div>
 </section>
-<section class="sec">{B('Game ideas and ready-made questions', 'Game ideas at ready-made na tanong', 'h2')}{guide_cards(only='ideas')}</section>
+<section class="sec">{B('Games for each group', 'Laro para sa bawat grupo', 'h2')}{guide_cards(only='who')}</section>
+<section class="sec">{B('Top 15 games by occasion', 'Top 15 games ayon sa okasyon', 'h2')}{guide_cards(only='top15')}</section>
+<section class="sec">{B('Ready-made questions with answers', 'Ready-made na tanong na may sagot', 'h2')}{guide_cards(only='ideas')}</section>
 <section class="sec">{B('Guides for church leaders, teachers and parents', 'Guides para sa church leader, teacher at magulang', 'h2')}{guide_cards(only='play')}{guide_cards(only='squad')}{guide_cards(only='fb')}{guide_cards(only='family')}<p style="margin-top:18px"><a class="btn alt" href="/guides/">{T('All guides →', 'Lahat ng guides →')}</a></p></section>''',
      hero=hero('Free Bible games and group games for church, youth and kids', 'Libreng Bible games at group games para sa church, youth at kids',
                'Group games for the projector with ready-made questions, and games kids can play on their own. Works on phone, tablet and computer. No sign-up, no account, no password to remember.',
@@ -844,7 +860,7 @@ def guide_sections():
 
 
 page('/guides/', 'Bible Game Guides: Group Games, Rules at Ready-made na Tanong | Dunong Laro',
-     'Guides para sa church leader, youth leader, teacher at magulang: Bible games para sa youth fellowship, group games sa church, Bible quiz bee at Family Feud-style questions na may sagot, at paano laruin ang bawat laro. Guides in English and Tagalog.',
+     'Guides para sa church leader, youth leader, teacher at magulang: Top 15 games ayon sa okasyon, laro para sa kids, youth, ladies at adults, Bible quiz at Family Feud-style questions na may sagot, at paano laruin ang bawat laro. English and Tagalog.',
      crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + guide_sections(),
      hero=hero('Bible game guides and ready-made questions', 'Bible game guides at ready-made na tanong',
                'For church leaders, youth leaders, teachers and parents: game ideas, lists of questions with answers, and how to play each game.',
@@ -2217,9 +2233,9 @@ for slug, te, tt, de, dt in GUIDES:
          crumb(('Dunong Laro', '/'), ('Guides', '/guides/')) + B(en, tl, 'article')
          + '<section class="sec">' + B('More guides', 'Iba pang guides', 'h2') + guide_cards(slug) + '</section>',
          hero=hero(html.escape(te), html.escape(tt), html.escape(de), html.escape(dt), '🎮 Dunong Laro • Guide', '🎮 Dunong Laro • Gabay'),
-         ld={"@context": "https://schema.org", "@type": "Article", "headline": tt, "alternativeHeadline": te, "description": dt, "inLanguage": ["fil", "en"],
-             "url": f'{SITE}/guides/{slug}/', "dateModified": TODAY, "author": {"@type": "Organization", "name": "Dunong"},
-             "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}})
+         ld=[{"@context": "https://schema.org", "@type": "Article", "headline": tt, "alternativeHeadline": te, "description": dt, "inLanguage": ["fil", "en"],
+              "url": f'{SITE}/guides/{slug}/', "dateModified": TODAY, "author": {"@type": "Organization", "name": "Dunong"},
+              "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}}] + search_guides.LD_EXTRA.get(slug, []))
 
 # ---------- privacy ----------
 page('/privacy/', 'Privacy Notice | Dunong Laro',

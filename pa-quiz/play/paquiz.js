@@ -898,6 +898,15 @@
       toast(TT('Here is the answer. Tap Share, then Answer only.', 'Narito ang sagot. Pindutin ang I-share, tapos Sagot lang.'));
       return;
     }
+    // a link from a guide page (e.g. the quiz bee questions) opens that question, ready to share
+    var mq = /#tanong=([\w-]+)/.exec(location.hash), qid = mq && mq[1];
+    if (qid && BYID[qid]) {
+      S.mode = 'q'; buildAll(); setCur(BYID[qid], true);
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      var pv = document.getElementById('main'); if (pv && pv.scrollIntoView) setTimeout(function () { pv.scrollIntoView({ block: 'center' }); }, 60);
+      toast(TT('Your question is ready. Pick a template, then tap Share.', 'Ready na ang tanong mo. Pumili ng template, tapos pindutin ang I-share.'));
+      return;
+    }
     if (!cur() || !matches(cur())) setCur(roll(), true); else refresh();
   });
   var rc = $('#remOn'); if (rc) { rc.checked = remindOn(); rc.onchange = function () { setRemindOn(rc.checked); }; }

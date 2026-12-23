@@ -77,7 +77,14 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 .ql li{margin:14px 0}.ans{color:var(--soft)}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--acd)}details p{margin:6px 0 0}
 .gsec{margin-top:40px}.gsec>h2{font-size:26px;margin:0 0 4px}.gsec>p{margin:0 0 14px;color:var(--soft);max-width:44em}
+.pq{display:inline-block;margin-top:6px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--card)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tools .btn{font:inherit;font-weight:700;font-size:16px;padding:10px 16px;margin:0;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0;list-style:none}.chips li{margin:0;font-size:14px;font-weight:600;background:light-dark(#f2faea,#1a2511);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.gm{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--card);scroll-margin-top:12px}.gm h3{margin:0 0 4px;font-size:21px;line-height:1.25}.gm p{margin:8px 0}.gm .rk{display:inline-block;min-width:1.9em;text-align:center;background:var(--gold);color:#2b1d0e;border-radius:999px;padding:0 8px;margin-right:6px;font-weight:700}
+.gm .why{border-left:4px solid var(--gold);padding-left:10px;color:var(--soft)}.gm .app{font-weight:600}
+.toc{columns:2 16em;column-gap:28px;padding-left:1.4em}.toc li{break-inside:avoid;margin:3px 0}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+@media print{.top,.dfol,.dfam,.dbar,footer,.crumb,.noprint,.lang,article~.sec,.hero small{display:none!important}.hero{background:none;padding:0 0 8px}h1,.h1{font-size:26px}.hero p{font-size:14px}main{margin:0;padding:0}body{font-size:12.5pt;line-height:1.4}article{max-width:none}.box,.gm,.ql li,tr{break-inside:avoid}.box,.gm{box-shadow:none;border-color:#999;background:none}a{color:inherit;text-decoration:none}.btn{display:none}html.noans .ans,html.noans details,html.noans ol.fa{display:none!important}details>summary{display:none}}
 html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
 .lang button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer}
@@ -99,6 +106,7 @@ html[data-lang=en] .l-tl,html[data-lang=tl] .l-en{display:none!important}
 try{localStorage.setItem('dunongLaroLang',l)}catch(e){}document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)})}
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.dataset.lang)}});set(r.getAttribute('data-lang')||'tl');
 window.addEventListener('storage',function(e){if(e.key==='dunongLaroLang'&&(e.newValue==='en'||e.newValue==='tl'))set(e.newValue)})})()</script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
