@@ -60,6 +60,7 @@ Done after comparing the site with Bibliaon, Ministry-To-Children and TeamBuildi
 - **Guides (`slim` hero):** the breadcrumb, title and the guide's own "Last checked" date are in a shorter green block; on phones the blurb is hidden there because the article starts with the same idea.
 - **Related guides:** a guide or a game page shows 6 cards (`guide_cards(..., limit=6)`: the related ones first, then the same section) and an "All guides" button. The home page shows up to 6 per section with a "see all" button.
 - **Top 15 lists:** the jump list comes right after the intro.
+- **Game cards on the home page** (`.grid.games`): compact. On phones each is one row, picture on the left with the name, two lines of text and Maglaro on the right.
 
 ## English and Tagalog
 
