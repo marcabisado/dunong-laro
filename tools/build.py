@@ -763,7 +763,7 @@ page('/henyo/', 'Bible Henyo: Free Pinoy Henyo-Style Bible Guessing Game',
 
 # ---------- Bible Sino Ako? ----------
 SA_EN = """<h2>The rules (simple!)</h2>
-<ol><li><b>The board shows Clue 1</b> about a hidden Bible person, written as if the person is talking: “I lived for 950 years.”</li>
+<ol><li><b>The board shows Clue 1</b> about a hidden Bible person, written as if the person is talking: “I planted a vineyard.”</li>
 <li><b>Know the answer? Raise your hand.</b> The host calls on the first team.</li>
 <li><b>Right answer = points.</b> After Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. The earlier you guess, the more you get.</li>
 <li><b>Wrong answer?</b> That team sits out the rest of that question, and the next clue is shown for everyone else.</li>
@@ -781,7 +781,7 @@ SA_EN = """<h2>The rules (simple!)</h2>
 <table><tbody><tr><td><b>Space</b></td><td>Next clue, then show the answer, then next question</td></tr><tr><td><b>1–9</b></td><td>Choose the team that answered</td></tr><tr><td><b>Enter</b></td><td>Right</td></tr><tr><td><b>X</b></td><td>Wrong</td></tr><tr><td><b>R</b></td><td>Show the answer now</td></tr><tr><td><b>S</b></td><td>Scores</td></tr><tr><td><b>U</b></td><td>Undo</td></tr><tr><td><b>F</b></td><td>Full screen</td></tr></tbody></table>
 <div class="verse">“Now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known.” (1 Corinthians 13:12)</div>"""
 SA_TL = """<h2>Ang rules (simple lang!)</h2>
-<ol><li><b>Lalabas sa board ang Clue 1</b> tungkol sa isang nakatagong tao sa Biblia, na parang siya mismo ang nagsasalita: “Nabuhay ako nang 950 taon.”</li>
+<ol><li><b>Lalabas sa board ang Clue 1</b> tungkol sa isang nakatagong tao sa Biblia, na parang siya mismo ang nagsasalita: “Nagtanim ako ng ubasan.”</li>
 <li><b>Alam mo ang sagot? Magtaas ng kamay.</b> Tatawagin ng host ang unang team.</li>
 <li><b>Tamang sagot = points.</b> Sa Clue 1 = 5 points, Clue 2 = 4, Clue 3 = 3, Clue 4 = 2, Clue 5 = 1. Mas maagang hula, mas malaking points.</li>
 <li><b>Mali ang sagot?</b> Hindi na makakasagot ang team na iyon sa tanong na iyon, at ipapakita ang susunod na clue para sa iba.</li>
@@ -1744,7 +1744,7 @@ G['paano-laruin-ang-bible-sino-ako'] = ('''
 <h2>What you need</h2>
 <ul><li>A laptop and a projector or TV. A phone works for small groups.</li><li>Two or more teams. Two to four teams work best.</li><li>A host who reads the clues and decides if an answer is right.</li></ul>
 <h2>The rules</h2>
-<ol><li>The board shows <b>Clue 1</b>. The clues sound like the person is talking: “I lived for 950 years.”</li>
+<ol><li>The board shows <b>Clue 1</b>. The clues sound like the person is talking: “I planted a vineyard.”</li>
 <li>A team that knows the answer raises a hand. The host calls on the first team.</li>
 <li>If the answer is right, the team gets points: <b>5 points after Clue 1, 4 after Clue 2, 3 after Clue 3, 2 after Clue 4, and 1 after Clue 5.</b></li>
 <li>If the answer is wrong, that team cannot answer again on this question, and the next clue is shown for the other teams.</li>
@@ -1772,7 +1772,7 @@ G['paano-laruin-ang-bible-sino-ako'] = ('''
 <h2>Ang kailangan</h2>
 <ul><li>Laptop at projector o TV. Puwede ang phone sa maliit na grupo.</li><li>Dalawa o higit pang teams. Pinakamaganda ang dalawa hanggang apat.</li><li>Host na magbabasa ng clues at magpapasya kung tama ang sagot.</li></ul>
 <h2>Ang rules</h2>
-<ol><li>Lalabas sa board ang <b>Clue 1</b>. Parang ang tao mismo ang nagsasalita: “Nabuhay ako nang 950 taon.”</li>
+<ol><li>Lalabas sa board ang <b>Clue 1</b>. Parang ang tao mismo ang nagsasalita: “Nagtanim ako ng ubasan.”</li>
 <li>Magtataas ng kamay ang team na alam ang sagot. Tatawagin ng host ang unang team.</li>
 <li>Kung tama, may points ang team: <b>5 points sa Clue 1, 4 sa Clue 2, 3 sa Clue 3, 2 sa Clue 4, at 1 sa Clue 5.</b></li>
 <li>Kung mali, hindi na makakasagot ulit ang team na iyon sa tanong na ito, at ipapakita ang susunod na clue para sa ibang teams.</li>

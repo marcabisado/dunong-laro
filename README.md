@@ -21,6 +21,18 @@ In every Bible game (Bakbakan, Quiz Bee, Climb, Henyo, Sino Ako?, Pa-Quiz and an
 - When a Tagalog line adds a book name the English line does not have, use the English book name too ("Psalm 23", not "Awit 23").
 - Typed answers in Solo Mode still accept the old Tagalog spellings (e.g. "Moises", "Pedro", "Zaqueo"): `bible-names.js` holds the Tagalog forms and `laroNameAliases()` adds them to the accepted answers in Climb, Quiz Bee, Henyo, Sino Ako? and Bakbakan. Add a new Tagalog spelling there if you meet one.
 
+## Bible Sino Ako?: how hard each clue should be (Dec 24, 2026)
+The owner found the early clues too easy, so clues were rewritten in all 200 questions. Follow this for every new question, at **every** level, Easy included:
+- **Clue 1 (5 points):** true, but it could fit several Bible people or things ("I was from the tribe of Benjamin", "I was made of wood"). Nobody should be sure yet. No famous story, title, quote or closely linked name.
+- **Clue 2 (4 points):** a lesser-known fact. Someone who knows the Bible well may guess it.
+- **Clue 3 (3 points):** narrows it down for regular churchgoers.
+- **Clue 4 (2 points):** a well-known fact.
+- **Clue 5 (1 point):** the most famous fact, nearly a giveaway.
+- Test: if a Sunday School child could name the answer from Clue 1 or 2, move that clue to 4 or 5. The level (Easy, Average, Difficult) comes from how well known the answer is, not from easier early clues.
+- **Every clue needs its own Bible reference** in `v` (5 references, same order as `c`, full book names, e.g. `v: ['Genesis 9:20', ...]`). Pastors play this game. Open each verse in a Bible text and read it against the clue before adding it; do not rely on memory. All 1,000 clues were checked against the Berean Standard Bible on Dec 24, 2026. The verses show beside the clues when the answer is revealed, and in "See all questions".
+- No clue that rests only on tradition, geography or the meaning of a name unless a verse says it.
+- Clues may be edited; English answers may not (played memory and Pa-Quiz ids use them).
+
 ## Pages
 
 `tools/build.py` writes the home page, `shepherd-squad/index.html`, `training-camp/index.html`, `tactics/index.html` (landing pages with the title art and a Play button), `guides/`, `privacy/`, `404.html`, `sitemap.xml` and `robots.txt`. After changing it, run `python3 tools/build.py` from this folder.

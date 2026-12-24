@@ -137,6 +137,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .clue .ct{flex:1}
 .clue .ct .alt{display:block;font-size:.72em;font-weight:600;color:#a7f3d0;margin-top:.3vh}
 .clue .cp{flex:none;font-weight:900;font-size:clamp(11px,2vh,20px);color:#99f6e4;opacity:.8}
+.clue .cp.cv{max-width:36%;text-align:right;opacity:1}
 .clue.hid{background:rgba(255,255,255,.03);border-style:dashed;color:rgba(255,255,255,.35)}
 .clue.hid .cn{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35)}
 .clue.now{background:linear-gradient(90deg,rgba(251,191,36,.32),rgba(251,191,36,.12));border-color:var(--lime);box-shadow:0 0 3vh rgba(251,191,36,.25)}
@@ -224,7 +225,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 .stage{min-height:auto;overflow:visible;justify-content:flex-start;gap:8px;padding:12px 14px}
 .clue{font-size:clamp(14px,min(4.2vw,4.6vh),28px);padding:8px 10px;gap:10px;border-radius:12px}
 .clue .cn{width:30px;height:30px;min-width:30px;min-height:30px;font-size:15px}
-.clue .cp{display:none}
+.clue .cp{display:none}.clue .cp.cv{display:block;font-size:11px}
 .stage.rev .clue{padding:5px 10px;font-size:13px}.stage.rev .clue .cn{width:24px;height:24px;min-width:24px;min-height:24px;font-size:12px}
 .answer{width:100%;padding:14px 14px;border-radius:18px;box-shadow:0 0 0 5px var(--lime),0 14px 30px rgba(0,0,0,.45)}
 .answer .ak{font-size:12px}
@@ -285,6 +286,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 #v-solo .solo-clue .cn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:'Lilita One',sans-serif;font-size:17px;background:rgba(255,255,255,.14);color:#ccfbf1;margin-top:1px}
 #v-solo .solo-clue .ct{flex:1 1 auto;overflow-wrap:anywhere}
 #v-solo .solo-clue .ct .alt{display:block;font-size:.85em;font-weight:600;color:#a7f3d0;margin-top:3px}
+#v-solo .solo-clue .cp.cv{white-space:normal;max-width:36%;text-align:right;opacity:1}
 #v-solo .solo-clue .cp{flex:none;font-weight:900;font-size:13px;color:#99f6e4;opacity:.85;margin-top:6px;white-space:nowrap}
 #v-solo .solo-clue.now{background:linear-gradient(90deg,rgba(251,191,36,.32),rgba(251,191,36,.12));border-color:var(--lime)}
 #v-solo .solo-clue.now .cn{background:var(--lime);color:#3b1d00}
@@ -331,6 +333,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mat);outline-off
 @media(max-width:399px){#v-solo .solo-pw{display:none}}
 @media(max-width:339px){#v-solo .solo-kinds{grid-template-columns:1fr}}
 @media(max-height:480px) and (orientation:landscape){#v-solo .solo-clue{padding:7px 10px}#v-solo .solo-qhead{margin-bottom:8px}}
+@media(max-width:600px){.clue,#v-solo .solo-clue{flex-wrap:wrap}.clue .ct,#v-solo .solo-clue .ct{flex:1 1 0;min-width:60%}.clue .cp.cv,#v-solo .solo-clue .cp.cv{flex:1 0 100%;max-width:none;text-align:left;margin:-4px 0 0;padding-left:42px}}
 @media(prefers-reduced-motion:reduce){#v-solo .solo-clue.in,#v-solo .solo-res{animation:none}}
 </style>
 </head>
@@ -640,7 +643,7 @@ function playedInfo(keys) {
 function wirePreset(el) { var b = el.querySelector('[data-preset]'); if (b) b.onclick = resetPlayed; }
 
 /* ---------- picking questions: random, fresh first ---------- */
-function bankQ(b) { return { tier: b.t, m: b.m, a: b.a[0], at: b.a[1], c: b.c.map(function (x) { return x[0]; }), ct: b.c.map(function (x) { return x[1]; }), ref: b.r }; }
+function bankQ(b) { return { tier: b.t, m: b.m, a: b.a[0], at: b.a[1], c: b.c.map(function (x) { return x[0]; }), ct: b.c.map(function (x) { return x[1]; }), ref: b.r, cv: b.v || null }; }
 function allowed(q) { return (A.kind === 'both' || A.kind === (q.m || 'who')) && (A.level === 'mix' || A.level === q.tier); }
 function pool() {
   var mine = A.custom.filter(allowed), bank = SA_BANK.map(bankQ).filter(allowed);
@@ -747,7 +750,7 @@ function renderBoard(fx) {
   for (var i = 0; i < 5; i++) {
     var show = i < g.shown || g.phase === 'reveal';
     var cls = 'clue' + (show ? '' : ' hid') + (g.phase === 'clues' && i === g.shown - 1 ? ' now' : '') + (show && i === g.shown - 1 && g.shown !== lastShown ? ' in' : '');
-    h += '<div class="' + cls + '"><span class="cn">' + (i + 1) + '</span><span class="ct">' + (show ? two(q.c[i], q.ct && q.ct[i]) : T('Clue ' + (i + 1), 'Clue ' + (i + 1))) + '</span><span class="cp">' + pts(i + 1) + ' pt' + (i < 4 ? 's' : '') + '</span></div>';
+    h += '<div class="' + cls + '"><span class="cn">' + (i + 1) + '</span><span class="ct">' + (show ? two(q.c[i], q.ct && q.ct[i]) : T('Clue ' + (i + 1), 'Clue ' + (i + 1))) + '</span><span class="cp' + (g.phase === 'reveal' && q.cv ? ' cv' : '') + '">' + (g.phase === 'reveal' && q.cv ? '📖 ' + esc(q.cv[i]) : pts(i + 1) + ' pt' + (i < 4 ? 's' : '')) + '</span></div>';
   }
   if (g.phase === 'reveal') {
     h += '<div class="answer"><div class="ak">' + (kind === 'what' ? T('I am…', 'Ako ay…') : T('I am…', 'Ako si…')) + '</div><div class="aw">' + esc(ql() === 'both' ? q.a : ansMain(q)) + '</div>' + (ansAlt(q) ? '<div class="aw2">' + esc(ansAlt(q)) + '</div>' : '') + (q.ref ? '<div class="ar">📖 ' + esc(q.ref) + '</div>' : '') +
@@ -910,7 +913,7 @@ function renderBank() {
   $('bankList').innerHTML = '<ul class="rows">' + list.map(function (b, i) {
     var q = bankQ(b);
     return '<li class="bq" data-oq="' + i + '"><span class="n">' + (i + 1) + '</span><span class="q">' + esc(uiA(q)) + (playedAt(qkey(q)) ? '<span class="pbadge">✓ ' + T('played', 'nalaro na') + '</span>' : '') + '<small>📖 ' + esc(b.r) + ' · ' + T('tap to see the clues', 'i-tap para makita ang clues') + '</small>' +
-      (openQ === i ? '<ol class="cl">' + b.c.map(function (c, j) { return '<li><b>' + (5 - j) + ' pts</b> ' + esc(lang() === 'tl' ? c[1] : c[0]) + '</li>'; }).join('') + '</ol>' : '') + '</span></li>';
+      (openQ === i ? '<ol class="cl">' + b.c.map(function (c, j) { return '<li><b>' + (5 - j) + ' pts</b> ' + esc(lang() === 'tl' ? c[1] : c[0]) + (b.v ? ' <small>(' + esc(b.v[j]) + ')</small>' : '') + '</li>'; }).join('') + '</ol>' : '') + '</span></li>';
   }).join('') + '</ul>';
   $('bankList').querySelectorAll('[data-oq]').forEach(function (li) { li.onclick = function () { openQ = openQ === +li.dataset.oq ? -1 : +li.dataset.oq; renderBank(); }; });
 }
@@ -926,7 +929,7 @@ function openEditor(arg) {
   $('edTier').innerHTML = TIERS.map(function (t) { return '<option value="' + t + '"' + (x.tier === t ? ' selected' : '') + '>' + TN[t] + '</option>'; }).join('');
   $('edClues').innerHTML = [0, 1, 2, 3, 4].map(function (i) {
     return '<div class="edc"><label>' + T('Clue ' + (i + 1) + ' · ' + (5 - i) + ' points' + (i === 0 ? ' (hardest)' : i === 4 ? ' (easiest)' : ''), 'Clue ' + (i + 1) + ' · ' + (5 - i) + ' points' + (i === 0 ? ' (pinakamahirap)' : i === 4 ? ' (pinakamadali)' : '')) + '</label>' +
-      '<input type="text" maxlength="160" data-c="' + i + '" value="' + esc((x.c || [])[i] || '') + '" placeholder="' + esc(L(['I lived for 950 years.', 'God told me a flood was coming.', 'I had three sons.', 'I sent out a raven and a dove.', 'I built the ark.'][i], ['Nabuhay ako nang 950 taon.', 'Sinabi ng Diyos na may darating na baha.', 'Tatlo ang anak kong lalaki.', 'Nagpalipad ako ng uwak at kalapati.', 'Ako ang gumawa ng arko.'][i])) + '">' +
+      '<input type="text" maxlength="160" data-c="' + i + '" value="' + esc((x.c || [])[i] || '') + '" placeholder="' + esc(L(['I planted a vineyard.', 'I lived for 950 years.', 'I had three sons.', 'I sent out a raven and a dove.', 'I built the ark.'][i], ['Nagtanim ako ng ubasan.', 'Nabuhay ako nang 950 taon.', 'Tatlo ang anak kong lalaki.', 'Nagpalipad ako ng uwak at kalapati.', 'Ako ang gumawa ng arko.'][i])) + '">' +
       '<input type="text" maxlength="160" data-ct="' + i + '" value="' + esc((x.ct || [])[i] || '') + '" placeholder="' + esc(L('Tagalog (optional)', 'Tagalog (optional)')) + '"></div>';
   }).join('');
   $('edA').focus();
@@ -1143,7 +1146,7 @@ function soloRenderPlay() {
     var seen = i < g.shown;
     if (!seen && !g.done) break;
     var cls = 'solo-clue' + (!seen ? ' later' : '') + (!g.done && i === g.shown - 1 ? ' now' : '') + (!g.done && i === g.shown - 1 && i > 0 && g.fresh ? ' in' : '');
-    h += '<li class="' + cls + '"><span class="cn">' + (i + 1) + '</span><span class="ct">' + soloTxt((q.c || [])[i], q.ct && q.ct[i]) + '</span><span class="cp">' + pts(i + 1) + ' pt' + (i < 4 ? 's' : '') + '</span></li>';
+    h += '<li class="' + cls + '"><span class="cn">' + (i + 1) + '</span><span class="ct">' + soloTxt((q.c || [])[i], q.ct && q.ct[i]) + '</span><span class="cp' + (g.done && q.cv ? ' cv' : '') + '">' + (g.done && q.cv ? '📖 ' + esc(q.cv[i]) : pts(i + 1) + ' pt' + (i < 4 ? 's' : '')) + '</span></li>';
   }
   g.fresh = false;
   $('soloClues').innerHTML = h;
