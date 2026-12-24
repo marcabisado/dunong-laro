@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 Every page has English and Tagalog text side by side (T() inline, B() blocks);
 the English | Tagalog switch shows one, remembered as localStorage "dunongLaroLang" (shared with the games).
-It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, climb/index.html, henyo/index.html, sinoako/index.html, pa-quiz/index.html, guides/, privacy/, 404.html and sitemap.xml.
+It rewrites index.html, shepherd-squad/index.html, training-camp/index.html, bakbakan/index.html, quizbee/index.html, climb/index.html, henyo/index.html, sinoako/index.html, sabayan/index.html, pa-quiz/index.html, guides/, privacy/, 404.html and sitemap.xml.
 The games live in their own folders (e.g. shepherd-squad/play/index.html) and are edited by hand.
 """
 import html, json, os, datetime
@@ -196,6 +196,14 @@ GUIDES_OLD = [
      'How to Play the Bible Games Alone: A Solo Mode Guide', 'Paano Maglaro ng Bible Games nang Mag-isa: Gabay sa Solo Mode',
      'Step-by-step Solo Mode guide for Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo and Sino Ako?: settings, scoring and tips for typing answers on a phone, tablet or laptop.',
      'Step-by-step na gabay sa Solo Mode ng Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo at Sino Ako?: settings, scoring at tips sa pag-type ng sagot sa phone, tablet o laptop.'),
+    ('paano-laruin-ang-bible-sabayan',
+     'How to Play Bible Sabayan, a Live Bible Quiz on Phones', 'Paano Laruin ang Bible Sabayan, Live Bible Quiz sa Phone',
+     'Rules, scoring, teams and what players do on their phones in a live Bible quiz where everyone answers at the same time. Free, no app, no sign-up.',
+     'Rules, scoring, teams at kung ano ang gagawin ng players sa phone sa live Bible quiz kung saan sabay-sabay sumasagot ang lahat. Libre, walang app, walang sign-up.'),
+    ('paano-mag-host-ng-live-bible-quiz-sa-phone',
+     'How to Host a Live Bible Quiz on Phones for Church, Youth Night or Online', 'Paano Mag-host ng Live Bible Quiz sa Phone para sa Church, Youth Night o Online',
+     'A hosting guide for Bible Sabayan: what to prepare, internet and Wi-Fi tips, a 30-minute program, making your own questions, and what to do when a phone drops.',
+     'Gabay sa pag-host ng Bible Sabayan: ano ang ihahanda, tips sa internet at Wi-Fi, 30-minutong program, paggawa ng sariling tanong, at ano ang gagawin kapag may na-disconnect na phone.'),
     ('paano-gamitin-ang-phone-remote-sa-bible-games',
      'How to Use the Phone Remote in the Bible Games: Host from Your Phone', 'Paano Gamitin ang Phone Remote sa Bible Games: Ang Phone Mo ang Host',
      'Run Group Mode from your phone: scan the QR code on the laptop, see the answers and host buttons on your phone, and keep the TV for the players.',
@@ -228,6 +236,8 @@ GUIDE_HERO = {
 GUIDE_FIRST = {
     'love-of-god-youth-night-bible-games': 'paano-maglaro-ng-bible-family-feud',
     'paano-maglaro-ng-bible-games-solo-mode': 'paano-gamitin-ang-phone-remote-sa-bible-games',
+    'paano-laruin-ang-bible-sabayan': ['paano-mag-host-ng-live-bible-quiz-sa-phone', 'bible-quiz-bee-questions-na-may-sagot', 'bible-games-para-sa-youth-fellowship'],
+    'paano-mag-host-ng-live-bible-quiz-sa-phone': ['paano-laruin-ang-bible-sabayan', 'bible-trivia-questions-tagalog', 'bible-games-para-sa-youth-fellowship'],
     'paano-gamitin-ang-phone-remote-sa-bible-games': 'paano-maglaro-ng-bible-games-solo-mode',
     'paano-gamitin-ang-bible-pa-quiz': 'paano-dumami-ang-comments-sa-church-fb-group',
     'paano-dumami-ang-comments-sa-church-fb-group': 'bible-tanong-ng-araw-posting-plan',
@@ -238,7 +248,7 @@ GUIDE_FIRST.update(search_guides.RELATED)  # a slug or a list of slugs
 # The web app manifest (manifest.webmanifest, so the site can be installed) is linked from the home page and the game pages.
 # The games' own play pages (e.g. bakbakan/play/index.html) are hand-edited and carry the same link.
 MANIFEST = '<link rel="manifest" href="/manifest.webmanifest">'
-GAME_PATHS = {'/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/', '/pa-quiz/'}
+GAME_PATHS = {'/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/', '/sabayan/', '/pa-quiz/'}
 
 def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/shepherd-squad/og.jpg', slim=False):
     url = SITE + path
@@ -262,7 +272,7 @@ def page(path, title, desc, body, *, hero=None, ld=None, og_image=SITE + '/sheph
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30">Dunong Laro</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰ <span>Menu</span></button><nav id="nav"><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/sinoako/">Bible Sino Ako?</a><a href="/pa-quiz/">Bible Pa-Quiz</a><a href="/guides/top-15-church-games/">Top 15 Games</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></header>
+<header class="top"><a href="/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30">Dunong Laro</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰ <span>Menu</span></button><nav id="nav"><a href="/shepherd-squad/">Shepherd Squad</a><a href="/training-camp/">Training Camp</a><a href="/tactics/">Tactics</a><a href="/bakbakan/">Bible Bakbakan</a><a href="/quizbee/">Quiz Bee</a><a href="/climb/">Bible Climb</a><a href="/henyo/">Bible Henyo</a><a href="/sinoako/">Bible Sino Ako?</a><a href="/sabayan/">Bible Sabayan</a><a href="/pa-quiz/">Bible Pa-Quiz</a><a href="/guides/top-15-church-games/">Top 15 Games</a><a href="/guides/">Guides</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl" aria-pressed="true">Tagalog</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></header>
 '''
     hero_html = f'<section class="hero{" slim" if slim else ""}">{hero}</section>\n' if hero else ''
     foot = f'''<footer>{T('Dunong Laro • Free Bible games, no sign-up.', 'Dunong Laro • Libreng Bible games, walang sign-up.')} <a href="/privacy/">Privacy</a> • <a href="/guides/">Guides</a> • {T('Part of', 'Bahagi ng')} <a href="https://dunong.org/">Dunong</a>.</footer>
@@ -311,10 +321,10 @@ def hero(en_h, tl_h, en_p, tl_p, tag_en='🎮 Dunong Laro', tag_tl='🎮 Dunong 
 # ---------- home ----------
 # Game shortcuts on the first screen of the home page: (link, picture, short name). thumb.jpg is the game's title art at 256x144.
 HOME_QUICK = [('/bakbakan/', '/bakbakan/thumb.jpg', 'Bakbakan'), ('/quizbee/', '/quizbee/thumb.jpg', 'Quiz Bee'), ('/climb/', '/climb/thumb.jpg', 'Climb'),
-              ('/henyo/', '/henyo/thumb.jpg', 'Henyo'), ('/sinoako/', '/sinoako/thumb.jpg', 'Sino Ako?'), ('/pa-quiz/', '/pa-quiz/thumb.jpg', 'Pa-Quiz'),
+              ('/henyo/', '/henyo/thumb.jpg', 'Henyo'), ('/sinoako/', '/sinoako/thumb.jpg', 'Sino Ako?'), ('/sabayan/', '/sabayan/thumb.jpg', 'Sabayan'), ('/pa-quiz/', '/pa-quiz/thumb.jpg', 'Pa-Quiz'),
               ('/shepherd-squad/', '/shepherd-squad/thumb.jpg', 'Road to Zion'), ('/training-camp/', '/training-camp/thumb.jpg', 'Training Camp'), ('/tactics/', '/tactics/thumb.jpg', 'Tactics')]
 page('/', 'Libreng Bible Games at Group Games para sa Church, Youth at Kids | Dunong Laro',
-     'Libreng Bible games at group games para sa church, youth fellowship, Sunday School at pamilya. Free Bible group games for the projector with ready-made questions (Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo, Sino Ako?), Solo Mode for one player, and Shepherd Squad games for kids. No sign-up.',
+     'Libreng Bible games at group games para sa church, youth fellowship, Sunday School at pamilya. Free Bible group games for the projector with ready-made questions (Bible Bakbakan, Quiz Bee, Bible Climb, Bible Henyo, Sino Ako?), Bible Sabayan live quiz on phones, Solo Mode for one player, and Shepherd Squad games for kids. No sign-up.',
      f'''<section class="cluster" id="bible-games">
 <div class="cl-head"><span class="cl-tag">{T('👥 Group Mode · 🙋 Solo Mode', '👥 Group Mode · 🙋 Solo Mode')}</span>{B('Bible Games for groups and solo play', 'Bible Games: pang-grupo at pang-solo', 'h2')}{B('Play together on a projector or TV in Group Mode, for church groups, youth fellowship, kids and families. Or play by yourself in Solo Mode and type your answers on a phone, tablet or laptop. Free, with ready-made questions and new ones every month.', 'Sabay-sabay na laro sa projector o TV sa Group Mode para sa church groups, youth fellowship, bata at pamilya. O maglaro nang mag-isa sa Solo Mode at i-type ang sagot sa phone, tablet o laptop. Libre, may ready-made na tanong at may bago bawat buwan.', 'p')}</div>
 <div class="grid games">
@@ -324,6 +334,7 @@ page('/', 'Libreng Bible Games at Group Games para sa Church, Youth at Kids | Du
 <a class="card" href="/climb/"><img src="/climb/title-640.jpg" width="640" height="360" alt="Bible Climb title art" loading="lazy"><h3>Bible Climb</h3>{B('A Millionaire-style Bible quiz: one contestant at a time climbs 15 steps of harder questions, with lifelines, safe steps and a leaderboard. New questions every month.', 'Millionaire-style na Bible quiz: isa-isang contestant ang aakyat sa 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/henyo/"><img src="/henyo/title-640.jpg" width="640" height="360" alt="Bible Henyo title art" loading="lazy"><h3>Bible Henyo</h3>{B('A Pinoy Henyo-style guessing game: one player guesses a hidden Bible word while the partner may only answer Oo, Hindi or Pwede. Teams, timer and scores. New words every month.', 'Pinoy Henyo-style na hulaan: huhulaan ng isang player ang nakatagong salita mula sa Biblia habang Oo, Hindi o Pwede lang ang sagot ng partner. May teams, timer at scores. May bagong salita bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/sinoako/"><img src="/sinoako/title-640.jpg" width="640" height="360" alt="Bible Sino Ako? title art" loading="lazy"><h3>Bible Sino Ako?</h3>{B('A clue-by-clue guessing game: guess the hidden Bible person (Sino Ako?) or thing, place or event (Ano Ako?) from up to 5 clues. Guess early for more points. New questions every month.', 'Clue-by-clue na hulaan: hulaan ang nakatagong tao sa Biblia (Sino Ako?) o bagay, lugar o pangyayari (Ano Ako?) mula sa hanggang 5 clue. Mas maagang hula, mas malaking points. May bagong tanong bawat buwan.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
+<a class="card" href="/sabayan/"><img src="/sabayan/title-640.jpg" width="640" height="360" alt="Bible Sabayan title art" loading="lazy"><h3>Bible Sabayan</h3>{B('A live Bible quiz on phones: the question shows on the TV, everyone answers on their own phone at the same time, and the fastest right answers score the most. Individuals or teams, up to 250 players.', 'Live Bible quiz sa phone: lalabas ang tanong sa TV, sabay-sabay sasagot ang lahat sa sariling phone, at pinakamataas ang score ng pinakamabilis na tamang sagot. Isa-isa o teams, hanggang 250 players.', 'p')}<span class="go">{T('Play →', 'Maglaro →')}</span></a>
 <a class="card" href="/pa-quiz/"><img src="/pa-quiz/title-640.jpg" width="640" height="360" alt="Bible Pa-Quiz: Tanong ng Araw" loading="lazy"><h3>Bible Pa-Quiz</h3>{B('Tanong ng Araw for your FB group: make a Bible quiz post in seconds with 11 formats, a randomizer, 12 modern templates, and a question photo and answer photo for every question.', 'Tanong ng Araw para sa FB group mo: gumawa ng Bible quiz post sa ilang segundo, may 11 format, randomizer, 12 modern templates, at may Tanong photo at Sagot photo ang bawat tanong.', 'p')}<span class="go">{T('Make a post →', 'Gumawa ng post →')}</span></a>
 </div>
 </section>
@@ -816,6 +827,60 @@ page('/sinoako/', 'Bible Sino Ako?: Free Clue-by-Clue Bible Guessing Game',
          "image": SITE + "/sinoako/og.jpg",
          "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
      og_image=SITE + '/sinoako/og.jpg')
+
+# ---------- Bible Sabayan ----------
+SB_EN = """<h2>How it works</h2>
+<ol><li><b>The host opens a room</b> on a laptop connected to the TV or projector. A 5-letter code and a QR code show on the screen.</li>
+<li><b>Players join on their phones:</b> they scan the QR code, or go to <b>laro.dunong.org/j</b> and type the code and a name. No app and no sign-up.</li>
+<li><b>Everyone answers at the same time.</b> The question and up to four coloured choices show on the TV and on every phone. Tap your answer before the time runs out.</li>
+<li><b>Fast and right scores the most.</b> A right answer is worth 500 to 1,000 points. The faster you answer, the more you get. Several right answers in a row add a bonus.</li>
+<li><b>After each question</b> the screen shows the right answer, its Bible reference, how many chose each answer, and the leaderboard. At the end there is a podium for the top three.</li></ol>
+<h2>What is in the game</h2>
+<ul><li><b>Individuals, or individuals and teams.</b> With teams, each player picks a team on the phone. A team’s score is the average of its members, so a small team can beat a big one.</li>
+<li><b>More than 450 ready-made questions</b> from Bible Climb and Bible Quiz Bee, each with a Bible reference: Easy, Average, Difficult, or Mixed (easy first, then harder). New questions come every month.</li>
+<li><b>Your own questions.</b> Make questions for your lesson, camp or anniversary, save them online with the same account as the other Bible games, and share them in the public library.</li>
+<li><b>Up to 250 players</b> in one room, with 5 to 30 questions and 10 to 45 seconds for each.</li>
+<li><b>Made for real rooms.</b> A phone that locks or loses signal comes back into the game with its score. The host can remove a name or lock the room.</li>
+<li><b>English and Tagalog.</b></li></ul>
+<h2>What you need</h2>
+<ul><li>A laptop with a TV or projector (for a small group, one phone or tablet as the screen is enough).</li><li>A phone for each player, or one phone for each pair.</li><li>Internet for the laptop and for every phone: church Wi-Fi or mobile data.</li></ul>
+<div class="box">Names show on the big screen, so use a first name or nickname. Names and scores are kept only while the room is open. Read the <a href="/privacy/">privacy notice</a>.</div>
+<div class="verse">“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1)</div>"""
+SB_TL = """<h2>Paano ito gumagana</h2>
+<ol><li><b>Magbubukas ng room ang host</b> sa laptop na nakakabit sa TV o projector. Lalabas sa screen ang 5-letter code at QR code.</li>
+<li><b>Sasali ang players gamit ang phone:</b> i-scan ang QR code, o pumunta sa <b>laro.dunong.org/j</b> at i-type ang code at pangalan. Walang app at walang sign-up.</li>
+<li><b>Sabay-sabay sasagot ang lahat.</b> Lalabas ang tanong at hanggang apat na choices na may kulay sa TV at sa bawat phone. I-tap ang sagot bago maubos ang oras.</li>
+<li><b>Mabilis at tama ang pinakamataas.</b> 500 hanggang 1,000 points ang tamang sagot. Mas mabilis ang sagot, mas malaki ang points. May bonus kapag sunod-sunod ang tama.</li>
+<li><b>Pagkatapos ng bawat tanong,</b> ipapakita sa screen ang tamang sagot, ang Bible reference nito, kung ilan ang pumili sa bawat sagot, at ang leaderboard. Sa dulo, may podium para sa top three.</li></ol>
+<h2>Ano ang nasa game</h2>
+<ul><li><b>Isa-isa, o isa-isa at teams.</b> Kapag may teams, pipili ng team ang bawat player sa phone. Average ng members ang score ng team, kaya kayang manalo ng maliit na team laban sa malaki.</li>
+<li><b>Mahigit 450 ready-made na tanong</b> mula sa Bible Climb at Bible Quiz Bee, may Bible reference ang bawat isa: Easy, Average, Difficult, o Halo (madali muna, pahirap). May bagong tanong bawat buwan.</li>
+<li><b>Sariling tanong.</b> Gumawa ng tanong para sa lesson, camp o anniversary ninyo, i-save online gamit ang parehong account sa ibang Bible games, at ibahagi sa public library.</li>
+<li><b>Hanggang 250 players</b> sa isang room, 5 hanggang 30 tanong, at 10 hanggang 45 segundo bawat tanong.</li>
+<li><b>Ginawa para sa totoong sitwasyon.</b> Kapag nag-lock ang phone o nawalan ng signal, makakabalik ito sa game dala ang score. Puwedeng mag-alis ng pangalan o mag-lock ng room ang host.</li>
+<li><b>English at Tagalog.</b></li></ul>
+<h2>Ano ang kailangan</h2>
+<ul><li>Laptop na may TV o projector (sa maliit na grupo, sapat na ang isang phone o tablet bilang screen).</li><li>Phone para sa bawat player, o isang phone sa bawat magkapares.</li><li>Internet para sa laptop at sa bawat phone: church Wi-Fi o mobile data.</li></ul>
+<div class="box">Lalabas ang pangalan sa malaking screen, kaya first name o nickname lang ang gamitin. Naka-save lang ang pangalan at score habang bukas ang room. Basahin ang <a href="/privacy/">privacy notice</a>.</div>
+<div class="verse">“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1)</div>"""
+page('/sabayan/', 'Bible Sabayan: Free Live Bible Quiz on Phones for Church Groups',
+     'Free live Bible quiz for church groups: the question shows on the TV, everyone answers on their own phone at the same time. Individuals or teams, up to 250 players. Libre, walang app, walang sign-up.',
+     f"""{crumb(('Dunong Laro', '/'), ('Bible Sabayan', '/sabayan/'))}
+<a href="/sabayan/play/"><picture><source media="(max-width:700px)" srcset="/sabayan/title-640.jpg"><img src="/sabayan/title.jpg" alt="Bible Sabayan" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)"></picture></a>
+<p><a class="btn" href="/sabayan/play/">▶ {T('Host a game', 'Mag-host ng game')}</a><a class="btn alt" href="/j/">📱 {T('Join with a code', 'Sumali gamit ang code')}</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sabayan/">{T('How to play', 'Paano laruin')}</a></p>
+{B(SB_EN, SB_TL, 'article')}
+<section class="sec"><h2>Guides</h2>{guide_cards(first=search_guides.GAME_FIRST['sabayan'], limit=6)}{all_guides()}</section>""",
+     hero=hero('Bible Sabayan', 'Bible Sabayan',
+               'The live Bible quiz on phones: everyone answers at the same time, and the fastest right answers score the most!',
+               'Ang live Bible quiz sa phone: sabay-sabay sasagot ang lahat, at pinakamataas ang pinakamabilis na tamang sagot!'),
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bible Sabayan", "url": SITE + "/sabayan/",
+         "genre": ["Quiz game", "Bible game", "Party game"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any",
+         "isAccessibleForFree": True, "inLanguage": ["en", "fil"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 250},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+         "description": "A free live Bible quiz for church groups: the question shows on the TV and everyone answers on their own phone at the same time. Individuals or teams, ready-made questions and your own.",
+         "image": SITE + "/sabayan/og.jpg",
+         "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org/"}},
+     og_image=SITE + '/sabayan/og.jpg')
 
 # ---------- Bible Pa-Quiz ----------
 PQ_EN = """<h2>What it is</h2>
@@ -1738,6 +1803,134 @@ G['paano-laruin-ang-bible-henyo'] = ('''
 <ul><li>Gamitin ang <b>🖥 Two screens</b> para makita mo sa laptop ang susunod na salita bago ito lumabas sa TV.</li><li>Pagkatapos ng bawat salita, basahin ang Bible reference at magsabi ng isang pangungusap tungkol dito. Magiging maikling Bible lesson ang laro.</li><li>Ipares ang maliliit na bata sa isang mas nakatatandang kabataan bilang sasagot.</li></ul>
 <div class="verse">“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” (Proverbs 25:2)</div>
 ''')
+G['paano-laruin-ang-bible-sabayan'] = ('''
+<p>Bible Sabayan is a live Bible quiz. The question shows on the TV or projector, and everyone answers on their own phone at the same time. The faster you answer correctly, the more points you get. It works for youth night, Sunday School, camp, family day, cell group, and even an online fellowship.</p>
+<p><a class="btn" href="/sabayan/play/">▶ Host a game</a><a class="btn alt" href="/j/">📱 Join with a code</a></p>
+<h2>What you need</h2>
+<ul><li>A laptop connected to a TV or projector. This is the big screen.</li><li>A phone for each player. Two players can share one phone.</li><li>Internet for the laptop and for every phone (Wi-Fi or mobile data).</li></ul>
+<h2>For the host: three steps</h2>
+<ol><li><b>Choose the questions.</b> Use the ready-made questions (Easy, Average, Difficult or Mixed), your own questions, or both. Choose how many questions (5 to 30) and the time for each (10 to 45 seconds).</li>
+<li><b>Choose individuals, or individuals and teams.</b> With teams, type the team names (2 to 6 teams).</li>
+<li><b>Press “Open the room.”</b> The screen shows the address <b>laro.dunong.org/j</b>, a 5-letter code and a QR code. When the names are on the screen, press <b>Start the game</b>.</li></ol>
+<h2>For the players</h2>
+<ol><li>Scan the QR code with the phone camera, or open <b>laro.dunong.org/j</b> and type the code.</li>
+<li>Type a first name or nickname. If there are teams, tap your team.</li>
+<li>When the question shows, tap one of the coloured choices. You can answer only once, so read first.</li>
+<li>After each question, the phone shows if you were right, your points and your place.</li></ol>
+<h2>Scoring</h2>
+<table><tbody><tr><td><b>Right answer</b></td><td>500 to 1,000 points. An answer in the first second gets almost 1,000. An answer at the last second gets about 500.</td></tr>
+<tr><td><b>Wrong answer or no answer</b></td><td>0 points. There is no minus.</td></tr>
+<tr><td><b>Streak bonus</b></td><td>+50 for 2 right answers in a row, +100 for 3, +150 for 4, and +200 for 5 or more. One wrong answer starts the count again.</td></tr>
+<tr><td><b>Team score</b></td><td>The average of the points of all members. A member who misses a question pulls the average down, so help each other stay in the game.</td></tr></tbody></table>
+<h2>The flow of each question</h2>
+<ol><li>The screen says “Question 3” for two seconds so everyone can look up.</li><li>The question and choices show on the TV and the phones, and the clock starts.</li><li>When everyone has answered, or the time is up, the right answer shows with its Bible reference and how many chose each answer. The host can also press <b>Show the answer now</b>.</li><li>The host presses <b>Leaderboard</b> to show the top five (and the teams), then <b>Next question</b>.</li></ol>
+<p>After the last question, the podium shows third place, then second, then first, and then the full list.</p>
+<h2>Common questions</h2>
+<h3>My phone locked or I closed the page. Am I out?</h3>
+<p>No. Open the page again and you go back into the game with your score. If you miss a question while away, you get 0 for that question only.</p>
+<h3>Can someone join late?</h3>
+<p>Yes, any time before the final results, unless the host locked the room. A late player starts at 0.</p>
+<h3>Someone typed a bad name. What can the host do?</h3>
+<p>Tap the name on the lobby screen, or press 👥 at the top and press <b>Remove</b>. The game also blocks some bad words.</p>
+<h3>Do players need an account or an app?</h3>
+<p>No. Players only type the code and a name. Only a host who wants to save their own questions online needs an account, and it is the same code and PIN used in the other Bible games.</p>
+<p>Ready to host? Read the <a href="/guides/paano-mag-host-ng-live-bible-quiz-sa-phone/">hosting guide</a> for internet tips and a 30-minute program.</p>
+<div class="verse">“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1)</div>
+''', '''
+<p>Ang Bible Sabayan ay live Bible quiz. Lalabas ang tanong sa TV o projector, at sabay-sabay sasagot ang lahat sa sariling phone. Mas mabilis ang tamang sagot, mas malaki ang points. Bagay ito sa youth night, Sunday School, camp, family day, cell group, at pati sa online fellowship.</p>
+<p><a class="btn" href="/sabayan/play/">▶ Mag-host ng game</a><a class="btn alt" href="/j/">📱 Sumali gamit ang code</a></p>
+<h2>Ano ang kailangan</h2>
+<ul><li>Laptop na nakakabit sa TV o projector. Ito ang malaking screen.</li><li>Phone para sa bawat player. Puwedeng maghati ang dalawang player sa isang phone.</li><li>Internet para sa laptop at sa bawat phone (Wi-Fi o mobile data).</li></ul>
+<h2>Para sa host: tatlong steps</h2>
+<ol><li><b>Piliin ang tanong.</b> Gamitin ang ready-made na tanong (Easy, Average, Difficult o Halo), ang sariling tanong, o pareho. Piliin kung ilang tanong (5 hanggang 30) at ang oras sa bawat isa (10 hanggang 45 segundo).</li>
+<li><b>Piliin kung isa-isa, o isa-isa at teams.</b> Kapag may teams, i-type ang pangalan ng teams (2 hanggang 6 teams).</li>
+<li><b>Pindutin ang “Buksan ang room.”</b> Lalabas sa screen ang address na <b>laro.dunong.org/j</b>, ang 5-letter code at ang QR code. Kapag nasa screen na ang pangalan ng players, pindutin ang <b>Simulan ang game</b>.</li></ol>
+<h2>Para sa players</h2>
+<ol><li>I-scan ang QR code gamit ang camera ng phone, o buksan ang <b>laro.dunong.org/j</b> at i-type ang code.</li>
+<li>I-type ang first name o nickname. Kapag may teams, i-tap ang team mo.</li>
+<li>Paglabas ng tanong, i-tap ang isa sa choices na may kulay. Isang beses lang puwedeng sumagot, kaya basahin muna.</li>
+<li>Pagkatapos ng bawat tanong, makikita sa phone kung tama ka, ang points mo at ang puwesto mo.</li></ol>
+<h2>Scoring</h2>
+<table><tbody><tr><td><b>Tamang sagot</b></td><td>500 hanggang 1,000 points. Halos 1,000 ang sagot sa unang segundo. Mga 500 ang sagot sa huling segundo.</td></tr>
+<tr><td><b>Maling sagot o walang sagot</b></td><td>0 points. Walang bawas.</td></tr>
+<tr><td><b>Streak bonus</b></td><td>+50 kapag 2 sunod-sunod na tama, +100 kapag 3, +150 kapag 4, at +200 kapag 5 o higit pa. Babalik sa simula ang bilang kapag nagkamali.</td></tr>
+<tr><td><b>Score ng team</b></td><td>Average ng points ng lahat ng members. Bumababa ang average kapag may member na hindi nakasagot, kaya magtulungan para walang maiwan.</td></tr></tbody></table>
+<h2>Ang takbo ng bawat tanong</h2>
+<ol><li>Lalabas sa screen ang “Tanong 3” nang dalawang segundo para tumingin ang lahat.</li><li>Lalabas ang tanong at choices sa TV at sa bawat phone, at magsisimula ang oras.</li><li>Kapag nakasagot na ang lahat, o ubos na ang oras, lalabas ang tamang sagot, ang Bible reference nito at kung ilan ang pumili sa bawat sagot. Puwede ring pindutin ng host ang <b>Ipakita na ang sagot</b>.</li><li>Pipindutin ng host ang <b>Leaderboard</b> para ipakita ang top five (at ang teams), tapos <b>Susunod na tanong</b>.</li></ol>
+<p>Pagkatapos ng huling tanong, lalabas sa podium ang third place, tapos second, tapos first, at saka ang buong listahan.</p>
+<h2>Mga karaniwang tanong</h2>
+<h3>Nag-lock ang phone ko o naisara ko ang page. Tanggal na ba ako?</h3>
+<p>Hindi. Buksan ulit ang page at babalik ka sa game dala ang score mo. Kapag may tanong na hindi mo naabutan, 0 ka sa tanong na iyon lang.</p>
+<h3>Puwede bang humabol ang late?</h3>
+<p>Oo, anumang oras bago ang final results, maliban kung ni-lock ng host ang room. Magsisimula sa 0 ang late na player.</p>
+<h3>May nag-type ng hindi magandang pangalan. Ano ang magagawa ng host?</h3>
+<p>I-tap ang pangalan sa lobby screen, o pindutin ang 👥 sa itaas at pindutin ang <b>Alisin</b>. May ilang salita ring hinaharang ng game.</p>
+<h3>Kailangan ba ng players ng account o app?</h3>
+<p>Hindi. Code at pangalan lang ang ita-type ng players. Ang host lang na gustong mag-save online ng sariling tanong ang kailangan ng account, at pareho ito sa code at PIN na gamit sa ibang Bible games.</p>
+<p>Handa nang mag-host? Basahin ang <a href="/guides/paano-mag-host-ng-live-bible-quiz-sa-phone/">gabay sa pag-host</a> para sa tips sa internet at 30-minutong program.</p>
+<div class="verse">“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1)</div>
+''')
+G['paano-mag-host-ng-live-bible-quiz-sa-phone'] = ('''
+<p>A live quiz on phones is one of the easiest ways to get a whole room to join a Bible review: nobody waits for a turn, and even shy players answer. This guide shows how to host one with <a href="/sabayan/">Bible Sabayan</a>, which is free and needs no app.</p>
+<p><a class="btn" href="/sabayan/play/">▶ Host a game</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sabayan/">Rules and scoring</a></p>
+<h2>Before the day</h2>
+<ul><li><b>Try it once at home.</b> Open the room on your laptop and join with your own phone. Five questions are enough to see the whole flow.</li>
+<li><b>Decide the questions.</b> For a mixed group, use Ready-made on Mixed: it starts easy and gets harder. For a lesson review, make 5 to 10 of your own questions from the lesson and choose Both.</li>
+<li><b>Sign in if you will make your own questions,</b> then press Save online. You can open the set on any laptop on the day.</li>
+<li><b>Check the place:</b> a TV or projector everyone can read from the back, and a speaker if you want the sounds.</li></ul>
+<h2>Internet and Wi-Fi</h2>
+<ul><li>The laptop and every phone need internet. They do not need to be on the same Wi-Fi.</li>
+<li>The game uses very little data: a few short messages for each question. Mobile data is fine.</li>
+<li>If the church Wi-Fi is weak with many phones, ask players with mobile data to use it, and keep the laptop on the most stable connection.</li>
+<li>If the laptop reconnects, the game continues where it stopped. If a phone drops, it comes back with its score when the page is opened again.</li></ul>
+<h2>A 30-minute program</h2>
+<table><tbody><tr><td><b>5 minutes</b></td><td>Show the lobby screen. Everyone joins. Read the names aloud as they come in. Remove any name that is not right for church.</td></tr>
+<tr><td><b>3 minutes</b></td><td>Explain: answer once, fast and right scores the most, no talking out the answer. Play is by honour: no searching on the phone.</td></tr>
+<tr><td><b>15 minutes</b></td><td>10 questions at 20 seconds each. After each answer, read the Bible reference and say one sentence about it.</td></tr>
+<tr><td><b>5 minutes</b></td><td>Final results and podium. Honour the top three and the winning team.</td></tr>
+<tr><td><b>2 minutes</b></td><td>Close with the verse of the lesson and prayer.</td></tr></tbody></table>
+<h2>Individuals or teams?</h2>
+<ul><li><b>Individuals</b> are best for a small group, a class, or a review before a quiz bee.</li>
+<li><b>Individuals and teams</b> are best for youth night, camp and family day. Use your existing groups: cell groups, age groups, or boys and girls. The team score is an average, so teams do not have to be the same size.</li>
+<li>For kids, let an older player sit beside each younger one, or let pairs share one phone.</li></ul>
+<h2>Making good questions of your own</h2>
+<ul><li>Keep the question short, so it can be read in five seconds on a phone.</li><li>Keep each choice short: a name, a number, a place, or a few words.</li><li>Make the wrong choices believable, but never a trick.</li><li>Add the Bible reference. It shows with the answer, and it turns the game into a lesson.</li><li>Base each answer on the plain words of the Bible, so there is no argument.</li></ul>
+<h2>Hosting online</h2>
+<p>For an online fellowship, share the laptop screen in your video call. Players open <b>laro.dunong.org/j</b> on their phone, or in another tab, and type the code. The question and choices also show on each phone, so a player with a slow video still sees them on time.</p>
+<h2>Tips from the room</h2>
+<ul><li>Press <b>F11</b> or the ⛶ button for full screen. Press <b>Space</b> or <b>Enter</b> to go to the next step.</li><li>Press 👥 to see who is connected, to remove a name, or to lock the room.</li><li>Use <b>Play again with the same players</b> for a second round with new questions. Nobody needs to join again.</li><li>The game tries to give questions you have not played yet on that laptop.</li><li>Give a small prize for the winning team, not only for the fastest player, so everyone keeps playing to the end.</li></ul>
+<div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
+''', '''
+<p>Ang live quiz sa phone ay isa sa pinakamadaling paraan para makasali ang buong grupo sa Bible review: walang naghihintay ng turn, at pati ang mahiyain ay sumasagot. Ipapakita ng gabay na ito kung paano mag-host gamit ang <a href="/sabayan/">Bible Sabayan</a>, na libre at walang kailangang app.</p>
+<p><a class="btn" href="/sabayan/play/">▶ Mag-host ng game</a><a class="btn alt" href="/guides/paano-laruin-ang-bible-sabayan/">Rules at scoring</a></p>
+<h2>Bago ang araw ng laro</h2>
+<ul><li><b>Subukan muna sa bahay.</b> Buksan ang room sa laptop at sumali gamit ang sariling phone. Sapat na ang limang tanong para makita ang buong takbo.</li>
+<li><b>Pagpasyahan ang tanong.</b> Sa halo-halong grupo, gamitin ang Ready-made sa Halo: madali sa simula at pahirap. Para sa lesson review, gumawa ng 5 hanggang 10 sariling tanong mula sa lesson at piliin ang Pareho.</li>
+<li><b>Mag-sign in kung gagawa ng sariling tanong,</b> tapos pindutin ang I-save online. Mabubuksan ang set sa kahit anong laptop sa araw ng laro.</li>
+<li><b>Tingnan ang lugar:</b> TV o projector na nababasa hanggang sa likod, at speaker kung gusto ninyo ng tunog.</li></ul>
+<h2>Internet at Wi-Fi</h2>
+<ul><li>Kailangan ng internet ng laptop at ng bawat phone. Hindi kailangang nasa iisang Wi-Fi.</li>
+<li>Napakaliit ng data na gamit ng game: ilang maikling message lang sa bawat tanong. Puwede ang mobile data.</li>
+<li>Kapag mahina ang church Wi-Fi dahil maraming phone, ipagamit ang mobile data sa players na mayroon nito, at ilagay ang laptop sa pinaka-stable na connection.</li>
+<li>Kapag nag-reconnect ang laptop, itutuloy ang game kung saan ito huminto. Kapag na-disconnect ang isang phone, babalik ito dala ang score kapag binuksan ulit ang page.</li></ul>
+<h2>30-minutong program</h2>
+<table><tbody><tr><td><b>5 minuto</b></td><td>Ipakita ang lobby screen. Sasali ang lahat. Basahin nang malakas ang pangalan ng bawat pumapasok. Alisin ang pangalang hindi angkop sa church.</td></tr>
+<tr><td><b>3 minuto</b></td><td>Ipaliwanag: isang beses lang sasagot, pinakamataas ang mabilis at tama, at walang magsasabi ng sagot. Tapat na laro: walang magse-search sa phone.</td></tr>
+<tr><td><b>15 minuto</b></td><td>10 tanong, 20 segundo bawat isa. Pagkatapos ng bawat sagot, basahin ang Bible reference at magsabi ng isang pangungusap tungkol dito.</td></tr>
+<tr><td><b>5 minuto</b></td><td>Final results at podium. Parangalan ang top three at ang nanalong team.</td></tr>
+<tr><td><b>2 minuto</b></td><td>Tapusin sa verse ng lesson at panalangin.</td></tr></tbody></table>
+<h2>Isa-isa o teams?</h2>
+<ul><li><b>Isa-isa</b> ang bagay sa maliit na grupo, sa klase, o sa review bago ang quiz bee.</li>
+<li><b>Isa-isa at teams</b> ang bagay sa youth night, camp at family day. Gamitin ang mga grupong mayroon na: cell groups, age groups, o boys at girls. Average ang score ng team, kaya hindi kailangang magkasindami ang teams.</li>
+<li>Para sa kids, patabihin ang mas matandang player sa bawat bata, o maghati ang magkapares sa isang phone.</li></ul>
+<h2>Paggawa ng magandang sariling tanong</h2>
+<ul><li>Iklian ang tanong, para mabasa sa loob ng limang segundo sa phone.</li><li>Iklian ang bawat choice: pangalan, bilang, lugar, o ilang salita lang.</li><li>Gawing kapani-paniwala ang maling choices, pero huwag kailanman manlinlang.</li><li>Ilagay ang Bible reference. Lalabas ito kasama ng sagot, at nagiging lesson ang laro.</li><li>Ibatay ang bawat sagot sa malinaw na salita ng Biblia, para walang pagtatalo.</li></ul>
+<h2>Pag-host online</h2>
+<p>Sa online fellowship, i-share ang screen ng laptop sa video call ninyo. Bubuksan ng players ang <b>laro.dunong.org/j</b> sa phone, o sa ibang tab, at ita-type ang code. Lumalabas din ang tanong at choices sa bawat phone, kaya nakikita pa rin ito sa tamang oras ng player na mabagal ang video.</p>
+<h2>Tips mula sa aktuwal na laro</h2>
+<ul><li>Pindutin ang <b>F11</b> o ang ⛶ para sa full screen. Pindutin ang <b>Space</b> o <b>Enter</b> para sa susunod na step.</li><li>Pindutin ang 👥 para makita kung sino ang konektado, mag-alis ng pangalan, o i-lock ang room.</li><li>Gamitin ang <b>Maglaro ulit, parehong players</b> para sa second round na may bagong tanong. Hindi na kailangang sumali ulit.</li><li>Sinisikap ng game na magbigay ng tanong na hindi pa nalalaro sa laptop na iyon.</li><li>Magbigay ng maliit na prize sa nanalong team, hindi lang sa pinakamabilis na player, para tuloy ang laro ng lahat hanggang dulo.</li></ul>
+<div class="verse">“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.” (2 Timothy 2:15)</div>
+''')
 G['paano-laruin-ang-bible-sino-ako'] = ('''
 <p>Bible Sino Ako? is a guessing game with clues. The board shows clues about a hidden Bible person, one at a time, from hardest to easiest. Teams try to guess who it is as early as possible, because early guesses are worth more points. It works for Sunday School, youth night, family day and Bible study groups. Everything below uses the free <a href="/sinoako/">Bible Sino Ako?</a> board.</p>
 <p><a class="btn" href="/sinoako/play/">▶ Open Bible Sino Ako?</a></p>
@@ -2289,6 +2482,8 @@ page('/privacy/', 'Privacy Notice | Dunong Laro',
 <p>If you want a name or score removed from the leaderboard, tell your church or teacher, or contact Dunong at <a href="https://dunong.org/">dunong.org</a>. The Dunong admin can remove it.</p>
 <h2>Bible Bakbakan surveys</h2>
 <p>When you answer a Bible Bakbakan survey, the Dunong server keeps your answers, the time, and a random code made by your device (so you can change your answers). It does not ask for your name. Only the person who made the survey can see the answers. A short code made from your internet address is kept to stop spam. Surveys and their answers are erased after 90 days, or sooner if the host deletes them.</p>
+<h2>Bible Sabayan live rooms</h2>
+<p>When you join a Bible Sabayan room, the Dunong server keeps the name you typed, your team, your answers and your score only while that room is open. Everyone in the room can see names and scores on the big screen. The room and everything in it are erased when the host ends the game, or after 3 hours with no activity. Players need no account. Use a first name or nickname.</p>
 <h2>Dunong Laro accounts (church or personal)</h2>
 <p>An account can be for a church or group, or for one person. It keeps only the name you type (a church or group name, or your own name), a PIN (stored scrambled, so nobody can read it), the question sets you save, and a list of which questions were already played and when, so the random pickers can give you fresh ones. You can clear that list any time with <b>Reset played list</b>. If you share a set in the library, everyone can see the set and the account name. Anyone can report a set; sets with several reports are hidden until Dunong checks them. You can delete your account, its sets and its played list at any time: sign in and press <b>Delete account</b>. If you forget your PIN, press <b>Forgot the PIN? Ask for a reset</b> on the sign-in page. Your request (church, your name and how to reach you) is sent by email to the Dunong admin and kept for up to a year, only so we can help you.</p>
 <h2>No ads or tracking in the game</h2>
@@ -2302,6 +2497,8 @@ page('/privacy/', 'Privacy Notice | Dunong Laro',
 <p>Kung gusto mong ipaalis ang isang pangalan o score sa leaderboard, sabihin sa church o teacher mo, o makipag-ugnayan sa Dunong sa <a href="https://dunong.org/">dunong.org</a>. Puwede itong alisin ng Dunong admin.</p>
 <h2>Mga survey ng Bible Bakbakan</h2>
 <p>Kapag sumagot ka sa Bible Bakbakan survey, iniingatan ng Dunong server ang mga sagot mo, ang oras, at isang random code na gawa ng device mo (para mapalitan mo ang sagot mo). Hindi nito hinihingi ang pangalan mo. Ang gumawa lang ng survey ang makakakita ng mga sagot. May maikling code mula sa internet address para mapigilan ang spam. Binubura ang survey at mga sagot pagkalipas ng 90 araw, o mas maaga kung buburahin ito ng host.</p>
+<h2>Live rooms ng Bible Sabayan</h2>
+<p>Kapag sumali ka sa room ng Bible Sabayan, iniingatan ng Dunong server ang pangalang itinype mo, ang team mo, ang mga sagot mo at ang score mo habang bukas lang ang room na iyon. Nakikita ng lahat ng nasa room ang pangalan at score sa malaking screen. Binubura ang room at lahat ng laman nito kapag tinapos ng host ang game, o pagkalipas ng 3 oras na walang gumagalaw. Walang kailangang account ang players. First name o nickname lang ang gamitin.</p>
 <h2>Accounts sa Dunong Laro (church o personal)</h2>
 <p>Puwedeng para sa church o grupo ang account, o para sa isang tao. Iniingatan lang nito ang pangalang itina-type ninyo (pangalan ng church o grupo, o sarili mong pangalan), PIN (naka-scramble, kaya walang makakabasa nito), ang question sets na sine-save ninyo, at listahan ng mga tanong na nalaro na at kung kailan, para makapili ng bagong tanong ang random pickers. Puwedeng i-clear ang listahang ito anumang oras gamit ang <b>I-reset ang nalaro na</b>. Kapag ibinahagi ninyo ang set sa library, makikita ng lahat ang set at ang pangalan ng account. Puwedeng i-report ng kahit sino ang set; itinatago ang set na maraming report hanggang masuri ng Dunong. Puwede ninyong burahin anumang oras ang account, ang sets nito at ang listahan ng nalaro na: mag-sign in at pindutin ang <b>Burahin ang account</b>. Kapag nakalimutan ang PIN, pindutin ang <b>Nakalimutan ang PIN? Mag-request ng reset</b> sa sign-in page. Ipapadala sa email ng Dunong admin ang request mo (church, pangalan mo at paano ka makokontak) at iingatan nang hanggang isang taon, para lang matulungan ka.</p>
 <h2>Walang ads o tracking sa laro</h2>
@@ -2313,7 +2510,7 @@ page('/404.html', 'Page not found | Dunong Laro', 'This page was not found.',
      hero=hero('A sheep got lost!', 'Naligaw ang tupa!', "We couldn't find this page.", 'Hindi namin nahanap ang page na ito.'))
 
 # ---------- sitemap ----------
-urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/', '/pa-quiz/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
+urls = ['/', '/shepherd-squad/', '/training-camp/', '/tactics/', '/bakbakan/', '/quizbee/', '/climb/', '/henyo/', '/sinoako/', '/sabayan/', '/pa-quiz/', '/guides/'] + [f'/guides/{g[0]}/' for g in GUIDES] + ['/privacy/']
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')

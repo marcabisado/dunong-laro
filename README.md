@@ -205,3 +205,12 @@ An account is a church/group or an individual (`kind` church | person, chosen on
 - `quizbee/play/index.html` remembers every question and Sword Drill item shown on the board as played (`localStorage` `dunongQuizPlayed`, or `dunongQuizPlayed:<code>` when signed in; synced with the account through `POST /church` {action: played-add | played-reset, game: 'quizbee'} and `GET /church?played=quizbee`). English and Tagalog versions of a bank question share one key (`qkey`), and so do "John 3:16" and "Juan 3:16" (`dkey`).
 - Random pickers prefer questions never played, then the ones played longest ago, and skip questions already in the quiz: 🎲 +5 per round, 🎲 per question (re-roll), the Random questions bar in the question bank, and Sword Drill "Add 5 random". The Clincher draws from Average and Difficult.
 - Bible Bakbakan's ready-made questions page also has a **Random rounds** bar (3–10 rounds, from all packs or one pack), using the same fresh-first order.
+
+## Bible Sabayan (live quiz on phones)
+
+- `sabayan/play/index.html` is the host screen (setup, lobby with code and QR, question, answer, leaderboard, podium). `j/index.html` is the page players open on their phones (`laro.dunong.org/j`). `sabayan/index.html` (About page) and its two guides are written by `tools/build.py`.
+- Live rooms run on the API (repo `dunong-basa`, `api/src/live.js`): one Cloudflare Durable Object per room, with one WebSocket per screen. The room keeps the clock and the scores, so phones cannot change them. A room is erased when the host ends it or after 3 hours with no activity.
+- Scoring: right answer 500 to 1,000 points by speed, plus 50 for each right answer in a row after the first (up to 200). Team score = average of its members.
+- Ready-made questions are read from `climb/play/bank.js` and the multiple-choice and true/false questions of `quizbee/play/bank.js`, so the monthly question updates of those games reach Sabayan too. Own questions are saved on the device and, with the shared account, online as game `sabayan`.
+- `sabayan/title.jpg`, `title-640.jpg`, `thumb.jpg`, `og.jpg` are placeholder art made in code; replace them with real title art at the same sizes.
+- Local test: site on port 8780, API with `wrangler dev --local --port 8787`; both pages use `127.0.0.1:8787` when opened from localhost.

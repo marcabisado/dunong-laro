@@ -897,6 +897,7 @@ GAME_FIRST = {
     'climb': ['bible-trivia-questions-tagalog', 'paano-laruin-ang-bible-climb', 'bible-games-para-sa-youth-fellowship'],
     'henyo': ['bible-henyo-words', 'paano-laruin-ang-bible-henyo', 'bible-games-para-sa-youth-fellowship'],
     'sinoako': ['bible-sino-ako-questions-na-may-sagot', 'paano-laruin-ang-bible-sino-ako', 'bible-games-para-sa-youth-fellowship'],
+    'sabayan': ['paano-laruin-ang-bible-sabayan', 'paano-mag-host-ng-live-bible-quiz-sa-phone', 'bible-quiz-bee-questions-na-may-sagot', 'bible-trivia-questions-tagalog', 'bible-games-para-sa-youth-fellowship', 'top-15-church-games'],
     'pa-quiz': ['paano-gamitin-ang-bible-pa-quiz', 'paano-dumami-ang-comments-sa-church-fb-group', 'bible-tanong-ng-araw-posting-plan', 'bible-trivia-questions-tagalog'],
     'squad': ['paano-laruin-ang-shepherd-squad', 'paano-gamitin-ang-shepherd-squad-training-camp', 'paano-laruin-ang-shepherd-squad-tactics', 'shepherd-squad-isang-kuwento-tatlong-laro', 'bible-game-sa-vbs-at-sunday-school'],
 }
